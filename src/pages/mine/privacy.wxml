@@ -1,0 +1,32 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="doc-card">
+      <text class="doc-title">知枢隐私保护政策</text>
+      <text class="doc-date">更新日期：2026年1月1日</text>
+      <view class="doc-section">
+        <text class="section-title">1. 信息收集</text>
+        <text class="section-content">知枢会收集您在使用服务时主动提供的信息，包括：账户信息（姓名、手机号、邮箱）、企业信息（公司名称，行业、规模）、业务数据（商品信息、交易记录、财务数据）。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">2. 信息使用</text>
+        <text class="section-content">知枢使用收集的信息用于：提供和改进服务、账户安全验证、数据统计分析、发送服务通知。我们不会将您的个人信息出售给第三方。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">3. 信息共享</text>
+        <text class="section-content">未经您同意，知枢不会与任何第三方共享您的业务数据。以下情况除外：法律法规要求，保护知枢和用户权益、司法机关要求。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">4. 信息存储</text>
+        <text class="section-content">您的数据存储在知枢服务器上，采用加密存储和传输。我们会采取合理的安全措施保护您的数据，但无法保证100%的安全。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">5. 您的权利</text>
+        <text class="section-content">您有权：访问您的个人数据、更正不准确的数据、删除您的账户和数据、导出您的数据。如需行使这些权利，请联系知枢客服。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">6. 政策更新</text>
+        <text class="section-content">知枢可能会不时更新本隐私政策。更新后我们会通过小程序内通知或网站公告告知您。如您继续使用服务，视为同意更新后的政策。</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

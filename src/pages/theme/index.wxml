@@ -1,0 +1,100 @@
+<!-- 主题预览页 -->
+<view class="theme-preview">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="header-content">
+      <text class="page-title">UI主题预览</text>
+      <text class="page-subtitle">选择你喜欢的风格</text>
+    </view>
+  </view>
+
+  <!-- 主题选择 -->
+  <view class="theme-list">
+    <!-- 风格1：商务简约风 -->
+    <view class="theme-card {{currentTheme === 'business' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="business">
+      <view class="theme-preview-box business-preview">
+        <view class="preview-header"></view>
+        <view class="preview-content">
+          <view class="preview-card"></view>
+          <view class="preview-card"></view>
+        </view>
+      </view>
+      <view class="theme-info">
+        <text class="theme-name">商务简约风</text>
+        <text class="theme-desc">紫色渐变，清晰层次</text>
+        <view class="theme-check" wx:if="{{currentTheme === 'business'}}">
+          <text>✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 风格2：高端深色科技风 -->
+    <view class="theme-card {{currentTheme === 'techDark' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="techDark">
+      <view class="theme-preview-box dark-preview">
+        <view class="preview-header-dark"></view>
+        <view class="preview-content-dark">
+          <view class="preview-card-dark"></view>
+          <view class="preview-card-dark"></view>
+        </view>
+      </view>
+      <view class="theme-info">
+        <text class="theme-name">高端深色科技风</text>
+        <text class="theme-desc">深色背景，科技感强</text>
+        <view class="theme-check" wx:if="{{currentTheme === 'techDark'}}">
+          <text>✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 风格3：活力清新风 -->
+    <view class="theme-card {{currentTheme === 'fresh' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="fresh">
+      <view class="theme-preview-box fresh-preview">
+        <view class="preview-header-fresh"></view>
+        <view class="preview-content-fresh">
+          <view class="preview-card-fresh"></view>
+          <view class="preview-card-fresh"></view>
+        </view>
+      </view>
+      <view class="theme-info">
+        <text class="theme-name">活力清新风</text>
+        <text class="theme-desc">蓝色清新，年轻活力</text>
+        <view class="theme-check" wx:if="{{currentTheme === 'fresh'}}">
+          <text>✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预览内容 -->
+  <view class="preview-section">
+    <text class="section-title">卡片预览</text>
+    
+    <!-- 状态卡片预览 -->
+    <view class="preview-card-demo status-card-{{currentTheme}}">
+      <view class="card-header">
+        <text class="card-title">订单状态</text>
+        <view class="status-badge-{{currentTheme}}">已审核</view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">订单号</text>
+          <text class="value">PO20260401001</text>
+        </view>
+        <view class="info-row">
+          <text class="label">金额</text>
+          <text class="value amount">¥15,000</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按钮预览 -->
+    <view class="preview-section">
+      <text class="section-title">按钮预览</text>
+      <view class="button-group">
+        <button class="btn-primary-{{currentTheme}}">主要按钮</button>
+        <button class="btn-success-{{currentTheme}}">成功按钮</button>
+        <button class="btn-danger-{{currentTheme}}">危险按钮</button>
+      </view>
+    </view>
+  </view>
+</view>

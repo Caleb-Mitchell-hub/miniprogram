@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "van-icon": "vant-weapp/icon/index",
+    "van-cell": "vant-weapp/cell/index",
+    "van-cell-group": "vant-weapp/cell-group/index",
+    "van-picker": "vant-weapp/picker/index"
+  },
+  "navigationBarTitleText": "商品详情"
+}

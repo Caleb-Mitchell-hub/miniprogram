@@ -1,0 +1,81 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">应付单详情</text>
+  </view>
+
+  <scroll-view class="content-section" scroll-y>
+    <view class="info-card">
+      <view class="card-header">
+        <view class="supplier-name">{{detail.supplierName}}</view>
+        <view class="status-tag {{detail.statusClass}}">
+          <text>{{detail.statusText}}</text>
+        </view>
+      </view>
+      <view class="bill-no">单号：{{detail.billNo}}</view>
+    </view>
+
+    <view class="amount-card">
+      <view class="amount-item">
+        <text class="amount-label">应付金额</text>
+        <text class="amount-value primary">¥{{detail.totalAmount}}</text>
+      </view>
+      <view class="amount-item">
+        <text class="amount-label">已付金额</text>
+        <text class="amount-value success">¥{{detail.paidAmount}}</text>
+      </view>
+      <view class="amount-item">
+        <text class="amount-label">待付金额</text>
+        <text class="amount-value warning">¥{{detail.pendingAmount}}</text>
+      </view>
+      <view class="progress-section">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{detail.paidPercent}}%"></view>
+        </view>
+        <text class="progress-text">付款 {{detail.paidPercent}}%</text>
+      </view>
+    </view>
+
+    <view class="record-card" wx:if="{{detail.paymentRecords.length > 0}}">
+      <view class="card-title">付款记录</view>
+      <view class="record-list">
+        <view class="record-item" wx:for="{{detail.paymentRecords}}" wx:key="id">
+          <view class="record-date">{{item.paymentDate}}</view>
+          <view class="record-amount">¥{{item.amount}}</view>
+          <view class="record-method">{{item.paymentMethod}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">账期</text>
+        <text class="info-value">{{detail.creditTerm}}天</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">到期日期</text>
+        <text class="info-value {{detail.overdueDays > 0 ? 'danger' : ''}}">{{detail.dueDate}}{{detail.overdueDays > 0 ? ' (超'+detail.overdueDays+'天)' : ''}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">创建日期</text>
+        <text class="info-value">{{detail.createDate}}</text>
+      </view>
+      <view class="info-row" wx:if="{{detail.orderNo}}">
+        <text class="info-label">关联采购单</text>
+        <text class="info-value link">{{detail.orderNo}}</text>
+      </view>
+      <view class="info-row" wx:if="{{detail.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{detail.remark}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-actions" wx:if="{{detail.status !== 'paid'}}">
+    <view class="action-btn record" bindtap="onAddRecord">
+      <text>登记付款</text>
+    </view>
+    <view class="action-btn verify" bindtap="onVerify">
+      <text>确认付款</text>
+    </view>
+  </view>
+</view>

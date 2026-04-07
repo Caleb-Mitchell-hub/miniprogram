@@ -1,0 +1,41 @@
+<!-- 客户管理页面 -->
+<view class="page-container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索客户名称/编码" bindconfirm="onSearch" />
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="customer-list" bindscrolltolower="onLoadMore">
+    <view class="customer-card" wx:for="{{list}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="customer-name">{{item.customerName}}</text>
+        <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
+          {{item.status === 1 ? '合作中' : '已停止'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <image class="info-icon" src="/assets/icons/user.png" mode="aspectFit" />
+          <text>{{item.contactName}}</text>
+        </view>
+        <view class="info-row">
+          <image class="info-icon" src="/assets/icons/phone.png" mode="aspectFit" />
+          <text>{{item.contactMobile}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.creditLimit > 0}}">
+          <image class="info-icon" src="/assets/icons/money.png" mode="aspectFit" />
+          <text>信用额度: ¥{{item.creditLimit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无客户数据</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,228 @@
+/* 登录页样式 - 现代简约风格 */
+
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F1FF 0%, #FFFFFF 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 顶部装饰 */
+.top-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400rpx;
+  pointer-events: none;
+}
+
+.decoration-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.circle-1 {
+  width: 300rpx;
+  height: 300rpx;
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  top: -150rpx;
+  right: -80rpx;
+}
+
+.circle-2 {
+  width: 200rpx;
+  height: 200rpx;
+  background: linear-gradient(135deg, #A855F7 0%, #6366F1 100%);
+  top: 60rpx;
+  right: 60rpx;
+  opacity: 0.3;
+}
+
+.circle-3 {
+  width: 150rpx;
+  height: 150rpx;
+  background: linear-gradient(135deg, #818CF8 0%, #A855F7 100%);
+  top: 140rpx;
+  right: 180rpx;
+  opacity: 0.2;
+}
+
+/* Logo区域 */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 120rpx;
+  margin-bottom: 60rpx;
+}
+
+.logo-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A855F7 100%);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  box-shadow: 0 20rpx 60rpx rgba(99, 102, 241, 0.35);
+}
+
+.logo-text {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 6rpx;
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1E1B4B;
+  margin-bottom: 12rpx;
+  letter-spacing: 2rpx;
+}
+
+.app-desc {
+  font-size: 28rpx;
+  color: #6B7280;
+  letter-spacing: 1rpx;
+}
+
+/* 登录表单区域 */
+.login-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 60rpx;
+}
+
+/* 输入框组 */
+.input-group {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 8rpx 0;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.input-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.input-item:last-child {
+  border-bottom: none;
+}
+
+.input-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #6366F120, #6366F110);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.iconfont {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6366F1;
+}
+
+.input-field {
+  flex: 1;
+  font-size: 32rpx;
+  color: #1E1B4B;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.input-placeholder {
+  color: #9CA3AF;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  height: 104rpx;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  border-radius: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-bottom: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(99, 102, 241, 0.35);
+}
+
+.login-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+/* 微信登录 */
+.wechat-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.wechat-icon {
+  width: 56rpx;
+  height: 56rpx;
+  background: linear-gradient(135deg, #07C160 0%, #06AD56 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.wechat-icon-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.wechat-text {
+  font-size: 30rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* 底部协议 */
+.footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 32rpx 0 60rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.link {
+  font-size: 24rpx;
+  color: #6366F1;
+}

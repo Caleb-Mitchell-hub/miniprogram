@@ -1,0 +1,24 @@
+<!-- 报表中心页面 -->
+<view class="page-container">
+  <view class="report-grid">
+    <view class="report-card" wx:for="{{reportTypes}}" wx:key="key" bindtap="onReportTap" data-type="{{item.key}}">
+      <view class="report-icon" style="background: {{item.color}}20;">
+        <image src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+      </view>
+      <text class="report-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-header">
+      <image class="tips-icon" src="/assets/icons/tips.png" mode="aspectFit" />
+      <text>使用提示</text>
+    </view>
+    <view class="tips-content">
+      <text>1. 库存报表可查看各仓库商品库存情况</text>
+      <text>2. 采购统计展示采购订单汇总数据</text>
+      <text>3. 销售统计展示销售订单汇总数据</text>
+      <text>4. 财务报表展示收支情况汇总</text>
+    </view>
+  </view>
+</view>

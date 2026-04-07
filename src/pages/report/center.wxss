@@ -1,0 +1,42 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.header-card { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); border-radius: 24rpx; padding: 48rpx 32rpx; margin-bottom: 32rpx; }
+.header-title { font-size: 48rpx; font-weight: 700; color: #FFFFFF; display: block; margin-bottom: 8rpx; }
+.header-sub { font-size: 28rpx; color: rgba(255,255,255,0.85); }
+.report-list { background: #FFFFFF; border-radius: 24rpx; overflow: hidden; margin-bottom: 32rpx; }
+.report-item { display: flex; align-items: center; justify-content: space-between; padding: 36rpx 28rpx; border-bottom: 1rpx solid #F5F6FA; }
+.report-item:last-child { border-bottom: none; }
+.report-item:active { background: #F8FAFA; }
+.item-left { display: flex; align-items: center; flex: 1; }
+.item-icon { width: 96rpx; height: 96rpx; border-radius: 24rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; flex-shrink: 0; }
+.sales .item-icon { background: rgba(59,130,246,0.12); }
+.purchase .item-icon { background: rgba(16,185,129,0.12); }
+.inventory .item-icon { background: rgba(245,158,11,0.12); }
+.finance .item-icon { background: rgba(139,92,246,0.12); }
+.icon-chart, .icon-cart, .icon-box, .icon-money { position: relative; }
+.icon-chart { width: 44rpx; height: 44rpx; background: #3B82F6; border-radius: 10rpx; }
+.icon-cart { width: 44rpx; height: 40rpx; border: 5rpx solid #10B981; border-radius: 8rpx 8rpx 0 0; border-bottom: none; }
+.icon-box { width: 44rpx; height: 40rpx; border: 5rpx solid #F59E0B; border-radius: 8rpx; }
+.icon-money { width: 44rpx; height: 44rpx; border: 5rpx solid #8B5CF6; border-radius: 50%; }
+.item-info { flex: 1; }
+.item-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; display: block; margin-bottom: 8rpx; }
+.item-desc { font-size: 24rpx; color: #999; }
+.item-right { display: flex; align-items: center; }
+.item-trend { font-size: 24rpx; font-weight: 600; padding: 6rpx 16rpx; border-radius: 20rpx; margin-right: 12rpx; }
+.item-trend.up { background: rgba(16,185,129,0.12); color: #10B981; }
+.item-trend.down { background: rgba(244,67,54,0.12); color: #F44336; }
+.arrow { width: 16rpx; height: 16rpx; border-right: 3rpx solid #CCC; border-bottom: 3rpx solid #CCC; transform: rotate(-45deg); }
+.stats-section { }
+.section-title { font-size: 28rpx; font-weight: 700; color: #1A1A1A; margin-bottom: 20rpx; }
+.stats-row { display: flex; gap: 20rpx; margin-bottom: 20rpx; }
+.stats-row:last-child { margin-bottom: 0; }
+.stat-card { flex: 1; background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; }
+.stat-card.income { border-left: 6rpx solid #3B82F6; }
+.stat-card.expense { border-left: 6rpx solid #10B981; }
+.stat-card.receivable { border-left: 6rpx solid #F59E0B; }
+.stat-card.payable { border-left: 6rpx solid #8B5CF6; }
+.stat-header { display: flex; align-items: center; margin-bottom: 12rpx; }
+.stat-icon { font-size: 28rpx; font-weight: 700; color: #666; margin-right: 8rpx; }
+.stat-title { font-size: 24rpx; color: #999; }
+.stat-value { font-size: 36rpx; font-weight: 700; color: #1A1A1A; display: block; }
+.stat-value.warning { color: #F59E0B; }

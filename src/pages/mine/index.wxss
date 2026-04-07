@@ -1,0 +1,339 @@
+/* 我的页面样式 - 顶部固定卡片 + 左侧抽屉 */
+
+.mine-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+}
+
+/* ==================== 固定顶部卡片 ==================== */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  padding: 24rpx 32rpx 0;
+}
+
+.user-header-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+/* 头像容器 */
+.avatar-wrapper {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  margin-right: 20rpx;
+}
+
+.avatar-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 外圈光环动画 */
+.avatar-ring {
+  position: absolute;
+  top: -6rpx;
+  left: -6rpx;
+  right: -6rpx;
+  bottom: -6rpx;
+  border: 4rpx solid rgba(102, 126, 234, 0.3);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.7; }
+}
+
+/* 用户基本信息 */
+.user-mini-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.user-role {
+  font-size: 22rpx;
+  color: #667EEA;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 账户摘要 */
+.account-summary {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: rgba(102, 126, 234, 0.08);
+  border-radius: 20rpx;
+}
+
+.account-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #667EEA;
+  margin-right: 6rpx;
+}
+
+.account-label {
+  font-size: 22rpx;
+  color: #666666;
+  margin-right: 8rpx;
+}
+
+.arrow {
+  font-size: 28rpx;
+  color: #CCCCCC;
+}
+
+/* 占位元素 */
+.header-placeholder {
+  height: 180rpx;
+}
+
+/* ==================== 左侧抽屉 ==================== */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.drawer-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600rpx;
+  height: 100%;
+  background: #FFFFFF;
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 8rpx 0 32rpx rgba(0, 0, 0, 0.15);
+}
+
+.drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* 抽屉头部 */
+.drawer-header {
+  padding: 80rpx 40rpx 40rpx;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  text-align: center;
+}
+
+.drawer-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto 24rpx;
+}
+
+.avatar-img-lg {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-placeholder-lg {
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-text-lg {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.drawer-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.drawer-role {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  display: inline-block;
+}
+
+/* 抽屉菜单 */
+.drawer-body {
+  padding: 32rpx 24rpx;
+}
+
+.drawer-menu {
+  margin-bottom: 40rpx;
+}
+
+.drawer-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+  background: #F8F9FA;
+}
+
+.drawer-menu-item:active {
+  background: #EEF0F3;
+}
+
+.drawer-menu-item .menu-icon {
+  width: 56rpx;
+  height: 56rpx;
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.drawer-menu-item .menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1A1A2E;
+}
+
+.drawer-menu-item .arrow {
+  color: #CCCCCC;
+}
+
+/* 退出按钮 */
+.drawer-footer {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #EEEEEE;
+}
+
+.logout-btn {
+  padding: 28rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  background: #FFF5F5;
+}
+
+.logout-btn:active {
+  background: #FFE5E5;
+}
+
+.logout-text {
+  font-size: 30rpx;
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* ==================== 功能菜单 ==================== */
+.menu-section {
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.menu-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.menu-icon.primary { background: linear-gradient(135deg, #667EEA, #764BA2); }
+.menu-icon.success { background: linear-gradient(135deg, #11998E, #38EF7D); }
+.menu-icon.warning { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.menu-icon.purple { background: linear-gradient(135deg, #A855F7, #6366F1); }
+.menu-icon.gray { background: linear-gradient(135deg, #9CA3AF, #6B7280); }
+
+.icon-char {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.menu-content {
+  flex: 1;
+}
+
+.menu-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #999999;
+}

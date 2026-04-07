@@ -1,0 +1,119 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="profile-card" bindtap="onEditProfile">
+      <view class="profile-avatar">
+        <image class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+        <view class="avatar-placeholder" wx:else><text class="avatar-text">{{userInfo.avatarText}}</text></view>
+      </view>
+      <view class="profile-info">
+        <text class="profile-name">{{userInfo.name}}</text>
+        <text class="profile-role">{{userInfo.role}}</text>
+      </view>
+      <view class="edit-hint"><text>编辑</text><view class="arrow-icon"></view></view>
+    </view>
+    <view class="section">
+      <view class="section-title">账户安全</view>
+      <view class="setting-list">
+        <view class="setting-item" bindtap="onItemTap" data-type="password">
+          <view class="item-icon password"><view class="icon-lock"></view></view>
+          <view class="item-content"><text class="item-label">登录密码</text><text class="item-desc">定期更换密码，保障账户安全</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="phone">
+          <view class="item-icon phone"><view class="icon-phone"></view></view>
+          <view class="item-content"><text class="item-label">手机绑定</text><text class="item-desc">{{userInfo.phone || '未绑定'}}</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="email">
+          <view class="item-icon email"><view class="icon-mail"></view></view>
+          <view class="item-content"><text class="item-label">邮箱绑定</text><text class="item-desc">{{userInfo.email || '未绑定'}}</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">偏好设置</view>
+      <view class="setting-list">
+        <view class="setting-item" bindtap="onItemTap" data-type="theme">
+          <view class="item-icon theme"><view class="icon-palette"></view></view>
+          <view class="item-content"><text class="item-label">主题模式</text><text class="item-desc">跟随系统</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="language">
+          <view class="item-icon lang"><view class="icon-lang"></view></view>
+          <view class="item-content"><text class="item-label">语言</text><text class="item-desc">简体中文</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="currency">
+          <view class="item-icon currency"><view class="icon-rmb"></view></view>
+          <view class="item-content"><text class="item-label">本位币</text><text class="item-desc">人民币 (CNY)</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">通知设置</view>
+      <view class="setting-list">
+        <view class="setting-item toggle-item">
+          <view class="item-icon notify"><view class="icon-bell"></view></view>
+          <view class="item-content"><text class="item-label">消息通知</text><text class="item-desc">接收系统消息推送</text></view>
+          <switch class="setting-switch" checked="{{settings.notifyEnabled}}" bindchange="onSwitchChange" data-type="notify" color="#3B82F6" />
+        </view>
+        <view class="setting-item toggle-item">
+          <view class="item-icon sound"></view>
+          <view class="item-content"><text class="item-label">声音</text><text class="item-desc">消息提示音</text></view>
+          <switch class="setting-switch" checked="{{settings.soundEnabled}}" bindchange="onSwitchChange" data-type="sound" color="#3B82F6" />
+        </view>
+        <view class="setting-item toggle-item">
+          <view class="item-icon vibration"></view>
+          <view class="item-content"><text class="item-label">震动</text><text class="item-desc">新消息震动提醒</text></view>
+          <switch class="setting-switch" checked="{{settings.vibrationEnabled}}" bindchange="onSwitchChange" data-type="vibration" color="#3B82F6" />
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">数据管理</view>
+      <view class="setting-list">
+        <view class="setting-item" bindtap="onItemTap" data-type="cache">
+          <view class="item-icon cache"><view class="icon-clean"></view></view>
+          <view class="item-content"><text class="item-label">清理缓存</text><text class="item-desc">当前缓存 {{cacheSize}}</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item toggle-item">
+          <view class="item-icon backup"><view class="icon-cloud"></view></view>
+          <view class="item-content"><text class="item-label">数据备份</text><text class="item-desc">自动备份到云端</text></view>
+          <switch class="setting-switch" checked="{{settings.autoBackup}}" bindchange="onSwitchChange" data-type="backup" color="#3B82F6" />
+        </view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="section-title">关于</view>
+      <view class="setting-list">
+        <view class="setting-item" bindtap="onItemTap" data-type="checkupdate">
+          <view class="item-icon update"><view class="icon-update"></view></view>
+          <view class="item-content"><text class="item-label">检查更新</text><text class="item-desc">当前版本 v1.0.0</text></view>
+          <view class="update-badge" wx:if="{{hasNewVersion}}"><text>有新版本</text></view>
+          <view class="arrow-icon" wx:else></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="agreement">
+          <view class="item-icon doc"><view class="icon-doc"></view></view>
+          <view class="item-content"><text class="item-label">用户协议</text><text class="item-desc">知枢用户服务协议</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="privacy">
+          <view class="item-icon privacy"><view class="icon-shield"></view></view>
+          <view class="item-content"><text class="item-label">隐私政策</text><text class="item-desc">知枢隐私保护政策</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="setting-item" bindtap="onItemTap" data-type="contact">
+          <view class="item-icon contact"><view class="icon-headset"></view></view>
+          <view class="item-content"><text class="item-label">联系客服</text><text class="item-desc">在线咨询与帮助</text></view>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+    </view>
+    <view class="logout-section">
+      <view class="logout-btn" bindtap="onLogout"><text>退出登录</text></view>
+    </view>
+  </scroll-view>
+</view>

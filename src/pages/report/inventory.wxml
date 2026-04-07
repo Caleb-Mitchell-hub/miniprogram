@@ -1,0 +1,32 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">8456</text>
+        <text class="summary-label">库存总量</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">1280</text>
+        <text class="summary-label">商品种类</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">12</text>
+        <text class="summary-label">预警商品</text>
+      </view>
+    </view>
+    <view class="filter-bar">
+      <picker bindchange="onCategoryChange" value="{{categoryIndex}}" range="{{categories}}">
+        <view class="filter-btn"><text>全部分类</text></view>
+      </picker>
+    </view>
+    <view class="content-card">
+      <text class="card-title">库存分布</text>
+    </view>
+    <view class="content-card">
+      <text class="card-title">库存预警</text>
+    </view>
+    <view class="content-card">
+      <text class="card-title">周转分析</text>
+    </view>
+  </scroll-view>
+</view>

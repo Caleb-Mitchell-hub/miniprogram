@@ -1,0 +1,30 @@
+<view class="page-container">
+  <view class="content-section">
+    <view class="theme-list">
+      <view class="theme-item {{currentTheme === 'system' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="system">
+        <view class="theme-preview system"></view>
+        <view class="theme-info">
+          <text class="theme-name">跟随系统</text>
+          <text class="theme-desc">自动适应系统主题</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentTheme === 'system'}}"></view>
+      </view>
+      <view class="theme-item {{currentTheme === 'light' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="light">
+        <view class="theme-preview light"></view>
+        <view class="theme-info">
+          <text class="theme-name">浅色模式</text>
+          <text class="theme-desc">明亮的浅色主题</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentTheme === 'light'}}"></view>
+      </view>
+      <view class="theme-item {{currentTheme === 'dark' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="dark">
+        <view class="theme-preview dark"></view>
+        <view class="theme-info">
+          <text class="theme-name">深色模式</text>
+          <text class="theme-desc">护眼的深色主题</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentTheme === 'dark'}}"></view>
+      </view>
+    </view>
+  </view>
+</view>

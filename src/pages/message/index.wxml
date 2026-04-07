@@ -1,0 +1,97 @@
+<view class="message-container">
+  <!-- 标题 -->
+  <view class="header-section">
+    <view class="header-row">
+      <view class="header-icon">
+        <text class="icon-text">消</text>
+      </view>
+      <view class="header-info">
+        <text class="page-title">消息中心</text>
+        <text class="unread-count" wx:if="{{totalUnread > 0}}">{{totalUnread}}条未读</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <!-- 审批通知 -->
+    <view class="message-card" bindtap="onApprovalTap">
+      <view class="message-icon approval">
+        <text class="icon-char">批</text>
+      </view>
+      <view class="message-content">
+        <view class="message-header">
+          <view class="title-row">
+            <text class="message-title">审批通知</text>
+            <view class="unread-badge" wx:if="{{approvalUnread > 0}}">
+              <text class="unread-num">{{approvalUnread}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="message-desc">您有{{approvalUnread}}笔单据待审批</text>
+      </view>
+    </view>
+
+    <!-- 库存预警 -->
+    <view class="message-card" bindtap="onInventoryTap">
+      <view class="message-icon inventory">
+        <text class="icon-char">库</text>
+      </view>
+      <view class="message-content">
+        <view class="message-header">
+          <view class="title-row">
+            <text class="message-title">库存预警</text>
+            <view class="unread-badge danger" wx:if="{{inventoryUnread > 0}}">
+              <text class="unread-num">{{inventoryUnread}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="message-desc">{{inventoryUnread}}个商品库存不足</text>
+      </view>
+    </view>
+
+    <!-- 完成订单 -->
+    <view class="message-card" bindtap="onCompleteTap">
+      <view class="message-icon complete">
+        <text class="icon-char">完</text>
+      </view>
+      <view class="message-content">
+        <view class="message-header">
+          <view class="title-row">
+            <text class="message-title">完成订单</text>
+            <view class="unread-badge success" wx:if="{{completeUnread > 0}}">
+              <text class="unread-num">{{completeUnread}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="message-desc">{{completeUnread}}笔订单已完成审批</text>
+      </view>
+    </view>
+
+    <!-- 系统通知 -->
+    <view class="message-card {{system.read ? '' : 'unread'}}" bindtap="onSystemTap" wx:for="{{systemList}}" wx:key="id">
+      <view class="message-icon system">
+        <text class="icon-char">系</text>
+      </view>
+      <view class="message-content">
+        <view class="message-header">
+          <view class="title-row">
+            <text class="message-title">{{item.title}}</text>
+            <view class="unread-dot" wx:if="{{!item.read}}"></view>
+          </view>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <text class="message-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{totalUnread === 0 && systemList.length === 0}}">
+      <view class="empty-icon">
+        <text class="icon-char">消</text>
+      </view>
+      <text class="empty-title">暂无消息</text>
+      <text class="empty-desc">消息通知将显示在这里</text>
+    </view>
+  </view>
+</view>

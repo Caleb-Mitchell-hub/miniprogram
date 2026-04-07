@@ -1,0 +1,82 @@
+/* 报表中心页面样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #F9FAFB;
+  padding: 32rpx;
+}
+
+/* 报表卡片网格 */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+  margin-bottom: 48rpx;
+}
+
+.report-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.report-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.report-icon image {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.report-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* 使用提示 */
+.tips-section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+}
+
+.tips-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.tips-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+}
+
+.tips-header text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tips-content text {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 2;
+}

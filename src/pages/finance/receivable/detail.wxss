@@ -1,0 +1,267 @@
+.page-container {
+  height: 100vh;
+  background: #F0F2F5;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  padding: 32rpx;
+  padding-top: calc(32rpx + env(safe-area-inset-top));
+  padding-bottom: 40rpx;
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.content-section {
+  flex: 1;
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+}
+
+.info-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.customer-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.status-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.status-tag.pending {
+  background: rgba(245,158,11,0.1);
+  color: #F59E0B;
+}
+
+.status-tag.partial {
+  background: rgba(102,126,234,0.1);
+  color: #667EEA;
+}
+
+.status-tag.received {
+  background: rgba(16,185,129,0.1);
+  color: #10B981;
+}
+
+.bill-no {
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+.amount-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04);
+}
+
+.amount-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.amount-label {
+  font-size: 28rpx;
+  color: #64748B;
+}
+
+.amount-value {
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.amount-value.primary {
+  color: #1E293B;
+}
+
+.amount-value.success {
+  color: #10B981;
+}
+
+.amount-value.warning {
+  color: #F59E0B;
+}
+
+.progress-section {
+  margin-top: 16rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #F1F5F9;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #34D399);
+  border-radius: 6rpx;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #10B981;
+  margin-top: 8rpx;
+  display: block;
+  text-align: right;
+}
+
+.record-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.record-list {
+  
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F8FAFC;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-date {
+  flex: 1;
+  font-size: 26rpx;
+  color: #64748B;
+}
+
+.record-amount {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #10B981;
+  margin-right: 24rpx;
+}
+
+.record-method {
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F8FAFC;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #64748B;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #1E293B;
+  font-weight: 500;
+  text-align: right;
+}
+
+.info-value.danger {
+  color: #EF4444;
+}
+
+.info-value.link {
+  color: #667EEA;
+}
+
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.1);
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.action-btn {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+}
+
+.action-btn text {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.action-btn.record {
+  background: #FFFFFF;
+  border: 3rpx solid #667EEA;
+}
+
+.action-btn.record text {
+  color: #667EEA;
+}
+
+.action-btn.verify {
+  background: linear-gradient(135deg, #10B981, #34D399);
+  flex: 2;
+  box-shadow: 0 8rpx 24rpx rgba(16,185,129,0.3);
+}
+
+.action-btn.verify text {
+  color: #FFFFFF;
+}

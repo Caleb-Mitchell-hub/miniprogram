@@ -1,0 +1,117 @@
+<view class="transfer-create-container">
+  <!-- 表单 -->
+  <view class="form">
+    <!-- 调出仓库 -->
+    <view class="form-item" bindtap="onSelectFromWarehouse">
+      <view class="form-label">调出仓库</view>
+      <view class="form-value {{fromWarehouse ? '' : 'placeholder'}}">
+        {{fromWarehouse ? fromWarehouse.warehouseName : '请选择调出仓库'}}
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+
+    <!-- 调入仓库 -->
+    <view class="form-item" bindtap="onSelectToWarehouse">
+      <view class="form-label">调入仓库</view>
+      <view class="form-value {{toWarehouse ? '' : 'placeholder'}}">
+        {{toWarehouse ? toWarehouse.warehouseName : '请选择调入仓库'}}
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+
+    <!-- 账户选择 -->
+    <view class="form-item" bindtap="onSelectAccount">
+      <view class="form-label">调拨账户</view>
+      <view class="form-value {{account ? '' : 'placeholder'}}">
+        {{account ? account.accountName : '请选择账户(可选)'}}
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+
+    <!-- 调拨商品 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-title">调拨商品</text>
+        <view class="add-product-btn" bindtap="onAddProduct">
+          <text class="add-icon">+</text>
+          <text>添加商品</text>
+        </view>
+      </view>
+
+      <view class="product-list">
+        <view class="product-item" wx:for="{{products}}" wx:key="id">
+          <view class="product-info">
+            <text class="product-name">{{item.productName}}</text>
+            <text class="product-code">{{item.skuCode}}</text>
+          </view>
+          <view class="product-quantity">
+            <text class="qty-label">数量</text>
+            <input class="qty-input" type="number" value="{{item.quantity}}" data-id="{{item.id}}" bindchange="onQuantityChange" />
+          </view>
+          <view class="product-action" bindtap="onRemoveProduct" data-id="{{item.id}}">
+            <text class="remove-icon">×</text>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-products" wx:if="{{products.length === 0}}">
+          <text>请添加调拨商品</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea class="form-textarea" placeholder="请输入备注信息（可选）" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <view class="info">
+      <text class="info-label">共</text>
+      <text class="info-value">{{totalQuantity}}</text>
+      <text class="info-label">件商品</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-cancel" bindtap="onCancel">取消</view>
+      <view class="btn btn-save" bindtap="onSave">保存</view>
+      <view class="btn btn-submit" bindtap="onSaveAndSubmit">保存提交</view>
+    </view>
+  </view>
+
+  <!-- 仓库选择器 -->
+  <view class="native-picker" wx:if="{{showWarehousePicker}}" catchtap="onCloseWarehousePicker">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onWarehouseCancel">取消</text>
+        <text>{{pickerTitle}}</text>
+        <text catchtap="onWarehouseConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{warehouseIndex}}" bindchange="onWarehouseChange">
+        <picker-view-column>
+          <view wx:for="{{warehouses}}" wx:key="id" class="picker-item">{{item.warehouseName}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <!-- 账户选择器 -->
+  <view class="native-picker" wx:if="{{showAccountPicker}}" catchtap="onCloseAccountPicker">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onAccountCancel">取消</text>
+        <text>选择账户</text>
+        <text catchtap="onAccountConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{accountIndex}}" bindchange="onAccountChange">
+        <picker-view-column>
+          <view wx:for="{{accounts}}" wx:key="id" class="picker-item">{{item.accountName}} - {{item.accountNo}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+</view>

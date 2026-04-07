@@ -1,0 +1,126 @@
+<view class="page-container">
+  <!-- 顶部标题 -->
+  <view class="header-section">
+    <view class="header-top">
+      <text class="page-title">账务处理</text>
+    </view>
+    <view class="search-bar">
+      <view class="search-icon">
+        <view class="icon-search"></view>
+      </view>
+      <input class="search-input" placeholder="搜索单据号/账户名称" bindinput="onSearch" value="{{keyword}}" />
+    </view>
+  </view>
+
+  <!-- 账户选择 -->
+  <view class="account-bar">
+    <scroll-view scroll-x class="account-list">
+      <view class="account-item {{selectedAccount === item.id ? 'active' : ''}}" 
+            wx:for="{{accounts}}" 
+            wx:key="id" 
+            bindtap="onAccountChange" 
+            data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+        <text class="account-balance">¥{{item.balance}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-section">
+    <view class="stats-card income">
+      <view class="stats-icon">
+        <view class="icon-income"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value">¥{{stats.income}}</text>
+        <text class="stats-label">本月收入</text>
+      </view>
+    </view>
+    <view class="stats-card expense">
+      <view class="stats-icon">
+        <view class="icon-expense"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value">¥{{stats.expense}}</text>
+        <text class="stats-label">本月支出</text>
+      </view>
+    </view>
+    <view class="stats-card transfer">
+      <view class="stats-icon">
+        <view class="icon-transfer"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value">{{stats.count}}</text>
+        <text class="stats-label">交易笔数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-bar">
+    <view class="filter-dropdown" bindtap="onTypeTap">
+      <text class="filter-label">{{typeLabel}}</text>
+      <view class="filter-arrow"></view>
+    </view>
+    <view class="filter-dropdown" bindtap="onStatusTap">
+      <text class="filter-label">{{statusLabel}}</text>
+      <view class="filter-arrow"></view>
+    </view>
+  </view>
+
+  <!-- 交易列表 -->
+  <view class="transfer-section">
+    <view class="section-header">
+      <text class="section-title">交易记录</text>
+      <text class="section-count">{{list.length}} 笔</text>
+    </view>
+    
+    <view class="transfer-list">
+      <view class="transfer-card {{item.type}}" wx:for="{{list}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+        <view class="transfer-header">
+          <view class="transfer-type-tag {{item.type}}">
+            <text>{{item.typeText}}</text>
+          </view>
+          <text class="transfer-date">{{item.transactionDate}}</text>
+        </view>
+        
+        <view class="transfer-accounts">
+          <view class="account-from">
+            <text class="account-label">从</text>
+            <text class="account-name">{{item.fromAccountName}}</text>
+          </view>
+          <view class="account-arrow">
+            <view class="arrow-line"></view>
+            <view class="arrow-head"></view>
+          </view>
+          <view class="account-to">
+            <text class="account-label">至</text>
+            <text class="account-name">{{item.toAccountName}}</text>
+          </view>
+        </view>
+        
+        <view class="transfer-footer">
+          <text class="transfer-amount {{item.amountClass}}">{{item.amountText}}</text>
+          <view class="transfer-status {{item.status}}">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{list.length === 0}}">
+        <view class="empty-icon">
+          <view class="empty-box"></view>
+        </view>
+        <text class="empty-title">暂无交易记录</text>
+        <text class="empty-desc">点击右下角按钮新增账务处理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn" bindtap="onAdd">
+    <view class="add-icon"></view>
+  </view>
+</view>

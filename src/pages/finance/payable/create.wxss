@@ -1,0 +1,31 @@
+.page-container { height: 100vh; background: #F0F2F5; display: flex; flex-direction: column; }
+.page-header { background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); padding: 32rpx; padding-top: calc(32rpx + env(safe-area-inset-top)); padding-bottom: 40rpx; flex-shrink: 0; }
+.page-title { font-size: 44rpx; font-weight: 700; color: #FFFFFF; }
+.form-section { flex: 1; padding: 24rpx; padding-bottom: 180rpx; box-sizing: border-box; }
+.form-card { background: #FFFFFF; border-radius: 24rpx; padding: 28rpx; margin-bottom: 20rpx; box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.06); width: 100%; box-sizing: border-box; }
+.card-header { display: flex; align-items: center; margin-bottom: 28rpx; padding-bottom: 20rpx; border-bottom: 1rpx solid #F1F5F9; width: 100%; box-sizing: border-box; }
+.card-accent { width: 8rpx; height: 32rpx; background: linear-gradient(180deg, #F59E0B, #FBBF24); border-radius: 4rpx; margin-right: 16rpx; flex-shrink: 0; }
+.card-accent.secondary { background: linear-gradient(180deg, #667EEA, #764BA2); }
+.card-title { font-size: 32rpx; font-weight: 700; color: #1E293B; }
+.form-label { font-size: 26rpx; font-weight: 600; color: #64748B; margin-bottom: 16rpx; margin-top: 20rpx; width: 100%; box-sizing: border-box; }
+.picker-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid #F1F5F9; width: 100%; box-sizing: border-box; }
+.picker-row text { font-size: 30rpx; color: #1E293B; flex: 1; }
+.picker-row text.placeholder { color: #94A3B8; }
+.picker-arrow { width: 0; height: 0; border-left: 12rpx solid transparent; border-right: 12rpx solid transparent; border-top: 14rpx solid #CBD5E1; flex-shrink: 0; }
+.amount-row { display: flex; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #F1F5F9; width: 100%; box-sizing: border-box; }
+.currency { font-size: 44rpx; font-weight: 700; color: #F59E0B; margin-right: 8rpx; flex-shrink: 0; }
+.amount-input { flex: 1; font-size: 52rpx; font-weight: 700; color: #1E293B; min-width: 0; }
+.amount-input::placeholder { color: #CBD5E1; font-weight: 400; }
+.form-input { width: 100%; padding: 24rpx 0; border-bottom: 1rpx solid #F1F5F9; font-size: 30rpx; color: #1E293B; margin-top: 8rpx; box-sizing: border-box; }
+.form-input::placeholder { color: #94A3B8; }
+.form-textarea { width: 100%; min-height: 200rpx; padding: 24rpx; background: #F8FAFC; border-radius: 16rpx; font-size: 30rpx; color: #1E293B; line-height: 1.6; box-sizing: border-box; border: none; }
+.form-textarea::placeholder { color: #94A3B8; }
+.bottom-actions { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 16rpx; padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); background: #FFFFFF; box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.1); z-index: 100; box-sizing: border-box; }
+.action-btn { flex: 1; height: 96rpx; display: flex; align-items: center; justify-content: center; border-radius: 24rpx; min-width: 0; }
+.action-btn text { font-size: 32rpx; font-weight: 700; white-space: nowrap; }
+.action-btn.cancel { background: #F1F5F9; }
+.action-btn.cancel text { color: #64748B; }
+.action-btn.save { background: #FFFFFF; border: 3rpx solid #F59E0B; }
+.action-btn.save text { color: #F59E0B; }
+.action-btn.submit { background: linear-gradient(135deg, #F59E0B, #FBBF24); flex: 2; box-shadow: 0 8rpx 24rpx rgba(245,158,11,0.3); }
+.action-btn.submit text { color: #FFFFFF; }

@@ -1,0 +1,35 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">1280000</text>
+        <text class="summary-label">本月销售额</text>
+        <text class="summary-trend up">+12.5%</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">386</text>
+        <text class="summary-label">订单数</text>
+        <text class="summary-trend up">+8.2%</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">128</text>
+        <text class="summary-label">客户数</text>
+        <text class="summary-trend down">-2.1%</text>
+      </view>
+    </view>
+    <view class="filter-bar">
+      <picker bindchange="onTimeChange" value="{{timeIndex}}" range="{{timeOptions}}">
+        <view class="filter-btn"><text>本月</text></view>
+      </picker>
+    </view>
+    <view class="content-card">
+      <text class="card-title">销售趋势</text>
+    </view>
+    <view class="content-card">
+      <text class="card-title">销售排行</text>
+    </view>
+    <view class="content-card">
+      <text class="card-title">客户统计</text>
+    </view>
+  </scroll-view>
+</view>

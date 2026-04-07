@@ -1,0 +1,253 @@
+/* 审批中心列表页样式 - 多彩活力风格 */
+
+.page-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 120rpx;
+}
+
+/* Tab切换 */
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  margin: 24rpx;
+  border-radius: 24rpx;
+  padding: 8rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx 0;
+  border-radius: 18rpx;
+  position: relative;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.tab-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #999999;
+}
+
+.tab-item.active .tab-label {
+  color: #FFFFFF;
+}
+
+.tab-badge {
+  min-width: 40rpx;
+  height: 40rpx;
+  padding: 0 12rpx;
+  background: #F5576C;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-item.active .tab-badge {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 列表 */
+.approval-list {
+  padding: 0 24rpx;
+}
+
+.approval-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.biz-type {
+  padding: 10rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.biz-type.purchase {
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  color: #667EEA;
+}
+
+.biz-type.sales {
+  background: linear-gradient(135deg, #11998E20, #38EF7D20);
+  color: #11998E;
+}
+
+.action-badge {
+  padding: 10rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.action-badge.pending {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.action-badge.approved {
+  background: #D1FAE5;
+  color: #11998E;
+}
+
+.action-badge.rejected {
+  background: #FEE2E2;
+  color: #F5576C;
+}
+
+.card-body {
+  margin-bottom: 20rpx;
+}
+
+.biz-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.biz-no {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.biz-amount {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #F5576C;
+}
+
+.biz-detail {
+  display: flex;
+  justify-content: space-between;
+}
+
+.party-name {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.create-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.card-footer {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F5F5F5;
+  align-items: center;
+}
+
+.attachment-preview {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 0 16rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  border-radius: 32rpx;
+}
+
+.attachment-icon {
+  font-size: 24rpx;
+}
+
+.attachment-count {
+  font-size: 24rpx;
+  color: #667EEA;
+  font-weight: 600;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  border: none;
+}
+
+.btn-reject {
+  background: #FEE2E2;
+  color: #F5576C;
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(17, 153, 142, 0.3);
+}
+
+.approved-footer {
+  justify-content: center;
+}
+
+.approved-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-icon text {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #667EEA;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #999999;
+}

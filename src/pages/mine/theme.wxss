@@ -1,0 +1,15 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.theme-list { background: #FFFFFF; border-radius: 20rpx; overflow: hidden; }
+.theme-item { display: flex; align-items: center; padding: 32rpx 28rpx; border-bottom: 1rpx solid #F5F6FA; }
+.theme-item:last-child { border-bottom: none; }
+.theme-item.active { background: rgba(59,130,246,0.06); }
+.theme-preview { width: 72rpx; height: 72rpx; border-radius: 16rpx; margin-right: 24rpx; flex-shrink: 0; overflow: hidden; }
+.theme-preview.system { background: linear-gradient(135deg, #FFFFFF 50%, #333 50%); border: 1rpx solid #E0E0E0; }
+.theme-preview.light { background: #FAFAFA; border: 1rpx solid #E0E0E0; }
+.theme-preview.dark { background: #333; }
+.theme-info { flex: 1; }
+.theme-name { font-size: 30rpx; font-weight: 600; color: #1A1A1A; display: block; margin-bottom: 4rpx; }
+.theme-desc { font-size: 24rpx; color: #999; }
+.check-icon { width: 36rpx; height: 36rpx; border-radius: 50%; background: linear-gradient(135deg, #3B82F6, #60A5FA); position: relative; flex-shrink: 0; }
+.check-icon::before { content: ''; position: absolute; width: 10rpx; height: 6rpx; border-left: 3rpx solid #FFFFFF; border-bottom: 3rpx solid #FFFFFF; transform: rotate(-45deg); top: 50%; left: 50%; margin-top: -5rpx; margin-left: -5rpx; }

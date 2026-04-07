@@ -1,0 +1,33 @@
+<!-- 商品查询页面 -->
+<view class="page-container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索商品名称/编码" bindconfirm="onSearch" />
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="product-list" bindscrolltolower="onLoadMore">
+    <view class="product-card" wx:for="{{list}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+      <image class="product-image" src="{{item.imageUrl || '/assets/icons/image-placeholder.png'}}" mode="aspectFill" />
+      <view class="product-info">
+        <view class="product-name">{{item.productName}}</view>
+        <view class="product-meta">
+          <text class="product-code">{{item.productCode}}</text>
+          <text class="product-category">{{item.categoryName}}</text>
+        </view>
+        <view class="product-brand">{{item.brand || ''}} {{item.brand && item.unit ? '|' : ''}} {{item.unit || ''}}</view>
+      </view>
+      <view class="product-status {{item.status === 1 ? 'active' : 'inactive'}}">
+        {{item.status === 1 ? '在售' : '停售'}}
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无商品数据</text>
+    </view>
+  </scroll-view>
+</view>

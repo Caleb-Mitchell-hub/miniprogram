@@ -1,0 +1,63 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">新增应付单</text>
+  </view>
+
+  <scroll-view class="form-section" scroll-y>
+    <view class="form-card">
+      <view class="card-header">
+        <view class="card-accent"></view>
+        <text class="card-title">基本信息</text>
+      </view>
+      
+      <view class="form-label">供应商名称</view>
+      <picker bindtap="onSupplierTap" range="{{suppliers}}" range-key="name">
+        <view class="picker-row">
+          <text class="{{form.supplierId ? '' : 'placeholder'}}">{{form.supplierName || '请选择供应商'}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+
+      <view class="form-label">应付金额</view>
+      <view class="amount-row">
+        <text class="currency">¥</text>
+        <input class="amount-input" type="digit" placeholder="0.00" bindinput="onAmountInput" value="{{form.amount}}" />
+      </view>
+
+      <view class="form-label">账期（天）</view>
+      <input class="form-input" type="number" placeholder="请输入账期天数" bindinput="onCreditTermInput" value="{{form.creditTerm}}" />
+
+      <view class="form-label">到期日期</view>
+      <picker mode="date" value="{{form.dueDate}}" bindchange="onDueDateChange">
+        <view class="picker-row">
+          <text class="{{form.dueDate ? '' : 'placeholder'}}">{{form.dueDate || '请选择到期日期'}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-card">
+      <view class="card-header">
+        <view class="card-accent secondary"></view>
+        <text class="card-title">关联信息</text>
+      </view>
+      
+      <view class="form-label">关联采购单（选填）</view>
+      <picker bindtap="onOrderTap" range="{{orders}}" range-key="orderNo">
+        <view class="picker-row">
+          <text class="{{form.orderId ? '' : 'placeholder'}}">{{form.orderNo || '请选择关联采购单'}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+
+      <view class="form-label">摘要/备注</view>
+      <textarea class="form-textarea" placeholder="请输入备注信息" bindinput="onRemarkInput" value="{{form.remark}}" maxlength="200"></textarea>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-actions">
+    <view class="action-btn cancel" bindtap="onCancel"><text>取消</text></view>
+    <view class="action-btn save" bindtap="onSave"><text>保存</text></view>
+    <view class="action-btn submit" bindtap="onSubmit"><text>保存并提交</text></view>
+  </view>
+</view>

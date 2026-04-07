@@ -1,0 +1,97 @@
+<!-- 审批中心列表页 -->
+<view class="page-container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" bindtap="onTabChange" data-key="pending">
+      <text class="tab-label">待我审批</text>
+      <view class="tab-badge" wx:if="{{pendingCount > 0}}">{{pendingCount > 99 ? '99+' : pendingCount}}</view>
+    </view>
+    <view class="tab-item {{activeTab === 'approved' ? 'active' : ''}}" bindtap="onTabChange" data-key="approved">
+      <text class="tab-label">我已审批</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view scroll-y class="approval-list">
+    <!-- 待我审批列表 -->
+    <view wx:if="{{activeTab === 'pending'}}">
+      <view class="approval-card" wx:for="{{pendingList}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}" data-type="{{item.bizType}}">
+        <view class="card-header">
+          <view class="biz-type {{item.bizType === 'PURCHASE' ? 'purchase' : 'sales'}}">
+            <text>{{item.bizTypeName}}</text>
+          </view>
+          <view class="action-badge pending">
+            <text>待审批</text>
+          </view>
+        </view>
+        <view class="card-body">
+          <view class="biz-info">
+            <text class="biz-no">{{item.bizNo || item.orderNo}}</text>
+            <text class="biz-amount">¥{{item.amount || item.totalAmount || 0}}</text>
+          </view>
+          <view class="biz-detail">
+            <text class="party-name">{{item.supplierName || item.customerName || '—'}}</text>
+            <text class="create-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="attachment-preview" catchtap="onPreviewAttachment" data-id="{{item.id}}" data-type="{{item.bizType}}" wx:if="{{item.attachments && item.attachments.length > 0}}">
+            <text class="attachment-icon">📎</text>
+            <text class="attachment-count">{{item.attachments.length}}</text>
+          </view>
+          <view class="action-btn btn-reject" catchtap="onReject" data-id="{{item.id}}" data-type="{{item.bizType}}">
+            <text>拒绝</text>
+          </view>
+          <view class="action-btn btn-approve" catchtap="onApprove" data-id="{{item.id}}" data-type="{{item.bizType}}">
+            <text>通过</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{pendingList.length === 0 && !loading}}">
+        <view class="empty-icon">
+          <text class="icon-text">0</text>
+        </view>
+        <text class="empty-title">太棒了！</text>
+        <text class="empty-desc">暂无待审批事项</text>
+      </view>
+    </view>
+
+    <!-- 我已审批列表 -->
+    <view wx:if="{{activeTab === 'approved'}}">
+      <view class="approval-card" wx:for="{{approvedList}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}" data-type="{{item.bizType}}">
+        <view class="card-header">
+          <view class="biz-type {{item.bizType === 'PURCHASE' ? 'purchase' : 'sales'}}">
+            <text>{{item.bizTypeName}}</text>
+          </view>
+          <view class="action-badge {{item.action === 'APPROVED' ? 'approved' : 'rejected'}}">
+            <text>{{item.actionName}}</text>
+          </view>
+        </view>
+        <view class="card-body">
+          <view class="biz-info">
+            <text class="biz-no">{{item.bizNo || item.orderNo}}</text>
+            <text class="biz-amount">¥{{item.amount || item.totalAmount || 0}}</text>
+          </view>
+          <view class="biz-detail">
+            <text class="party-name">{{item.supplierName || item.customerName || '—'}}</text>
+            <text class="create-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="card-footer approved-footer">
+          <text class="approved-time">审批时间：{{item.approvedAt || item.updatedAt || '—'}}</text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{approvedList.length === 0 && !loading}}">
+        <view class="empty-icon">
+          <text class="icon-text empty">空</text>
+        </view>
+        <text class="empty-title">暂无审批记录</text>
+        <text class="empty-desc">审批记录将显示在这里</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

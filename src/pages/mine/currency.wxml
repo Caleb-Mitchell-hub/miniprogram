@@ -1,0 +1,38 @@
+<view class="page-container">
+  <view class="content-section">
+    <view class="currency-list">
+      <view class="currency-item {{currentCurrency === 'CNY' ? 'active' : ''}}" bindtap="onSelectCurrency" data-currency="CNY">
+        <view class="currency-symbol">¥</view>
+        <view class="currency-info">
+          <text class="currency-name">人民币</text>
+          <text class="currency-code">CNY</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentCurrency === 'CNY'}}"></view>
+      </view>
+      <view class="currency-item {{currentCurrency === 'USD' ? 'active' : ''}}" bindtap="onSelectCurrency" data-currency="USD">
+        <view class="currency-symbol">$</view>
+        <view class="currency-info">
+          <text class="currency-name">美元</text>
+          <text class="currency-code">USD</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentCurrency === 'USD'}}"></view>
+      </view>
+      <view class="currency-item {{currentCurrency === 'EUR' ? 'active' : ''}}" bindtap="onSelectCurrency" data-currency="EUR">
+        <view class="currency-symbol">€</view>
+        <view class="currency-info">
+          <text class="currency-name">欧元</text>
+          <text class="currency-code">EUR</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentCurrency === 'EUR'}}"></view>
+      </view>
+      <view class="currency-item {{currentCurrency === 'HKD' ? 'active' : ''}}" bindtap="onSelectCurrency" data-currency="HKD">
+        <view class="currency-symbol">HK$</view>
+        <view class="currency-info">
+          <text class="currency-name">港币</text>
+          <text class="currency-code">HKD</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentCurrency === 'HKD'}}"></view>
+      </view>
+    </view>
+  </view>
+</view>

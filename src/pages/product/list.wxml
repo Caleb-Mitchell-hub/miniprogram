@@ -1,0 +1,70 @@
+<!-- 商品列表页 -->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        type="text"
+        value="{{keyword}}"
+        placeholder="搜索商品名称/编码"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">
+        <image src="/assets/icons/close-circle.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view scroll-y class="product-list" bindscrolltolower="onLoadMore" refresher-enabled="{{true}}" bindrefresherrefresh="onPullDownRefresh" refresher-triggered="{{refreshing}}">
+    <view class="product-card" wx:for="{{list}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+      <view class="product-image-wrap">
+        <image class="product-image" src="{{item.imageUrl || '/assets/icons/image-placeholder.png'}}" mode="aspectFill" />
+        <view class="status-dot {{item.status === 1 ? 'active' : 'inactive'}}"></view>
+      </view>
+      <view class="product-content">
+        <view class="product-header">
+          <text class="product-name">{{item.productName}}</text>
+          <text class="product-status {{item.status === 1 ? 'active' : 'inactive'}}">{{item.status === 1 ? '启用' : '停用'}}</text>
+        </view>
+        <view class="product-code">{{item.productCode}}</view>
+        <view class="product-meta">
+          <text class="meta-item">{{item.categoryName || '未分类'}}</text>
+          <text class="meta-divider">|</text>
+          <text class="meta-item">{{item.brand || ''}}</text>
+          <text class="meta-divider" wx:if="{{item.unit}}">|</text>
+          <text class="meta-item" wx:if="{{item.unit}}">{{item.unit}}</text>
+        </view>
+      </view>
+      <view class="product-action">
+        <image src="/assets/icons/arrow-right.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading && list.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" class="empty-icon" />
+      <text class="empty-title">暂无商品</text>
+      <text class="empty-desc">{{keyword ? '没有找到相关商品' : '点击右下角按钮添加商品'}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 添加按钮 -->
+  <view class="fab" bindtap="onAdd">
+    <image src="/assets/icons/add.png" mode="aspectFit" />
+  </view>
+</view>

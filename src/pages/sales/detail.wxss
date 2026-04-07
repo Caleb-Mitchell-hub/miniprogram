@@ -1,0 +1,243 @@
+/* 销售订单详情页 - 重用采购详情样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #F9FAFB;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部背景 */
+.header-bg {
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  padding: 48rpx 0 100rpx;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32rpx;
+}
+
+.back-btn {
+  padding: 8rpx 0;
+}
+
+.back-icon {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-right {
+  width: 60rpx;
+}
+
+.loading-state {
+  padding: 200rpx;
+  text-align: center;
+}
+
+.loading-state text {
+  font-size: 28rpx;
+  color: #9CA3AF;
+}
+
+.status-card {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  padding: 32rpx;
+}
+
+.status-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-no {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.status-badge {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.status-badge.SUBMITTED {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.status-badge.PENDING {
+  background: #F59E0B;
+}
+
+.status-badge.APPROVED {
+  background: #10B981;
+}
+
+.section-card {
+  margin: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #4B5563;
+}
+
+.goods-list {
+  border-bottom: 1rpx solid #F3F4F6;
+  padding-bottom: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.goods-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.goods-info {
+  flex: 1;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #1F2937;
+}
+
+.goods-spec {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+}
+
+.goods-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 24rpx;
+}
+
+.goods-price {
+  font-size: 26rpx;
+  color: #4B5563;
+}
+
+.goods-qty {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+}
+
+.goods-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+  min-width: 120rpx;
+  text-align: right;
+}
+
+.amount-summary {
+  padding-top: 8rpx;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.summary-label {
+  font-size: 26rpx;
+  color: #6B7280;
+}
+
+.summary-value {
+  font-size: 28rpx;
+  color: #1F2937;
+}
+
+.summary-row.total {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.summary-row.total .summary-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.summary-row.total .summary-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #10B981;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8rpx;
+  border: none;
+}
+
+.btn::after { border: none; }
+
+.btn-default { background: #F3F4F6; color: #4B5563; }
+
+.btn-primary { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF; }
+
+.btn-danger { background: #FEE2E2; color: #DC2626; }

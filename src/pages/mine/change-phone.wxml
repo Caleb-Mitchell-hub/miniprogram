@@ -1,0 +1,22 @@
+<view class="page-container">
+  <view class="content-section">
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">当前手机号</text>
+        <input class="form-input" type="number" value="{{oldPhone}}" disabled />
+      </view>
+      <view class="form-item">
+        <text class="form-label">新手机号</text>
+        <input class="form-input" type="number" placeholder="请输入新手机号" bindinput="onNewPhoneInput" value="{{newPhone}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">验证码</text>
+        <view class="code-row">
+          <input class="form-input code-input" type="number" placeholder="请输入验证码" bindinput="onCodeInput" value="{{code}}" />
+          <view class="code-btn {{codeSent ? 'sent' : ''}}" bindtap="onSendCode">{{codeText}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="submit-btn" bindtap="onSubmit"><text>确认更换</text></view>
+  </view>
+</view>

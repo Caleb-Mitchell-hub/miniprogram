@@ -1,0 +1,32 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">980000</text>
+        <text class="summary-label">本月采购额</text>
+        <text class="summary-trend up">+8.3%</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">245</text>
+        <text class="summary-label">采购单数</text>
+        <text class="summary-trend up">+5.1%</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">36</text>
+        <text class="summary-label">供应商数</text>
+        <text class="summary-trend down">-1.5%</text>
+      </view>
+    </view>
+    <view class="filter-bar">
+      <picker bindchange="onTimeChange" value="{{timeIndex}}" range="{{timeOptions}}">
+        <view class="filter-btn"><text>本月</text></view>
+      </picker>
+    </view>
+    <view class="content-card">
+      <text class="card-title">采购趋势</text>
+    </view>
+    <view class="content-card">
+      <text class="card-title">供应商排行</text>
+    </view>
+  </scroll-view>
+</view>

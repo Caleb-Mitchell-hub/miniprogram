@@ -1,0 +1,14 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.form-card { background: #FFFFFF; border-radius: 20rpx; overflow: hidden; margin-bottom: 40rpx; }
+.form-item { padding: 36rpx 32rpx; border-bottom: 1rpx solid #F5F6FA; }
+.form-item:last-child { border-bottom: none; }
+.form-label { font-size: 26rpx; font-weight: 600; color: #999; display: block; margin-bottom: 16rpx; }
+.form-input { width: 100%; font-size: 32rpx; color: #1A1A1A; padding: 8rpx 0; box-sizing: border-box; }
+.form-input:disabled { color: #999; }
+.code-row { display: flex; align-items: center; gap: 16rpx; }
+.code-input { flex: 1; }
+.code-btn { background: linear-gradient(135deg, #3B82F6, #60A5FA); color: #FFFFFF; padding: 16rpx 24rpx; border-radius: 12rpx; font-size: 26rpx; font-weight: 600; flex-shrink: 0; }
+.code-btn.sent { background: #E8E8E8; color: #999; }
+.submit-btn { background: linear-gradient(135deg, #3B82F6, #60A5FA); border-radius: 24rpx; padding: 34rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 8rpx 32rpx rgba(59,130,246,0.3); }
+.submit-btn text { font-size: 34rpx; font-weight: 700; color: #FFFFFF; }

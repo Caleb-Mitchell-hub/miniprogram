@@ -1,0 +1,110 @@
+<view class="page-container">
+  <scroll-view class="content-section" scroll-y>
+    <view class="header-card">
+      <text class="header-title">报表中心</text>
+      <text class="header-sub">数据统计分析</text>
+    </view>
+
+    <view class="report-list">
+      <view class="report-item sales" bindtap="onReportTap" data-type="sales">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-chart"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">销售报表</text>
+            <text class="item-desc">销售额/订单/客户分析</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <text class="item-trend up">+12.5%</text>
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item purchase" bindtap="onReportTap" data-type="purchase">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-cart"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">采购报表</text>
+            <text class="item-desc">采购额/供应商分析</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <text class="item-trend up">+8.3%</text>
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item inventory" bindtap="onReportTap" data-type="inventory">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-box"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">库存报表</text>
+            <text class="item-desc">库存量/周转/预警</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <text class="item-trend down">-3.2%</text>
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item finance" bindtap="onReportTap" data-type="finance">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-money"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">财务报表</text>
+            <text class="item-desc">应收应付/回款统计</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <text class="item-trend up">+15.8%</text>
+          <view class="arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-section">
+      <text class="section-title">本月概况</text>
+      <view class="stats-row">
+        <view class="stat-card income">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">总销售额</text>
+          </view>
+          <text class="stat-value">1,280,000</text>
+        </view>
+        <view class="stat-card expense">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">总采购额</text>
+          </view>
+          <text class="stat-value">980,000</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card receivable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">应收余额</text>
+          </view>
+          <text class="stat-value warning">424,000</text>
+        </view>
+        <view class="stat-card payable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">应付余额</text>
+          </view>
+          <text class="stat-value warning">360,000</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

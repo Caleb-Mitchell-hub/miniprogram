@@ -1,0 +1,12 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.currency-list { background: #FFFFFF; border-radius: 20rpx; overflow: hidden; }
+.currency-item { display: flex; align-items: center; padding: 28rpx 28rpx; border-bottom: 1rpx solid #F5F6FA; }
+.currency-item:last-child { border-bottom: none; }
+.currency-item.active { background: rgba(59,130,246,0.06); }
+.currency-symbol { width: 72rpx; height: 72rpx; background: linear-gradient(135deg, #3B82F6, #60A5FA); border-radius: 16rpx; display: flex; align-items: center; justify-content: center; font-size: 32rpx; font-weight: 700; color: #FFFFFF; margin-right: 24rpx; flex-shrink: 0; }
+.currency-info { flex: 1; }
+.currency-name { font-size: 30rpx; font-weight: 600; color: #1A1A1A; display: block; margin-bottom: 4rpx; }
+.currency-code { font-size: 24rpx; color: #999; }
+.check-icon { width: 36rpx; height: 36rpx; border-radius: 50%; background: linear-gradient(135deg, #3B82F6, #60A5FA); position: relative; flex-shrink: 0; }
+.check-icon::before { content: ''; position: absolute; width: 10rpx; height: 6rpx; border-left: 3rpx solid #FFFFFF; border-bottom: 3rpx solid #FFFFFF; transform: rotate(-45deg); top: 50%; left: 50%; margin-top: -5rpx; margin-left: -5rpx; }

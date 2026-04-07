@@ -1,0 +1,12 @@
+{
+  "desc": "关于本小程序",
+  "setting": {
+    "urlCheck": false
+  },
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

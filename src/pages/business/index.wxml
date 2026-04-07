@@ -1,0 +1,150 @@
+<view class="business-container">
+  <!-- 功能模块 -->
+  <view class="module-section">
+    <!-- 采购管理 -->
+    <view class="module-card">
+      <view class="module-header">
+        <view class="module-icon purchase">
+          <view class="icon-purchase"></view>
+        </view>
+        <text class="module-title">采购管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_list">
+          <view class="module-icon-wrap purchase">
+            <view class="icon-list"></view>
+          </view>
+          <text class="module-label">采购订单</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_payable">
+          <view class="module-icon-wrap warning">
+            <view class="icon-payable"></view>
+          </view>
+          <text class="module-label">应付管理</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 销售管理 -->
+    <view class="module-card">
+      <view class="module-header">
+        <view class="module-icon sales">
+          <view class="icon-sales"></view>
+        </view>
+        <text class="module-title">销售管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="sales_list">
+          <view class="module-icon-wrap sales">
+            <view class="icon-list"></view>
+          </view>
+          <text class="module-label">销售订单</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="sales_receivable">
+          <view class="module-icon-wrap success">
+            <view class="icon-receivable"></view>
+          </view>
+          <text class="module-label">应收管理</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 库存管理 -->
+    <view class="module-card">
+      <view class="module-header">
+        <view class="module-icon inventory">
+          <view class="icon-inventory"></view>
+        </view>
+        <text class="module-title">库存管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="inventory">
+          <view class="module-icon-wrap inventory">
+            <view class="icon-search"></view>
+          </view>
+          <text class="module-label">库存查询</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="transfer_list">
+          <view class="module-icon-wrap purple">
+            <view class="icon-transfer"></view>
+          </view>
+          <text class="module-label">调拨订单</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 费用管理 -->
+    <view class="module-card">
+      <view class="module-header">
+        <view class="module-icon expense">
+          <view class="icon-expense"></view>
+        </view>
+        <text class="module-title">费用管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="expense_list">
+          <view class="module-icon-wrap warning">
+            <view class="icon-report"></view>
+          </view>
+          <text class="module-label">报销单</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="expense_create">
+          <view class="module-icon-wrap success">
+            <view class="icon-finance"></view>
+          </view>
+          <text class="module-label">账务处理</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="payment_list">
+          <view class="module-icon-wrap danger">
+            <view class="icon-payment"></view>
+          </view>
+          <text class="module-label">付款单</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="receipt_list">
+          <view class="module-icon-wrap info">
+            <view class="icon-receipt"></view>
+          </view>
+          <text class="module-label">收款单</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据中心 -->
+    <view class="module-card">
+      <view class="module-header">
+        <view class="module-icon report">
+          <view class="icon-data"></view>
+        </view>
+        <text class="module-title">数据中心</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="report">
+          <view class="module-icon-wrap report">
+            <view class="icon-chart"></view>
+          </view>
+          <text class="module-label">数据报表</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="approval">
+          <view class="module-icon-wrap primary">
+            <view class="icon-approve"></view>
+          </view>
+          <text class="module-label">审批中心</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI助手入口 -->
+  <view class="ai-section">
+    <view class="ai-card" bindtap="onAIClick">
+      <view class="ai-icon">
+        <view class="icon-ai"></view>
+      </view>
+      <view class="ai-info">
+        <text class="ai-title">智能助手</text>
+        <text class="ai-desc">一句话创建订单，智能库存分析</text>
+      </view>
+      <view class="ai-arrow-icon"></view>
+    </view>
+  </view>
+</view>

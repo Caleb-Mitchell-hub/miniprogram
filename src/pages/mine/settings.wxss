@@ -1,0 +1,51 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.profile-card { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); border-radius: 24rpx; padding: 40rpx 28rpx; margin-bottom: 24rpx; display: flex; align-items: center; }
+.profile-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; overflow: hidden; margin-right: 28rpx; flex-shrink: 0; border: 4rpx solid rgba(255,255,255,0.4); }
+.avatar-img { width: 100%; height: 100%; }
+.avatar-placeholder { width: 100%; height: 100%; background: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; }
+.avatar-text { font-size: 48rpx; font-weight: 700; color: #FFFFFF; }
+.profile-info { flex: 1; }
+.profile-name { font-size: 40rpx; font-weight: 700; color: #FFFFFF; display: block; margin-bottom: 8rpx; }
+.profile-role { font-size: 26rpx; color: rgba(255,255,255,0.85); }
+.edit-hint { flex-shrink: 0; }
+.edit-hint text { font-size: 26rpx; color: #FFFFFF; opacity: 0.9; }
+.arrow-icon { width: 14rpx; height: 14rpx; border-right: 3rpx solid rgba(255,255,255,0.7); border-bottom: 3rpx solid rgba(255,255,255,0.7); transform: rotate(-45deg); display: inline-block; margin-left: 8rpx; }
+.section { margin-bottom: 24rpx; }
+.section-title { font-size: 24rpx; font-weight: 600; color: #999; padding: 0 8rpx; margin-bottom: 12rpx; }
+.setting-list { background: #FFFFFF; border-radius: 20rpx; overflow: hidden; }
+.setting-item { display: flex; align-items: center; padding: 32rpx 28rpx; border-bottom: 1rpx solid #F5F6FA; }
+.setting-item:last-child { border-bottom: none; }
+.item-icon { width: 64rpx; height: 64rpx; border-radius: 16rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; flex-shrink: 0; }
+.item-icon.password { background: rgba(59,130,246,0.12); }
+.item-icon.phone { background: rgba(16,185,80,0.12); }
+.item-icon.email { background: rgba(245,158,11,0.12); }
+.item-icon.theme { background: rgba(156,39,176,0.12); }
+.item-icon.lang { background: rgba(255,152,0,0.12); }
+.item-icon.currency { background: rgba(0,150,136,0.12); }
+.item-icon.notify { background: rgba(244,67,54,0.12); }
+.item-icon.sound { background: rgba(63,81,181,0.12); }
+.item-icon.vibration { background: rgba(233,30,99,0.12); }
+.item-icon.cache { background: rgba(103,58,183,0.12); }
+.item-icon.backup { background: rgba(0,188,212,0.12); }
+.item-icon.update { background: rgba(76,175,80,0.12); }
+.item-icon.doc { background: rgba(255,152,0,0.12); }
+.item-icon.privacy { background: rgba(33,150,243,0.12); }
+.item-icon.contact { background: rgba(233,30,99,0.12); }
+.icon-lock, .icon-phone, .icon-mail, .icon-palette, .icon-lang, .icon-rmb, .icon-bell, .icon-sound, .icon-vibrate, .icon-clean, .icon-cloud, .icon-update, .icon-doc, .icon-shield, .icon-headset { position: relative; }
+.icon-lock { width: 28rpx; height: 24rpx; border: 3rpx solid #3B82F6; border-radius: 4rpx; }
+.icon-lock::after { content: ''; position: absolute; width: 16rpx; height: 16rpx; border: 3rpx solid #3B82F6; border-radius: 50%; top: -14rpx; left: 50%; transform: translateX(-50%); }
+.icon-phone { width: 22rpx; height: 32rpx; border: 3rpx solid #10B950; border-radius: 4rpx; }
+.icon-phone::after { content: ''; position: absolute; width: 8rpx; height: 8rpx; background: #10B950; border-radius: 50%; bottom: 2rpx; left: 50%; transform: translateX(-50%); }
+.icon-mail { width: 28rpx; height: 20rpx; border: 3rpx solid #F59E0B; border-radius: 4rpx; }
+.icon-bell { width: 24rpx; height: 32rpx; background: #F44336; border-radius: 0 0 12rpx 12rpx; }
+.icon-bell::after { content: ''; position: absolute; width: 10rpx; height: 10rpx; background: #F44336; border-radius: 50%; top: -4rpx; left: 50%; transform: translateX(-50%); }
+.item-content { flex: 1; min-width: 0; }
+.item-label { font-size: 30rpx; font-weight: 600; color: #1A1A1A; display: block; margin-bottom: 4rpx; }
+.item-desc { font-size: 24rpx; color: #999; }
+.setting-switch { transform: scale(0.85); }
+.update-badge { background: linear-gradient(135deg, #F44336, #FF5722); padding: 6rpx 16rpx; border-radius: 20rpx; margin-right: 8rpx; }
+.update-badge text { font-size: 20rpx; font-weight: 600; color: #FFFFFF; }
+.logout-section { margin-top: 40rpx; }
+.logout-btn { background: #FFFFFF; border-radius: 20rpx; padding: 32rpx; display: flex; align-items: center; justify-content: center; }
+.logout-btn text { font-size: 32rpx; font-weight: 600; color: #F44336; }

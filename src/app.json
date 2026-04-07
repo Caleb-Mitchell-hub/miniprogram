@@ -1,0 +1,88 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/message/index",
+    "pages/business/index",
+    "pages/inventory/index",
+    "pages/inventory/scan-in/index",
+    "pages/inventory/scan-out/index",
+    "pages/purchase/list",
+    "pages/purchase/detail",
+    "pages/purchase/create",
+    "pages/purchase/payable/index",
+    "pages/sales/list",
+    "pages/sales/detail",
+    "pages/sales/create",
+    "pages/sales/receivable/index",
+    "pages/transfer/list",
+    "pages/transfer/create",
+    "pages/expense/list",
+    "pages/expense/create",
+    "pages/finance/transfer/index",
+    "pages/finance/transfer/create",
+    "pages/finance/receivable/index",
+    "pages/finance/receivable/create",
+    "pages/finance/receivable/detail",
+    "pages/finance/payable/index",
+    "pages/finance/payable/create",
+    "pages/finance/payable/detail",
+    "pages/finance/payment/index",
+    "pages/finance/payment/detail",
+    "pages/finance/receipt/index",
+    "pages/finance/receipt/detail",
+    "pages/approval/list",
+    "pages/mine/index",
+    "pages/mine/settings",
+    "pages/mine/edit-profile",
+    "pages/mine/change-password",
+    "pages/mine/change-phone",
+    "pages/mine/change-email",
+    "pages/mine/theme",
+    "pages/mine/language",
+    "pages/mine/currency",
+    "pages/mine/agreement",
+    "pages/mine/privacy",
+    "pages/report/center",
+    "pages/report/sales",
+    "pages/report/purchase",
+    "pages/report/inventory",
+    "pages/report/finance",
+    "pages/product/search",
+    "pages/report/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "知枢",
+    "navigationBarBackgroundColor": "#667EEA",
+    "backgroundColor": "#F0F2F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667EEA",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/message/index",
+        "text": "消息",
+        "iconPath": "assets/icons/bell.png",
+        "selectedIconPath": "assets/icons/bell.png"
+      },
+      {
+        "pagePath": "pages/business/index",
+        "text": "业务",
+        "iconPath": "assets/icons/product.png",
+        "selectedIconPath": "assets/icons/product.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

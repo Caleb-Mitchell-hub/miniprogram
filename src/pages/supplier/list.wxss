@@ -1,0 +1,126 @@
+/* 供应商管理页面样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #F9FAFB;
+}
+
+.search-bar {
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E5E7EB;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 40rpx;
+  padding: 20rpx 32rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.supplier-list {
+  height: calc(100vh - 120rpx);
+  padding: 24rpx;
+}
+
+.supplier-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.supplier-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.status-badge {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.status-badge.active {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.status-badge.inactive {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.card-body {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.info-row:last-child { margin-bottom: 0; }
+
+.info-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 12rpx;
+}
+
+.info-row text {
+  font-size: 26rpx;
+  color: #6B7280;
+}
+
+.loading-state, .no-more {
+  padding: 32rpx;
+  text-align: center;
+}
+
+.loading-state text, .no-more text {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+.empty-state {
+  padding: 100rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.5;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: #9CA3AF;
+  margin-top: 16rpx;
+}

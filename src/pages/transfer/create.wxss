@@ -1,0 +1,261 @@
+/* 调拨单创建页面样式 */
+.transfer-create-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 160rpx;
+}
+
+/* 表单 */
+.form {
+  padding: 32rpx;
+}
+
+.form-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.form-value {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #1F2937;
+}
+
+.form-value.placeholder {
+  color: #9CA3AF;
+}
+
+.arrow-icon {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  margin-left: 12rpx;
+}
+
+.form-textarea {
+  flex: 1;
+  margin-left: 24rpx;
+  font-size: 30rpx;
+  color: #1F2937;
+  text-align: right;
+}
+
+/* 商品区块 */
+.form-section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.add-product-btn {
+  display: flex;
+  align-items: center;
+  color: #667EEA;
+  font-size: 28rpx;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 商品列表 */
+.product-list {
+  border-top: 1rpx solid #F3F4F6;
+  padding-top: 24rpx;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  display: block;
+  font-size: 28rpx;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+
+.product-code {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.product-quantity {
+  display: flex;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.qty-label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin-right: 12rpx;
+}
+
+.qty-input {
+  width: 120rpx;
+  height: 64rpx;
+  background: #F9FAFB;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.remove-icon {
+  font-size: 40rpx;
+  color: #EF4444;
+}
+
+.empty-products {
+  text-align: center;
+  padding: 48rpx 0;
+  color: #9CA3AF;
+  font-size: 28rpx;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  background: #FFFFFF;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin: 0 4rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #667EEA;
+  margin: 0 4rpx;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: #F3F4F6;
+  color: #666666;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #F59E0B, #F59E0B);
+  color: #FFFFFF;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+}
+
+/* 选择器 */
+.native-picker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.picker-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.picker-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 60vh;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #E5E7EB;
+  font-size: 30rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+}

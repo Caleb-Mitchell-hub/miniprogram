@@ -1,0 +1,139 @@
+<view class="page-container">
+  <!-- 基本信息卡片 -->
+  <view class="info-card">
+    <view class="card-header">
+      <text class="card-title">付款信息</text>
+      <text class="bill-no">{{formData.payableBillNo || '新建付款单'}}</text>
+    </view>
+
+    <!-- 应付单选择（创建模式） -->
+    <view class="form-section" wx:if="{{isCreate}}">
+      <view class="form-item" bindtap="onSelectPayable">
+        <text class="form-label">关联应付单</text>
+        <view class="form-value picker">
+          <text class="{{formData.payableBillNo ? '' : 'placeholder'}}">
+            {{formData.payableBillNo || '请选择应付单'}}
+          </text>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 查看模式 -->
+    <view class="form-section" wx:else>
+      <view class="form-item" bindtap="onViewPayable">
+        <text class="form-label">关联应付单</text>
+        <view class="form-value picker">
+          <text class="link">{{formData.payableBillNo}}</text>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">供应商</text>
+        <text class="form-value">{{formData.supplierName}}</text>
+      </view>
+    </view>
+
+    <!-- 金额信息 -->
+    <view class="amount-display">
+      <view class="amount-row">
+        <text class="amount-label">应付总额</text>
+        <text class="amount-value">¥{{formData.totalAmount || '0'}}</text>
+      </view>
+      <view class="amount-row">
+        <text class="amount-label">已付金额</text>
+        <text class="amount-value paid">¥{{formData.paidAmount || '0'}}</text>
+      </view>
+      <view class="amount-row">
+        <text class="amount-label">可付金额</text>
+        <text class="amount-value remain">¥{{formData.remainAmount || '0'}}</text>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider"></view>
+
+    <!-- 付款信息 -->
+    <view class="form-section">
+      <view class="form-item">
+        <text class="form-label">付款金额 <text class="required">*</text></text>
+        <input
+          class="form-input {{isView ? 'disabled' : ''}}"
+          type="digit"
+          placeholder="请输入付款金额"
+          value="{{formData.paymentAmount}}"
+          disabled="{{isView}}"
+          bindinput="onPaymentAmountInput"
+        />
+      </view>
+
+      <view class="form-item" bindtap="{{isView ? '' : 'onSelectAccount'}}">
+        <text class="form-label">付款账户 <text class="required">*</text></text>
+        <view class="form-value picker {{isView ? '' : 'active'}}">
+          <text class="{{formData.accountName ? '' : 'placeholder'}}">
+            {{formData.accountName || '请选择账户'}}
+          </text>
+          <view class="balance">余额 ¥{{accountBalance}}</view>
+          <view class="arrow-icon" wx:if="{{!isView}}"></view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">付款日期</text>
+        <view class="form-value picker {{isView ? '' : 'active'}}">
+          <text class="{{formData.paymentDate ? '' : 'placeholder'}}">
+            {{formData.paymentDate || '请选择日期'}}
+          </text>
+          <view class="arrow-icon" wx:if="{{!isView}}"></view>
+        </view>
+        <input
+          wx:if="{{!isView}}"
+          class="form-input date-input"
+          type="text"
+          placeholder="请选择日期"
+          value="{{formData.paymentDate}}"
+          disabled
+          bindtap="onDateChange"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea
+          class="form-textarea {{isView ? 'disabled' : ''}}"
+          placeholder="请输入备注信息"
+          value="{{formData.remark}}"
+          disabled="{{isView}}"
+          bindinput="onRemarkInput"
+        ></textarea>
+      </view>
+    </view>
+  </view>
+
+  <!-- 付款记录（查看模式） -->
+  <view class="info-card" wx:if="{{!isCreate && paymentRecords.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">付款记录</text>
+    </view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{paymentRecords}}" wx:key="id">
+        <view class="record-info">
+          <text class="record-amount">¥{{item.amount}}</text>
+          <text class="record-date">{{item.paymentDate || '待定'}}</text>
+        </view>
+        <view class="record-status {{item.status === '已完成' ? 'success' : 'pending'}}">
+          <text>{{item.status}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions" wx:if="{{isCreate}}">
+    <button class="btn-primary" bindtap="onSubmit">保存提交</button>
+  </view>
+
+  <view class="bottom-actions" wx:if="{{!isCreate && isView}}">
+    <button class="btn-primary" bindtap="onEdit">编辑</button>
+  </view>
+</view>

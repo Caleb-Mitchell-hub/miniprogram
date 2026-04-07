@@ -1,0 +1,261 @@
+/* 商品列表页样式 */
+.page-container {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 24rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-page);
+  border-radius: 36rpx;
+  padding: 20rpx 24rpx;
+  gap: 12rpx;
+}
+
+.search-icon {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.4;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text-primary);
+}
+
+.search-clear {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.4;
+}
+
+.search-clear image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品列表 */
+.product-list {
+  flex: 1;
+  padding: 24rpx;
+  padding-bottom: 140rpx;
+}
+
+/* 商品卡片 */
+.product-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-image-wrap {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: var(--color-bg-page);
+  flex-shrink: 0;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+}
+
+.status-dot {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  border: 2rpx solid #fff;
+}
+
+.status-dot.active {
+  background: #10B981;
+}
+
+.status-dot.inactive {
+  background: #9CA3AF;
+}
+
+.product-content {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.product-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.product-status {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.product-status.active {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.product-status.inactive {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+.product-code {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 8rpx;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 10rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.meta-divider {
+  color: var(--color-border);
+  font-size: 24rpx;
+}
+
+.product-action {
+  margin-left: 16rpx;
+}
+
+.product-action image {
+  width: 32rpx;
+  height: 32rpx;
+  opacity: 0.3;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+  gap: 16rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-state text {
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 没有更多 */
+.no-more {
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.4;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: 24rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 12rpx;
+}
+
+/* FAB按钮 */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 48rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.4);
+  z-index: 100;
+}
+
+.fab image {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.fab:active {
+  transform: scale(0.95);
+}

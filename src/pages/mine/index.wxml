@@ -1,0 +1,124 @@
+<view class="mine-container">
+  <!-- 顶部固定用户卡片 -->
+  <view class="fixed-header">
+    <view class="user-header-card">
+      <view class="avatar-wrapper" bindtap="openDrawer">
+        <image class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+        <view class="avatar-placeholder" wx:else>
+          <text class="avatar-text">{{userInfo.avatarText}}</text>
+        </view>
+        <view class="avatar-ring"></view>
+      </view>
+      <view class="user-mini-info">
+        <text class="user-name">{{userInfo.name}}</text>
+        <text class="user-role">{{userInfo.role}}</text>
+      </view>
+      <view class="account-summary" bindtap="openDrawer">
+        <text class="account-num">{{accountCount}}</text>
+        <text class="account-label">个账户</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 占位元素（防止内容被固定header遮挡） -->
+  <view class="header-placeholder"></view>
+
+  <!-- 左侧抽屉遮罩 -->
+  <view class="drawer-overlay {{drawerOpen ? 'show' : ''}}" bindtap="closeDrawer"></view>
+
+  <!-- 左侧个人信息抽屉 -->
+  <view class="drawer-panel {{drawerOpen ? 'open' : ''}}">
+    <view class="drawer-header">
+      <view class="drawer-avatar">
+        <image class="avatar-img-lg" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+        <view class="avatar-placeholder-lg" wx:else>
+          <text class="avatar-text-lg">{{userInfo.avatarText}}</text>
+        </view>
+      </view>
+      <text class="drawer-name">{{userInfo.name}}</text>
+      <text class="drawer-role">{{userInfo.role}}</text>
+    </view>
+    
+    <view class="drawer-body">
+      <view class="drawer-menu">
+        <view class="drawer-menu-item" bindtap="goToAccount">
+          <text class="menu-icon">账</text>
+          <text class="menu-text">账户管理</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="drawer-menu-item" bindtap="goToSettings">
+          <text class="menu-icon">设</text>
+          <text class="menu-text">设置</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="drawer-menu-item" bindtap="goToHelp">
+          <text class="menu-icon">帮</text>
+          <text class="menu-text">帮助中心</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+      
+      <view class="drawer-footer">
+        <view class="logout-btn" bindtap="onLogout">
+          <text class="logout-text">退出登录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单列表 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onMenuTap" data-type="transfer">
+      <view class="menu-icon primary"><text class="icon-char">转</text></view>
+      <view class="menu-content">
+        <text class="menu-label">转账付款</text>
+        <text class="menu-desc">账户间资金转账</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="expense">
+      <view class="menu-icon warning"><text class="icon-char">费</text></view>
+      <view class="menu-content">
+        <text class="menu-label">费用报销</text>
+        <text class="menu-desc">提交和审批报销</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="approval">
+      <view class="menu-icon success"><text class="icon-char">批</text></view>
+      <view class="menu-content">
+        <text class="menu-label">审批中心</text>
+        <text class="menu-desc">审批业务单据</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="report">
+      <view class="menu-icon purple"><text class="icon-char">报</text></view>
+      <view class="menu-content">
+        <text class="menu-label">数据报表</text>
+        <text class="menu-desc">经营数据汇总</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onMenuTap" data-type="help">
+      <view class="menu-icon primary"><text class="icon-char">帮</text></view>
+      <view class="menu-content">
+        <text class="menu-label">帮助中心</text>
+        <text class="menu-desc">使用指南与FAQ</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="about">
+      <view class="menu-icon gray"><text class="icon-char">信</text></view>
+      <view class="menu-content">
+        <text class="menu-label">关于我们</text>
+        <text class="menu-desc">版本信息与联系</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,185 @@
+<view class="page-container">
+  <!-- 顶部标题 -->
+  <view class="header-section">
+    <view class="header-top">
+      <text class="page-title">库存查询</text>
+      <view class="role-tag" wx:if="{{userRole === 'warehouse_keeper'}}">
+        <text>库管员</text>
+      </view>
+      <view class="role-tag admin" wx:if="{{userRole === 'admin'}}">
+        <text>管理员</text>
+      </view>
+    </view>
+    <view class="search-bar">
+      <view class="search-icon">
+        <text class="icon-search"></text>
+      </view>
+      <input class="search-input" placeholder="搜索商品名称/SKU/规格" bindinput="onSearch" value="{{keyword}}" />
+    </view>
+  </view>
+
+  <!-- 仓库选择 -->
+  <view class="warehouse-bar">
+    <scroll-view scroll-x class="warehouse-list">
+      <view class="warehouse-item {{selectedWarehouse === item.id ? 'active' : ''}}" 
+            wx:for="{{warehouses}}" 
+            wx:key="id" 
+            bindtap="onWarehouseChange" 
+            data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 库存统计 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stats-icon primary">
+        <view class="icon-box"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value">{{stats.totalQuantity}}</text>
+        <text class="stats-label">总库存</text>
+      </view>
+    </view>
+    <view class="stats-card" bindtap="onStatsTap" data-type="warning">
+      <view class="stats-icon warning">
+        <view class="icon-warning"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value warning">{{stats.lowStockCount}}</text>
+        <text class="stats-label">预警商品</text>
+      </view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-icon danger">
+        <view class="icon-danger"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value danger">{{stats.outOfStockCount}}</text>
+        <text class="stats-label">缺货商品</text>
+      </view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-icon success">
+        <view class="icon-money"></view>
+      </view>
+      <view class="stats-info">
+        <text class="stats-value">¥{{stats.totalAmount}}</text>
+        <text class="stats-label">库存总额</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-bar">
+    <view class="filter-dropdown" bindtap="onStatusTap">
+      <text class="filter-label">{{statusLabel}}</text>
+      <text class="filter-arrow"></text>
+    </view>
+    <view class="filter-dropdown" bindtap="onWarehouseFilterTap">
+      <text class="filter-label">{{warehouseFilterLabel}}</text>
+      <text class="filter-arrow"></text>
+    </view>
+  </view>
+
+  <!-- 库存列表 -->
+  <view class="inventory-section">
+    <view class="section-header">
+      <text class="section-title">库存明细</text>
+      <text class="section-count">{{stats.totalProductCount}} 件商品</text>
+    </view>
+    
+    <view class="inventory-list">
+      <view class="inventory-card {{item.status}}" wx:for="{{inventoryList}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+        <view class="status-bar"></view>
+        
+        <view class="card-header">
+          <view class="product-main">
+            <text class="product-name">{{item.productName}}</text>
+            <view class="status-tag {{item.status}}">
+              <text>{{item.statusText}}</text>
+            </view>
+          </view>
+          <text class="product-sku">{{item.skuCode}}</text>
+        </view>
+
+        <view class="spec-row">
+          <view class="spec-item">
+            <text class="spec-label">规格型号</text>
+            <text class="spec-value">{{item.spec || '-'}}</text>
+          </view>
+          <view class="spec-item">
+            <text class="spec-label">单位</text>
+            <text class="spec-value">{{item.unit || '个'}}</text>
+          </view>
+          <view class="spec-item">
+            <text class="spec-label">仓库</text>
+            <text class="spec-value">{{item.warehouseName}}</text>
+          </view>
+        </view>
+
+        <view class="stock-row">
+          <view class="stock-item">
+            <text class="stock-label">库存</text>
+            <text class="stock-value {{item.quantity <= item.lowStockThreshold ? 'warning' : ''}} {{item.quantity === 0 ? 'danger' : ''}}">{{item.quantity}}</text>
+          </view>
+          <view class="stock-item">
+            <text class="stock-label">可用</text>
+            <text class="stock-value">{{item.availableQuantity}}</text>
+          </view>
+          <view class="stock-item">
+            <text class="stock-label">在途</text>
+            <text class="stock-value muted">{{item.inTransitQuantity || 0}}</text>
+          </view>
+          <view class="stock-item">
+            <text class="stock-label">冻结</text>
+            <text class="stock-value muted">{{item.lockedQuantity || 0}}</text>
+          </view>
+        </view>
+
+        <view class="limit-row">
+          <view class="limit-item">
+            <text class="limit-label">上限</text>
+            <text class="limit-value">{{item.upperLimit || '-'}}</text>
+          </view>
+          <view class="limit-item">
+            <text class="limit-label">下限</text>
+            <text class="limit-value warning">{{item.lowStockThreshold || '-'}}</text>
+          </view>
+        </view>
+
+        <view class="price-row">
+          <view class="price-item">
+            <text class="price-label">成本单价</text>
+            <text class="price-value">¥{{item.costPrice || '0.00'}}</text>
+          </view>
+          <view class="price-item">
+            <text class="price-label">库存金额</text>
+            <text class="price-value amount">¥{{item.stockAmount || '0.00'}}</text>
+          </view>
+        </view>
+
+        <view class="time-row">
+          <view class="time-item">
+            <text class="time-label">最近入库</text>
+            <text class="time-value">{{item.lastInboundTime || '-'}}</text>
+          </view>
+          <view class="time-item">
+            <text class="time-label">最近出库</text>
+            <text class="time-value">{{item.lastOutboundTime || '-'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{inventoryList.length === 0}}">
+        <view class="empty-icon">
+          <view class="empty-box"></view>
+        </view>
+        <text class="empty-title">暂无库存数据</text>
+        <text class="empty-desc">当前没有可查询的库存记录</text>
+      </view>
+    </view>
+  </view>
+</view>
