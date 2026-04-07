@@ -1,57 +1,182 @@
 <view class="login-container">
-  <!-- 顶部装饰 -->
-  <view class="top-decoration">
-    <view class="decoration-circle circle-1"></view>
-    <view class="decoration-circle circle-2"></view>
-    <view class="decoration-circle circle-3"></view>
-  </view>
-  
-  <!-- Logo区域 -->
-  <view class="logo-section">
-    <view class="logo-icon">
-      <text class="logo-text">Zs</text>
+  <!-- 左侧品牌区 -->
+  <view class="left-brand">
+    <!-- 装饰层 -->
+    <view class="grid-bg"></view>
+    <view class="light-sweep"></view>
+    <view class="slant-lines"></view>
+    <view class="top-line"></view>
+    <view class="bottom-line"></view>
+    <view class="ring-deco ring-1"></view>
+    <view class="ring-deco ring-2"></view>
+    <view class="ring-deco ring-3"></view>
+    <view class="dot dot-1"></view>
+    <view class="dot dot-2"></view>
+    <view class="dot dot-3"></view>
+    <view class="dot dot-4"></view>
+    <view class="dot dot-5"></view>
+
+    <!-- Logo区域 -->
+    <view class="brand-logo-wrap">
+      <view class="brand-logo-img">
+        <text class="brand-logo-text">Zs</text>
+      </view>
+      <text class="brand-title">知枢</text>
     </view>
-    <text class="app-name">知枢</text>
-    <text class="app-desc">让管理更高效，让生意更简单</text>
+    <view class="brand-slogan">
+      <text>让管理更高效</text>
+      <text>让生意更简单</text>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">500+</text>
+        <text class="stat-label">企业用户</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">99.9%</text>
+        <text class="stat-label">服务可用性</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">7x24</text>
+        <text class="stat-label">技术支持</text>
+      </view>
+    </view>
   </view>
 
-  <!-- 登录表单 -->
-  <view class="login-section">
-    <!-- 账号输入 -->
-    <view class="input-group">
-      <view class="input-item">
-        <view class="input-icon">
-          <text class="iconfont">U</text>
+  <!-- 右侧表单区 -->
+  <view class="form-area">
+    <!-- 表单装饰 -->
+    <view class="form-vline-left"></view>
+    <view class="form-vline-right"></view>
+    <view class="form-dot form-dot-1"></view>
+    <view class="form-dot form-dot-2"></view>
+    <view class="form-dot form-dot-3"></view>
+
+    <!-- 标题 -->
+    <view class="form-area-title">欢迎回来</view>
+
+    <!-- 登录方式切换 -->
+    <view class="login-tabs">
+      <view class="tab-item {{loginTab === 'tenant' ? 'active' : ''}}" bindtap="switchLoginTab" data-tab="tenant">租户登录</view>
+      <view class="tab-item {{loginTab === 'phone' ? 'active' : ''}}" bindtap="switchLoginTab" data-tab="phone">手机号登录</view>
+    </view>
+
+    <!-- 租户登录表单 -->
+    <view class="form-section {{loginTab === 'tenant' ? '' : 'hidden'}}">
+      <!-- 租户搜索 -->
+      <view class="search-wrap">
+        <view class="field-label-text">租户</view>
+        <view class="search-control" bindtap="openTenantDropdown">
+          <view class="search-icon-box">
+            <text class="search-icon-text">C</text>
+          </view>
+          <text class="{{selectedTenant ? 'search-text' : 'search-placeholder'}}">
+            {{selectedTenant ? selectedTenant.tenantName : '搜索租户名称或编码'}}
+          </text>
+          <view class="search-arrow"></view>
         </view>
-        <input class="input-field" placeholder="请输入账号/手机号" placeholder-class="input-placeholder" bindinput="onUsernameInput" value="{{username}}" />
+        <view class="search-dropdown {{showTenantDropdown ? 'show' : ''}}">
+          <view class="dropdown-search-box">
+            <view class="dropdown-search-icon">
+              <text class="dropdown-search-icon-text">S</text>
+            </view>
+            <input class="dropdown-search-input" placeholder="搜索租户名称或编码" bindinput="onTenantSearchInput" value="{{tenantKeyword}}" />
+          </view>
+          <scroll-view class="dropdown-list" scroll-y>
+            <view class="dropdown-item {{item.id === selectedTenantId ? 'active' : ''}}" wx:for="{{filteredTenants}}" wx:key="id" bindtap="onTenantSelect" data-item="{{item}}">
+              <text class="item-name">{{item.tenantName}}</text>
+              <text class="item-code">{{item.tenantCode}}</text>
+            </view>
+            <view class="dropdown-empty" wx:if="{{filteredTenants.length === 0}}">
+              <text>未找到租户</text>
+            </view>
+          </scroll-view>
+        </view>
       </view>
-      <view class="input-item">
-        <view class="input-icon">
-          <text class="iconfont">P</text>
+
+      <!-- 账号 -->
+      <view class="field-row">
+        <view class="field-label-text">账号</view>
+        <view class="field-control-box">
+          <view class="field-icon-box">
+            <text class="field-icon-text">U</text>
+          </view>
+          <input class="field-input-box" placeholder="请输入账号或手机号" bindinput="onUsernameInput" value="{{username}}" />
         </view>
-        <input class="input-field" type="password" placeholder="请输入密码" placeholder-class="input-placeholder" bindinput="onPasswordInput" value="{{password}}" />
+      </view>
+
+      <!-- 密码 -->
+      <view class="field-row">
+        <view class="field-label-text">登录密码</view>
+        <view class="field-control-box">
+          <view class="field-icon-box">
+            <text class="field-icon-text">P</text>
+          </view>
+          <input class="field-input-box" type="password" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+        </view>
+      </view>
+
+      <!-- 选项 -->
+      <view class="row-opt">
+        <view class="check-group" bindtap="onRememberTap">
+          <view class="check-box {{rememberChecked ? 'checked' : ''}}">
+            <text class="check-mark" wx:if="{{rememberChecked}}">V</text>
+          </view>
+          <text class="check-text">记住账号密码</text>
+        </view>
+        <text class="link-text">忘记密码？</text>
+      </view>
+    </view>
+
+    <!-- 手机号登录表单 -->
+    <view class="form-section {{loginTab === 'phone' ? '' : 'hidden'}}">
+      <!-- 手机号 -->
+      <view class="field-row">
+        <view class="field-label-text">手机号</view>
+        <view class="field-control-box">
+          <view class="field-icon-box">
+            <text class="field-icon-text">M</text>
+          </view>
+          <input class="field-input-box" type="number" placeholder="请输入手机号" maxlength="11" bindinput="onPhoneInput" value="{{phone}}" />
+        </view>
+      </view>
+
+      <!-- 密码 -->
+      <view class="field-row">
+        <view class="field-label-text">登录密码</view>
+        <view class="field-control-box">
+          <view class="field-icon-box">
+            <text class="field-icon-text">P</text>
+          </view>
+          <input class="field-input-box" type="password" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+        </view>
+      </view>
+
+      <!-- 选项 -->
+      <view class="row-opt">
+        <view class="check-group" bindtap="onRememberTap">
+          <view class="check-box {{rememberChecked ? 'checked' : ''}}">
+            <text class="check-mark" wx:if="{{rememberChecked}}">V</text>
+          </view>
+          <text class="check-text">记住账号密码</text>
+        </view>
+        <text class="link-text">忘记密码？</text>
       </view>
     </view>
 
     <!-- 登录按钮 -->
-    <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
-      <text class="login-text">立即登录</text>
+    <button class="btn-login" bindtap="handleLogin" loading="{{loading}}">
+      <text class="btn-login-text">登 录</text>
     </button>
 
-    <!-- 微信一键登录 -->
-    <view class="wechat-login" bindtap="handleWechatLogin">
-      <view class="wechat-icon">
-        <text class="wechat-icon-text">微</text>
-      </view>
-      <text class="wechat-text">微信一键登录</text>
+    <!-- 底部协议 -->
+    <view class="footer-row">
+      <text class="footer-text">登录即同意</text>
+      <text class="footer-link">《用户服务协议》</text>
+      <text class="footer-text">和</text>
+      <text class="footer-link">《隐私政策》</text>
     </view>
-  </view>
-
-  <!-- 底部协议 -->
-  <view class="footer">
-    <text class="footer-text">登录即表示同意</text>
-    <text class="link">《用户服务协议》</text>
-    <text class="footer-text">和</text>
-    <text class="link">《隐私政策》</text>
   </view>
 </view>

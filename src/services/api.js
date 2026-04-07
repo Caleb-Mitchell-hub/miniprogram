@@ -5,6 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.login = login;
+exports.loginByPhone = loginByPhone;
+exports.getTenants = getTenants;
 exports.getCurrentUser = getCurrentUser;
 exports.getAllWarehouses = getAllWarehouses;
 exports.getProductList = getProductList;
@@ -51,8 +53,20 @@ const request_1 = require("../utils/request");
 /**
  * 用户登录
  */
-function login(username, password) {
-    return (0, request_1.post)('/api/auth/login', { username, password });
+function login(username, password, tenantId) {
+    return (0, request_1.post)('/api/auth/login', { username, password, tenantId });
+}
+/**
+ * 手机号登录
+ */
+function loginByPhone(phone, password) {
+    return (0, request_1.post)('/api/auth/login/phone', { phone, password });
+}
+/**
+ * 获取公司列表（供登录页选择）
+ */
+function getTenants(keyword) {
+    return (0, request_1.get)('/api/auth/tenants', keyword ? { keyword } : {});
 }
 /**
  * 获取当前用户信息

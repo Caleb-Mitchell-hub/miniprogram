@@ -8,9 +8,9 @@ import { get, post, put, del } from '../utils/request';
 // ============ 认证模块 ============
 
 /**
- * 用户登录
+ * 用户登录（租户模式）
  */
-export function login(username: string, password: string) {
+export function login(username: string, password: string, tenantId: number) {
   return post<{
     token: string;
     user: {
@@ -20,7 +20,35 @@ export function login(username: string, password: string) {
       phone: string;
     };
     tenantId: number;
-  }>('/api/auth/login', { username, password });
+  }>('/api/auth/login', { username, password, tenantId });
+}
+
+/**
+ * 手机号登录
+ */
+export function loginByPhone(phone: string, password: string) {
+  return post<{
+    token: string;
+    user: {
+      id: number;
+      username: string;
+      realName: string;
+      phone: string;
+    };
+    tenantId: number;
+  }>('/api/auth/login/phone', { phone, password });
+}
+
+/**
+ * 获取公司列表（供登录页选择）
+ */
+export function getTenants(keyword?: string) {
+  return get<Array<{
+    id: number;
+    tenantName: string;
+    tenantCode: string;
+    status: number;
+  }>>('/api/auth/tenants', keyword ? { keyword } : {});
 }
 
 /**
@@ -307,6 +335,35 @@ export function approveSalesOrder(id: number, data: {
   return put(`/api/sales/order/${id}/approve`, data);
 }
 
+// ============ 统一订单模块 ============
+
+/**
+ * 获取当前用户的所有订单（采购 + 销售）
+ */
+export function getMyOrders(params: {
+  page?: number;
+  pageSize?: number;
+  bizType?: 'PURCHASE' | 'SALES';
+  status?: string;
+}) {
+  return get<{
+    records: Array<{
+      id: number;
+      bizType: 'PURCHASE' | 'SALES';
+      bizTypeName: string;
+      status: string;
+      statusName: string;
+      bizNo: string;
+      amount: number;
+      partyName: string;
+      createdAt: string;
+    }>;
+    total: number;
+    page: number;
+    pageSize: number;
+  }>('/api/orders/my', params);
+}
+
 // ============ 财务模块 ============
 
 /**
@@ -369,6 +426,93 @@ export function getSalesReport() {
  */
 export function getFinanceReport() {
   return get('/api/report/finance');
+}
+
+// ============ 单据字段配置模块 ============
+
+/**
+ * 单据字段配置
+ */
+export interface DocumentFieldConfig {
+  id: number;
+  tenantId?: number;
+  documentType: string;
+  fieldKey: string;
+  fieldName: string;
+  fieldType: string;
+  defaultValue: string;
+  isVisible: number;
+  isRequired: number;
+  sortOrder: number;
+  enabled: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/**
+ * 单据类型
+ */
+export type DocumentType =
+  | 'PURCHASE_ORDER' | 'PURCHASE_ORDER_ITEM' | 'SUPPLIER'
+  | 'SALES_ORDER' | 'SALES_ORDER_ITEM' | 'CUSTOMER'
+  | 'CUSTOMER_CLASS' | 'CUSTOMER_PRICE' | 'INVENTORY'
+  | 'INVENTORY_LOG' | 'STOCK_IN_ORDER' | 'STOCK_IN_ORDER_ITEM'
+  | 'STOCK_OUT_ORDER' | 'STOCK_OUT_ORDER_ITEM'
+  | 'STOCK_TRANSFER_ORDER' | 'STOCK_TRANSFER_ORDER_ITEM'
+  | 'FINANCE_ACCOUNT' | 'ACCOUNT_RECEIVABLE' | 'ACCOUNT_PAYABLE'
+  | 'FINANCE_PAYMENT_ORDER' | 'FINANCE_RECEIPT_ORDER'
+  | 'ACCOUNT_TRANSFER' | 'ACCOUNT_INITIAL_BALANCE'
+  | 'FINANCE_RECORD' | 'PRODUCT' | 'PRODUCT_SKU'
+  | 'PRODUCT_CATEGORY' | 'WAREHOUSE'
+  | 'EXPENSE_REIMBURSEMENT' | 'SYS_USER';
+
+/**
+ * 获取单据字段配置列表
+ */
+export function getDocumentFieldConfigList(documentType: DocumentType) {
+  return get<DocumentFieldConfig[]>(`/api/system/document-field-config/list/${documentType}`);
+}
+
+/**
+ * 获取单据字段配置详情
+ */
+export function getDocumentFieldConfigDetail(id: number) {
+  return get<DocumentFieldConfig>(`/api/system/document-field-config/${id}`);
+}
+
+/**
+ * 新增单据字段配置
+ */
+export function createDocumentFieldConfig(data: Partial<DocumentFieldConfig>) {
+  return post('/api/system/document-field-config', data);
+}
+
+/**
+ * 批量保存单据字段配置
+ */
+export function batchSaveDocumentFieldConfig(documentType: DocumentType, data: Partial<DocumentFieldConfig>[]) {
+  return post(`/api/system/document-field-config/batch/${documentType}`, data);
+}
+
+/**
+ * 更新单据字段配置
+ */
+export function updateDocumentFieldConfig(id: number, data: Partial<DocumentFieldConfig>) {
+  return put(`/api/system/document-field-config/${id}`, data);
+}
+
+/**
+ * 删除单据字段配置
+ */
+export function deleteDocumentFieldConfig(id: number) {
+  return del(`/api/system/document-field-config/${id}`);
+}
+
+/**
+ * 初始化单据自定义字段
+ */
+export function initDocumentFieldConfig(documentType: DocumentType) {
+  return post(`/api/system/document-field-config/init/${documentType}`, {});
 }
 
 // ============ 文件上传 ============

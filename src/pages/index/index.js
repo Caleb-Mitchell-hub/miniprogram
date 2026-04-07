@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../services/api");
 Page({
     data: {
         drawerOpen: false,
@@ -14,21 +15,32 @@ Page({
         filterType: 'all', typeLabel: '全部类型',
         filterStatus: 'all', statusLabel: '全部状态',
         filterTime: 'all', timeLabel: '全部时间',
-        orders: [
-            { id: 1, bizType: 'PURCHASE', bizTypeName: '采购', bizNo: 'PO20260401001', amount: '15,000', partyName: '苹果供应商', createdAt: '2026-04-01 10:30', status: 'SUBMITTED', statusName: '未提交' },
-            { id: 2, bizType: 'SALES', bizTypeName: '销售', bizNo: 'SO20260401002', amount: '28,000', partyName: '某某商贸公司', createdAt: '2026-04-01 09:15', status: 'PENDING', statusName: '审批中' },
-            { id: 3, bizType: 'PURCHASE', bizTypeName: '采购', bizNo: 'PO20260401003', amount: '8,500', partyName: '小米供应商', createdAt: '2026-04-01 08:45', status: 'APPROVED', statusName: '已审批' },
-            { id: 4, bizType: 'TRANSFER', bizTypeName: '调拨', bizNo: 'TR20260401004', amount: '0', partyName: '深圳仓→广州仓', createdAt: '2026-03-31 16:20', status: 'APPROVED', statusName: '已审批' },
-            { id: 5, bizType: 'SALES', bizTypeName: '销售', bizNo: 'SO20260331005', amount: '45,000', partyName: '深圳科技公司', createdAt: '2026-03-31 14:00', status: 'PENDING', statusName: '审批中' },
-            { id: 6, bizType: 'PURCHASE', bizTypeName: '采购', bizNo: 'PO20260331006', amount: '22,000', partyName: '华为供应商', createdAt: '2026-03-30 11:30', status: 'APPROVED', statusName: '已审批' },
-        ],
+        orders: [],
         filteredOrders: [],
     },
     onLoad: function() {
-        this.updateFilteredOrders();
         this.updateGreeting();
         this.updateDate();
         this.initUserInfo();
+        this.loadOrders();
+    },
+
+    // 加载我的订单
+    loadOrders: function() {
+        const self = this;
+        api_1.getMyOrders({ page: 1, pageSize: 20 }).then(function(res) {
+            if (res.code === 0 && res.data) {
+                const orders = (res.data.records || []).map(function(item) {
+                    // 格式化金额为千分位
+                    const amountStr = item.amount ? Number(item.amount).toLocaleString('zh-CN') : '0';
+                    return Object.assign({}, item, { amount: amountStr });
+                });
+                self.setData({ orders: orders });
+                self.updateFilteredOrders();
+            }
+        }).catch(function(err) {
+            console.error('加载订单失败', err);
+        });
     },
 
     // 初始化用户信息
