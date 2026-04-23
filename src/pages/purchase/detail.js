@@ -75,9 +75,9 @@ Page({
             });
             // 计算总金额
             var totalAmount = goods.reduce(function(sum, item) { return sum + item.amount; }, 0);
-            // 根据 accountId 查找账户名称
-            var accountList = (accounts && accounts.records) ? accounts.records : (Array.isArray(accounts) ? accounts : []);
-            var account = accountList.find(function(a) { return a.id === order.accountId; });
+            // 根据 paymentAccount 查找账户名称
+            var accountList = Array.isArray(accounts) ? accounts : (accounts.records || []);
+            var account = accountList.find(function(a) { return a.id === order.paymentAccount; });
             var accountName = account ? account.accountName + ' - ' + (account.bankName || '') + ' ' + (account.accountNo || '') : (order.accountName || '-');
             // 合并到 order 对象
             order.goods = goods;

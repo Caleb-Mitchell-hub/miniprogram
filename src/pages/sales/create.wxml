@@ -254,10 +254,10 @@
       <scroll-view scroll-y class="picker-list">
         <view class="goods-option" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
           <view class="goods-option-info">
-            <text class="goods-option-name">{{item.skuName}}</text>
+            <text class="goods-option-name">{{item.productName || item.skuName}}</text>
             <text class="goods-option-sku">SKU: {{item.skuCode}}</text>
           </view>
-          <view class="goods-option-price">¥{{item.price || 0}}</view>
+          <view class="goods-option-price">¥{{item.price || item.salePrice || 0}}</view>
         </view>
       </scroll-view>
     </view>

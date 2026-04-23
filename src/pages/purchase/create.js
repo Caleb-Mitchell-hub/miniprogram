@@ -45,6 +45,10 @@ Page({
         // 附件
         attachments: [],
         attachmentUrls: [],
+        // 联系人信息
+        contactName: '',
+        contactPhone: '',
+        contactAddress: '',
         // 其他
         remark: '',
         totalAmount: 0,
@@ -345,6 +349,18 @@ Page({
         this.setData({ remark: e.detail.value });
     },
 
+    onContactNameInput: function(e) {
+        this.setData({ contactName: e.detail.value });
+    },
+
+    onContactPhoneInput: function(e) {
+        this.setData({ contactPhone: e.detail.value });
+    },
+
+    onContactAddressInput: function(e) {
+        this.setData({ contactAddress: e.detail.value });
+    },
+
     calculateTotal: function() {
         var total = this.data.goodsList.reduce(function(sum, item) {
             return sum + (parseFloat(item.price) || 0) * (parseInt(item.quantity) || 0);
@@ -374,9 +390,13 @@ Page({
             orderDate: this.data.orderDate,
             deliveryDate: this.data.deliveryDate,
             paymentMethod: this.data.selectedPaymentMethod,
-            accountId: this.data.selectedAccount ? this.data.selectedAccount.id : null,
+            paymentAccount: this.data.selectedAccount ? this.data.selectedAccount.id : null,
             totalAmount: this.data.totalAmount,
             discountAmount: 0,
+            payAmount: this.data.totalAmount,
+            contactName: this.data.contactName || '',
+            contactPhone: this.data.contactPhone || '',
+            contactAddress: this.data.contactAddress || '',
             remark: this.data.remark,
             items: goodsList.map(function(g) {
                 return {
@@ -434,9 +454,13 @@ Page({
             orderDate: this.data.orderDate,
             deliveryDate: this.data.deliveryDate,
             paymentMethod: this.data.selectedPaymentMethod,
-            accountId: this.data.selectedAccount ? this.data.selectedAccount.id : null,
+            paymentAccount: this.data.selectedAccount ? this.data.selectedAccount.id : null,
             totalAmount: this.data.totalAmount,
             discountAmount: 0,
+            payAmount: this.data.totalAmount,
+            contactName: this.data.contactName || '',
+            contactPhone: this.data.contactPhone || '',
+            contactAddress: this.data.contactAddress || '',
             remark: this.data.remark,
             items: goodsList.map(function(g) {
                 return {

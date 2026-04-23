@@ -88,6 +88,24 @@
             </picker>
           </view>
         </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">联系人</text>
+            <input class="form-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">联系电话</text>
+            <input class="form-input" type="number" placeholder="请输入电话" bindinput="onContactPhoneInput" value="{{contactPhone}}" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">收货地址</text>
+            <input class="form-input" placeholder="请输入收货地址" bindinput="onContactAddressInput" value="{{contactAddress}}" />
+          </view>
+        </view>
       </view>
 
       <!-- 商品明细（Excel表格形式） -->

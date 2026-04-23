@@ -13,7 +13,7 @@
   transform: translateY(-50%);
   background: linear-gradient(135deg, #667EEA, #764BA2);
   color: #FFFFFF;
-  padding: 16rpx 24rpx;
+  padding: 24rpx 16rpx;
   border-radius: 40rpx 0 0 40rpx;
   box-shadow: -4rpx 0 16rpx rgba(102, 126, 234, 0.3);
   z-index: 101;
@@ -22,14 +22,10 @@
   justify-content: center;
 }
 
-.toggle-btn.expanded {
-  right: 600rpx;
-}
-
 .btn-text {
-  font-size: 24rpx;
+  font-size: 28rpx;
   font-weight: 600;
-  white-space: nowrap;
+  writing-mode: vertical-rl;
 }
 
 /* 侧边面板 */

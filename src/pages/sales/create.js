@@ -161,6 +161,7 @@ Page({
     loadCustomers: function() {
         const self = this;
         api_1.getCustomerList({ page: 1, pageSize: 100 }).then(function(res) {
+            console.log('客户列表响应:', res);
             self.setData({ customers: res.records || [] });
         }).catch(function(err) {
             console.error('加载客户失败', err);
@@ -211,12 +212,18 @@ Page({
     },
 
     onCustomerChange: function(e) {
-        var index = e.detail.value[0];
+        console.log('onCustomerChange原始值:', JSON.stringify(e.detail.value));
+        // picker可能返回字符串或数组，统一处理
+        var value = e.detail.value;
+        var index = typeof value === 'string' ? parseInt(value, 10) : (Array.isArray(value) ? parseInt(value[0], 10) : parseInt(value, 10));
         var customers = this.data.customers;
+        console.log('解析后索引:', index, '当前客户列表长度:', customers.length);
+        console.log('选择的是:', customers[index] ? customers[index].customerName : 'undefined');
         this.setData({
             customerIndex: index,
             selectedCustomer: customers[index] || null,
         });
+        console.log('设置后customerIndex:', this.data.customerIndex, 'selectedCustomer:', this.data.selectedCustomer ? this.data.selectedCustomer.customerName : 'null');
     },
 
     onCustomerConfirm: function() {

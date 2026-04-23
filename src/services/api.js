@@ -519,55 +519,55 @@ function deleteCustomerClass(id) {
  * 分页查询采购订单
  */
 function getPurchaseOrderList(params) {
-    return (0, request_1.get)('/api/purchase-orders/page', params);
+    return (0, request_1.get)('/api/purchase/list', params);
 }
 /**
  * 获取采购订单详情
  */
 function getPurchaseOrderDetail(id) {
-    return (0, request_1.get)(`/api/purchase-orders/${id}`);
+    return (0, request_1.get)(`/api/purchase/order/${id}`);
 }
 /**
  * 获取采购订单明细
  */
 function getPurchaseOrderItems(id) {
-    return (0, request_1.get)(`/api/purchase-orders/${id}/items`);
+    return (0, request_1.get)(`/api/purchase/order/${id}/items`);
 }
 /**
  * 更新采购订单
  */
 function updatePurchaseOrder(id, data) {
-    return (0, request_1.put)(`/api/purchase-orders/${id}`, data);
+    return (0, request_1.put)(`/api/purchase/order/${id}`, data);
 }
 /**
  * 删除采购订单
  */
 function deletePurchaseOrder(id) {
-    return (0, request_1.del)(`/api/purchase-orders/${id}`);
+    return (0, request_1.del)(`/api/purchase/order/${id}`);
 }
 /**
  * 创建采购订单
  */
 function createPurchaseOrder(data) {
-    return (0, request_1.post)('/api/purchase-orders', data);
+    return (0, request_1.post)('/api/purchase/order', data);
 }
 /**
  * 提交采购订单
  */
 function submitPurchaseOrder(id) {
-    return (0, request_1.post)(`/api/purchase-orders/${id}/submit`, {});
+    return (0, request_1.post)(`/api/purchase/order/${id}/submit`, {});
 }
 /**
  * 审批采购订单
  */
 function approvePurchaseOrder(id, data) {
-    return (0, request_1.put)(`/api/purchase-orders/${id}/approve`, data);
+    return (0, request_1.put)(`/api/purchase/order/${id}/approve`, data);
 }
 /**
  * 取消采购订单
  */
 function cancelPurchaseOrder(id) {
-    return (0, request_1.post)(`/api/purchase-orders/${id}/cancel`, {});
+    return (0, request_1.post)(`/api/purchase/order/${id}/cancel`, {});
 }
 // ============ 销售订单模块 ============
 /**
@@ -635,7 +635,7 @@ function cancelSalesOrder(id) {
  * 获取所有账户
  */
 function getAllAccounts() {
-    return (0, request_1.get)('/api/finance/bank-account/list', {});
+    return (0, request_1.get)('/api/finance/bank-account/list', { page: 1, pageSize: 100 });
 }
 
 // ============ 应付单模块 ============

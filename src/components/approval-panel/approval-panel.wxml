@@ -1,9 +1,9 @@
 <view class="approval-panel-wrapper">
   <!-- 胶囊按钮 - 默认收起状态 -->
-  <view class="toggle-btn {{showPanel ? 'expanded' : ''}}"
-        wx:if="{{showToggle}}"
+  <view class="toggle-btn"
+        wx:if="{{showToggle && !showPanel}}"
         bindtap="onTogglePanel">
-    <text class="btn-text">{{showPanel ? '◀ 审批流程' : '审批流程 ▶'}}</text>
+    <text class="btn-text">审</text>
   </view>
 
   <!-- 侧边面板 -->
