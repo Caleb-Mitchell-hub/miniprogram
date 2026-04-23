@@ -12,8 +12,7 @@
   </view>
 
   <!-- 权限正常的库存页面 -->
-  <block wx:if="{{hasPermission && !permissionLoading}}">
-  <view class="header-section">
+  <view class="header-section" wx:if="{{hasPermission && !permissionLoading}}">
     <view class="header-top">
       <text class="page-title">库存查询</text>
       <view class="role-tag" wx:if="{{userRole === 'warehouse_keeper'}}">
@@ -195,4 +194,4 @@
       </view>
     </view>
   </view>
-</block>
+</view>
