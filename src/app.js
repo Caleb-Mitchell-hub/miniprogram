@@ -8,7 +8,6 @@ App({
     // ==================== 环境配置 ====================
     // DEBUG: true  - 使用内网地址（模拟器调试）
     // DEBUG: false - 使用公网地址（真机调试/正式版）
-    // TODO: 上线前设置为false，或通过构建配置动态设置
     DEBUG: false,
 
     // 内网地址（模拟器调试用）
@@ -23,6 +22,13 @@ App({
     token: '',
     userInfo: null,
     tenantId: null,
+
+    // 日志输出方法（根据DEBUG模式控制）
+    log: function() {
+      if (this.DEBUG) {
+        console.log.apply(console, arguments);
+      }
+    },
     permissions: [],
   },
 
@@ -36,7 +42,7 @@ App({
     const token = wx.getStorageSync('token');
     const userInfo = wx.getStorageSync('userInfo');
     const tenantId = wx.getStorageSync('tenantId');
-    console.log('=== onLaunch userInfo ===', JSON.stringify(userInfo, null, 2));
+    this.globalData.log('=== onLaunch userInfo ===', JSON.stringify(userInfo, null, 2));
 
     if (token && userInfo) {
       this.globalData.token = token;
@@ -51,7 +57,7 @@ App({
     if (!userInfo) return Promise.resolve();
     this.globalData.isTenantAdmin = userInfo.isTenantAdmin === true || userInfo.role === 'TENANT_ADMIN';
     this.globalData.isSystemAdmin = userInfo.role === 'SYSTEM_ADMIN';
-    console.log('=== initUserRole ===', userInfo.role, this.globalData.isTenantAdmin);
+    this.globalData.log('=== initUserRole ===', userInfo.role, this.globalData.isTenantAdmin);
     return Promise.resolve();
   },
 
@@ -60,11 +66,11 @@ App({
     return new Promise(function(resolve) {
       var api = require('./services/api');
       api.getCurrentUserPermissions().then(function(res) {
-        console.log('=== loadUserPermissions ===', res);
+        this.globalData.log('=== loadUserPermissions ===', res);
         self.globalData.permissions = Array.isArray(res) ? res : [];
         resolve();
       }).catch(function(err) {
-        console.error('获取权限失败', err);
+        this.globalData.log('获取权限失败', err);
         self.globalData.permissions = [];
         resolve();
       });
@@ -93,11 +99,11 @@ App({
     return new Promise(function(resolve, reject) {
       var api = require('./services/api');
       api.getCurrentUserPermissions().then(function(res) {
-        console.log('=== refreshPermissions ===', res);
+        this.globalData.log('=== refreshPermissions ===', res);
         self.globalData.permissions = Array.isArray(res) ? res : [];
         resolve(self.globalData.permissions);
       }).catch(function(err) {
-        console.error('刷新权限失败', err);
+        this.globalData.log('刷新权限失败', err);
         reject(err);
       });
     });

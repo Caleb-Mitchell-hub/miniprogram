@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const api_1 = require('../../services/api');
+const app = getApp();
 Page({
     data: {
         loading: false,
@@ -67,7 +68,7 @@ Page({
                 });
             }
         }).catch(function (err) {
-            console.error('加载租户列表失败', err);
+            app.globalData.log('加载租户列表失败', err);
         });
     },
     // 租户搜索输入
@@ -85,7 +86,7 @@ Page({
                 _this.setData({ filteredTenants: data });
             }
         }).catch(function (err) {
-            console.error('搜索租户失败', err);
+            app.globalData.log('搜索租户失败', err);
         });
     },
     // 选择租户
@@ -196,7 +197,7 @@ Page({
     },
     // 登录成功处理
     handleLoginSuccess: function (res) {
-        console.log('=== 登录响应 ===', JSON.stringify(res, null, 2));
+        app.globalData.log('=== 登录响应 ===', JSON.stringify(res, null, 2));
         var token = res.token || res.accessToken;
         var userInfo = res.user || res.userInfo;
         var tenantId = userInfo ? userInfo.tenantId : (res.tenantId || this.data.selectedTenant?.id);

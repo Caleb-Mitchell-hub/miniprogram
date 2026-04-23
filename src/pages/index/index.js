@@ -51,11 +51,11 @@ Page({
 
     // 加载用户权限
     loadPermissions: function() {
-        const self = this;
-        const app = getApp();
+        var self = this;
+        var app = getApp();
         api_1.getCurrentUserPermissions().then(function(res) {
-            console.log('=== loadPermissions ===', res);
-            const permissions = Array.isArray(res) ? res : [];
+            app.globalData.log('=== loadPermissions ===', res);
+            var permissions = Array.isArray(res) ? res : [];
             app.globalData.permissions = permissions;
             self.setData({
                 permissions: permissions,
@@ -65,7 +65,7 @@ Page({
                 hasApprovalPermission: permissions.includes('APPROVAL_ALL') || permissions.includes('APPROVAL_PENDING'),
             });
         }).catch(function(err) {
-            console.error('加载权限失败', err);
+            app.globalData.log('加载权限失败', err);
         });
     },
 
