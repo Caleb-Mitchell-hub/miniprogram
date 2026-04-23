@@ -581,6 +581,50 @@
   100% { transform: rotate(-15deg); }
 }
 
+/* 加载状态动画 */
+.btn-login.loading .char-arm {
+  animation: armPull 0.4s ease-in-out infinite alternate;
+}
+
+.btn-login.loading .char-leg-left {
+  animation: legWalkLeft 0.3s ease-in-out infinite alternate;
+}
+
+.btn-login.loading .char-leg-right {
+  animation: legWalkRight 0.3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes armPull {
+  0% { transform: rotate(-30deg); }
+  100% { transform: rotate(-10deg); }
+}
+
+/* 成功状态 - 小人庆祝 */
+.btn-login.success .char-arm {
+  animation: armCelebrate 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes armCelebrate {
+  0% { transform: rotate(-45deg); }
+  100% { transform: rotate(-75deg); }
+}
+
+/* 错误状态 - 小人抵住往回推 */
+.btn-login.error {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+}
+
+.btn-login.error .btn-character {
+  animation: charPushBack 0.6s ease-out forwards;
+}
+
+@keyframes charPushBack {
+  0% { left: 90%; transform: translateY(-50%) rotate(-5deg); }
+  30% { left: 70%; transform: translateY(-50%) rotate(8deg); }
+  60% { left: 55%; transform: translateY(-50%) rotate(-3deg); }
+  100% { left: 50%; transform: translateY(-50%) rotate(0deg); }
+}
+
 .dropdown-search-box {
   padding: 20rpx 24rpx;
   border-bottom: 2rpx solid #F3F4F6;
@@ -828,7 +872,7 @@
 .btn-character {
   position: absolute;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   z-index: 2;
   transition: left 0.3s ease;
 }

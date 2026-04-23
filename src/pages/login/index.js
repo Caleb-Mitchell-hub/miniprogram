@@ -117,7 +117,7 @@ Page({
     // 开始登录进度条动画
     startLoginProgress: function () {
         var _this = this;
-        this.setData({ loginStatus: 'loading', loginProgress: 0, charPosition: 0 });
+        this.setData({ loginStatus: 'loading', loginProgress: 0, charPosition: 50 });
         var progress = 0;
         var interval = setInterval(function () {
             progress += Math.random() * 15;
@@ -141,7 +141,7 @@ Page({
         this.stopLoginProgress();
         this.setData({ loginStatus: 'error', loginProgress: 0 });
         setTimeout(() => {
-            this.setData({ loginStatus: '', loginProgress: 0, charPosition: 0 });
+            this.setData({ loginStatus: '', loginProgress: 0, charPosition: 50 });
         }, 2000);
         wx.showToast({ title: message, icon: 'none' });
     },
@@ -196,6 +196,7 @@ Page({
     },
     // 登录成功处理
     handleLoginSuccess: function (res) {
+        var self = this;
         var token = res.token || res.accessToken;
         var userInfo = res.user || res.userInfo;
         var tenantId = userInfo ? userInfo.tenantId : (res.tenantId || this.data.selectedTenant?.id);
@@ -225,8 +226,28 @@ Page({
         app.globalData.userInfo = userInfo;
         app.globalData.tenantId = tenantId;
 
-        // 跳转首页
-        wx.switchTab({ url: '/pages/index/index' });
+        // 先让动画跑满（至少1秒），然后显示成功状态，再跳转
+        var runProgress = function() {
+            return new Promise(function(resolve) {
+                var progress = self.data.loginProgress || 0;
+                var interval = setInterval(function() {
+                    progress += Math.random() * 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                    }
+                    self.setData({ loginProgress: progress, charPosition: progress });
+                    if (progress >= 100) resolve();
+                }, 100);
+            });
+        };
+
+        runProgress().then(function() {
+            self.setData({ loginStatus: 'success' });
+            setTimeout(function() {
+                wx.switchTab({ url: '/pages/index/index' });
+            }, 800);
+        });
     },
     // 登录失败处理
     handleLoginError: function (err) {
