@@ -98,6 +98,9 @@ Page({
             case 'contact':
                 this.showContact();
                 break;
+            case 'document-config':
+                wx.navigateTo({ url: '/pages/document-config/index' });
+                break;
             default:
                 wx.showToast({ title: '功能开发中', icon: 'none' });
         }
@@ -192,7 +195,13 @@ Page({
                 if (res.confirm) {
                     wx.showLoading({ title: '退出中...' });
                     setTimeout(() => {
-                        wx.clearStorageSync();
+                        // 只清除登录信息，保留记住密码
+                        wx.removeStorageSync('token');
+                        wx.removeStorageSync('userInfo');
+                        wx.removeStorageSync('tenantId');
+                        // 调用app的logout清除globalData
+                        var app = getApp();
+                        app.logout();
                         wx.hideLoading();
                         wx.reLaunch({ url: '/pages/login/index' });
                     }, 500);

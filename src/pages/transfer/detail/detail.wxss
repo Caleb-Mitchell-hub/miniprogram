@@ -1,0 +1,184 @@
+.page-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 140rpx;
+}
+
+.status-bar {
+  padding: 32rpx;
+  color: #fff;
+}
+
+.status-bar.status-DRAFT {
+  background: #999;
+}
+
+.status-bar.status-TRANSFERRING {
+  background: #1890FF;
+}
+
+.status-bar.status-COMPLETED {
+  background: #10B981;
+}
+
+.status-bar.status-CANCELLED {
+  background: #FF4D4F;
+}
+
+.status-info {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.section {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+.info-card {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.goods-list {
+  margin-top: 16rpx;
+}
+
+.goods-item {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.goods-item:last-child {
+  margin-bottom: 0;
+}
+
+.goods-info {
+  margin-bottom: 16rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  display: block;
+}
+
+.goods-sku {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.goods-detail {
+  display: flex;
+  justify-content: space-between;
+}
+
+.goods-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.goods-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.goods-value {
+  font-size: 26rpx;
+  color: #333;
+  margin-top: 4rpx;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.action-btn.delete {
+  background: #FFF2F0;
+  color: #FF4D4F;
+}
+
+.action-btn.edit {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.action-btn.submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #fff;
+}
+
+.action-btn.complete {
+  background: linear-gradient(135deg, #1890FF, #096DD9);
+  color: #fff;
+}

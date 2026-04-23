@@ -81,7 +81,7 @@ Page({
     },
     onOrderTap: function(e) {
         const { id, status } = e.currentTarget.dataset;
-        wx.navigateTo({ url: '/pages/transfer/detail?id=' + id + '&status=' + status });
+        wx.navigateTo({ url: '/pages/transfer/detail/detail?id=' + id + '&status=' + status });
     },
     onEdit: function(e) {
         const id = e.currentTarget.dataset.id;

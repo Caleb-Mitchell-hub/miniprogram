@@ -3,7 +3,7 @@
   <view class="search-bar">
     <view class="search-input-wrapper">
       <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
-      <input class="search-input" placeholder="搜索商品名称/编码" bindconfirm="onSearch" />
+      <input class="search-input" placeholder="搜索商品名称/编码" bindconfirm="onSearch" value="{{keyword}}" />
     </view>
   </view>
 
@@ -17,6 +17,7 @@
           <text class="product-category">{{item.categoryName}}</text>
         </view>
         <view class="product-brand">{{item.brand || ''}} {{item.brand && item.unit ? '|' : ''}} {{item.unit || ''}}</view>
+        <view class="product-spec" wx:if="{{item.spec}}">规格: {{item.spec}}</view>
       </view>
       <view class="product-status {{item.status === 1 ? 'active' : 'inactive'}}">
         {{item.status === 1 ? '在售' : '停售'}}

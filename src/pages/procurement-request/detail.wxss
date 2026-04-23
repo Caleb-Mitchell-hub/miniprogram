@@ -1,0 +1,326 @@
+/* 页面容器 */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 140rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部状态栏 */
+.status-bar {
+  padding: 32rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.status-bar.SUBMITTED {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.status-bar.APPROVED {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.status-bar.REJECTED {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+}
+
+.status-bar.CONVERTED {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+}
+
+.status-info {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 区域 */
+.section {
+  margin: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+  font-weight: 400;
+  margin-left: 16rpx;
+}
+
+/* 信息卡片 */
+.info-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #1A1A2E;
+  text-align: right;
+}
+
+.info-value.link {
+  color: #10B981;
+}
+
+.info-value.account {
+  color: #6366F1;
+}
+
+/* 商品列表 */
+.goods-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.goods-item {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-info {
+  margin-bottom: 16rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  display: block;
+}
+
+.goods-sku {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.goods-detail {
+  display: flex;
+  gap: 24rpx;
+}
+
+.goods-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.goods-label {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 4rpx;
+}
+
+.goods-value {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.goods-value.amount {
+  color: #10B981;
+  font-weight: 700;
+}
+
+/* 审批记录 */
+.approval-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.approval-item {
+  display: flex;
+  gap: 16rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.approval-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.approval-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.approval-avatar .avatar-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.approval-content {
+  flex: 1;
+}
+
+.approval-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.approver-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.approval-status {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.approval-status.APPROVED {
+  background: #F0FDF4;
+  color: #10B981;
+}
+
+.approval-status.REJECTED {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.approval-time {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.approval-comment {
+  font-size: 26rpx;
+  color: #666666;
+  display: block;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 16rpx 32rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 16rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.action-btn.delete {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.action-btn.edit {
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  color: #667EEA;
+}
+
+.action-btn.submit {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+}
+
+.action-btn.approve {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+
+.action-btn.reject {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.action-btn.convert {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  color: #FFFFFF;
+}
+
+/* 空状态 */
+.empty-attachment {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.add-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-left: auto;
+  color: #10B981;
+}
+
+.add-icon {
+  font-size: 32rpx;
+}
+
+.add-text {
+  font-size: 24rpx;
+}

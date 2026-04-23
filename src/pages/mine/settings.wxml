@@ -74,6 +74,11 @@
     <view class="section">
       <view class="section-title">数据管理</view>
       <view class="setting-list">
+        <view class="setting-item" bindtap="onItemTap" data-type="document-config">
+          <view class="item-icon doc-config"><view class="icon-config"></view></view>
+          <view class="item-content"><text class="item-label">单据字段配置</text><text class="item-desc">配置各单据类型的字段显示与必填</text></view>
+          <view class="arrow-icon"></view>
+        </view>
         <view class="setting-item" bindtap="onItemTap" data-type="cache">
           <view class="item-icon cache"><view class="icon-clean"></view></view>
           <view class="item-content"><text class="item-label">清理缓存</text><text class="item-desc">当前缓存 {{cacheSize}}</text></view>

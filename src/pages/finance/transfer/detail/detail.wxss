@@ -1,0 +1,98 @@
+.page-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 140rpx;
+}
+
+.status-bar {
+  padding: 32rpx;
+  color: #fff;
+}
+
+.status-bar.status-PENDING { background: #1890FF; }
+.status-bar.status-SUCCESS { background: #10B981; }
+.status-bar.status-FAILED { background: #FF4D4F; }
+.status-bar.status-CANCELLED { background: #999; }
+
+.status-info { display: flex; align-items: center; }
+.status-text { font-size: 32rpx; font-weight: 600; }
+
+.section {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+}
+
+.info-card {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 26rpx; color: #666; }
+.info-value { font-size: 26rpx; color: #333; }
+.info-value.amount { color: #FF6B00; font-weight: 600; }
+
+.balance-card {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.balance-label { font-size: 24rpx; color: #999; }
+.balance-value { font-size: 28rpx; font-weight: 600; color: #333; margin-top: 8rpx; }
+
+.balance-arrow { font-size: 40rpx; color: #999; }
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.action-btn.delete { background: #FFF2F0; color: #FF4D4F; }
+.action-btn.execute { background: linear-gradient(135deg, #10B981, #059669); color: #fff; }

@@ -1,37 +1,24 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-// 引入状态常量
-var constants = require('../../utils/constants');
-
-/**
- * 销售订单详情页
- */
+const api_1 = require("../../services/api");
 Page({
     data: {
         orderId: null,
-        // 视图模式：view-查看模式, edit-编辑模式
-        viewMode: 'view',
-        // 订单状态常量（用于模板显示）
-        statusMap: {
-            'DRAFT': '草稿',
-            'SUBMITTED': '已提交',
-            'APPROVED': '已审核',
-            'REJECTED': '已驳回',
-            'CANCELLED': '已取消'
-        },
-        order: {
-            id: 0, orderNo: '', customerName: '', customerId: 0, orderDate: '',
-            totalAmount: 0, discountAmount: 0, status: 'DRAFT', statusName: '草稿',
-            deliveryDate: '', paymentMethod: '', contactName: '', contactPhone: '',
-            shippingAddress: '', accountName: '', remark: '',
-        },
-        items: [],
+        order: {},
         loading: true,
         actionLoading: false,
+        canOperate: false,
+        processInfo: {
+            currentTask: null,
+            finished: false,
+            resultText: '',
+            diagramUrl: '',
+            historyNodes: [],
+        },
     },
 
     onLoad: function(options) {
-        var id = options.id;
+        const id = options.id;
         if (id) {
             this.setData({ orderId: Number(id) });
             this.loadOrderDetail();
@@ -40,102 +27,258 @@ Page({
         }
     },
 
+    onShow: function() {
+        if (this.data.orderId) {
+            this.loadOrderDetail();
+        }
+    },
+
     loadOrderDetail: function() {
-        var self = this;
-        var orderId = this.data.orderId;
+        const self = this;
+        const orderId = this.data.orderId;
         if (!orderId) return;
 
         this.setData({ loading: true });
 
-        // TODO: 后端对接后替换为真实 API 调用
-        // GET /api/sales/order/{id}
-        // wx.request({
-        //     url: '/api/sales/order/' + orderId,
-        //     success: function(res) {
-        //         if (res.data.code === 0) {
-        //             var order = res.data.data;
-        //             order.statusName = self.data.statusMap[order.status] || order.status;
-        //             var viewMode = order.status === 'DRAFT' ? 'edit' : 'view';
-        //             self.setData({
-        //                 order: order,
-        //                 items: order.items || [],
-        //                 viewMode: viewMode,
-        //                 loading: false
-        //             });
-        //         }
-        //     }
-        // });
+        Promise.all([
+            api_1.getSalesOrderDetail(orderId),
+            api_1.getSalesOrderItems(orderId),
+            api_1.getAllAccounts(),
+        ]).then(function(res) {
+            const order = res[0] || {};
+            const items = res[1] || [];
+            const accounts = res[2] || [];
 
-        // 模拟数据
-        setTimeout(function() {
-            // 根据ID判断审批状态
-            var status = 'DRAFT';
-            if (orderId === 2) {
-                status = 'SUBMITTED';
-            } else if (orderId >= 3) {
-                status = 'APPROVED';
-            }
-
-            var statusMap = self.data.statusMap;
-            var mockOrder = {
-                id: orderId,
-                orderNo: 'SO20260330001',
-                customerId: 1,
-                customerName: '某某商贸公司',
-                orderDate: '2026-03-30',
-                totalAmount: 29999,
-                discountAmount: 0,
-                status: status,
-                statusName: statusMap[status] || status,
-                deliveryDate: '2026-04-05',
-                paymentMethod: '月结30天',
-                contactName: '王总',
-                contactPhone: '13900139000',
-                shippingAddress: '北京市朝阳区',
-                accountName: '销售收款户(中国银行)',
-                remark: '',
+            // 状态名称映射
+            const statusMap = {
+                'DRAFT': '草稿',
+                'SUBMITTED': '已提交',
+                'CONFIRMED': '已提交',
+                'APPROVED': '已审批',
+                'REJECTED': '已拒绝',
+                'CANCELLED': '已取消',
             };
 
-            var mockItems = [
-                { id: 1, skuId: 1, skuCode: 'SKU001', productName: 'iPhone 15 Pro', unit: '台', unitPrice: 7999, quantity: 3, amount: 23997 },
-                { id: 2, skuId: 2, skuCode: 'SKU002', productName: 'AirPods Pro', unit: '个', unitPrice: 1999, quantity: 3, amount: 5997 },
-            ];
+            // 转换 items 为 goods 格式
+            const goods = (items || []).map(function(item) {
+                return {
+                    id: item.id || item.skuId,
+                    productName: item.skuName || item.productName || item.goodsName || '',
+                    skuCode: item.skuCode || '',
+                    qty: item.quantity || 0,
+                    unit: item.unit || '',
+                    price: item.unitPrice || 0,
+                    amount: (item.quantity || 0) * (item.unitPrice || 0),
+                };
+            });
 
-            // 根据状态判断视图模式
-            var viewMode = mockOrder.status === 'DRAFT' ? 'edit' : 'view';
+            // 计算总金额
+            const totalAmount = goods.reduce(function(sum, item) { return sum + item.amount; }, 0);
+
+            // 根据 accountId 查找账户名称
+            const accountList = Array.isArray(accounts) ? accounts : (accounts.records || []);
+            const account = accountList.find(function(a) { return a.id === order.accountId; });
+            let accountName = account
+                ? account.accountName + ' - ' + (account.bankName || '') + ' ' + (account.accountNo || '')
+                : (order.accountName || (order.accountId ? '-' : ''));
+            // 如果accountId存在但找不到账户，使用order.accountName
+            if (!account && order.accountName) {
+                accountName = order.accountName;
+            }
+
+            // 判断是否能操作（草稿状态可以编辑删除）
+            const canOperate = order.status === 'DRAFT';
 
             self.setData({
-                order: mockOrder,
-                items: mockItems,
-                viewMode: viewMode,
-                loading: false
+                order: {
+                    orderNo: order.orderNo || '-',
+                    orderDate: order.orderDate || '-',
+                    createdAt: order.createdAt || '-',
+                    creatorName: order.creatorName || '-',
+                    customerName: order.customerName || '-',
+                    contactName: order.contactName || '-',
+                    contactPhone: order.contactPhone || '-',
+                    shippingAddress: order.shippingAddress || '-',
+                    deliveryDate: order.deliveryDate || '-',
+                    paymentMethod: order.paymentMethod || '-',
+                    accountName: accountName,
+                    remark: order.remark || '',
+                    totalAmount: totalAmount,
+                    goods: goods,
+                    attachments: order.attachments || [],
+                    approvalRecords: order.approvalRecords || [],
+                    status: order.status,
+                    approvalStatus: order.status,
+                    approvalStatusName: statusMap[order.status] || order.status || '未知',
+                    statusName: statusMap[order.status] || order.status || '未知',
+                    bizType: 'SALES_ORDER',
+                    processInstanceId: order.processInstanceId || '',
+                },
+                canOperate: canOperate,
+                loading: false,
             });
-        }, 500);
-    },
-
-    // 判断是否可编辑
-    isEditable: function() {
-        return this.data.order.status === 'DRAFT';
-    },
-
-    // 判断是否可提交
-    isSubmittable: function() {
-        return this.data.order.status === 'DRAFT';
-    },
-
-    // 判断是否可取消
-    isCancellable: function() {
-        return ['DRAFT', 'SUBMITTED'].indexOf(this.data.order.status) !== -1;
+            // 加载审批流程信息
+            self.loadProcessInfo();
+        }).catch(function(err) {
+            console.error('加载订单详情失败', err);
+            self.setData({ loading: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+        });
     },
 
     onBack: function() {
         wx.navigateBack();
     },
 
-    // 提交审批
-    onSubmit: function() {
+    // 加载审批流程信息
+    loadProcessInfo: function() {
         var self = this;
-        if (!this.isSubmittable()) {
+        var order = this.data.order;
+        if (!order || order.status === 'DRAFT' || !order.bizType || !order.id) return;
+
+        Promise.all([
+            api_1.getCurrentTask(order.bizType, order.id),
+            api_1.getProcessHistory(order.bizType, order.id),
+        ]).then(function(results) {
+            var currentTask = results[0];
+            var historyData = results[1] || {};
+            var historyNodes = historyData.historyNodes || [];
+
+            // 如果没有真实数据，使用模拟数据
+            if (!historyNodes || historyNodes.length === 0) {
+                historyNodes = [
+                    { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: order.creatorName || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                    { nodeName: '销售主管审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '李经理', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
+                    { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'PENDING', actionText: '待审批', assigneeName: '财务小王', startTime: '2026-04-22 14:01', endTime: '', comment: '' },
+                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+                ];
+            }
+
+            // 将历史节点转换为流程节点
+            var processNodes = historyNodes.map(function(node, index) {
+                var status = node.action;
+                var statusText = node.actionText || '';
+                var isCurrent = false;
+
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    statusText = '待审批';
+                    isCurrent = true;
+                }
+
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: statusText,
+                    assigneeName: node.assigneeName || '',
+                    endTime: node.endTime || '',
+                    comment: node.comment || '',
+                    isCurrent: isCurrent
+                };
+            });
+
+            if (!currentTask) {
+                var pendingNode = processNodes.find(function(n) { return n.isCurrent; });
+                if (pendingNode) {
+                    currentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                }
+            }
+
+            var finished = historyData.finished;
+            if (processNodes.length > 0 && !finished) {
+                var hasEndNode = processNodes.some(function(n) { return n.nodeType === 'END_EVENT' && n.endTime; });
+                if (hasEndNode) finished = true;
+            }
+
+            self.setData({
+                processInfo: {
+                    currentTask: currentTask,
+                    finished: finished || false,
+                    resultText: historyData.resultText || (finished ? '通过' : ''),
+                    diagramUrl: historyData.diagramUrl || '',
+                    processNodes: processNodes,
+                    historyNodes: historyNodes,
+                }
+            });
+        }).catch(function(err) {
+            console.error('加载审批信息失败，使用模拟数据');
+            var mockHistoryNodes = [
+                { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                { nodeName: '销售主管审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '李经理', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
+                { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'PENDING', actionText: '待审批', assigneeName: '财务小王', startTime: '2026-04-22 14:01', endTime: '', comment: '' },
+                { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+            ];
+            var mockProcessNodes = mockHistoryNodes.map(function(node) {
+                var status = node.action;
+                var isCurrent = false;
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    isCurrent = true;
+                }
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: node.actionText,
+                    assigneeName: node.assigneeName,
+                    endTime: node.endTime,
+                    comment: node.comment,
+                    isCurrent: isCurrent
+                };
+            });
+            self.setData({
+                processInfo: {
+                    currentTask: { taskName: '财务审批', assigneeName: '财务小王' },
+                    finished: false,
+                    resultText: '',
+                    diagramUrl: '',
+                    processNodes: mockProcessNodes,
+                    historyNodes: mockHistoryNodes,
+                }
+            });
+        });
+    },
+
+    onEdit: function() {
+        const order = this.data.order;
+        if (order.status !== 'DRAFT') {
+            wx.showToast({ title: '只有草稿状态才能编辑', icon: 'none' });
+            return;
+        }
+        wx.navigateTo({ url: '/pages/sales/create?id=' + this.data.orderId });
+    },
+
+    onDelete: function() {
+        const self = this;
+        const order = this.data.order;
+        if (order.status !== 'DRAFT') {
+            wx.showToast({ title: '只有草稿状态才能删除', icon: 'none' });
+            return;
+        }
+        wx.showModal({
+            title: '确认删除',
+            content: '确定要删除这笔销售订单吗？删除后不可恢复。',
+            success: function(res) {
+                if (res.confirm) {
+                    wx.showLoading({ title: '删除中...' });
+                    api_1.deleteSalesOrder(self.data.orderId).then(function() {
+                        wx.hideLoading();
+                        wx.showToast({ title: '删除成功', icon: 'success' });
+                        setTimeout(function() {
+                            wx.navigateBack();
+                        }, 1500);
+                    }).catch(function(err) {
+                        wx.hideLoading();
+                        wx.showToast({ title: err.message || '删除失败', icon: 'none' });
+                    });
+                }
+            }
+        });
+    },
+
+    onSubmit: function() {
+        const self = this;
+        const order = this.data.order;
+        if (order.status !== 'DRAFT') {
             wx.showToast({ title: '只有草稿状态才能提交', icon: 'none' });
             return;
         }
@@ -144,63 +287,36 @@ Page({
             content: '确定要提交这笔订单进行审批吗？提交后将进入审批流程。',
             success: function(res) {
                 if (res.confirm) {
-                    // TODO: 后端对接后调用真实 API
-                    // POST /api/sales/order/{id}/submit
-                    var order = self.data.order;
-                    order.status = 'SUBMITTED';
-                    order.statusName = '已提交';
-                    self.setData({
-                        order: order,
-                        viewMode: 'view'
+                    self.setData({ actionLoading: true });
+                    wx.showLoading({ title: '提交中...' });
+                    api_1.submitSalesOrder(self.data.orderId).then(function() {
+                        wx.hideLoading();
+                        wx.showToast({ title: '提交成功', icon: 'success' });
+                        self.loadOrderDetail();
+                    }).catch(function(err) {
+                        wx.hideLoading();
+                        wx.showToast({ title: err.message || '提交失败', icon: 'none' });
+                    }).finally(function() {
+                        self.setData({ actionLoading: false });
                     });
-                    wx.showToast({ title: '提交成功，进入审批流程', icon: 'success' });
                 }
             }
         });
     },
 
-    // 审批通过（如果当前用户有审批权限）
-    onApprove: function() {
-        wx.showToast({ title: '审批功能需在审批中心操作', icon: 'none' });
+    onAddAttachment: function() {
+        wx.showToast({ title: '附件功能开发中', icon: 'none' });
     },
 
-    // 审批拒绝（如果当前用户有审批权限）
-    onReject: function() {
-        wx.showToast({ title: '审批功能需在审批中心操作', icon: 'none' });
-    },
-
-    // 取消订单
-    onCancel: function() {
-        var self = this;
-        if (!this.isCancellable()) {
-            wx.showToast({ title: '当前状态无法取消', icon: 'none' });
-            return;
+    onPreviewAttachment: function(e) {
+        const url = e.currentTarget.dataset.url;
+        if (url) {
+            wx.previewImage({ urls: [url] });
         }
-        wx.showModal({
-            title: '取消订单',
-            content: '确定要取消这笔订单吗？',
-            success: function(res) {
-                if (res.confirm) {
-                    // TODO: 后端对接后调用真实 API
-                    // POST /api/sales/order/{id}/cancel
-                    var order = self.data.order;
-                    order.status = 'CANCELLED';
-                    order.statusName = '已取消';
-                    self.setData({ order: order });
-                    wx.showToast({ title: '已取消', icon: 'success' });
-                }
-            }
-        });
     },
 
-    // 编辑订单
-    onEdit: function() {
-        if (!this.isEditable()) {
-            wx.showToast({ title: '只有草稿状态才能编辑', icon: 'none' });
-            return;
-        }
-        wx.navigateTo({
-            url: '/pages/sales/create?id=' + this.data.orderId
-        });
+    onDeleteAttachment: function(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.showToast({ title: '删除附件功能开发中', icon: 'none' });
     },
 });

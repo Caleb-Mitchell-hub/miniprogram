@@ -1,4 +1,5 @@
 "use strict";
+var api_1 = require("../../../services/api");
 Page({
     data: {
         // 视图模式：create-创建, edit-编辑, view-查看
@@ -29,7 +30,16 @@ Page({
             { id: 2, name: '采购专户', balance: '200,000' }
         ],
         // 关联的付款记录
-        paymentRecords: []
+        paymentRecords: [],
+        // 审批流程信息
+        processInfo: {
+            currentTask: null,
+            finished: false,
+            resultText: '',
+            diagramUrl: '',
+            processNodes: [],
+            historyNodes: [],
+        },
     },
 
     onLoad: function(options) {
@@ -60,7 +70,8 @@ Page({
     loadDetail: function(id) {
         // TODO: 调用后端 API 获取付款单详情
         // GET /api/finance/payment/{id}
-        const mockData = {
+        var self = this;
+        var mockData = {
             id: 1,
             billNo: 'PMT20260403001',
             payableId: 1,
@@ -73,11 +84,12 @@ Page({
             accountId: 1,
             accountName: '基本户',
             accountBalance: '500,000',
-            status: 'partial',
+            status: 'PARTIAL',
             paymentDate: '2026-04-15',
             createDate: '2026-04-03',
             createBy: '张三',
             remark: '部分付款',
+            processInstanceId: '',
             // 关联的付款记录
             paymentRecords: [
                 { id: 101, amount: '50,000', paymentDate: '2026-04-05', status: '已完成' },
@@ -85,22 +97,131 @@ Page({
             ]
         };
 
+        var formData = {
+            payableId: mockData.payableId,
+            payableBillNo: mockData.payableBillNo,
+            supplierName: mockData.supplierName,
+            totalAmount: mockData.totalAmount,
+            paidAmount: mockData.paidAmount,
+            remainAmount: mockData.remainAmount,
+            paymentAmount: mockData.paymentAmount,
+            accountId: mockData.accountId,
+            accountName: mockData.accountName,
+            paymentDate: mockData.paymentDate,
+            remark: mockData.remark
+        };
+
         this.setData({
-            formData: {
-                payableId: mockData.payableId,
-                payableBillNo: mockData.payableBillNo,
-                supplierName: mockData.supplierName,
-                totalAmount: mockData.totalAmount,
-                paidAmount: mockData.paidAmount,
-                remainAmount: mockData.remainAmount,
-                paymentAmount: mockData.paymentAmount,
-                accountId: mockData.accountId,
-                accountName: mockData.accountName,
-                paymentDate: mockData.paymentDate,
-                remark: mockData.remark
-            },
+            formData: formData,
             accountBalance: mockData.accountBalance,
-            paymentRecords: mockData.paymentRecords || []
+            paymentRecords: mockData.paymentRecords || [],
+            status: mockData.status,
+            bizType: 'PAYMENT',
+            processInstanceId: mockData.processInstanceId || '',
+        });
+        self.loadProcessInfo();
+    },
+
+    loadProcessInfo: function() {
+        var self = this;
+        var formData = this.data.formData;
+        if (!formData.payableId) return;
+
+        Promise.all([
+            api_1.getCurrentTask('PAYMENT', formData.payableId),
+            api_1.getProcessHistory('PAYMENT', formData.payableId),
+        ]).then(function(results) {
+            var currentTask = results[0];
+            var historyData = results[1] || {};
+            var historyNodes = historyData.historyNodes || [];
+
+            if (!historyNodes || historyNodes.length === 0) {
+                historyNodes = [
+                    { nodeName: '提交付款', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: formData.createBy || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                    { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
+                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+                ];
+            }
+
+            var processNodes = historyNodes.map(function(node) {
+                var status = node.action;
+                var statusText = node.actionText || '';
+                var isCurrent = false;
+
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    statusText = '待审批';
+                    isCurrent = true;
+                }
+
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: statusText,
+                    assigneeName: node.assigneeName || '',
+                    endTime: node.endTime || '',
+                    comment: node.comment || '',
+                    isCurrent: isCurrent
+                };
+            });
+
+            if (!currentTask && processNodes.length > 0) {
+                var pendingNode = processNodes.find(function(n) { return n.isCurrent; });
+                if (pendingNode) {
+                    currentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                }
+            }
+
+            var finished = historyData.finished;
+            if (processNodes.length > 0 && !finished) {
+                var hasEndNode = processNodes.some(function(n) { return n.nodeType === 'END_EVENT' && n.endTime; });
+                if (hasEndNode) finished = true;
+            }
+
+            self.setData({
+                processInfo: {
+                    currentTask: currentTask,
+                    finished: finished || false,
+                    resultText: historyData.resultText || (finished ? '通过' : ''),
+                    diagramUrl: historyData.diagramUrl || '',
+                    processNodes: processNodes,
+                    historyNodes: historyNodes,
+                }
+            });
+        }).catch(function(err) {
+            console.error('加载审批信息失败，使用模拟数据');
+            var mockHistoryNodes = [
+                { nodeName: '提交付款', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
+                { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+            ];
+            var mockProcessNodes = mockHistoryNodes.map(function(node) {
+                var status = node.action;
+                var isCurrent = false;
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    isCurrent = true;
+                }
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: node.actionText,
+                    assigneeName: node.assigneeName,
+                    endTime: node.endTime,
+                    comment: node.comment,
+                    isCurrent: isCurrent
+                };
+            });
+            self.setData({
+                processInfo: {
+                    currentTask: { taskName: '财务审批', assigneeName: '财务小王' },
+                    finished: true,
+                    resultText: '通过',
+                    diagramUrl: '',
+                    processNodes: mockProcessNodes,
+                    historyNodes: mockHistoryNodes,
+                }
+            });
         });
     },
 

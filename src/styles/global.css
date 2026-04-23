@@ -8,9 +8,9 @@
    =========================== */
 page {
   /* 主色 */
-  --color-primary: #6366F1;
-  --color-primary-dark: #4F46E5;
-  --color-primary-light: #818CF8;
+  --color-primary: #10B981;
+  --color-primary-dark: #059669;
+  --color-primary-light: #34D399;
   
   /* 功能色 */
   --color-success: #10B981;

@@ -1,0 +1,44 @@
+<!-- 账户管理页面 -->
+<view class="page-container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索账户名称/账号" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="account-list" bindscrolltolower="onLoadMore">
+    <view class="account-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}">
+      <view class="card-header" bindtap="onItemTap" data-id="{{item.id}}">
+        <text class="account-name">{{item.accountName}}</text>
+        <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
+          {{item.status === 1 ? '启用' : '停用'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="info-label">开户银行</text>
+          <text class="info-value">{{item.bankName || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">银行账号</text>
+          <text class="info-value">{{item.bankAccount || '-'}}</text>
+        </view>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无账户数据</text>
+    </view>
+  </scroll-view>
+</view>

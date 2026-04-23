@@ -1,216 +1,453 @@
 /**
  * 创建采购订单页
  */
+import { getSupplierList, getAllWarehouses, getAllAccounts, getProductList, createPurchaseOrder, updatePurchaseOrder, getPurchaseOrderDetail, getPurchaseOrderItems } from '../../services/api';
+import { formatDate } from '../../utils/index';
+
+interface SupplierItem {
+    id: number;
+    supplierName: string;
+}
+interface WarehouseItem {
+    id: number;
+    warehouseName: string;
+}
+interface AccountItem {
+    id: number;
+    accountName: string;
+    accountNo: string;
+    bankName: string;
+}
+interface ProductItem {
+    id: number;
+    skuCode: string;
+    productName: string;
+    unit: string;
+    costPrice: number;
+}
+
 Page({
-  data: {
-    // 供应商
-    suppliers: [
-      { id: 1, name: '苹果供应商' },
-      { id: 2, name: '小米供应商' },
-      { id: 3, name: '华为供应商' },
-    ] as any[],
-    selectedSupplier: null as any,
-    showSupplierPicker: false,
-    supplierIndex: 0,
-    // 账户 - 8个模拟账户
-    accounts: [
-      { id: 1, accountName: '基本户(工商银行)', accountNo: '6222023602123456789', bankName: '工商银行', balance: 500000 },
-      { id: 2, accountName: '一般户(农业银行)', accountNo: '6228481234567890123', bankName: '农业银行', balance: 300000 },
-      { id: 3, accountName: '采购专户(建设银行)', accountNo: '6217001234567890123', bankName: '建设银行', balance: 200000 },
-      { id: 4, accountName: '销售收款户(中国银行)', accountNo: '6217851234567890123', bankName: '中国银行', balance: 800000 },
-      { id: 5, accountName: '费用户(招商银行)', accountNo: '6214831234567890', bankName: '招商银行', balance: 100000 },
-      { id: 6, accountName: '备用金户(交通银行)', accountNo: '6222601234567890123', bankName: '交通银行', balance: 50000 },
-      { id: 7, accountName: '支付宝账户', accountNo: '18812345678@alipay.com', bankName: '支付宝', balance: 150000 },
-      { id: 8, accountName: '微信支付账户', accountNo: 'wx1234567890', bankName: '微信支付', balance: 100000 },
-    ] as any[],
-    selectedAccount: null as any,
-    showAccountPicker: false,
-    accountIndex: 0,
-    // 仓库
-    warehouses: [
-      { id: 1, warehouseName: '深圳仓库' },
-      { id: 2, warehouseName: '广州仓库' },
-      { id: 3, warehouseName: '东莞仓库' },
-    ] as any[],
-    selectedWarehouse: null as any,
-    showWarehousePicker: false,
-    warehouseIndex: 0,
-    // 日期
-    orderDate: '2026-04-01',
-    showDatePicker: false,
-    // 商品
-    goodsList: [] as any[],
-    showGoodsPicker: false,
-    availableGoods: [
-      { id: 1, skuCode: 'SKU001', productName: 'iPhone 15 Pro', unit: '台', price: 7999 },
-      { id: 2, skuCode: 'SKU002', productName: '小米14', unit: '台', price: 3999 },
-      { id: 3, skuCode: 'SKU003', productName: 'AirPods Pro', unit: '个', price: 1999 },
-    ] as any[],
-    // 其他
-    remark: '',
-    totalAmount: 0,
-    loading: false,
-    submitting: false,
-  },
+    data: {
+        isEdit: false,
+        orderId: null as number | null,
+        // 基本信息
+        currentUser: '',
+        currentDate: formatDate(new Date()),
+        orderNo: '',
+        statusName: '',
+        // 供应商
+        suppliers: [] as SupplierItem[],
+        selectedSupplier: null as SupplierItem | null,
+        showSupplierPicker: false,
+        supplierIndex: 0,
+        // 账户
+        accounts: [] as AccountItem[],
+        selectedAccount: null as AccountItem | null,
+        showAccountPicker: false,
+        accountIndex: 0,
+        // 仓库
+        warehouses: [] as WarehouseItem[],
+        selectedWarehouse: null as WarehouseItem | null,
+        showWarehousePicker: false,
+        warehouseIndex: 0,
+        // 日期
+        orderDate: formatDate(new Date()),
+        showDatePicker: false,
+        // 商品
+        goodsList: [] as any[],
+        showGoodsPicker: false,
+        availableGoods: [] as ProductItem[],
+        goodsPage: 1,
+        goodsPageSize: 20,
+        goodsLoading: false,
+        goodsHasMore: true,
+        // 其他
+        remark: '',
+        totalAmount: 0,
+        loading: false,
+        submitting: false,
+    },
 
-  onLoad() {},
+    onLoad(options: any) {
+        const { id } = options;
+        // 获取当前用户信息
+        const app = getApp();
+        const userInfo = app.globalData.userInfo;
+        this.setData({
+            currentUser: userInfo?.realName || userInfo?.username || '未知',
+        });
+        if (id) {
+            this.setData({ isEdit: true, orderId: Number(id) });
+            wx.setNavigationBarTitle({ title: '编辑采购订单' });
+            this.loadOrderData(Number(id));
+        } else {
+            wx.setNavigationBarTitle({ title: '新建采购订单' });
+            this.loadInitData();
+        }
+    },
 
-  onShow() {},
+    loadInitData() {
+        this.setData({ loading: true });
+        const self = this;
+        Promise.all([
+            getSupplierList({ page: 1, pageSize: 100 }),
+            getAllWarehouses(),
+            getAllAccounts(),
+        ]).then((res: any[]) => {
+            const suppliers = res[0];
+            const warehouses = res[1];
+            const accounts = res[2];
+            console.log('供应商数据:', suppliers);
+            console.log('仓库数据:', warehouses);
+            console.log('账户数据:', accounts);
+            self.setData({
+                suppliers: suppliers.records || [],
+                warehouses: warehouses || [],
+                accounts: accounts.records || [],
+                loading: false,
+            });
+        }).catch((err: any) => {
+            console.error('加载数据失败', err);
+            this.setData({ loading: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+        });
+    },
 
-  onSelectSupplier() {
-    this.setData({ showSupplierPicker: true });
-  },
+    loadOrderData(orderId: number) {
+        this.setData({ loading: true });
+        Promise.all([
+            getPurchaseOrderDetail(orderId),
+            getPurchaseOrderItems(orderId),
+            getSupplierList({ page: 1, pageSize: 100 }),
+            getAllWarehouses(),
+            getAllAccounts(),
+        ]).then(([order, items, suppliers, warehouses, accounts]: [any, any[], any, any, any]) => {
+            // 转换items为goodsList格式
+            const goodsList = (items || []).map((item: any) => ({
+                id: item.skuId,
+                skuCode: item.skuCode,
+                productName: item.skuName,
+                unit: item.unit || '',
+                price: item.unitPrice,
+                quantity: item.quantity,
+            }));
 
-  onCloseSupplierPicker() {
-    this.setData({ showSupplierPicker: false });
-  },
+            // 查找选中的供应商、仓库、账户索引
+            const supplierIndex = (suppliers.records || []).findIndex((s: any) => s.id === order.supplierId);
+            const warehouseIndex = (warehouses || []).findIndex((w: any) => w.id === order.warehouseId);
 
-  onSupplierChange(e: any) {
-    this.setData({ supplierIndex: e.detail.value[0] });
-  },
+            this.setData({
+                order,
+                goodsList,
+                suppliers: suppliers.records || [],
+                warehouses: warehouses || [],
+                accounts: accounts.records || [],
+                selectedSupplier: supplierIndex >= 0 ? suppliers.records[supplierIndex] : null,
+                supplierIndex: supplierIndex >= 0 ? supplierIndex : 0,
+                selectedWarehouse: warehouseIndex >= 0 ? warehouses[warehouseIndex] : null,
+                warehouseIndex: warehouseIndex >= 0 ? warehouseIndex : 0,
+                orderDate: order.orderDate || formatDate(new Date()),
+                remark: order.remark || '',
+                totalAmount: order.totalAmount || 0,
+                loading: false,
+            });
+            this.calculateTotal();
+        }).catch((err: any) => {
+            console.error('加载订单数据失败', err);
+            this.setData({ loading: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+        });
+    },
 
-  onSupplierConfirm() {
-    const index = this.data.supplierIndex;
-    this.setData({
-      selectedSupplier: this.data.suppliers[index],
-      showSupplierPicker: false,
-    });
-  },
+    onSelectSupplier() {
+        this.setData({ showSupplierPicker: true });
+    },
 
-  onSupplierCancel() {
-    this.setData({ showSupplierPicker: false });
-  },
+    onCloseSupplierPicker() {
+        this.setData({ showSupplierPicker: false });
+    },
 
-  onSelectWarehouse() {
-    this.setData({ showWarehousePicker: true });
-  },
+    onSupplierChange(e: any) {
+        const index = e.detail.value[0];
+        const suppliers = this.data.suppliers;
+        this.setData({
+            supplierIndex: index,
+            selectedSupplier: suppliers[index] || null,
+        });
+    },
 
-  onCloseWarehousePicker() {
-    this.setData({ showWarehousePicker: false });
-  },
+    onSupplierConfirm() {
+        const index = this.data.supplierIndex;
+        const suppliers = this.data.suppliers;
+        if (suppliers[index]) {
+            this.setData({
+                selectedSupplier: suppliers[index],
+                showSupplierPicker: false,
+            });
+        }
+    },
 
-  onWarehouseChange(e: any) {
-    this.setData({ warehouseIndex: e.detail.value[0] });
-  },
+    onSupplierCancel() {
+        this.setData({ showSupplierPicker: false });
+    },
 
-  onWarehouseConfirm() {
-    const index = this.data.warehouseIndex;
-    this.setData({
-      selectedWarehouse: this.data.warehouses[index],
-      showWarehousePicker: false,
-    });
-  },
+    onSelectWarehouse() {
+        this.setData({ showWarehousePicker: true });
+    },
 
-  onWarehouseCancel() {
-    this.setData({ showWarehousePicker: false });
-  },
+    onCloseWarehousePicker() {
+        this.setData({ showWarehousePicker: false });
+    },
 
-  onAccountTap() {
-    this.setData({ showAccountPicker: true });
-  },
+    onWarehouseChange(e: any) {
+        const index = e.detail.value[0];
+        const warehouses = this.data.warehouses;
+        this.setData({
+            warehouseIndex: index,
+            selectedWarehouse: warehouses[index] || null,
+        });
+    },
 
-  onCloseAccountPicker() {
-    this.setData({ showAccountPicker: false });
-  },
+    onWarehouseConfirm() {
+        const index = this.data.warehouseIndex;
+        const warehouses = this.data.warehouses;
+        if (warehouses[index]) {
+            this.setData({
+                selectedWarehouse: warehouses[index],
+                showWarehousePicker: false,
+            });
+        }
+    },
 
-  onAccountChange(e: any) {
-    this.setData({ accountIndex: e.detail.value[0] });
-  },
+    onWarehouseCancel() {
+        this.setData({ showWarehousePicker: false });
+    },
 
-  onAccountConfirm() {
-    const index = this.data.accountIndex;
-    this.setData({
-      selectedAccount: this.data.accounts[index],
-      showAccountPicker: false,
-    });
-  },
+    onAccountTap() {
+        this.setData({ showAccountPicker: true });
+    },
 
-  onAccountCancel() {
-    this.setData({ showAccountPicker: false });
-  },
+    onCloseAccountPicker() {
+        this.setData({ showAccountPicker: false });
+    },
 
-  onDateChange(e: any) {
-    this.setData({ orderDate: e.detail.value });
-  },
+    onAccountChange(e: any) {
+        this.setData({ accountIndex: e.detail.value[0] });
+    },
 
-  onAddGoods() {
-    this.setData({ showGoodsPicker: true });
-  },
+    onAccountConfirm() {
+        const index = this.data.accountIndex;
+        const accounts = this.data.accounts;
+        if (accounts[index]) {
+            this.setData({
+                selectedAccount: accounts[index],
+                showAccountPicker: false,
+            });
+        }
+    },
 
-  onGoodsSelect(e: any) {
-    const item = e.currentTarget.dataset.item;
-    const existing = this.data.goodsList.find((g: any) => g.id === item.id);
-    if (existing) {
-      wx.showToast({ title: '商品已添加', icon: 'none' });
-      return;
-    }
-    this.setData({
-      goodsList: [...this.data.goodsList, { ...item, quantity: 1 }],
-      showGoodsPicker: false,
-    });
-    this.calculateTotal();
-  },
+    onAccountCancel() {
+        this.setData({ showAccountPicker: false });
+    },
 
-  onGoodsPickerClose() {
-    this.setData({ showGoodsPicker: false });
-  },
+    onDateChange(e: any) {
+        this.setData({ orderDate: e.detail.value });
+    },
 
-  onGoodsPriceChange(e: any) {
-    const { index, value } = e.currentTarget.dataset;
-    const goodsList = this.data.goodsList;
-    (goodsList as any)[index].price = parseFloat(value) || 0;
-    this.setData({ goodsList });
-    this.calculateTotal();
-  },
+    onAddGoods() {
+        if (this.data.availableGoods.length === 0) {
+            this.setData({ showGoodsPicker: true, goodsPage: 1, goodsHasMore: true });
+            this.loadGoods();
+        } else {
+            this.setData({ showGoodsPicker: true });
+        }
+    },
 
-  onGoodsQtyChange(e: any) {
-    const { index, value } = e.currentTarget.dataset;
-    const goodsList = this.data.goodsList;
-    (goodsList as any)[index].quantity = parseInt(value) || 0;
-    this.setData({ goodsList });
-    this.calculateTotal();
-  },
+    loadGoods() {
+        const { goodsPage, goodsPageSize, goodsLoading, goodsHasMore } = this.data;
+        if (goodsLoading || !goodsHasMore) return;
 
-  onRemoveGoods(e: any) {
-    const { index } = e.currentTarget.dataset;
-    const goodsList = this.data.goodsList.filter((_: any, i: number) => i !== index);
-    this.setData({ goodsList });
-    this.calculateTotal();
-  },
+        this.setData({ goodsLoading: true });
+        getProductList({ page: goodsPage, pageSize: goodsPageSize })
+            .then((res: any) => {
+                const records = res.records || [];
+                const availableGoods = goodsPage === 1 ? records : [...this.data.availableGoods, ...records];
+                this.setData({
+                    availableGoods,
+                    goodsPage: goodsPage + 1,
+                    goodsLoading: false,
+                    goodsHasMore: records.length >= goodsPageSize,
+                });
+            })
+            .catch((err: any) => {
+                console.error('加载商品失败', err);
+                this.setData({ goodsLoading: false });
+            });
+    },
 
-  onRemarkInput(e: any) {
-    this.setData({ remark: e.detail.value });
-  },
+    onGoodsPickerScrollBottom() {
+        this.loadGoods();
+    },
 
-  calculateTotal() {
-    const total = this.data.goodsList.reduce((sum: number, item: any) => sum + (item.price || 0) * (item.quantity || 0), 0);
-    this.setData({ totalAmount: total });
-  },
+    onGoodsSelect(e: any) {
+        const item = e.currentTarget.dataset.item;
+        const existing = this.data.goodsList.find((g: any) => g.id === item.id);
+        if (existing) {
+            wx.showToast({ title: '商品已添加', icon: 'none' });
+            return;
+        }
+        this.setData({
+            goodsList: [...this.data.goodsList, { ...item, quantity: 1 }],
+            showGoodsPicker: false,
+        });
+        this.calculateTotal();
+    },
 
-  onSubmit() {
-    if (!this.data.selectedSupplier) {
-      wx.showToast({ title: '请选择供应商', icon: 'none' });
-      return;
-    }
-    if (!this.data.selectedWarehouse) {
-      wx.showToast({ title: '请选择入库仓库', icon: 'none' });
-      return;
-    }
-    if (!this.data.selectedAccount) {
-      wx.showToast({ title: '请选择付款账户', icon: 'none' });
-      return;
-    }
-    if (this.data.goodsList.length === 0) {
-      wx.showToast({ title: '请添加商品', icon: 'none' });
-      return;
-    }
-    wx.showLoading({ title: '提交中...' });
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({ title: '提交成功', icon: 'success' });
-      setTimeout(() => {
+    onGoodsPickerClose() {
+        this.setData({ showGoodsPicker: false });
+    },
+
+    onGoodsPriceChange(e: any) {
+        const { index, value } = e.currentTarget.dataset;
+        const goodsList = this.data.goodsList;
+        (goodsList as any)[index].price = parseFloat(value) || 0;
+        this.setData({ goodsList });
+        this.calculateTotal();
+    },
+
+    onGoodsQtyChange(e: any) {
+        const { index, value } = e.currentTarget.dataset;
+        const goodsList = this.data.goodsList;
+        (goodsList as any)[index].quantity = parseInt(value) || 0;
+        this.setData({ goodsList });
+        this.calculateTotal();
+    },
+
+    onRemoveGoods(e: any) {
+        const { index } = e.currentTarget.dataset;
+        const goodsList = this.data.goodsList.filter((_: any, i: number) => i !== index);
+        this.setData({ goodsList });
+        this.calculateTotal();
+    },
+
+    onRemarkInput(e: any) {
+        this.setData({ remark: e.detail.value });
+    },
+
+    calculateTotal() {
+        const total = this.data.goodsList.reduce((sum: number, item: any) => {
+            return sum + (parseFloat(item.price) || 0) * (parseInt(item.quantity) || 0);
+        }, 0);
+        this.setData({ totalAmount: total });
+    },
+
+    onSubmit() {
+        const { selectedSupplier, selectedWarehouse, goodsList } = this.data;
+
+        if (!selectedSupplier) {
+            wx.showToast({ title: '请选择供应商', icon: 'none' });
+            return;
+        }
+        if (!selectedWarehouse) {
+            wx.showToast({ title: '请选择入库仓库', icon: 'none' });
+            return;
+        }
+        if (goodsList.length === 0) {
+            wx.showToast({ title: '请添加商品', icon: 'none' });
+            return;
+        }
+
+        const data = {
+            supplierId: selectedSupplier.id,
+            warehouseId: selectedWarehouse.id,
+            orderDate: this.data.orderDate,
+            totalAmount: this.data.totalAmount,
+            discountAmount: 0,
+            remark: this.data.remark,
+            items: goodsList.map((g: any) => ({
+                skuId: g.id,
+                unitPrice: parseFloat(g.price) || 0,
+                quantity: parseInt(g.quantity) || 0,
+            })),
+        };
+
+        this.setData({ submitting: true });
+        wx.showLoading({ title: '提交中...' });
+
+        const action = this.data.isEdit
+            ? updatePurchaseOrder(this.data.orderId!, data)
+            : createPurchaseOrder(data);
+
+        action.then(() => {
+            wx.hideLoading();
+            wx.showToast({ title: '提交成功', icon: 'success' });
+            setTimeout(() => {
+                wx.navigateBack();
+            }, 1500);
+        }).catch((err: any) => {
+            wx.hideLoading();
+            wx.showToast({ title: err.message || '提交失败', icon: 'none' });
+        }).finally(() => {
+            this.setData({ submitting: false });
+        });
+    },
+
+    onCancel() {
         wx.navigateBack();
-      }, 1500);
-    }, 1000);
-  },
+    },
+
+    onSave() {
+        const { selectedSupplier, selectedWarehouse, goodsList } = this.data;
+
+        if (!selectedSupplier) {
+            wx.showToast({ title: '请选择供应商', icon: 'none' });
+            return;
+        }
+        if (!selectedWarehouse) {
+            wx.showToast({ title: '请选择入库仓库', icon: 'none' });
+            return;
+        }
+        if (goodsList.length === 0) {
+            wx.showToast({ title: '请添加商品', icon: 'none' });
+            return;
+        }
+
+        const data = {
+            supplierId: selectedSupplier.id,
+            warehouseId: selectedWarehouse.id,
+            orderDate: this.data.orderDate,
+            totalAmount: this.data.totalAmount,
+            discountAmount: 0,
+            remark: this.data.remark,
+            items: goodsList.map((g: any) => ({
+                skuId: g.id,
+                unitPrice: parseFloat(g.price) || 0,
+                quantity: parseInt(g.quantity) || 0,
+            })),
+        };
+
+        this.setData({ submitting: true });
+        wx.showLoading({ title: '保存中...' });
+
+        const action = this.data.isEdit
+            ? updatePurchaseOrder(this.data.orderId!, data)
+            : createPurchaseOrder(data);
+
+        action.then(() => {
+            wx.hideLoading();
+            wx.showToast({ title: '保存成功', icon: 'success' });
+            setTimeout(() => {
+                wx.navigateBack();
+            }, 1500);
+        }).catch((err: any) => {
+            wx.hideLoading();
+            wx.showToast({ title: err.message || '保存失败', icon: 'none' });
+        }).finally(() => {
+            this.setData({ submitting: false });
+        });
+    },
+
+    onSaveAndSubmit() {
+        this.onSubmit();
+    },
 });

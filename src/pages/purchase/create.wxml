@@ -12,7 +12,7 @@
           </view>
           <view class="form-item">
             <text class="form-label">单据状态</text>
-            <text class="form-value gray">{{isEdit ? statusName : '已提交'}}</text>
+            <text class="form-value gray">{{isEdit ? statusName : '草稿'}}</text>
           </view>
         </view>
         <view class="form-row">
@@ -33,9 +33,9 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label required">选择供应商</text>
-            <picker class="form-picker" bindchange="onSupplierChange" value="{{supplierIndex}}" range="{{suppliers}}">
+            <picker class="form-picker" bindchange="onSupplierChange" value="{{supplierIndex}}" range="{{suppliers}}" range-key="supplierName">
               <view class="picker-value">
-                <text class="{{selectedSupplier ? '' : 'placeholder'}}">{{selectedSupplier ? selectedSupplier.name : '请选择供应商'}}</text>
+                <text class="{{selectedSupplier ? '' : 'placeholder'}}">{{selectedSupplier ? selectedSupplier.supplierName : '请选择供应商'}}</text>
                 <text class="arrow">▼</text>
               </view>
             </picker>
@@ -49,7 +49,7 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label required">入库仓库</text>
-            <picker class="form-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}">
+            <picker class="form-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}" range-key="warehouseName">
               <view class="picker-value">
                 <text class="{{selectedWarehouse ? '' : 'placeholder'}}">{{selectedWarehouse ? selectedWarehouse.warehouseName : '请选择仓库'}}</text>
                 <text class="arrow">▼</text>
@@ -58,11 +58,31 @@
           </view>
         </view>
         <view class="form-row">
-          <view class="form-item full">
+          <view class="form-item">
             <text class="form-label">订单日期</text>
             <picker class="form-picker" mode="date" bindchange="onDateChange">
               <view class="picker-value">
                 <text>{{orderDate || currentDate}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <view class="form-item">
+            <text class="form-label">交货日期</text>
+            <picker class="form-picker" mode="date" bindchange="onDeliveryDateChange">
+              <view class="picker-value">
+                <text>{{deliveryDate || '请选择'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">付款方式</text>
+            <picker class="form-picker" bindchange="onPaymentMethodChange" value="{{paymentMethodIndex}}" range="{{paymentMethods}}">
+              <view class="picker-value">
+                <text class="{{selectedPaymentMethod ? '' : 'placeholder'}}">{{selectedPaymentMethod || '请选择付款方式'}}</text>
                 <text class="arrow">▼</text>
               </view>
             </picker>
@@ -73,7 +93,7 @@
       <!-- 商品明细（Excel表格形式） -->
       <view class="form-group">
         <view class="form-title">商品明细</view>
-        
+
         <!-- 表头 -->
         <view class="goods-table">
           <view class="table-header">
@@ -83,7 +103,7 @@
             <view class="table-cell price-header">单价</view>
             <view class="table-cell action-header">操作</view>
           </view>
-          
+
           <!-- 表体 -->
           <view class="table-body">
             <view class="table-row" wx:for="{{goodsList}}" wx:key="id">
@@ -136,7 +156,7 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label">付款账户</text>
-            <picker class="form-picker" bindchange="onAccountChange" value="{{accountIndex}}" range="{{accounts}}">
+            <picker class="form-picker" bindchange="onAccountChange" value="{{accountIndex}}" range="{{accounts}}" range-key="accountName">
               <view class="picker-value">
                 <text class="{{selectedAccount ? '' : 'placeholder'}}">{{selectedAccount ? selectedAccount.accountName : '请选择付款账户'}}</text>
                 <text class="arrow">▼</text>
@@ -202,7 +222,7 @@
       </view>
       <picker-view indicator-style="height: 50px;" value="{{supplierIndex}}" bindchange="onSupplierChange">
         <picker-view-column>
-          <view wx:for="{{suppliers}}" wx:key="id" class="picker-item">{{item.name}}</view>
+          <view wx:for="{{suppliers}}" wx:key="id" class="picker-item">{{item.supplierName}}</view>
         </picker-view-column>
       </picker-view>
     </view>
@@ -249,15 +269,14 @@
       <view class="picker-header">
         <text class="cancel-btn" catchtap="onCloseGoodsPicker">取消</text>
         <text class="title">选择商品</text>
-        <text class="confirm-btn" catchtap="onGoodsConfirm">确定</text>
       </view>
       <scroll-view scroll-y class="picker-list">
-        <view class="goods-option {{item.selected ? 'selected' : ''}}" wx:for="{{goodsOptions}}" wx:key="id" catchtap="onGoodsOptionSelect" data-id="{{item.id}}">
+        <view class="goods-option" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
           <view class="goods-option-info">
             <text class="goods-option-name">{{item.productName}}</text>
             <text class="goods-option-sku">SKU: {{item.skuCode}}</text>
           </view>
-          <view class="goods-option-price">¥{{item.price}}</view>
+          <view class="goods-option-price">¥{{item.costPrice || item.price || 0}}</view>
         </view>
       </scroll-view>
     </view>

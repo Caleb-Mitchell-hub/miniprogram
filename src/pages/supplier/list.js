@@ -12,8 +12,12 @@ Page({
         pageSize: 20,
         loading: false,
         keyword: '',
+        isTenantAdmin: false,
     },
     onLoad() {
+        const app = getApp();
+        const canManage = app.globalData.isTenantAdmin || app.hasPermission('SUPPLIER_EDIT');
+        this.setData({ canManage });
         this.loadData();
     },
     onShow() { },
@@ -52,6 +56,32 @@ Page({
     },
     onItemTap(e) {
         wx.showToast({ title: '详情页开发中', icon: 'none' });
+    },
+    onAdd() {
+        wx.navigateTo({ url: '/pages/supplier/create/create' });
+    },
+    onEdit(e) {
+        const { id } = e.currentTarget.dataset;
+        wx.navigateTo({ url: `/pages/supplier/create/create?id=${id}` });
+    },
+    onDelete(e) {
+        const { id } = e.currentTarget.dataset;
+        wx.showModal({
+            title: '确认删除',
+            content: '确定要删除该供应商吗？',
+            success: async (res) => {
+                if (res.confirm) {
+                    try {
+                        await (0, api_1.deleteSupplier)(id);
+                        wx.showToast({ title: '删除成功', icon: 'success' });
+                        this.setData({ page: 1, list: [] });
+                        this.loadData();
+                    } catch (error) {
+                        wx.showToast({ title: '删除失败', icon: 'none' });
+                    }
+                }
+            }
+        });
     },
     onLoadMore() {
         if (this.data.loading || this.data.list.length >= this.data.total)

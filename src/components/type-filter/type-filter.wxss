@@ -1,0 +1,81 @@
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.filter-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.filter-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #F8F8F8;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.25s ease-out;
+}
+
+.filter-overlay.show .filter-panel {
+  transform: translateY(0);
+}
+
+.filter-list {
+  background: #FFFFFF;
+  margin: 16rpx;
+  border-radius: 20rpx;
+  height: 400rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.filter-item:last-child {
+  border-bottom: none;
+}
+
+.filter-item:active {
+  background: #f0f0f0;
+}
+
+.filter-item-text {
+  font-size: 34rpx;
+  color: #000;
+}
+
+.filter-item.active .filter-item-text {
+  color: #10B981;
+}
+
+.filter-cancel {
+  background: #fff;
+  margin: 0 16rpx 16rpx 16rpx;
+  border-radius: 20rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  color: #000;
+}
+
+.filter-cancel:active {
+  background: #f0f0f0;
+}

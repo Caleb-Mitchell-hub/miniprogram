@@ -1,90 +1,170 @@
 /**
  * 销售订单详情页
  */
+import { getSalesOrderDetail, getSalesOrderItems, submitSalesOrder, cancelSalesOrder, getAllAccounts } from '../../services/api';
+
 Page({
-  data: {
-    orderId: null as number | null,
-    order: {
-      id: 0, orderNo: '', customerName: '', customerId: 0, orderDate: '',
-      totalAmount: 0, discountAmount: 0, status: '', approvalStatus: '', approvalStatusName: '',
-      deliveryDate: '', paymentMethod: '', contactName: '', contactPhone: '',
-      shippingAddress: '', accountName: '', remark: '',
-    } as any,
-    items: [] as any[],
-    loading: true,
-    actionLoading: false,
-  },
+    data: {
+        orderId: null as number | null,
+        order: null as any,
+        items: [] as any[],
+        loading: true,
+        actionLoading: false,
+        statusOptions: {
+            DRAFT: '草稿',
+            SUBMITTED: '已提交',
+            APPROVED: '已审批',
+            REJECTED: '已拒绝',
+            CANCELLED: '已取消',
+        } as Record<string, string>,
+    },
 
-  onLoad(options: any) {
-    const { id } = options;
-    if (id) {
-      this.setData({ orderId: Number(id) });
-      this.loadOrderDetail();
-    } else {
-      wx.navigateBack();
-    }
-  },
+    onLoad(options: any) {
+        const { id } = options;
+        if (id) {
+            this.setData({ orderId: Number(id) });
+            this.loadOrderDetail();
+        } else {
+            wx.navigateBack();
+        }
+    },
 
-  loadOrderDetail() {
-    const { orderId } = this.data;
-    if (!orderId) return;
+    onShow() {
+        if (this.data.orderId) {
+            this.loadOrderDetail();
+        }
+    },
 
-    this.setData({ loading: true });
+    loadOrderDetail() {
+        const { orderId } = this.data;
+        if (!orderId) return;
 
-    // 根据ID判断审批状态
-    let approvalStatus = 'SUBMITTED';
-    let approvalStatusName = '已提交';
-    
-    if (orderId === 2) {
-      approvalStatus = 'PENDING';
-      approvalStatusName = '审批中';
-    } else if (orderId >= 3) {
-      approvalStatus = 'APPROVED';
-      approvalStatusName = '已审核';
-    }
+        this.setData({ loading: true });
 
-    const mockOrder = {
-      id: orderId, orderNo: 'SO20260330001', customerId: 1,
-      customerName: '某某商贸公司', orderDate: '2026-03-30',
-      totalAmount: 29999, discountAmount: 0, status: 'CONFIRMED',
-      approvalStatus: approvalStatus,
-      approvalStatusName: approvalStatusName,
-      deliveryDate: '2026-04-05',
-      paymentMethod: '月结30天', contactName: '王总',
-      contactPhone: '13900139000', shippingAddress: '北京市朝阳区',
-      accountName: '销售收款户(中国银行)',
-      remark: '',
-    };
+        Promise.all([
+            getSalesOrderDetail(orderId),
+            getSalesOrderItems(orderId),
+            getAllAccounts(),
+        ]).then(([order, items, accounts]: [any, any, any]) => {
+            // 状态名称映射
+            const statusMap: Record<string, string> = {
+                'DRAFT': '草稿',
+                'SUBMITTED': '已提交',
+                'APPROVED': '已审批',
+                'REJECTED': '已拒绝',
+                'CANCELLED': '已取消',
+            };
+            const statusName = statusMap[order.status] || order.status || '未知';
 
-    const mockItems = [
-      { id: 1, skuId: 1, skuCode: 'SKU001', productName: 'iPhone 15 Pro', unit: '台', unitPrice: 7999, quantity: 3, amount: 23997 },
-      { id: 2, skuId: 2, skuCode: 'SKU002', productName: 'AirPods Pro', unit: '个', unitPrice: 1999, quantity: 3, amount: 5997 },
-    ];
+            // 转换 items 格式
+            const goods = (items || []).map((item: any) => ({
+                id: item.id || item.skuId,
+                productName: item.skuName || item.productName || item.goodsName || '',
+                skuCode: item.skuCode || '',
+                unitPrice: item.unitPrice || 0,
+                quantity: item.quantity || 0,
+                unit: item.unit || '',
+                amount: (item.quantity || 0) * (item.unitPrice || 0),
+            }));
 
-    this.setData({ order: mockOrder, items: mockItems, loading: false });
-  },
+            // 计算总金额
+            const totalAmount = goods.reduce((sum: number, item: any) => sum + item.amount, 0);
 
-  onBack() {
-    wx.navigateBack();
-  },
+            // 根据 accountId 查找账户名称
+            const accountList = (accounts && accounts.records) ? accounts.records : (Array.isArray(accounts) ? accounts : []);
+            const account = accountList.find((a: any) => a.id === order.accountId);
+            const accountName = account ? `${account.accountName} - ${account.bankName || ''} ${account.accountNo || ''}` : (order.accountName || '-');
 
-  onSubmit() {
-    wx.showToast({ title: '提交审批功能开发中', icon: 'none' });
-  },
+            // 合并到 order 对象
+            order.approvalStatus = order.status;
+            order.approvalStatusName = statusName;
+            order.statusName = statusName;
+            order.totalAmount = totalAmount;
+            order.accountName = accountName;
+            order.paymentMethod = order.paymentMethod || '-';
+            order.createdAt = order.createdAt || '-';
+            order.creatorName = order.creatorName || '-';
+            order.goods = goods;
 
-  onApprove() {
-    wx.showToast({ title: '审批通过功能开发中', icon: 'none' });
-  },
+            this.setData({
+                order,
+                loading: false,
+            });
+        }).catch((err: any) => {
+            console.error('加载订单详情失败', err);
+            this.setData({ loading: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+        });
+    },
 
-  onReject() {
-    wx.showToast({ title: '审批拒绝功能开发中', icon: 'none' });
-  },
+    onBack() {
+        wx.navigateBack();
+    },
 
-  onCancel() {
-    wx.showToast({ title: '撤回功能开发中', icon: 'none' });
-  },
+    onSubmit() {
+        const { orderId, order } = this.data;
+        if (order.status !== 'DRAFT') {
+            wx.showToast({ title: '只有草稿状态才能提交', icon: 'none' });
+            return;
+        }
+        wx.showModal({
+            title: '提交审批',
+            content: '确定要提交这笔订单进行审批吗？提交后将进入审批流程。',
+            success: (res) => {
+                if (res.confirm) {
+                    this.setData({ actionLoading: true });
+                    submitSalesOrder(orderId!).then(() => {
+                        wx.showToast({ title: '提交成功', icon: 'success' });
+                        this.loadOrderDetail();
+                    }).catch((err: any) => {
+                        wx.showToast({ title: err.message || '提交失败', icon: 'none' });
+                    }).finally(() => {
+                        this.setData({ actionLoading: false });
+                    });
+                }
+            }
+        });
+    },
 
-  onEdit() {
-    wx.showToast({ title: '编辑功能开发中', icon: 'none' });
-  },
+    onApprove() {
+        wx.showToast({ title: '审批功能需在审批中心操作', icon: 'none' });
+    },
+
+    onReject() {
+        wx.showToast({ title: '审批功能需在审批中心操作', icon: 'none' });
+    },
+
+    onCancel() {
+        const { orderId, order } = this.data;
+        if (['DRAFT', 'SUBMITTED', 'CONFIRMED'].indexOf(order.status) === -1) {
+            wx.showToast({ title: '当前状态无法取消', icon: 'none' });
+            return;
+        }
+        wx.showModal({
+            title: '取消订单',
+            content: '确定要取消这笔订单吗？',
+            success: (res) => {
+                if (res.confirm) {
+                    this.setData({ actionLoading: true });
+                    cancelSalesOrder(orderId!).then(() => {
+                        wx.showToast({ title: '已取消', icon: 'success' });
+                        this.loadOrderDetail();
+                    }).catch((err: any) => {
+                        wx.showToast({ title: err.message || '取消失败', icon: 'none' });
+                    }).finally(() => {
+                        this.setData({ actionLoading: false });
+                    });
+                }
+            }
+        });
+    },
+
+    onEdit() {
+        const { order, orderId } = this.data;
+        if (order.status !== 'DRAFT') {
+            wx.showToast({ title: '只有草稿状态才能编辑', icon: 'none' });
+            return;
+        }
+        wx.navigateTo({ url: '/pages/sales/create?id=' + orderId });
+    },
 });

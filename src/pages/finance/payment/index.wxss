@@ -2,6 +2,7 @@
   min-height: 100vh;
   background: linear-gradient(180deg, #667EEA 0%, #5A67D8 100%);
   padding-bottom: 120rpx;
+  overflow-y: hidden;
 }
 
 .page-header {

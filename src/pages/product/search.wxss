@@ -3,6 +3,8 @@
 .page-container {
   min-height: 100vh;
   background: #F9FAFB;
+  overflow-y: hidden;
+  position: relative;
 }
 
 /* 搜索栏 */
@@ -108,6 +110,12 @@
 .product-brand {
   font-size: 24rpx;
   color: #6B7280;
+}
+
+.product-spec {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
 }
 
 .product-status {

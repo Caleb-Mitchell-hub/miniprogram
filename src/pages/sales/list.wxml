@@ -28,17 +28,23 @@
       </view>
       <view class="search-item">
         <text class="search-label">客户</text>
-        <input class="search-input" placeholder="请输入客户名称" bindinput="onCustomerInput" value="{{customerName}}" />
+        <picker class="search-picker" bindchange="onCustomerChange" value="{{customerIndex}}" range="{{customerList}}" range-key="customerName">
+          <view class="picker-value">
+            <text>{{customerLabel}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
       </view>
     </view>
     <view class="search-row">
       <view class="search-item full">
-        <text class="search-label">金额范围</text>
-        <view class="amount-range">
-          <input class="search-input small" placeholder="最小金额" bindinput="onAmountMinInput" value="{{amountMin}}" />
-          <text class="range-separator">-</text>
-          <input class="search-input small" placeholder="最大金额" bindinput="onAmountMaxInput" value="{{amountMax}}" />
-        </view>
+        <text class="search-label">仓库</text>
+        <picker class="search-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouseList}}" range-key="warehouseName">
+          <view class="picker-value">
+            <text>{{warehouseLabel}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
       </view>
     </view>
     <view class="search-actions">
@@ -83,7 +89,7 @@
             </view>
           </view>
         </view>
-        <view class="card-footer" wx:if="{{item.status === 'SUBMITTED'}}">
+        <view class="card-footer" wx:if="{{item.status === 'DRAFT'}}">
           <view class="action-btn edit" catchtap="onEdit" data-id="{{item.id}}">
             <text>编辑</text>
           </view>

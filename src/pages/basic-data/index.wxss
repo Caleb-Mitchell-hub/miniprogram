@@ -1,0 +1,87 @@
+/* 页面容器 */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 分组标题 */
+.section-title {
+  font-size: 26rpx;
+  color: #999999;
+  margin: 24rpx 0 16rpx 8rpx;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+/* 菜单列表 */
+.menu-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+/* 菜单项 */
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.menu-icon .icon-char {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.menu-icon.primary { background: #667EEA; }
+.menu-icon.success { background: #10B981; }
+.menu-icon.warning { background: #F59E0B; }
+.menu-icon.danger { background: #EF4444; }
+.menu-icon.purple { background: #8B5CF6; }
+.menu-icon.info { background: #3B82F6; }
+.menu-icon.gray { background: #6B7280; }
+.menu-icon.orange { background: #F97316; }
+.menu-icon.dark { background: #374151; }
+
+.menu-content {
+  flex: 1;
+}
+
+.menu-label {
+  font-size: 30rpx;
+  color: #1A1A2E;
+  font-weight: 500;
+  display: block;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}

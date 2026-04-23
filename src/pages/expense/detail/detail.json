@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "报销单详情",
+  "usingComponents": {
+    "approval-panel": "/components/approval-panel/approval-panel"
+  }
+}

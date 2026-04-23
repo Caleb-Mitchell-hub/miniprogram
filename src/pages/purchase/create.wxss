@@ -9,7 +9,7 @@
 
 .form-scroll {
   flex: 1;
-  height: calc(100vh - 240rpx);
+  height: calc(100vh - 120rpx);
   padding-bottom: 24rpx;
   box-sizing: border-box;
 }

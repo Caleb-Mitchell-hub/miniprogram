@@ -20,6 +20,10 @@ exports.createSupplier = createSupplier;
 exports.getCustomerList = getCustomerList;
 exports.createCustomer = createCustomer;
 exports.getPurchaseOrderList = getPurchaseOrderList;
+exports.getPurchaseOrderDetail = getPurchaseOrderDetail;
+exports.getPurchaseOrderItems = getPurchaseOrderItems;
+exports.updatePurchaseOrder = updatePurchaseOrder;
+exports.deletePurchaseOrder = deletePurchaseOrder;
 exports.createPurchaseOrder = createPurchaseOrder;
 exports.submitPurchaseOrder = submitPurchaseOrder;
 exports.approvePurchaseOrder = approvePurchaseOrder;
@@ -28,21 +32,84 @@ exports.getSalesOrderList = getSalesOrderList;
 exports.createSalesOrder = createSalesOrder;
 exports.submitSalesOrder = submitSalesOrder;
 exports.approveSalesOrder = approveSalesOrder;
+exports.getSalesOrderDetail = getSalesOrderDetail;
+exports.getSalesOrderItems = getSalesOrderItems;
+exports.updateSalesOrder = updateSalesOrder;
+exports.deleteSalesOrder = deleteSalesOrder;
+exports.cancelSalesOrder = cancelSalesOrder;
+exports.getProductSkuList = getProductSkuList;
 exports.getAllAccounts = getAllAccounts;
 exports.getPayableList = getPayableList;
 exports.getPayableDetail = getPayableDetail;
+exports.getPayableSummary = getPayableSummary;
 exports.getUnpaidPayables = getUnpaidPayables;
 exports.getReceiptList = getReceiptList;
 exports.getReceiptDetail = getReceiptDetail;
+exports.getReceivableList = getReceivableList;
+exports.getReceivableDetail = getReceivableDetail;
+exports.getReceivableSummary = getReceivableSummary;
 exports.getUnreceivedReceivables = getUnreceivedReceivables;
 exports.createPayment = createPayment;
 exports.getPaymentList = getPaymentList;
 exports.getPaymentDetail = getPaymentDetail;
 exports.createReceipt = createReceipt;
-exports.getReceivableList = getReceivableList;
-exports.getReceivableDetail = getReceivableDetail;
+exports.getTransferList = getTransferList;
+exports.getTransferDetail = getTransferDetail;
+exports.createTransfer = createTransfer;
+exports.executeTransfer = executeTransfer;
+exports.cancelTransfer = cancelTransfer;
+exports.getStockInList = getStockInList;
+exports.getStockInDetail = getStockInDetail;
+exports.createStockIn = createStockIn;
+exports.submitStockIn = submitStockIn;
+exports.approveStockIn = approveStockIn;
+exports.rejectStockIn = rejectStockIn;
+exports.getStockOutList = getStockOutList;
+exports.getStockOutDetail = getStockOutDetail;
+exports.createStockOut = createStockOut;
+exports.submitStockOut = submitStockOut;
+exports.approveStockOut = approveStockOut;
+exports.rejectStockOut = rejectStockOut;
+exports.getTransferOrderList = getTransferOrderList;
+exports.getTransferOrderDetail = getTransferOrderDetail;
+exports.createTransferOrder = createTransferOrder;
+exports.submitTransferOrder = submitTransferOrder;
+exports.completeTransferOrder = completeTransferOrder;
+exports.cancelTransferOrder = cancelTransferOrder;
+exports.getExpenseList = getExpenseList;
+exports.getExpenseDetail = getExpenseDetail;
+exports.createExpense = createExpense;
+exports.submitExpense = submitExpense;
+exports.getProcurementRequestList = getProcurementRequestList;
+exports.getProcurementRequestDetail = getProcurementRequestDetail;
+exports.createProcurementRequest = createProcurementRequest;
+exports.submitProcurementRequest = submitProcurementRequest;
+exports.approveProcurementRequest = approveProcurementRequest;
+exports.rejectProcurementRequest = rejectProcurementRequest;
+exports.getPaymentOrderList = getPaymentOrderList;
+exports.getPaymentOrderDetail = getPaymentOrderDetail;
+exports.createPaymentOrder = createPaymentOrder;
+exports.submitPaymentOrder = submitPaymentOrder;
+exports.approvePaymentOrder = approvePaymentOrder;
+exports.payPaymentOrder = payPaymentOrder;
+exports.cancelPaymentOrder = cancelPaymentOrder;
+exports.deletePaymentOrder = deletePaymentOrder;
+exports.getReceiptOrderList = getReceiptOrderList;
+exports.getReceiptOrderDetail = getReceiptOrderDetail;
+exports.createReceiptOrder = createReceiptOrder;
+exports.submitReceiptOrder = submitReceiptOrder;
+exports.approveReceiptOrder = approveReceiptOrder;
+exports.receiveReceiptOrder = receiveReceiptOrder;
+exports.cancelReceiptOrder = cancelReceiptOrder;
+exports.deleteReceiptOrder = deleteReceiptOrder;
 exports.getPendingApprovals = getPendingApprovals;
 exports.getApprovedApprovals = getApprovedApprovals;
+exports.getProcessHistory = getProcessHistory;
+exports.getCurrentTask = getCurrentTask;
+exports.sendApprovalReminder = sendApprovalReminder;
+exports.submitForApproval = submitForApproval;
+exports.getDashboardStats = getDashboardStats;
+exports.getMyOrders = getMyOrders;
 exports.getInventoryReport = getInventoryReport;
 exports.getPurchaseReport = getPurchaseReport;
 exports.getSalesReport = getSalesReport;
@@ -60,7 +127,7 @@ function login(username, password, tenantId) {
  * 手机号登录
  */
 function loginByPhone(phone, password) {
-    return (0, request_1.post)('/api/auth/login/phone', { phone, password });
+    return (0, request_1.post)('/api/auth/login', { phone, password });
 }
 /**
  * 获取公司列表（供登录页选择）
@@ -153,6 +220,30 @@ function getPurchaseOrderList(params) {
     return (0, request_1.get)('/api/purchase-orders/page', params);
 }
 /**
+ * 获取采购订单详情
+ */
+function getPurchaseOrderDetail(id) {
+    return (0, request_1.get)(`/api/purchase-orders/${id}`);
+}
+/**
+ * 获取采购订单明细
+ */
+function getPurchaseOrderItems(id) {
+    return (0, request_1.get)(`/api/purchase-orders/${id}/items`);
+}
+/**
+ * 更新采购订单
+ */
+function updatePurchaseOrder(id, data) {
+    return (0, request_1.put)(`/api/purchase-orders/${id}`, data);
+}
+/**
+ * 删除采购订单
+ */
+function deletePurchaseOrder(id) {
+    return (0, request_1.del)(`/api/purchase-orders/${id}`);
+}
+/**
  * 创建采购订单
  */
 function createPurchaseOrder(data) {
@@ -190,6 +281,12 @@ function createSalesOrder(data) {
     return (0, request_1.post)('/api/sales/order', data);
 }
 /**
+ * 获取商品SKU列表
+ */
+function getProductSkuList(params) {
+    return (0, request_1.get)('/api/product/sku/list', params);
+}
+/**
  * 提交销售订单
  */
 function submitSalesOrder(id) {
@@ -200,6 +297,36 @@ function submitSalesOrder(id) {
  */
 function approveSalesOrder(id, data) {
     return (0, request_1.put)(`/api/sales/order/${id}/approve`, data);
+}
+/**
+ * 获取销售订单详情
+ */
+function getSalesOrderDetail(id) {
+    return (0, request_1.get)(`/api/sales/order/${id}`);
+}
+/**
+ * 获取销售订单明细
+ */
+function getSalesOrderItems(id) {
+    return (0, request_1.get)(`/api/sales/order/${id}/items`);
+}
+/**
+ * 更新销售订单
+ */
+function updateSalesOrder(id, data) {
+    return (0, request_1.put)(`/api/sales/order/${id}`, data);
+}
+/**
+ * 删除销售订单
+ */
+function deleteSalesOrder(id) {
+    return (0, request_1.del)(`/api/sales/order/${id}`);
+}
+/**
+ * 取消销售订单
+ */
+function cancelSalesOrder(id) {
+    return (0, request_1.post)(`/api/sales/order/${id}/cancel`, {});
 }
 // ============ 财务模块 ============
 /**
@@ -223,6 +350,12 @@ function getPayableDetail(id) {
     return (0, request_1.get)(`/api/finance/payable/${id}`);
 }
 /**
+ * 获取应付单统计汇总
+ */
+function getPayableSummary(params) {
+    return (0, request_1.get)('/api/finance/payable/summary', params);
+}
+/**
  * 获取可付款的应付单列表
  */
 function getUnpaidPayables() {
@@ -241,6 +374,12 @@ function getReceivableList(params) {
  */
 function getReceivableDetail(id) {
     return (0, request_1.get)(`/api/finance/receivable/${id}`);
+}
+/**
+ * 获取应收单统计汇总
+ */
+function getReceivableSummary(params) {
+    return (0, request_1.get)('/api/finance/receivable/summary', params);
 }
 /**
  * 获取可收款的应收单列表
@@ -288,6 +427,323 @@ function getReceiptDetail(id) {
 function createReceipt(data) {
     return (0, request_1.post)('/api/finance/receipt', data);
 }
+
+// ============ 内部转账模块 ============
+/**
+ * 分页查询内部转账
+ */
+function getTransferList(params) {
+    return (0, request_1.get)('/api/finance/transfer/list', params);
+}
+/**
+ * 获取内部转账详情
+ */
+function getTransferDetail(id) {
+    return (0, request_1.get)(`/api/finance/transfer/${id}`);
+}
+/**
+ * 创建内部转账
+ */
+function createTransfer(data) {
+    return (0, request_1.post)('/api/finance/transfer', data);
+}
+/**
+ * 执行内部转账
+ */
+function executeTransfer(id) {
+    return (0, request_1.put)(`/api/finance/transfer/${id}/execute`);
+}
+/**
+ * 取消内部转账
+ */
+function cancelTransfer(id) {
+    return (0, request_1.put)(`/api/finance/transfer/${id}/cancel`);
+}
+
+// ============ 入库单模块 ============
+/**
+ * 分页查询入库单
+ */
+function getStockInList(params) {
+    return (0, request_1.get)('/api/inventory/stock-in/list', params);
+}
+/**
+ * 获取入库单详情
+ */
+function getStockInDetail(id) {
+    return (0, request_1.get)(`/api/inventory/stock-in/${id}`);
+}
+/**
+ * 创建入库单
+ */
+function createStockIn(data) {
+    return (0, request_1.post)('/api/inventory/stock-in', data);
+}
+/**
+ * 提交入库单
+ */
+function submitStockIn(id) {
+    return (0, request_1.put)(`/api/inventory/stock-in/${id}/submit`);
+}
+/**
+ * 审批入库单
+ */
+function approveStockIn(id, approverId) {
+    return (0, request_1.put)(`/api/inventory/stock-in/${id}/approve?approverId=${approverId}`);
+}
+/**
+ * 驳回入库单
+ */
+function rejectStockIn(id) {
+    return (0, request_1.put)(`/api/inventory/stock-in/${id}/reject`);
+}
+
+// ============ 出库单模块 ============
+/**
+ * 分页查询出库单
+ */
+function getStockOutList(params) {
+    return (0, request_1.get)('/api/inventory/stock-out/list', params);
+}
+/**
+ * 获取出库单详情
+ */
+function getStockOutDetail(id) {
+    return (0, request_1.get)(`/api/inventory/stock-out/${id}`);
+}
+/**
+ * 创建出库单
+ */
+function createStockOut(data) {
+    return (0, request_1.post)('/api/inventory/stock-out', data);
+}
+/**
+ * 提交出库单
+ */
+function submitStockOut(id) {
+    return (0, request_1.put)(`/api/inventory/stock-out/${id}/submit`);
+}
+/**
+ * 审批出库单
+ */
+function approveStockOut(id, approverId) {
+    return (0, request_1.put)(`/api/inventory/stock-out/${id}/approve?approverId=${approverId}`);
+}
+/**
+ * 驳回出库单
+ */
+function rejectStockOut(id) {
+    return (0, request_1.put)(`/api/inventory/stock-out/${id}/reject`);
+}
+
+// ============ 调拨单模块 ============
+/**
+ * 分页查询调拨单
+ */
+function getTransferOrderList(params) {
+    return (0, request_1.get)('/api/inventory/stock-transfer-order/list', params);
+}
+/**
+ * 获取调拨单详情
+ */
+function getTransferOrderDetail(id) {
+    return (0, request_1.get)(`/api/inventory/stock-transfer-order/${id}`);
+}
+/**
+ * 创建调拨单
+ */
+function createTransferOrder(data) {
+    return (0, request_1.post)('/api/inventory/stock-transfer-order', data);
+}
+/**
+ * 提交调拨单
+ */
+function submitTransferOrder(id) {
+    return (0, request_1.put)(`/api/inventory/stock-transfer-order/${id}/submit`);
+}
+/**
+ * 完成调拨单
+ */
+function completeTransferOrder(id, approverId) {
+    return (0, request_1.put)(`/api/inventory/stock-transfer-order/${id}/complete?approverId=${approverId}`);
+}
+/**
+ * 取消调拨单
+ */
+function cancelTransferOrder(id) {
+    return (0, request_1.put)(`/api/inventory/stock-transfer-order/${id}/cancel`);
+}
+
+// ============ 报销单模块 ============
+/**
+ * 分页查询报销单
+ */
+function getExpenseList(params) {
+    return (0, request_1.get)('/api/expense/reimbursement/list', params);
+}
+/**
+ * 获取报销单详情
+ */
+function getExpenseDetail(id) {
+    return (0, request_1.get)(`/api/expense/reimbursement/${id}`);
+}
+/**
+ * 创建报销单
+ */
+function createExpense(data) {
+    return (0, request_1.post)('/api/expense/reimbursement', data);
+}
+/**
+ * 提交报销单
+ */
+function submitExpense(id) {
+    return (0, request_1.post)(`/api/expense/reimbursement/${id}/submit`);
+}
+
+// ============ 请购单模块 ============
+/**
+ * 获取请购单列表
+ */
+function getProcurementRequestList(params) {
+    return (0, request_1.get)('/api/purchase-requisitions/page', params);
+}
+/**
+ * 获取请购单详情
+ */
+function getProcurementRequestDetail(id) {
+    return (0, request_1.get)(`/api/purchase-requisitions/${id}`);
+}
+/**
+ * 获取请购单明细
+ */
+function getProcurementRequestItems(id) {
+    return (0, request_1.get)(`/api/purchase-requisitions/${id}/items`);
+}
+/**
+ * 创建请购单
+ */
+function createProcurementRequest(data) {
+    return (0, request_1.post)('/api/purchase-requisitions', data);
+}
+/**
+ * 提交请购单
+ */
+function submitProcurementRequest(id) {
+    return (0, request_1.put)(`/api/purchase-requisitions/${id}/submit`);
+}
+/**
+ * 审批请购单
+ */
+function approveProcurementRequest(id, approverId) {
+    return (0, request_1.put)(`/api/procurement-request/${id}/approve?approverId=${approverId}`);
+}
+/**
+ * 驳回请购单
+ */
+function rejectProcurementRequest(id, reason) {
+    return (0, request_1.put)(`/api/procurement-request/${id}/reject`, { reason });
+}
+
+// ============ 付款单模块(新) ============
+/**
+ * 分页查询付款单
+ */
+function getPaymentOrderList(params) {
+    return (0, request_1.get)('/api/finance/payment-order/list', params);
+}
+/**
+ * 获取付款单详情
+ */
+function getPaymentOrderDetail(id) {
+    return (0, request_1.get)(`/api/finance/payment-order/${id}`);
+}
+/**
+ * 创建付款单
+ */
+function createPaymentOrder(data) {
+    return (0, request_1.post)('/api/finance/payment-order', data);
+}
+/**
+ * 提交付款单审批
+ */
+function submitPaymentOrder(id, applicantId) {
+    return (0, request_1.post)(`/api/finance/payment-order/${id}/submit?applicantId=${applicantId}`);
+}
+/**
+ * 审批付款单
+ */
+function approvePaymentOrder(id, approverId, approved) {
+    return (0, request_1.post)(`/api/finance/payment-order/${id}/approve?approverId=${approverId}&approved=${approved}`);
+}
+/**
+ * 执行付款
+ */
+function payPaymentOrder(id) {
+    return (0, request_1.post)(`/api/finance/payment-order/${id}/pay`);
+}
+/**
+ * 取消付款单
+ */
+function cancelPaymentOrder(id) {
+    return (0, request_1.post)(`/api/finance/payment-order/${id}/cancel`);
+}
+/**
+ * 删除付款单
+ */
+function deletePaymentOrder(id) {
+    return (0, request_1.del)(`/api/finance/payment-order/${id}`);
+}
+
+// ============ 收款单模块(新) ============
+/**
+ * 分页查询收款单
+ */
+function getReceiptOrderList(params) {
+    return (0, request_1.get)('/api/finance/receipt-order/list', params);
+}
+/**
+ * 获取收款单详情
+ */
+function getReceiptOrderDetail(id) {
+    return (0, request_1.get)(`/api/finance/receipt-order/${id}`);
+}
+/**
+ * 创建收款单
+ */
+function createReceiptOrder(data) {
+    return (0, request_1.post)('/api/finance/receipt-order', data);
+}
+/**
+ * 提交收款单审批
+ */
+function submitReceiptOrder(id, applicantId) {
+    return (0, request_1.post)(`/api/finance/receipt-order/${id}/submit?applicantId=${applicantId}`);
+}
+/**
+ * 审批收款单
+ */
+function approveReceiptOrder(id, approverId, approved) {
+    return (0, request_1.post)(`/api/finance/receipt-order/${id}/approve?approverId=${approverId}&approved=${approved}`);
+}
+/**
+ * 执行收款
+ */
+function receiveReceiptOrder(id) {
+    return (0, request_1.post)(`/api/finance/receipt-order/${id}/receive`);
+}
+/**
+ * 取消收款单
+ */
+function cancelReceiptOrder(id) {
+    return (0, request_1.post)(`/api/finance/receipt-order/${id}/cancel`);
+}
+/**
+ * 删除收款单
+ */
+function deleteReceiptOrder(id) {
+    return (0, request_1.del)(`/api/finance/receipt-order/${id}`);
+}
+
 // ============ 审批中心 ============
 /**
  * 待我审批
@@ -300,6 +756,49 @@ function getPendingApprovals(params) {
  */
 function getApprovedApprovals(params) {
     return (0, request_1.get)('/api/approval/done', params);
+}
+// ============ 审批流程模块 ============
+/**
+ * 获取单据审批历史
+ */
+function getProcessHistory(bizType, bizId) {
+    return (0, request_1.get)(`/api/process/history/${bizType}/${bizId}`);
+}
+/**
+ * 获取当前审批节点
+ */
+function getCurrentTask(bizType, bizId) {
+    return (0, request_1.get)(`/api/process/current/${bizType}/${bizId}`);
+}
+/**
+ * 发送审批提醒
+ */
+function sendApprovalReminder(taskId) {
+    return (0, request_1.post)('/api/process/reminder', { taskId: taskId });
+}
+/**
+ * 提交审批（启动流程）
+ */
+function submitForApproval(bizType, bizId, processKey) {
+    return (0, request_1.post)('/api/process/submit', {
+        bizType: bizType,
+        bizId: bizId,
+        processKey: processKey
+    });
+}
+// ============ 仪表盘/首页统计 ============
+/**
+ * 获取首页统计数据
+ */
+function getDashboardStats() {
+    return (0, request_1.get)('/api/dashboard/stats');
+}
+// ============ 统一订单模块 ============
+/**
+ * 获取当前用户的所有订单（采购 + 销售 + 入库 + 出库 + 调拨 + 收款 + 付款 + 报销）
+ */
+function getMyOrders(params) {
+    return (0, request_1.get)('/api/orders/my', params);
 }
 // ============ 报表模块 ============
 /**
@@ -344,8 +843,11 @@ function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
             },
             success: (res) => {
                 const data = JSON.parse(res.data);
-                if (data.code === 0) {
+                if (data.code === 0 || data.code === 200 || data.success) {
                     resolve(data.data);
+                }
+                else if (data.message && data.message.includes('Maximum upload size')) {
+                    reject(new Error('图片太大了，请选择更小的图片'));
                 }
                 else {
                     reject(new Error(data.message));

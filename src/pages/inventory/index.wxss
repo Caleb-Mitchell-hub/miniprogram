@@ -3,6 +3,8 @@
 .page-container {
   min-height: 100vh;
   background: #F8FAFC;
+  overflow-y: hidden;
+  position: relative;
 }
 
 /* 顶部标题 */

@@ -1,20 +1,25 @@
-/* 采购订单列表页样式 */
-
+/* 页面容器 */
 .page-container {
   width: 100%;
   min-height: 100vh;
   background: #F0F2F5;
   padding-bottom: 120rpx;
   box-sizing: border-box;
+  position: relative;
 }
 
-/* 搜索区域 */
+/* 搜索区域 - 固定定位 */
 .search-section {
   background: #FFFFFF;
   padding: 24rpx;
   margin-bottom: 16rpx;
   width: 100%;
   box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
 }
 
 .search-row {
@@ -115,7 +120,8 @@
 /* 订单列表 */
 .order-list {
   padding: 0 24rpx;
-  height: calc(100vh - 450rpx);
+  padding-top: 400rpx;
+  height: calc(100vh - 120rpx);
   width: 100%;
   box-sizing: border-box;
 }

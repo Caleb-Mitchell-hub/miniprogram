@@ -1,14 +1,15 @@
-/* 登录页样式 - 暖橙科技风 */
+/* 登录页样式 - 绿色科技风 */
 
 .login-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 /* ==================== 左侧品牌区 ==================== */
 .left-brand {
-  background: linear-gradient(160deg, #FFF7ED 0%, #FFEDD5 60%, #FED7AA 100%);
+  background: linear-gradient(160deg, #ECFDF5 0%, #D1FAE5 60%, #A7F3D0 100%);
   padding: 32rpx 24rpx;
   position: relative;
   overflow: hidden;
@@ -21,7 +22,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(16,185,129,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.05) 1px, transparent 1px);
   background-size: 32rpx 32rpx;
   pointer-events: none;
 }
@@ -61,7 +62,7 @@
   position: absolute;
   width: 2rpx;
   height: 200%;
-  background: linear-gradient(180deg, transparent, rgba(249,115,22,0.3), transparent);
+  background: linear-gradient(180deg, transparent, rgba(16,185,129,0.3), transparent);
   top: -50%;
   right: 30rpx;
   transform: rotate(-20deg);
@@ -73,7 +74,7 @@
   position: absolute;
   width: 1rpx;
   height: 200%;
-  background: linear-gradient(180deg, transparent, rgba(249,115,22,0.15), transparent);
+  background: linear-gradient(180deg, transparent, rgba(16,185,129,0.15), transparent);
   top: -50%;
   right: 60rpx;
   transform: rotate(-20deg);
@@ -88,7 +89,7 @@
 .ring-deco {
   position: absolute;
   border-radius: 50%;
-  border: 2rpx solid rgba(249,115,22,0.1);
+  border: 2rpx solid rgba(16,185,129,0.1);
   pointer-events: none;
 }
 
@@ -97,7 +98,7 @@
   height: 200rpx;
   top: -60rpx;
   left: -60rpx;
-  border-color: rgba(249,115,22,0.08);
+  border-color: rgba(16,185,129,0.08);
   animation: floatRing 8s ease-in-out infinite;
 }
 
@@ -106,7 +107,7 @@
   height: 140rpx;
   bottom: -30rpx;
   right: -30rpx;
-  border-color: rgba(249,115,22,0.06);
+  border-color: rgba(16,185,129,0.06);
   animation: floatRing 6s ease-in-out infinite reverse;
 }
 
@@ -116,7 +117,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
-  border-color: rgba(249,115,22,0.1);
+  border-color: rgba(16,185,129,0.1);
   animation: floatRing 5s ease-in-out infinite;
 }
 
@@ -130,7 +131,7 @@
   position: absolute;
   width: 8rpx;
   height: 8rpx;
-  background: rgba(249,115,22,0.5);
+  background: rgba(16,185,129,0.5);
   border-radius: 50%;
   pointer-events: none;
   animation: dotPulse 2s ease-in-out infinite;
@@ -144,7 +145,7 @@
 
 @keyframes dotPulse {
   0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 12rpx rgba(249,115,22,0.6); }
+  50% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 12rpx rgba(16,185,129,0.6); }
 }
 
 /* 顶部渐变横线 */
@@ -154,7 +155,7 @@
   left: 32rpx;
   right: 32rpx;
   height: 2rpx;
-  background: linear-gradient(90deg, transparent, rgba(249,115,22,0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent);
   animation: lineSweep 4s ease-in-out infinite;
 }
 
@@ -164,7 +165,7 @@
   left: 32rpx;
   right: 32rpx;
   height: 2rpx;
-  background: linear-gradient(90deg, transparent, rgba(249,115,22,0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.2), transparent);
 }
 
 @keyframes lineSweep {
@@ -185,20 +186,20 @@
 .brand-logo-img {
   width: 144rpx;
   height: 144rpx;
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
   border-radius: 40rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 28rpx;
-  box-shadow: 0 24rpx 72rpx rgba(249,115,22,0.3), 0 0 60rpx rgba(249,115,22,0.15);
+  box-shadow: 0 24rpx 72rpx rgba(16,185,129,0.3), 0 0 60rpx rgba(16,185,129,0.15);
   position: relative;
   animation: logoGlow 3s ease-in-out infinite;
 }
 
 @keyframes logoGlow {
-  0%, 100% { box-shadow: 0 24rpx 72rpx rgba(249,115,22,0.3), 0 0 60rpx rgba(249,115,22,0.1); }
-  50% { box-shadow: 0 24rpx 72rpx rgba(249,115,22,0.4), 0 0 120rpx rgba(249,115,22,0.25); }
+  0%, 100% { box-shadow: 0 24rpx 72rpx rgba(16,185,129,0.3), 0 0 60rpx rgba(16,185,129,0.1); }
+  50% { box-shadow: 0 24rpx 72rpx rgba(16,185,129,0.4), 0 0 120rpx rgba(16,185,129,0.25); }
 }
 
 .brand-logo-img::before {
@@ -206,7 +207,7 @@
   position: absolute;
   inset: -4rpx;
   border-radius: 44rpx;
-  border: 2rpx solid rgba(249,115,22,0.25);
+  border: 2rpx solid rgba(16,185,129,0.25);
   animation: borderPulse 2s ease-in-out infinite alternate;
 }
 
@@ -215,7 +216,7 @@
   position: absolute;
   inset: -12rpx;
   border-radius: 52rpx;
-  border: 2rpx dashed rgba(249,115,22,0.12);
+  border: 2rpx dashed rgba(16,185,129,0.12);
   animation: borderPulse 2s ease-in-out infinite alternate-reverse;
 }
 
@@ -291,7 +292,7 @@
   transform: translateY(-50%);
   width: 2rpx;
   height: 28rpx;
-  background: rgba(249,115,22,0.2);
+  background: rgba(16,185,129,0.2);
 }
 
 .stat-item:last-child::after {
@@ -301,10 +302,10 @@
 .stat-num {
   font-size: 32rpx;
   font-weight: 800;
-  color: #F97316;
+  color: #10B981;
   display: block;
   margin-bottom: 4rpx;
-  text-shadow: 0 0 24rpx rgba(249,115,22,0.2);
+  text-shadow: 0 0 24rpx rgba(16,185,129,0.2);
 }
 
 .stat-label {
@@ -330,7 +331,7 @@
   right: -100rpx;
   width: 400rpx;
   height: 400rpx;
-  background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
   pointer-events: none;
   animation: ambientGlow 5s ease-in-out infinite alternate;
 }
@@ -342,7 +343,7 @@
   left: -80rpx;
   width: 280rpx;
   height: 280rpx;
-  background: radial-gradient(circle, rgba(249,115,22,0.04) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16,185,129,0.04) 0%, transparent 70%);
   pointer-events: none;
   animation: ambientGlow 4s ease-in-out infinite alternate-reverse;
 }
@@ -359,7 +360,7 @@
   top: 15%;
   bottom: 15%;
   width: 2rpx;
-  background: linear-gradient(180deg, transparent, rgba(249,115,22,0.2), transparent);
+  background: linear-gradient(180deg, transparent, rgba(16,185,129,0.2), transparent);
   pointer-events: none;
   animation: vlineGlow 3s ease-in-out infinite;
 }
@@ -370,7 +371,7 @@
   top: 20%;
   bottom: 20%;
   width: 2rpx;
-  background: linear-gradient(180deg, transparent, rgba(249,115,22,0.12), transparent);
+  background: linear-gradient(180deg, transparent, rgba(16,185,129,0.12), transparent);
   pointer-events: none;
   animation: vlineGlow 3s ease-in-out infinite 1s;
 }
@@ -385,7 +386,7 @@
   position: absolute;
   width: 6rpx;
   height: 6rpx;
-  background: rgba(249,115,22,0.35);
+  background: rgba(16,185,129,0.35);
   border-radius: 50%;
   pointer-events: none;
   animation: dotPulse 2s ease-in-out infinite;
@@ -421,12 +422,12 @@
 
 .tab-item.active {
   background: #FFFFFF;
-  color: #F97316;
+  color: #10B981;
   box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
 }
 
 .tab-item:not(.active):active {
-  color: #F97316;
+  color: #10B981;
 }
 
 .form-area-title {
@@ -444,7 +445,7 @@
   display: block;
   width: 36rpx;
   height: 4rpx;
-  background: linear-gradient(90deg, #F97316, #EA580C);
+  background: linear-gradient(90deg, #10B981, #059669);
   border-radius: 2rpx;
   margin-top: 10rpx;
   animation: underlineGrow 0.6s ease-out 0.2s both;
@@ -494,8 +495,8 @@
 }
 
 .search-control:active {
-  border-color: #F97316;
-  box-shadow: 0 0 0 6rpx rgba(249,115,22,0.1);
+  border-color: #10B981;
+  box-shadow: 0 0 0 6rpx rgba(16,185,129,0.1);
 }
 
 .search-icon-box {
@@ -508,13 +509,13 @@
   justify-content: center;
   margin-right: 20rpx;
   flex-shrink: 0;
-  border: 1rpx solid rgba(249,115,22,0.1);
+  border: 1rpx solid rgba(16,185,129,0.1);
 }
 
 .search-icon-text {
   font-size: 22rpx;
   font-weight: 700;
-  color: #F97316;
+  color: #10B981;
 }
 
 .search-text {
@@ -568,6 +569,16 @@
 @keyframes dropdownOpen {
   from { opacity: 0; transform: translateY(-10rpx) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes legWalkLeft {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes legWalkRight {
+  0% { transform: rotate(15deg); }
+  100% { transform: rotate(-15deg); }
 }
 
 .dropdown-search-box {
@@ -625,7 +636,7 @@
   top: 0;
   bottom: 0;
   width: 4rpx;
-  background: #F97316;
+  background: #10B981;
   opacity: 0;
   transition: opacity 0.15s;
 }
@@ -680,8 +691,8 @@
 }
 
 .field-control-box:focus-within {
-  border-color: #F97316;
-  box-shadow: 0 0 0 6rpx rgba(249,115,22,0.1);
+  border-color: #10B981;
+  box-shadow: 0 0 0 6rpx rgba(16,185,129,0.1);
 }
 
 .field-icon-box {
@@ -694,26 +705,26 @@
   justify-content: center;
   margin-right: 20rpx;
   flex-shrink: 0;
-  border: 1rpx solid rgba(249,115,22,0.1);
+  border: 1rpx solid rgba(16,185,129,0.1);
   transition: all 0.3s;
 }
 
 .field-control-box:focus-within .field-icon-box {
-  background: rgba(249,115,22,0.15);
-  border-color: rgba(249,115,22,0.25);
-  box-shadow: 0 0 16rpx rgba(249,115,22,0.2);
+  background: rgba(16,185,129,0.15);
+  border-color: rgba(16,185,129,0.25);
+  box-shadow: 0 0 16rpx rgba(16,185,129,0.2);
   transform: scale(1.05);
 }
 
 .field-icon-text {
   font-size: 22rpx;
   font-weight: 700;
-  color: #F97316;
+  color: #10B981;
   transition: all 0.3s;
 }
 
 .field-control-box:focus-within .field-icon-text {
-  color: #EA580C;
+  color: #059669;
 }
 
 .field-input-box {
@@ -761,9 +772,9 @@
 }
 
 .check-box.checked {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
-  border-color: #F97316;
-  box-shadow: 0 4rpx 16rpx rgba(249,115,22,0.3);
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border-color: #10B981;
+  box-shadow: 0 4rpx 16rpx rgba(16,185,129,0.3);
   transform: scale(1.05);
 }
 
@@ -780,7 +791,7 @@
 
 .link-text {
   font-size: 26rpx;
-  color: #F97316;
+  color: #10B981;
   font-weight: 500;
 }
 
@@ -788,19 +799,95 @@
 .btn-login {
   width: 100%;
   height: 100rpx;
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
   border-radius: 50rpx;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12rpx 40rpx rgba(249,115,22,0.28);
+  box-shadow: 0 12rpx 40rpx rgba(16,185,129,0.28);
   cursor: pointer;
   position: relative;
   z-index: 2;
   margin-bottom: 24rpx;
   overflow: hidden;
   transition: all 0.3s;
+}
+
+.btn-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #059669, #34D399);
+  border-radius: 50rpx;
+  transition: width 0.3s ease;
+  z-index: 0;
+}
+
+.btn-character {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: left 0.3s ease;
+}
+
+.char-head {
+  width: 24rpx;
+  height: 24rpx;
+  background: #FEF3C7;
+  border-radius: 50%;
+  border: 2rpx solid #D97706;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.char-body {
+  width: 20rpx;
+  height: 28rpx;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  border-radius: 6rpx 6rpx 4rpx 4rpx;
+  position: absolute;
+  top: 22rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.char-arm {
+  width: 28rpx;
+  height: 6rpx;
+  background: #FEF3C7;
+  border-radius: 3rpx;
+  position: absolute;
+  top: 26rpx;
+  left: 4rpx;
+  transform: rotate(-20deg);
+  transform-origin: right center;
+  z-index: 1;
+}
+
+.char-leg {
+  width: 6rpx;
+  height: 20rpx;
+  background: #1E40AF;
+  border-radius: 3rpx;
+  position: absolute;
+  top: 48rpx;
+}
+
+.char-leg-left {
+  left: 8rpx;
+  transform-origin: top center;
+}
+
+.char-leg-right {
+  left: 18rpx;
+  transform-origin: top center;
 }
 
 .btn-login::before {
@@ -820,7 +907,11 @@
 
 .btn-login:active {
   transform: scale(0.98);
-  box-shadow: 0 8rpx 32rpx rgba(249,115,22,0.25);
+  box-shadow: 0 8rpx 32rpx rgba(16,185,129,0.25);
+}
+
+.btn-login[disabled] {
+  opacity: 1;
 }
 
 .btn-login-text {
@@ -848,7 +939,7 @@
 
 .footer-link {
   font-size: 22rpx;
-  color: #F97316;
+  color: #10B981;
 }
 
 /* 隐藏 */

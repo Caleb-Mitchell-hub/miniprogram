@@ -1,0 +1,16 @@
+<view class="filter-overlay {{show ? 'show' : ''}}" bindtap="onClose">
+  <view class="filter-panel" catchtap>
+    <scroll-view scroll-y class="filter-list">
+      <view
+        class="filter-item {{item.key === currentType ? 'active' : ''}}"
+        wx:for="{{types}}"
+        wx:key="key"
+        data-type="{{item.key}}"
+        bindtap="onSelect"
+      >
+        <text class="filter-item-text">{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <view class="filter-cancel" bindtap="onClose">取消</view>
+  </view>
+</view>

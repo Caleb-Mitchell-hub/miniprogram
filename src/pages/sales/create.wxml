@@ -33,12 +33,28 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label required">选择客户</text>
-            <picker class="form-picker" bindchange="onCustomerChange" value="{{customerIndex}}" range="{{customers}}">
+            <picker class="form-picker" bindchange="onCustomerChange" value="{{customerIndex}}" range="{{customers}}" range-key="customerName">
               <view class="picker-value">
-                <text class="{{selectedCustomer ? '' : 'placeholder'}}">{{selectedCustomer ? selectedCustomer.name : '请选择客户'}}</text>
+                <text class="{{selectedCustomer ? '' : 'placeholder'}}">{{selectedCustomer ? selectedCustomer.customerName : '请选择客户'}}</text>
                 <text class="arrow">▼</text>
               </view>
             </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">联系人</text>
+            <input class="form-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+          </view>
+          <view class="form-item">
+            <text class="form-label">电话</text>
+            <input class="form-input" placeholder="请输入电话" bindinput="onContactPhoneInput" value="{{contactPhone}}" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">收货地址</text>
+            <input class="form-input" placeholder="请输入收货地址" bindinput="onShippingAddressInput" value="{{shippingAddress}}" />
           </view>
         </view>
       </view>
@@ -49,7 +65,7 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label required">出库仓库</text>
-            <picker class="form-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}">
+            <picker class="form-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}" range-key="warehouseName">
               <view class="picker-value">
                 <text class="{{selectedWarehouse ? '' : 'placeholder'}}">{{selectedWarehouse ? selectedWarehouse.warehouseName : '请选择仓库'}}</text>
                 <text class="arrow">▼</text>
@@ -58,11 +74,31 @@
           </view>
         </view>
         <view class="form-row">
-          <view class="form-item full">
+          <view class="form-item">
             <text class="form-label">订单日期</text>
             <picker class="form-picker" mode="date" bindchange="onDateChange">
               <view class="picker-value">
                 <text>{{orderDate || currentDate}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <view class="form-item">
+            <text class="form-label">期望发货</text>
+            <picker class="form-picker" mode="date" bindchange="onDeliveryDateChange">
+              <view class="picker-value">
+                <text>{{deliveryDate || '请选择'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">付款方式</text>
+            <picker class="form-picker" bindchange="onPaymentMethodChange" value="{{paymentMethodIndex}}" range="{{paymentMethods}}">
+              <view class="picker-value">
+                <text class="{{selectedPaymentMethod ? '' : 'placeholder'}}">{{selectedPaymentMethod || '请选择付款方式'}}</text>
                 <text class="arrow">▼</text>
               </view>
             </picker>
@@ -73,7 +109,12 @@
       <!-- 商品明细（Excel表格形式） -->
       <view class="form-group">
         <view class="form-title">商品明细</view>
-        
+
+        <!-- 扫码提示 -->
+        <view class="scan-tip" wx:if="{{scanTipShow}}">
+          <text class="scan-tip-text">{{scanTipText}}</text>
+        </view>
+
         <!-- 表头 -->
         <view class="goods-table">
           <view class="table-header">
@@ -83,13 +124,17 @@
             <view class="table-cell price-header">单价</view>
             <view class="table-cell action-header">操作</view>
           </view>
-          
+
           <!-- 表体 -->
           <view class="table-body">
             <view class="table-row" wx:for="{{goodsList}}" wx:key="id">
               <view class="table-cell name-cell" catchtap="onSelectGoods" data-index="{{index}}">
-                <view class="cell-display {{item.productName ? '' : 'placeholder'}}">
-                  <text>{{item.productName || '选择商品'}}</text>
+                <view class="cell-display {{item.skuName ? '' : 'placeholder'}}">
+                  <text>{{item.skuName || '选择商品'}}</text>
+                </view>
+                <!-- 序列号显示 -->
+                <view class="serial-info" wx:if="{{item.serialNumbers && item.serialNumbers.length > 0}}">
+                  <text class="serial-count">已扫描 {{item.serialNumbers.length}} 个序列号</text>
                 </view>
               </view>
               <view class="table-cell sku-cell">
@@ -102,6 +147,9 @@
                 <text class="price-text">¥{{item.price || 0}}</text>
               </view>
               <view class="table-cell action-cell">
+                <view class="row-scan" catchtap="onScanSerial" data-index="{{index}}" wx:if="{{item.needSerialNo}}">
+                  <text>📷</text>
+                </view>
                 <view class="row-delete" catchtap="onRemoveGoods" data-index="{{index}}">
                   <text>×</text>
                 </view>
@@ -113,7 +161,11 @@
           <view class="table-footer">
             <view class="add-row-btn" catchtap="onAddGoods">
               <text class="add-icon">+</text>
-              <text class="add-text">添加一行</text>
+              <text class="add-text">添加商品</text>
+            </view>
+            <view class="scan-add-btn" catchtap="onScanAddGoods">
+              <text class="scan-icon">📷</text>
+              <text class="scan-text">扫码添加</text>
             </view>
           </view>
         </view>
@@ -136,7 +188,7 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label">收款账户</text>
-            <picker class="form-picker" bindchange="onAccountChange" value="{{accountIndex}}" range="{{accounts}}">
+            <picker class="form-picker" bindchange="onAccountChange" value="{{accountIndex}}" range="{{accounts}}" range-key="accountName">
               <view class="picker-value">
                 <text class="{{selectedAccount ? '' : 'placeholder'}}">{{selectedAccount ? selectedAccount.accountName : '请选择收款账户'}}</text>
                 <text class="arrow">▼</text>
@@ -162,13 +214,13 @@
         <view class="upload-section">
           <view class="upload-title">发票附件</view>
           <view class="upload-list">
-            <view class="upload-item" wx:for="{{attachments}}" wx:key="index">
-              <image class="upload-image" src="{{item}}" mode="aspectFill" />
+            <view class="upload-item" wx:for="{{attachmentUrls}}" wx:key="index">
+              <image class="upload-image" src="{{item}}" mode="aspectFill" bindtap="onPreviewAttachment" data-url="{{item}}" />
               <view class="upload-remove" catchtap="onRemoveAttachment" data-index="{{index}}">
                 <text>X</text>
               </view>
             </view>
-            <view class="upload-add" catchtap="onAddAttachment" wx:if="{{attachments.length < 10}}">
+            <view class="upload-add" catchtap="onAddAttachment" wx:if="{{attachmentUrls.length < 10}}">
               <text class="add-icon">+</text>
             </view>
           </view>
@@ -198,15 +250,14 @@
       <view class="picker-header">
         <text class="cancel-btn" catchtap="onCloseGoodsPicker">取消</text>
         <text class="title">选择商品</text>
-        <text class="confirm-btn" catchtap="onGoodsConfirm">确定</text>
       </view>
       <scroll-view scroll-y class="picker-list">
-        <view class="goods-option {{item.selected ? 'selected' : ''}}" wx:for="{{goodsOptions}}" wx:key="id" catchtap="onGoodsOptionSelect" data-id="{{item.id}}">
+        <view class="goods-option" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
           <view class="goods-option-info">
-            <text class="goods-option-name">{{item.productName}}</text>
+            <text class="goods-option-name">{{item.skuName}}</text>
             <text class="goods-option-sku">SKU: {{item.skuCode}}</text>
           </view>
-          <view class="goods-option-price">¥{{item.price}}</view>
+          <view class="goods-option-price">¥{{item.price || 0}}</view>
         </view>
       </scroll-view>
     </view>

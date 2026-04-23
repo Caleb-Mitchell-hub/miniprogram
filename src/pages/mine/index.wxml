@@ -42,6 +42,11 @@
     
     <view class="drawer-body">
       <view class="drawer-menu">
+        <view class="drawer-menu-item" bindtap="goToBasicData" wx:if="{{isTenantAdmin}}">
+          <text class="menu-icon">基</text>
+          <text class="menu-text">基础数据维护</text>
+          <text class="arrow">›</text>
+        </view>
         <view class="drawer-menu-item" bindtap="goToAccount">
           <text class="menu-icon">账</text>
           <text class="menu-text">账户管理</text>

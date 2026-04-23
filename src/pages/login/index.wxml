@@ -59,8 +59,8 @@
 
     <!-- 登录方式切换 -->
     <view class="login-tabs">
-      <view class="tab-item {{loginTab === 'tenant' ? 'active' : ''}}" bindtap="switchLoginTab" data-tab="tenant">租户登录</view>
       <view class="tab-item {{loginTab === 'phone' ? 'active' : ''}}" bindtap="switchLoginTab" data-tab="phone">手机号登录</view>
+      <view class="tab-item {{loginTab === 'tenant' ? 'active' : ''}}" bindtap="switchLoginTab" data-tab="tenant">租户登录</view>
     </view>
 
     <!-- 租户登录表单 -->
@@ -167,7 +167,15 @@
     </view>
 
     <!-- 登录按钮 -->
-    <button class="btn-login" bindtap="handleLogin" loading="{{loading}}">
+    <button class="btn-login {{loginStatus}}" bindtap="handleLogin" disabled="{{loginStatus === 'loading' || loginStatus === 'success'}}">
+      <view class="btn-progress" style="width: {{loginProgress}}%"></view>
+      <view class="btn-character" style="left: {{charPosition}}%">
+        <view class="char-head"></view>
+        <view class="char-body"></view>
+        <view class="char-arm"></view>
+        <view class="char-leg char-leg-left"></view>
+        <view class="char-leg char-leg-right"></view>
+      </view>
       <text class="btn-login-text">登 录</text>
     </button>
 

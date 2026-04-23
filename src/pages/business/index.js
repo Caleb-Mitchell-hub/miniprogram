@@ -1,8 +1,113 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../services/api");
 Page({
-    data: {},
-    onItemTap(e) {
+    data: {
+        // 统计数据
+        stats: {
+            todayOrders: 0,
+            salesAmount: '0',
+            lowStock: 0,
+            pendingApproval: 0,
+        },
+        // 采购订单统计
+        purchaseStats: {
+            pendingCount: 0,
+        },
+        // 销售订单统计
+        salesStats: {
+            pendingCount: 0,
+        },
+        // 财务统计
+        payableStats: {
+            pendingCount: 0,
+        },
+        receivableStats: {
+            pendingCount: 0,
+        },
+        // 请购单统计
+        procurementStats: {
+            pendingCount: 0,
+        },
+        // 审批统计
+        approvalStats: {
+            pendingCount: 0,
+        },
+        loading: false,
+    },
+
+    onLoad: function() {
+        this.loadData();
+    },
+
+    onShow: function() {
+        this.loadData();
+    },
+
+    // 加载所有统计数据
+    loadData: function() {
+        const self = this;
+        this.setData({ loading: true });
+        const today = new Date().toISOString().split('T')[0];
+        Promise.all([
+            // 今日订单：今日新增的所有单据（暂时用采购+销售列表模拟）
+            api_1.getPurchaseOrderList({ page: 1, pageSize: 100 }),
+            api_1.getSalesOrderList({ page: 1, pageSize: 100 }),
+            // 获取首页统计数据（包含库存预警数量）
+            api_1.getDashboardStats(),
+            // 待审批：当前用户需要审批的单据数量
+            api_1.getPendingApprovals({ page: 1, pageSize: 1 }),
+        ]).then(function(results) {
+            const [purchaseRes, salesRes, dashboardRes, approvalRes] = results;
+            // 今日订单：采购+销售今日新增的单据
+            var todayOrders = 0;
+            var purchaseRecords = purchaseRes.records || [];
+            var salesRecords = salesRes.records || [];
+            var allRecords = purchaseRecords.concat(salesRecords);
+            todayOrders = allRecords.filter(function(o) {
+                return o.createdAt && o.createdAt.startsWith(today);
+            }).length;
+            // 销售额：审批通过的销售订单金额总和（需要前端统计allRecords中status为APPROVED的金额）
+            var salesAmount = 0;
+            salesRecords.forEach(function(o) {
+                if (o.status === 'APPROVED') {
+                    salesAmount += (o.totalAmount || 0);
+                }
+            });
+            self.setData({
+                purchaseStats: {
+                    pendingCount: purchaseRes.total || 0,
+                },
+                salesStats: {
+                    pendingCount: salesRes.total || 0,
+                },
+                payableStats: {
+                    pendingCount: 0,
+                },
+                receivableStats: {
+                    pendingCount: 0,
+                },
+                procurementStats: {
+                    pendingCount: 0,
+                },
+                approvalStats: {
+                    pendingCount: approvalRes.total || 0,
+                },
+                stats: {
+                    todayOrders: todayOrders,
+                    salesAmount: salesAmount > 0 ? Number(salesAmount).toLocaleString('zh-CN') : '0',
+                    lowStock: dashboardRes.lowStockCount || 0,
+                    pendingApproval: approvalRes.total || 0,
+                },
+                loading: false,
+            });
+        }).catch(function(err) {
+            console.error('加载业务数据失败', err);
+            self.setData({ loading: false });
+        });
+    },
+
+    onItemTap: function(e) {
         const { type } = e.currentTarget.dataset;
         switch (type) {
             // ========== 采购管理 ==========
@@ -14,6 +119,12 @@ Page({
                 break;
             case 'purchase_payable':
                 wx.navigateTo({ url: '/pages/finance/payable/index' });
+                break;
+            case 'procurement_request_list':
+                wx.navigateTo({ url: '/pages/procurement-request/list' });
+                break;
+            case 'procurement_request_create':
+                wx.navigateTo({ url: '/pages/procurement-request/create' });
                 break;
 
             // ========== 销售管理 ==========
@@ -31,6 +142,12 @@ Page({
             case 'inventory':
                 wx.navigateTo({ url: '/pages/inventory/index' });
                 break;
+            case 'inventory_in':
+                wx.navigateTo({ url: '/pages/inventory/stock-in/list' });
+                break;
+            case 'inventory_out':
+                wx.navigateTo({ url: '/pages/inventory/stock-out/list' });
+                break;
             case 'transfer_list':
                 wx.navigateTo({ url: '/pages/transfer/list' });
                 break;
@@ -44,6 +161,9 @@ Page({
             // ========== 费用管理 ==========
             case 'expense_list':
                 wx.navigateTo({ url: '/pages/expense/list' });
+                break;
+            case 'expense_transfer':
+                wx.navigateTo({ url: '/pages/finance/transfer/create' });
                 break;
             case 'expense_create':
                 wx.navigateTo({ url: '/pages/finance/transfer/index' });
@@ -68,7 +188,8 @@ Page({
                 wx.showToast({ title: '功能开发中', icon: 'none' });
         }
     },
-    onAIClick() {
+
+    onAIClick: function() {
         wx.showToast({ title: 'AI助手开发中，敬请期待', icon: 'none' });
     },
 });

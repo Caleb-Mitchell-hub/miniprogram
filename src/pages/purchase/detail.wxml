@@ -19,24 +19,58 @@
         <text class="info-value">{{order.orderDate}}</text>
       </view>
       <view class="info-row">
+        <text class="info-label">制单人</text>
+        <text class="info-value">{{order.creatorName || '-'}}</text>
+      </view>
+      <view class="info-row">
         <text class="info-label">供应商</text>
         <text class="info-value">{{order.supplierName}}</text>
       </view>
       <view class="info-row">
         <text class="info-label">交货日期</text>
-        <text class="info-value">{{order.deliveryDate}}</text>
+        <text class="info-value">{{order.deliveryDate || '-'}}</text>
       </view>
       <view class="info-row">
         <text class="info-label">付款方式</text>
-        <text class="info-value">{{order.paymentMethod}}</text>
+        <text class="info-value">{{order.paymentMethod || '-'}}</text>
       </view>
       <view class="info-row">
         <text class="info-label">付款账户</text>
-        <text class="info-value account">{{order.accountName}}</text>
+        <text class="info-value account">{{order.accountName || '-'}}</text>
       </view>
       <view class="info-row" wx:if="{{order.remark}}">
         <text class="info-label">备注</text>
         <text class="info-value">{{order.remark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="section">
+    <view class="section-title">
+      <text>商品明细</text>
+      <text class="section-subtitle">（共 {{order.goods.length}} 种，合计 ¥{{order.totalAmount}}）</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{order.goods}}" wx:key="id">
+        <view class="goods-info">
+          <text class="goods-name">{{item.productName}}</text>
+          <text class="goods-sku">SKU: {{item.skuCode}}</text>
+        </view>
+        <view class="goods-detail">
+          <view class="goods-row">
+            <text class="goods-label">数量</text>
+            <text class="goods-value">{{item.qty}} {{item.unit}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">单价</text>
+            <text class="goods-value">¥{{item.price}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">金额</text>
+            <text class="goods-value amount">¥{{item.amount}}</text>
+          </view>
+        </view>
       </view>
     </view>
   </view>
@@ -69,33 +103,6 @@
     </view>
   </view>
 
-  <!-- 商品明细 -->
-  <view class="section">
-    <view class="section-title">商品明细</view>
-    <view class="goods-list">
-      <view class="goods-item" wx:for="{{order.goods}}" wx:key="id">
-        <view class="goods-info">
-          <text class="goods-name">{{item.productName}}</text>
-          <text class="goods-sku">SKU: {{item.skuCode}}</text>
-        </view>
-        <view class="goods-detail">
-          <view class="goods-row">
-            <text class="goods-label">数量</text>
-            <text class="goods-value">{{item.qty}} {{item.unit}}</text>
-          </view>
-          <view class="goods-row">
-            <text class="goods-label">单价</text>
-            <text class="goods-value">¥{{item.price}}</text>
-          </view>
-          <view class="goods-row">
-            <text class="goods-label">金额</text>
-            <text class="goods-value amount">¥{{item.amount}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-  </view>
-
   <!-- 审批记录 -->
   <view class="section" wx:if="{{order.approvalRecords.length > 0}}">
     <view class="section-title">审批记录</view>
@@ -117,6 +124,22 @@
       </view>
     </view>
   </view>
+
+  <!-- 审批流程组件 -->
+  <approval-panel
+    wx:if="{{order.status !== 'DRAFT'}}"
+    showToggle="{{true}}"
+    status="{{order.status}}"
+    bizType="PURCHASE_ORDER"
+    bizId="{{orderId}}"
+    processInstanceId="{{order.processInstanceId}}"
+    currentTask="{{processInfo.currentTask}}"
+    finished="{{processInfo.finished}}"
+    resultText="{{processInfo.resultText}}"
+    diagramUrl="{{processInfo.diagramUrl}}"
+    processNodes="{{processInfo.processNodes}}"
+    historyNodes="{{processInfo.historyNodes}}"
+  />
 
   <!-- 底部操作栏 -->
   <view class="action-bar" wx:if="{{canOperate}}">

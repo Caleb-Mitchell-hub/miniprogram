@@ -1,0 +1,48 @@
+<!-- 仓库管理页面 -->
+<view class="page-container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索仓库名称" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="warehouse-list" bindscrolltolower="onLoadMore">
+    <view class="warehouse-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}">
+      <view class="card-header" bindtap="onItemTap" data-id="{{item.id}}">
+        <text class="warehouse-name">{{item.warehouseName}}</text>
+        <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
+          {{item.status === 1 ? '启用' : '停用'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <image class="info-icon" src="/assets/icons/location.png" mode="aspectFit" />
+          <text>{{item.address || '暂无地址'}}</text>
+        </view>
+        <view class="info-row">
+          <image class="info-icon" src="/assets/icons/user.png" mode="aspectFit" />
+          <text>{{item.contactName || '暂无联系人'}}</text>
+        </view>
+        <view class="info-row">
+          <image class="info-icon" src="/assets/icons/phone.png" mode="aspectFit" />
+          <text>{{item.contactPhone || '暂无电话'}}</text>
+        </view>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无仓库数据</text>
+    </view>
+  </scroll-view>
+</view>

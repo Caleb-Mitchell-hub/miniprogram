@@ -94,7 +94,13 @@ Page({
       content: '确定要退出登录吗？',
       success: (res: any) => {
         if (res.confirm) {
-          wx.clearStorageSync();
+          // 只清除登录信息，保留记住密码
+          wx.removeStorageSync('token');
+          wx.removeStorageSync('userInfo');
+          wx.removeStorageSync('tenantId');
+          // 调用app的logout也清除globalData
+          const app = getApp<IAppOption>();
+          app.logout();
           wx.reLaunch({ url: '/pages/login/index' });
         }
       }

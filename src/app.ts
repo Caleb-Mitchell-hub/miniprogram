@@ -5,13 +5,36 @@
 
 App<IAppOption>({
   globalData: {
+    // ==================== 环境配置 ====================
+    // DEBUG: true  - 使用内网地址（模拟器调试）
+    // DEBUG: false - 使用公网地址（真机调试/正式版）
+    DEBUG: false,
+
+    // 内网地址（模拟器调试用）
+    INTERNAL_URL: 'http://172.177.3.47:8080',
+
+    // 公网地址（真机调试/正式版 - 需要内网穿透）
+    EXTERNAL_URL: 'http://47.94.112.63:8081',
+
+    // 当前使用的API地址（根据DEBUG自动选择）
     baseUrl: 'http://172.177.3.47:8080',
+
     token: '',
     userInfo: null,
     tenantId: null,
+    // ==================== 权限相关 ====================
+    isTenantAdmin: false,  // 租户管理员
+    isSystemAdmin: false,  // 系统管理员（区别于普通用户，可看账户）
+    permissions: [] as string[],  // 用户权限编码列表（按钮级）
   },
 
   onLaunch() {
+    // 根据DEBUG模式设置API地址
+    const baseUrl = this.globalData.DEBUG
+      ? this.globalData.INTERNAL_URL
+      : this.globalData.EXTERNAL_URL;
+    this.globalData.baseUrl = baseUrl;
+
     const token = wx.getStorageSync('token');
     const userInfo = wx.getStorageSync('userInfo');
     const tenantId = wx.getStorageSync('tenantId');
@@ -20,7 +43,41 @@ App<IAppOption>({
       this.globalData.token = token;
       this.globalData.userInfo = userInfo;
       this.globalData.tenantId = tenantId;
+      // 初始化权限相关字段
+      this.initUserRole(userInfo);
     }
+  },
+
+  // 初始化用户角色权限
+  initUserRole(userInfo: any) {
+    if (!userInfo) return Promise.resolve();
+    // 租户管理员判断：isTenantAdmin === true 或 role === 'TENANT_ADMIN'
+    this.globalData.isTenantAdmin = userInfo.isTenantAdmin === true || userInfo.role === 'TENANT_ADMIN';
+    // 系统管理员判断：role === 'SYSTEM_ADMIN'
+    this.globalData.isSystemAdmin = userInfo.role === 'SYSTEM_ADMIN';
+    // 加载用户权限
+    return this.loadUserPermissions();
+  },
+
+  // 加载用户权限列表
+  loadUserPermissions(): Promise<void> {
+    return new Promise((resolve) => {
+      const api = require('./services/api');
+      api.getCurrentUserPermissions().then((res: any) => {
+        this.globalData.permissions = res.permissions || [];
+        resolve();
+      }).catch(() => {
+        this.globalData.permissions = [];
+        resolve();
+      });
+    });
+  },
+
+  // 检查用户是否有某个权限
+  hasPermission(permCode: string): boolean {
+    // 租户管理员拥有所有权限
+    if (this.globalData.isTenantAdmin) return true;
+    return this.globalData.permissions.includes(permCode);
   },
 
   checkLogin(): boolean {
@@ -35,6 +92,7 @@ App<IAppOption>({
     this.globalData.token = '';
     this.globalData.userInfo = null;
     this.globalData.tenantId = null;
+    this.globalData.permissions = [];
     wx.removeStorageSync('token');
     wx.removeStorageSync('userInfo');
     wx.removeStorageSync('tenantId');

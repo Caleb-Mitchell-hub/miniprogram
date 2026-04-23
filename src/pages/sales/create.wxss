@@ -261,9 +261,12 @@
   background: #FFFFFF;
   padding: 16rpx;
   border-top: 1rpx dashed #DDDDDD;
+  display: flex;
+  gap: 16rpx;
 }
 
 .add-row-btn {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -284,6 +287,71 @@
   font-size: 26rpx;
   color: #667EEA;
   font-weight: 500;
+}
+
+.scan-add-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background: #ECFDF5;
+  border-radius: 8rpx;
+  border: 1rpx solid #10B981;
+}
+
+.scan-add-btn .scan-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.scan-add-btn .scan-text {
+  font-size: 26rpx;
+  color: #10B981;
+  font-weight: 500;
+}
+
+/* 扫码提示 */
+.scan-tip {
+  background: #FEF3C7;
+  border-radius: 8rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.scan-tip-text {
+  font-size: 24rpx;
+  color: #92400E;
+}
+
+/* 序列号信息 */
+.serial-info {
+  margin-top: 8rpx;
+  padding: 4rpx 8rpx;
+  background: #DBEAFE;
+  border-radius: 4rpx;
+  display: inline-block;
+}
+
+.serial-count {
+  font-size: 20rpx;
+  color: #1E40AF;
+}
+
+/* 扫码按钮 */
+.row-scan {
+  width: 44rpx;
+  height: 44rpx;
+  background: #ECFDF5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8rpx;
+}
+
+.row-scan text {
+  font-size: 22rpx;
 }
 
 /* 商品汇总 */

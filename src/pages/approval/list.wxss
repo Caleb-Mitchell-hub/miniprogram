@@ -4,6 +4,8 @@
   min-height: 100vh;
   background: #F0F2F5;
   padding-bottom: 120rpx;
+  overflow-y: hidden;
+  position: relative;
 }
 
 /* Tab切换 */

@@ -1,4 +1,4 @@
-/* 采购订单列表页样式 */
+/* 调拨订单列表页样式 */
 
 .page-container {
   width: 100%;
@@ -6,6 +6,8 @@
   background: #F0F2F5;
   padding-bottom: 120rpx;
   box-sizing: border-box;
+  overflow-y: hidden;
+  position: relative;
 }
 
 /* 搜索区域 */

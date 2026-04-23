@@ -1,25 +1,140 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../../services/api");
 Page({
     data: {
+        loading: false,
+        refreshing: false,
+        page: 1,
+        pageSize: 20,
+        total: 0,
+        list: [],
+        // 搜索和筛选
         keyword: '',
-        filterStatus: 'all',
+        statusValue: '',
+        statusList: ['全部', '待付款', '部分付款', '已付款'],
+        statusValues: ['', 'PENDING', 'PARTIAL', 'PAID'],
+        statusIndex: 0,
+        statusLabel: '全部',
+        // 统计
         stats: {
-            totalAmount: '980,000',
-            paidAmount: '620,000',
-            pendingAmount: '360,000'
+            totalAmount: 0,
+            paidAmount: 0,
+            pendingAmount: 0,
         },
-        list: [
-            { id: 1, billNo: 'AP20260401001', supplierName: '苹果供应商', totalAmount: '180,000', paidAmount: '100,000', paidPercent: 55, statusClass: 'partial', statusText: '部分付款', creditTerm: 30, overdueDays: 0, dueDate: '2026-05-01', createDate: '2026-04-01' },
-            { id: 2, billNo: 'AP20260401002', supplierName: '三星配件商', totalAmount: '95,000', paidAmount: '0', paidPercent: 0, statusClass: 'pending', statusText: '待付款', creditTerm: 30, overdueDays: 8, dueDate: '2026-04-23', createDate: '2026-03-24' },
-            { id: 3, billNo: 'AP20260401003', supplierName: '华为供应商', totalAmount: '250,000', paidAmount: '250,000', paidPercent: 100, statusClass: 'paid', statusText: '已付款', creditTerm: 45, overdueDays: 0, dueDate: '2026-05-15', createDate: '2026-04-01' },
-            { id: 4, billNo: 'AP20260401004', supplierName: '小米配件厂', totalAmount: '68,000', paidAmount: '30,000', paidPercent: 44, statusClass: 'partial', statusText: '部分付款', creditTerm: 30, overdueDays: 0, dueDate: '2026-05-02', createDate: '2026-04-02' },
-        ]
     },
-    onLoad: function() { this.loadData(); },
-    loadData: function() {},
-    onSearch: function(e) { this.setData({ keyword: e.detail.value }); },
-    onStatusFilter: function(e) { this.setData({ filterStatus: e.currentTarget.dataset.status }); },
-    onItemTap: function(e) { wx.navigateTo({ url: '/pages/finance/payable/detail?id=' + e.currentTarget.dataset.id }); },
-    onAdd: function() { wx.navigateTo({ url: '/pages/finance/payable/create' }); },
+
+    onLoad: function() {
+        this.loadData();
+    },
+
+    onPullDownRefresh: function() {
+        this.setData({ page: 1, list: [], refreshing: true });
+        this.loadData();
+        wx.stopPullDownRefresh();
+    },
+
+    onReachBottom: function() {
+        if (this.data.loading || this.data.list.length >= this.data.total) return;
+        this.setData({ page: this.data.page + 1 });
+        this.loadData();
+    },
+
+    loadData: function() {
+        var self = this;
+        this.setData({ loading: true });
+        var params = {
+            page: this.data.page,
+            pageSize: this.data.pageSize,
+        };
+        if (this.data.keyword) {
+            params.keyword = this.data.keyword;
+        }
+        if (this.data.statusValue) {
+            params.status = this.data.statusValue;
+        }
+        Promise.all([
+            api_1.getPayableList(params),
+            api_1.getPayableSummary(),
+        ]).then(function(results) {
+            var res = results[0];
+            var summary = results[1] || {};
+            var records = res.records || [];
+            var list = records.map(function(item) {
+                var amount = parseFloat(item.amount) || 0;
+                var paid = parseFloat(item.paidAmount) || 0;
+                var pending = amount - paid;
+                var percent = amount > 0 ? Math.round((paid / amount) * 100) : 0;
+                var statusMap = {
+                    'PENDING': { text: '待付款', class: 'pending' },
+                    'PARTIAL': { text: '部分付款', class: 'partial' },
+                    'PAID': { text: '已付款', class: 'paid' },
+                    'CANCELLED': { text: '已取消', class: 'cancelled' },
+                };
+                var statusInfo = statusMap[item.status] || { text: item.status || '未知', class: '' };
+                return {
+                    id: item.id,
+                    payableNo: item.payableNo || item.sourceNo || '',
+                    supplierName: item.supplierName || '',
+                    amount: amount,
+                    paidAmount: paid,
+                    pendingAmount: pending,
+                    percent: percent,
+                    statusText: statusInfo.text,
+                    statusClass: statusInfo.class,
+                    dueDate: item.dueDate || '',
+                    createdAt: item.createdAt || '',
+                };
+            });
+            var newList = self.data.page === 1 ? list : self.data.list.concat(list);
+            // 使用 summary API 的统计数据
+            var stats = {
+                totalAmount: parseFloat(summary.totalAmount) || 0,
+                paidAmount: parseFloat(summary.totalPaid) || 0,
+                pendingAmount: parseFloat(summary.totalUnpaid) || 0,
+            };
+            self.setData({
+                list: newList,
+                total: res.total || 0,
+                stats: stats,
+                loading: false,
+                refreshing: false,
+            });
+        }).catch(function(err) {
+            console.error('加载应付单失败', err);
+            self.setData({ loading: false, refreshing: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+        });
+    },
+
+    onStatusChange: function(e) {
+        var index = e.detail.value;
+        this.setData({
+            statusIndex: index,
+            statusLabel: this.data.statusList[index],
+            statusValue: this.data.statusValues[index],
+        });
+    },
+
+    onSearch: function(e) {
+        this.setData({ keyword: e.detail.value, page: 1, list: [] });
+        this.loadData();
+    },
+
+    onReset: function() {
+        this.setData({
+            keyword: '',
+            statusIndex: 0,
+            statusLabel: '全部',
+            statusValue: '',
+            page: 1,
+            list: [],
+        });
+        this.loadData();
+    },
+
+    onItemTap: function(e) {
+        var id = e.currentTarget.dataset.id;
+        wx.navigateTo({ url: '/pages/finance/payable/detail?id=' + id });
+    },
 });

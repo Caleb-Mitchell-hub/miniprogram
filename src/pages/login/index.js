@@ -4,6 +4,10 @@ const api_1 = require('../../services/api');
 Page({
     data: {
         loading: false,
+        // 登录进度状态
+        loginStatus: '',
+        loginProgress: 0,
+        charPosition: 0,
         // 登录方式
         loginTab: 'phone',
         // 租户相关
@@ -110,12 +114,42 @@ Page({
     onRememberTap: function () {
         this.setData({ rememberChecked: !this.data.rememberChecked });
     },
+    // 开始登录进度条动画
+    startLoginProgress: function () {
+        var _this = this;
+        this.setData({ loginStatus: 'loading', loginProgress: 0, charPosition: 0 });
+        var progress = 0;
+        var interval = setInterval(function () {
+            progress += Math.random() * 15;
+            if (progress >= 90) {
+                progress = 90;
+                clearInterval(interval);
+            }
+            _this.setData({ loginProgress: progress, charPosition: progress });
+        }, 200);
+        this.loginProgressInterval = interval;
+    },
+    // 停止进度条
+    stopLoginProgress: function () {
+        if (this.loginProgressInterval) {
+            clearInterval(this.loginProgressInterval);
+            this.loginProgressInterval = null;
+        }
+    },
+    // 显示登录错误
+    showLoginError: function (message) {
+        this.stopLoginProgress();
+        this.setData({ loginStatus: 'error', loginProgress: 0 });
+        setTimeout(() => {
+            this.setData({ loginStatus: '', loginProgress: 0, charPosition: 0 });
+        }, 2000);
+        wx.showToast({ title: message, icon: 'none' });
+    },
     // 登录
     handleLogin: function () {
         var _this = this;
         var loginTab = this.data.loginTab;
         var password = this.data.password;
-        var rememberChecked = this.data.rememberChecked;
 
         // 密码验证
         if (!password.trim()) {
@@ -127,7 +161,8 @@ Page({
             return;
         }
 
-        this.setData({ loading: true });
+        // 开始进度条动画
+        this.startLoginProgress();
 
         if (loginTab === 'tenant') {
             // 租户登录
@@ -135,37 +170,28 @@ Page({
             var username = this.data.username;
 
             if (!tenant) {
-                wx.showToast({ title: '请选择租户', icon: 'none' });
-                this.setData({ loading: false });
+                this.showLoginError('请选择租户');
                 return;
             }
             if (!username.trim()) {
-                wx.showToast({ title: '请输入账号', icon: 'none' });
-                this.setData({ loading: false });
+                this.showLoginError('请输入账号');
                 return;
             }
 
             api_1.login(username, password, tenant.id)
-                .then(this.handleLoginSuccess)
-                .catch(this.handleLoginError)
-                .finally(function () {
-                    _this.setData({ loading: false });
-                });
+                .then((res) => this.handleLoginSuccess(res))
+                .catch((err) => this.handleLoginError(err));
         } else {
             // 手机号登录
             var phone = this.data.phone;
             if (!phone.trim()) {
-                wx.showToast({ title: '请输入手机号', icon: 'none' });
-                this.setData({ loading: false });
+                this.showLoginError('请输入手机号');
                 return;
             }
 
             api_1.loginByPhone(phone, password)
-                .then(this.handleLoginSuccess)
-                .catch(this.handleLoginError)
-                .finally(function () {
-                    _this.setData({ loading: false });
-                });
+                .then((res) => this.handleLoginSuccess(res))
+                .catch((err) => this.handleLoginError(err));
         }
     },
     // 登录成功处理
@@ -199,13 +225,17 @@ Page({
         app.globalData.userInfo = userInfo;
         app.globalData.tenantId = tenantId;
 
-        wx.showToast({ title: '登录成功', icon: 'success' });
-        setTimeout(function () {
-            wx.switchTab({ url: '/pages/index/index' });
-        }, 1000);
+        // 跳转首页
+        wx.switchTab({ url: '/pages/index/index' });
     },
     // 登录失败处理
     handleLoginError: function (err) {
+        var self = this;
+        self.stopLoginProgress();
+        self.setData({ loginStatus: 'error', loginProgress: 0 });
+        setTimeout(function () {
+            self.setData({ loginStatus: '', loginProgress: 0, charPosition: 0 });
+        }, 2000);
         wx.showToast({ title: err.message || '登录失败', icon: 'none' });
     },
 });

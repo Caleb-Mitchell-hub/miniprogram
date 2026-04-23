@@ -1,8 +1,4 @@
 <view class="page-container">
-  <view class="page-header">
-    <text class="page-title">应付管理</text>
-  </view>
-
   <view class="stats-section">
     <view class="stats-card total">
       <view class="stats-info">
@@ -63,12 +59,9 @@
         <view class="info-item"><text class="info-label">创建日期</text><text class="info-value">{{item.createDate}}</text></view>
       </view>
     </view>
-    <view class="empty-state" wx:if="{{list.length === 0}}">
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
       <view class="empty-icon"><view class="empty-box"></view></view>
       <text class="empty-title">暂无应付数据</text>
-      <text class="empty-desc">点击右下角按钮新增应付单</text>
     </view>
   </scroll-view>
-
-  <view class="add-btn" bindtap="onAdd"><view class="add-icon"></view></view>
 </view>

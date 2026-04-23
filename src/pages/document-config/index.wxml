@@ -1,0 +1,133 @@
+<view class="page-container">
+  <!-- 单据类型选择器 -->
+  <view class="doc-type-section">
+    <view class="section-title">单据类型</view>
+    <view class="doc-type-picker" bindtap="onDocTypeTap">
+      <view class="picker-value {{selectedDocType ? '' : 'placeholder'}}">
+        <text>{{selectedDocType ? selectedDocType.label : '请选择单据类型'}}</text>
+        <text class="arrow-icon">▼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮行 -->
+  <view class="action-bar" wx:if="{{selectedDocType}}">
+    <view class="action-btn init-btn" bindtap="onInitConfig">
+      <van-icon name="replay" size="32rpx" />
+      <text>初始化配置</text>
+    </view>
+    <view class="action-btn save-btn" bindtap="onBatchSave">
+      <van-icon name="success" size="32rpx" />
+      <text>保存配置</text>
+    </view>
+  </view>
+
+  <!-- 字段配置列表 -->
+  <view class="config-section" wx:if="{{selectedDocType}}">
+    <view class="section-title">字段配置</view>
+    <view class="config-list">
+      <view class="config-item" wx:for="{{fieldList}}" wx:key="id">
+        <!-- 字段基本信息 -->
+        <view class="item-header">
+          <view class="item-index">{{index + 1}}</view>
+          <view class="item-info">
+            <text class="item-field-key">{{item.fieldKey}}</text>
+            <text class="item-field-type">{{item.fieldType}}</text>
+          </view>
+        </view>
+
+        <!-- 可编辑字段：显示名称 -->
+        <view class="item-row">
+          <text class="row-label">显示名称</text>
+          <input
+            class="row-input"
+            value="{{item.fieldName}}"
+            data-id="{{item.id}}"
+            data-field="fieldName"
+            bindinput="onFieldInput"
+            placeholder="请输入显示名称"
+          />
+        </view>
+
+        <!-- 可编辑字段：默认值 -->
+        <view class="item-row">
+          <text class="row-label">默认值</text>
+          <input
+            class="row-input"
+            value="{{item.defaultValue}}"
+            data-id="{{item.id}}"
+            data-field="defaultValue"
+            bindinput="onFieldInput"
+            placeholder="请输入默认值"
+          />
+        </view>
+
+        <!-- 可编辑字段：是否显示 -->
+        <view class="item-row switch-row">
+          <text class="row-label">是否显示</text>
+          <switch
+            checked="{{item.isVisible === 1}}"
+            data-id="{{item.id}}"
+            data-field="isVisible"
+            bindchange="onSwitchChange"
+            color="#6366F1"
+          />
+        </view>
+
+        <!-- 可编辑字段：是否必填 -->
+        <view class="item-row switch-row">
+          <text class="row-label">是否必填</text>
+          <switch
+            checked="{{item.isRequired === 1}}"
+            data-id="{{item.id}}"
+            data-field="isRequired"
+            bindchange="onSwitchChange"
+            color="#6366F1"
+          />
+        </view>
+
+        <!-- 是否启用 -->
+        <view class="item-row switch-row">
+          <text class="row-label">启用状态</text>
+          <switch
+            checked="{{item.enabled === 1}}"
+            data-id="{{item.id}}"
+            data-field="enabled"
+            bindchange="onSwitchChange"
+            color="#6366F1"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{fieldList.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" class="empty-icon" />
+      <text class="empty-title">暂无字段配置</text>
+      <text class="empty-desc">点击"初始化配置"为该单据类型生成默认字段</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 单据类型选择器弹窗 -->
+  <view class="native-picker" wx:if="{{showDocTypePicker}}" catchtap="onPickerClose">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onPickerCancel">取消</text>
+        <text>选择单据类型</text>
+        <text catchtap="onPickerConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{docTypeIndex}}" bindchange="onDocTypeChange">
+        <picker-view-column>
+          <view wx:for="{{docTypeOptions}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+</view>

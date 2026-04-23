@@ -2,6 +2,13 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 Page({
     data: {
+        orderNo: '',
+        isEdit: false,
+        statusName: '',
+        currentUser: '张三',
+        currentDate: '',
+        attachments: [],
+
         form: {
             type: 'transfer',
             transactionDate: '',
@@ -19,34 +26,42 @@ Page({
             referenceNo: '',
             remark: '',
         },
-        
+
         accounts: [
             { id: 1, name: '基本户', balance: '1,250,000' },
             { id: 2, name: '一般户', balance: '580,000' },
             { id: 3, name: '微信钱包', balance: '35,200' },
         ],
-        
+
         toAccounts: [
             { id: 1, name: '基本户', balance: '1,250,000' },
             { id: 2, name: '一般户', balance: '580,000' },
             { id: 3, name: '微信钱包', balance: '35,200' },
         ],
-        
-        paymentMethods: [
-            { id: 'internal', name: '同行转账' },
-            { id: 'cross_bank', name: '跨行转账' },
-            { id: 'electronic', name: '电子转账' },
-            { id: 'cheque', name: '支票' },
-        ]
+
+        paymentMethods: ['同行转账', '跨行转账', '电子转账', '支票'],
+
+        fromAccountIndex: 0,
+        toAccountIndex: 0,
+        paymentMethodIndex: 0,
     },
 
-    onLoad: function() {
+    onLoad: function(options) {
         // 设置默认日期为今天
         const now = new Date();
         const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
         this.setData({
+            currentDate: dateStr,
             'form.transactionDate': dateStr
         });
+
+        // 编辑模式
+        if (options.id) {
+            this.setData({
+                isEdit: true,
+                orderNo: 'ZT' + dateStr.replace(/-/g, '') + '001'
+            });
+        }
     },
 
     onTypeChange: function(e) {
@@ -58,31 +73,23 @@ Page({
         this.setData({ 'form.transactionDate': e.detail.value });
     },
 
-    onFromAccountTap: function() {
-        const self = this;
-        wx.showActionSheet({
-            itemList: this.data.accounts.map(a => a.name),
-            success: function(res) {
-                const account = self.data.accounts[res.tapIndex];
-                self.setData({
-                    'form.fromAccountId': account.id,
-                    'form.fromAccountName': account.name
-                });
-            }
+    onFromAccountChange: function(e) {
+        const index = e.detail.value;
+        const account = this.data.accounts[index];
+        this.setData({
+            fromAccountIndex: index,
+            'form.fromAccountId': account.id,
+            'form.fromAccountName': account.name
         });
     },
 
-    onToAccountTap: function() {
-        const self = this;
-        wx.showActionSheet({
-            itemList: this.data.toAccounts.map(a => a.name),
-            success: function(res) {
-                const account = self.data.toAccounts[res.tapIndex];
-                self.setData({
-                    'form.toAccountId': account.id,
-                    'form.toAccountName': account.name
-                });
-            }
+    onToAccountChange: function(e) {
+        const index = e.detail.value;
+        const account = this.data.toAccounts[index];
+        this.setData({
+            toAccountIndex: index,
+            'form.toAccountId': account.id,
+            'form.toAccountName': account.name
         });
     },
 
@@ -111,10 +118,11 @@ Page({
     },
 
     onPaymentMethodChange: function(e) {
-        const method = this.data.paymentMethods[e.detail.value];
+        const index = e.detail.value;
         this.setData({
-            'form.paymentMethod': method.id,
-            'form.paymentMethodName': method.name
+            paymentMethodIndex: index,
+            'form.paymentMethod': this.data.paymentMethods[index],
+            'form.paymentMethodName': this.data.paymentMethods[index]
         });
     },
 
@@ -126,33 +134,40 @@ Page({
         this.setData({ 'form.remark': e.detail.value });
     },
 
-    onAttachmentTap: function() {
-        wx.chooseMessageFile({
-            count: 1,
-            success: function(res) {
-                // 上传附件
-                wx.showToast({ title: '附件上传成功', icon: 'success' });
+    onAddAttachment: function() {
+        wx.chooseImage({
+            count: 10 - this.data.attachments.length,
+            success: (res) => {
+                this.setData({
+                    attachments: this.data.attachments.concat(res.tempFilePaths)
+                });
             }
         });
+    },
+
+    onRemoveAttachment: function(e) {
+        const index = e.currentTarget.dataset.index;
+        this.data.attachments.splice(index, 1);
+        this.setData({ attachments: this.data.attachments });
     },
 
     onSave: function() {
         this.validateAndSubmit('save');
     },
 
-    onSubmit: function() {
+    onSaveAndSubmit: function() {
         this.validateAndSubmit('submit');
     },
 
     validateAndSubmit: function(action) {
         const { form } = this.data;
-        
+
         // 表单验证
         if (!form.transactionDate) {
             wx.showToast({ title: '请选择交易日期', icon: 'none' });
             return;
         }
-        if (!form.fromAccountId && !form.isExternal) {
+        if (!form.fromAccountId) {
             wx.showToast({ title: '请选择转出账户', icon: 'none' });
             return;
         }
@@ -164,15 +179,15 @@ Page({
             wx.showToast({ title: '请输入有效金额', icon: 'none' });
             return;
         }
-        
+
         const title = action === 'submit' ? '提交中...' : '保存中...';
         wx.showLoading({ title: title });
-        
+
         setTimeout(() => {
             wx.hideLoading();
-            wx.showToast({ 
-                title: action === 'submit' ? '提交成功' : '保存成功', 
-                icon: 'success' 
+            wx.showToast({
+                title: action === 'submit' ? '提交成功' : '保存成功',
+                icon: 'success'
             });
             setTimeout(() => {
                 wx.navigateBack();

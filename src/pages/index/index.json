@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "知枢",
   "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark"
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "type-filter": "/components/type-filter/type-filter"
+  }
 }

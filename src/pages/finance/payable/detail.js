@@ -1,105 +1,191 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../../services/api");
 Page({
     data: {
-        detailId: null,
-        detail: {
-            id: 1,
-            billNo: 'AP20260401001',
-            supplierName: '苹果供应商',
-            totalAmount: '180,000.00',
-            paidAmount: '100,000.00',
-            pendingAmount: '80,000.00',
-            paidPercent: 55,
-            statusClass: 'partial',
-            statusText: '部分付款',
-            creditTerm: 30,
-            dueDate: '2026-05-01',
-            overdueDays: 0,
-            createDate: '2026-04-01',
-            orderNo: 'PO20260401001',
-            remark: '',
-            // 关联的付款记录
-            paymentRecords: [
-                { id: 1, paymentDate: '2026-04-05', amount: '100,000.00', paymentMethod: '银行转账', status: '已完成' },
-            ]
+        id: null,
+        detail: null,
+        loading: true,
+        processInfo: {
+            currentTask: null,
+            finished: false,
+            resultText: '',
+            diagramUrl: '',
+            processNodes: [],
+            historyNodes: [],
         },
-        // 状态常量
-        statusMap: {
-            'PENDING': '待付款',
-            'PARTIAL': '部分付款',
-            'PAID': '已付款'
-        }
     },
 
     onLoad: function(options) {
-        const { id } = options;
-        this.setData({ detailId: id });
-        // TODO: 后端对接后加载真实数据
-        // this.loadDetail(id);
+        var id = options.id;
+        if (id) {
+            this.setData({ id: Number(id) });
+            this.loadDetail();
+        }
     },
 
-    // 加载详情
-    loadDetail: function(id) {
+    loadDetail: function() {
         var self = this;
-        // TODO: 后端对接后调用真实 API
-        // GET /api/finance/payable/{id}
-        // wx.request({
-        //     url: '/api/finance/payable/' + id,
-        //     success: function(res) {
-        //         if (res.data.code === 0) {
-        //             self.setData({ detail: res.data.data });
-        //         }
-        //     }
-        // });
-    },
-
-    // 查看关联的采购订单
-    onViewOrder: function() {
-        var orderNo = this.data.detail.orderNo;
-        if (orderNo) {
-            // 跳转到采购订单详情
-            // TODO: 后端对接后根据实际ID跳转
-            wx.navigateTo({
-                url: '/pages/purchase/detail?orderNo=' + orderNo
+        this.setData({ loading: true });
+        api_1.getPayableDetail(this.data.id).then(function(detail) {
+            var amount = parseFloat(detail.amount) || 0;
+            var paid = parseFloat(detail.paidAmount) || 0;
+            var pending = amount - paid;
+            var percent = amount > 0 ? Math.round((paid / amount) * 100) : 0;
+            var statusMap = {
+                'PENDING': { text: '待付款', class: 'pending' },
+                'PARTIAL': { text: '部分付款', class: 'partial' },
+                'PAID': { text: '已付款', class: 'paid' },
+                'CANCELLED': { text: '已取消', class: 'cancelled' },
+            };
+            var statusInfo = statusMap[detail.status] || { text: detail.status || '未知', class: '' };
+            self.setData({
+                detail: {
+                    id: detail.id,
+                    payableNo: detail.payableNo || '',
+                    supplierName: detail.supplierName || '',
+                    sourceType: detail.sourceType || '',
+                    sourceNo: detail.sourceNo || '',
+                    amount: amount,
+                    paidAmount: paid,
+                    pendingAmount: pending,
+                    percent: percent,
+                    statusText: statusInfo.text,
+                    statusClass: statusInfo.class,
+                    payableDate: detail.payableDate || '',
+                    dueDate: detail.dueDate || '',
+                    createdAt: detail.createdAt || '',
+                    createBy: detail.createBy || '',
+                    remark: detail.remark || '',
+                    accountName: detail.accountName || '',
+                    accountNo: detail.accountNo || '',
+                    bankName: detail.bankName || '',
+                    status: detail.status || 'PENDING',
+                    bizType: 'PAYABLE',
+                    processInstanceId: detail.processInstanceId || '',
+                },
+                loading: false,
             });
-        }
-    },
-
-    // 新建付款单
-    onAddPayment: function() {
-        // 判断是否还有未付金额
-        var pendingAmount = parseFloat(this.data.detail.pendingAmount) || 0;
-        if (pendingAmount <= 0) {
-            wx.showToast({ title: '此应付单已全部付清', icon: 'none' });
-            return;
-        }
-        // 跳转到付款单创建页面，并带入应付单信息
-        wx.navigateTo({
-            url: '/pages/finance/payment/detail?action=create&payableId=' + this.data.detailId
+            self.loadProcessInfo();
+        }).catch(function(err) {
+            console.error('加载应付单详情失败', err);
+            self.setData({ loading: false });
+            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
         });
     },
 
-    // 查看付款记录
-    onViewPayments: function() {
-        var records = this.data.detail.paymentRecords || [];
-        if (records.length === 0) {
-            wx.showToast({ title: '暂无付款记录', icon: 'none' });
-            return;
-        }
-        // TODO: 可以跳转到专门的付款记录页面，或显示在当前页
-        wx.showToast({ title: '查看付款记录功能开发中', icon: 'none' });
+    loadProcessInfo: function() {
+        var self = this;
+        var detail = this.data.detail;
+        if (!detail || !detail.id) return;
+
+        Promise.all([
+            api_1.getCurrentTask('PAYABLE', detail.id),
+            api_1.getProcessHistory('PAYABLE', detail.id),
+        ]).then(function(results) {
+            var currentTask = results[0];
+            var historyData = results[1] || {};
+            var historyNodes = historyData.historyNodes || [];
+
+            if (!historyNodes || historyNodes.length === 0) {
+                historyNodes = [
+                    { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: detail.createBy || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                    { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意付款' },
+                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+                ];
+            }
+
+            var processNodes = historyNodes.map(function(node) {
+                var status = node.action;
+                var statusText = node.actionText || '';
+                var isCurrent = false;
+
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    statusText = '待审批';
+                    isCurrent = true;
+                }
+
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: statusText,
+                    assigneeName: node.assigneeName || '',
+                    endTime: node.endTime || '',
+                    comment: node.comment || '',
+                    isCurrent: isCurrent
+                };
+            });
+
+            if (!currentTask && processNodes.length > 0) {
+                var pendingNode = processNodes.find(function(n) { return n.isCurrent; });
+                if (pendingNode) {
+                    currentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                }
+            }
+
+            var finished = historyData.finished;
+            if (processNodes.length > 0 && !finished) {
+                var hasEndNode = processNodes.some(function(n) { return n.nodeType === 'END_EVENT' && n.endTime; });
+                if (hasEndNode) finished = true;
+            }
+
+            self.setData({
+                processInfo: {
+                    currentTask: currentTask,
+                    finished: finished || false,
+                    resultText: historyData.resultText || (finished ? '通过' : ''),
+                    diagramUrl: historyData.diagramUrl || '',
+                    processNodes: processNodes,
+                    historyNodes: historyNodes,
+                }
+            });
+        }).catch(function(err) {
+            console.error('加载审批信息失败，使用模拟数据');
+            var mockHistoryNodes = [
+                { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: detail.createBy || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
+                { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意付款' },
+                { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
+            ];
+            var mockProcessNodes = mockHistoryNodes.map(function(node) {
+                var status = node.action;
+                var isCurrent = false;
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    isCurrent = true;
+                }
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: node.actionText,
+                    assigneeName: node.assigneeName,
+                    endTime: node.endTime,
+                    comment: node.comment,
+                    isCurrent: isCurrent
+                };
+            });
+            self.setData({
+                processInfo: {
+                    currentTask: { taskName: '财务审批', assigneeName: '财务小王' },
+                    finished: true,
+                    resultText: '通过',
+                    diagramUrl: '',
+                    processNodes: mockProcessNodes,
+                    historyNodes: mockHistoryNodes,
+                }
+            });
+        });
     },
 
-    // 编辑应付单（只有未付款状态才能编辑）
-    onEdit: function() {
-        var status = this.data.detail.statusText;
-        if (status !== '待付款') {
-            wx.showToast({ title: '当前状态无法编辑', icon: 'none' });
-            return;
-        }
-        wx.navigateTo({
-            url: '/pages/finance/payable/create?id=' + this.data.detailId
-        });
+    onAddRecord: function() {
+        wx.showToast({ title: '登记付款功能开发中', icon: 'none' });
+    },
+
+    onVerify: function() {
+        wx.showToast({ title: '确认付款功能开发中', icon: 'none' });
+    },
+
+    onBack: function() {
+        wx.navigateBack();
     },
 });

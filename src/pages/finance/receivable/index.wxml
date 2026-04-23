@@ -1,9 +1,4 @@
 <view class="page-container">
-  <!-- 页面标题 -->
-  <view class="page-header">
-    <text class="page-title">应收管理</text>
-  </view>
-
   <!-- 统计卡片 -->
   <view class="stats-section">
     <view class="stats-card total">
@@ -93,17 +88,11 @@
       </view>
     </view>
 
-    <view class="empty-state" wx:if="{{list.length === 0}}">
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
       <view class="empty-icon">
         <view class="empty-box"></view>
       </view>
       <text class="empty-title">暂无应收数据</text>
-      <text class="empty-desc">点击右下角按钮新增应收单</text>
     </view>
   </scroll-view>
-
-  <!-- 新增按钮 -->
-  <view class="add-btn" bindtap="onAdd">
-    <view class="add-icon"></view>
-  </view>
 </view>

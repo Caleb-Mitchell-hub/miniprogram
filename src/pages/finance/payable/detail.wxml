@@ -68,6 +68,22 @@
         <text class="info-value">{{detail.remark}}</text>
       </view>
     </view>
+
+    <!-- 审批流程组件 -->
+    <approval-panel
+      wx:if="{{detail.status !== 'DRAFT'}}"
+      showToggle="{{true}}"
+      status="{{detail.status}}"
+      bizType="PAYABLE"
+      bizId="{{detail.id}}"
+      processInstanceId="{{detail.processInstanceId}}"
+      currentTask="{{processInfo.currentTask}}"
+      finished="{{processInfo.finished}}"
+      resultText="{{processInfo.resultText}}"
+      diagramUrl="{{processInfo.diagramUrl}}"
+      processNodes="{{processInfo.processNodes}}"
+      historyNodes="{{processInfo.historyNodes}}"
+    />
   </scroll-view>
 
   <view class="bottom-actions" wx:if="{{detail.status !== 'paid'}}">

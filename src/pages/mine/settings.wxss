@@ -32,7 +32,8 @@
 .item-icon.doc { background: rgba(255,152,0,0.12); }
 .item-icon.privacy { background: rgba(33,150,243,0.12); }
 .item-icon.contact { background: rgba(233,30,99,0.12); }
-.icon-lock, .icon-phone, .icon-mail, .icon-palette, .icon-lang, .icon-rmb, .icon-bell, .icon-sound, .icon-vibrate, .icon-clean, .icon-cloud, .icon-update, .icon-doc, .icon-shield, .icon-headset { position: relative; }
+.item-icon.doc-config { background: rgba(99,102,241,0.12); }
+.icon-lock, .icon-phone, .icon-mail, .icon-palette, .icon-lang, .icon-rmb, .icon-bell, .icon-sound, .icon-vibrate, .icon-clean, .icon-cloud, .icon-update, .icon-doc, .icon-shield, .icon-headset, .icon-config { position: relative; }
 .icon-lock { width: 28rpx; height: 24rpx; border: 3rpx solid #3B82F6; border-radius: 4rpx; }
 .icon-lock::after { content: ''; position: absolute; width: 16rpx; height: 16rpx; border: 3rpx solid #3B82F6; border-radius: 50%; top: -14rpx; left: 50%; transform: translateX(-50%); }
 .icon-phone { width: 22rpx; height: 32rpx; border: 3rpx solid #10B950; border-radius: 4rpx; }
@@ -40,6 +41,8 @@
 .icon-mail { width: 28rpx; height: 20rpx; border: 3rpx solid #F59E0B; border-radius: 4rpx; }
 .icon-bell { width: 24rpx; height: 32rpx; background: #F44336; border-radius: 0 0 12rpx 12rpx; }
 .icon-bell::after { content: ''; position: absolute; width: 10rpx; height: 10rpx; background: #F44336; border-radius: 50%; top: -4rpx; left: 50%; transform: translateX(-50%); }
+.icon-config { width: 28rpx; height: 28rpx; border: 3rpx solid #6366F1; border-radius: 4rpx; }
+.icon-config::before { content: ''; position: absolute; width: 12rpx; height: 12rpx; background: #6366F1; border-radius: 2rpx; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .item-content { flex: 1; min-width: 0; }
 .item-label { font-size: 30rpx; font-weight: 600; color: #1A1A1A; display: block; margin-bottom: 4rpx; }
 .item-desc { font-size: 24rpx; color: #999; }

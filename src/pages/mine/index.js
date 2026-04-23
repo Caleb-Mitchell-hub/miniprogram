@@ -10,14 +10,29 @@ Page({
             avatarText: '张',
         },
         accountCount: 8,
+        isTenantAdmin: false,
     },
 
     onLoad() {
+        this.refreshAdminStatus();
         this.loadUserInfo();
     },
 
     onShow() {
+        this.refreshAdminStatus();
         this.loadUserInfo();
+    },
+
+    refreshAdminStatus() {
+        const app = getApp();
+        // 如果全局权限还没初始化，先调用initUserRole
+        if (app.globalData.permissions && app.globalData.permissions.length === 0 && app.globalData.token) {
+            app.initUserRole(app.globalData.userInfo).then(() => {
+                this.setData({ isTenantAdmin: app.globalData.isTenantAdmin });
+            });
+        } else {
+            this.setData({ isTenantAdmin: app.globalData.isTenantAdmin });
+        }
     },
 
     loadUserInfo() {
@@ -52,6 +67,11 @@ Page({
     goToHelp() {
         this.closeDrawer();
         wx.showToast({ title: '帮助中心功能开发中', icon: 'none' });
+    },
+
+    goToBasicData() {
+        this.closeDrawer();
+        wx.navigateTo({ url: '/pages/basic-data/index' });
     },
 
     onEditProfile() {

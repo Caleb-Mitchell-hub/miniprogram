@@ -1,6 +1,6 @@
 {
   "libVersion": "3.15.1",
-  "projectname": "wms-miniprogram",
+  "projectname": "miniprogram",
   "condition": {},
   "setting": {
     "urlCheck": false,

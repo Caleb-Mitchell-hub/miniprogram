@@ -1,81 +1,127 @@
+/* 账务处理创建页面样式 */
+
 .page-container {
-  height: 100vh;
+  min-height: 100vh;
   background: #F0F2F5;
   display: flex;
   flex-direction: column;
 }
 
-.page-header {
-  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
-  padding: 32rpx;
-  padding-top: calc(32rpx + env(safe-area-inset-top));
-  padding-bottom: 40rpx;
-  flex-shrink: 0;
-}
-
-.page-title {
-  font-size: 44rpx;
-  font-weight: 700;
-  color: #FFFFFF;
+.form-scroll {
+  flex: 1;
+  height: calc(100vh - 120rpx);
+  padding-bottom: 24rpx;
+  box-sizing: border-box;
 }
 
 .form-section {
-  flex: 1;
   padding: 24rpx;
-  padding-bottom: 180rpx;
-  box-sizing: border-box;
 }
 
-.form-card {
+.form-group {
   background: #FFFFFF;
-  border-radius: 24rpx;
-  padding: 28rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.06);
-  box-sizing: border-box;
-  width: 100%;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
 }
 
-.card-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 28rpx;
-  padding-bottom: 20rpx;
-  border-bottom: 1rpx solid #F1F5F9;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.card-accent {
-  width: 8rpx;
-  height: 32rpx;
-  background: linear-gradient(180deg, #667EEA, #764BA2);
-  border-radius: 4rpx;
-  margin-right: 16rpx;
-  flex-shrink: 0;
-}
-
-.card-title {
-  font-size: 32rpx;
+.form-title {
+  font-size: 30rpx;
   font-weight: 700;
-  color: #1E293B;
+  color: #1A1A2E;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.form-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-item {
+  flex: 1;
+}
+
+.form-item.full {
+  flex: 1;
 }
 
 .form-label {
   font-size: 26rpx;
-  font-weight: 600;
-  color: #64748B;
-  margin-bottom: 16rpx;
-  margin-top: 20rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.form-label.required::after {
+  content: ' *';
+  color: #EF4444;
+}
+
+.form-value {
+  font-size: 28rpx;
+  color: #1A1A2E;
+  padding: 16rpx 0;
+}
+
+.form-value.gray {
+  color: #999999;
+}
+
+.form-picker {
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.picker-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.picker-value .placeholder {
+  color: #BBBBBB;
+}
+
+.picker-value .arrow {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.form-input {
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #1A1A2E;
   width: 100%;
   box-sizing: border-box;
 }
 
+.form-textarea {
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #1A1A2E;
+  width: 100%;
+  min-height: 160rpx;
+  box-sizing: border-box;
+}
+
+/* 交易类型选择 */
 .type-selector {
   display: flex;
   gap: 16rpx;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .type-item {
@@ -84,15 +130,14 @@
   flex-direction: column;
   align-items: center;
   padding: 24rpx 12rpx;
-  background: #F8FAFC;
-  border-radius: 20rpx;
+  background: #F8F9FF;
+  border-radius: 16rpx;
   border: 3rpx solid transparent;
-  box-sizing: border-box;
 }
 
 .type-item.active {
-  background: rgba(102,126,234,0.08);
-  border-color: #667EEA;
+  background: linear-gradient(135deg, #10B98115, #05966915);
+  border-color: #10B981;
 }
 
 .type-icon {
@@ -103,11 +148,11 @@
 }
 
 .type-icon.transfer {
-  background: linear-gradient(135deg, #667EEA, #764BA2);
+  background: linear-gradient(135deg, #10B981, #34D399);
 }
 
 .type-icon.income {
-  background: linear-gradient(135deg, #10B981, #34D399);
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
 }
 
 .type-icon.expense {
@@ -118,116 +163,66 @@
   font-size: 26rpx;
   color: #64748B;
   font-weight: 600;
-  text-align: center;
 }
 
 .type-item.active text {
-  color: #667EEA;
+  color: #10B981;
 }
 
-.picker-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24rpx 0;
-  border-bottom: 1rpx solid #F1F5F9;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.picker-row text {
-  font-size: 30rpx;
-  color: #1E293B;
-  flex: 1;
-}
-
-.picker-row text.placeholder {
-  color: #94A3B8;
-}
-
-.picker-arrow {
-  width: 0;
-  height: 0;
-  border-left: 12rpx solid transparent;
-  border-right: 12rpx solid transparent;
-  border-top: 14rpx solid #CBD5E1;
-  flex-shrink: 0;
-}
-
+/* 账户行 */
 .account-row {
   display: flex;
   align-items: center;
   gap: 16rpx;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .flex-1 {
   flex: 1;
-  min-width: 0;
 }
 
 .external-toggle {
-  padding: 20rpx 24rpx;
+  padding: 16rpx 24rpx;
   background: #F1F5F9;
-  border-radius: 16rpx;
+  border-radius: 12rpx;
   border: 2rpx solid transparent;
-  flex-shrink: 0;
 }
 
 .external-toggle text {
   font-size: 26rpx;
   color: #64748B;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .external-toggle.active {
-  background: rgba(102,126,234,0.1);
-  border-color: #667EEA;
+  background: linear-gradient(135deg, #10B98115, #05966915);
+  border-color: #10B981;
 }
 
 .external-toggle.active text {
-  color: #667EEA;
+  color: #10B981;
 }
 
-.form-input {
-  width: 100%;
-  padding: 24rpx 0;
-  border-bottom: 1rpx solid #F1F5F9;
-  font-size: 30rpx;
-  color: #1E293B;
-  margin-top: 8rpx;
-  box-sizing: border-box;
-}
-
-.form-input::placeholder {
-  color: #94A3B8;
-}
-
+/* 金额输入 */
 .amount-row {
   display: flex;
   align-items: center;
-  padding: 16rpx 0;
-  border-bottom: 1rpx solid #F1F5F9;
-  width: 100%;
-  box-sizing: border-box;
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
 }
 
 .currency {
   font-size: 44rpx;
   font-weight: 700;
-  color: #667EEA;
+  color: #10B981;
   margin-right: 8rpx;
-  flex-shrink: 0;
 }
 
 .amount-input {
   flex: 1;
-  font-size: 52rpx;
+  font-size: 44rpx;
   font-weight: 700;
-  color: #1E293B;
-  min-width: 0;
+  color: #1A1A2E;
 }
 
 .amount-input::placeholder {
@@ -235,127 +230,115 @@
   font-weight: 400;
 }
 
-.form-textarea {
-  width: 100%;
-  min-height: 200rpx;
-  padding: 24rpx;
-  background: #F8FAFC;
-  border-radius: 16rpx;
-  font-size: 30rpx;
-  color: #1E293B;
-  line-height: 1.6;
-  box-sizing: border-box;
-  border: none;
+/* 附件上传 */
+.upload-section {
+  margin-top: 8rpx;
 }
 
-.form-textarea::placeholder {
-  color: #94A3B8;
-}
-
-.attachment-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 48rpx;
-  background: #F8FAFC;
-  border-radius: 16rpx;
-  border: 2rpx dashed #CBD5E1;
-  margin-top: 16rpx;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.attachment-icon {
-  width: 96rpx;
-  height: 96rpx;
-  background: rgba(102,126,234,0.1);
-  border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.upload-title {
+  font-size: 26rpx;
+  color: #666666;
   margin-bottom: 16rpx;
 }
 
-.attach-icon {
-  width: 40rpx;
-  height: 40rpx;
-  border: 4rpx solid #667EEA;
-  border-radius: 8rpx;
+.upload-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.upload-item {
+  width: 140rpx;
+  height: 140rpx;
   position: relative;
 }
 
-.attach-icon::before {
-  content: '';
+.upload-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.upload-remove {
   position: absolute;
-  top: -12rpx;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 20rpx;
-  height: 20rpx;
-  background: #667EEA;
-  border-radius: 6rpx;
+  top: -10rpx;
+  right: -10rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #EF4444;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.attachment-text {
-  font-size: 28rpx;
-  color: #94A3B8;
+.upload-remove text {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
-/* 底部操作按钮 */
-.bottom-actions {
+.upload-add {
+  width: 140rpx;
+  height: 140rpx;
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  border: 2rpx dashed #DDDDDD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-add .add-icon {
+  font-size: 48rpx;
+  color: #10B981;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.upload-hint {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 12rpx;
+  display: block;
+}
+
+/* 底部按钮 */
+.bottom-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   display: flex;
   gap: 16rpx;
-  padding: 24rpx 32rpx;
-  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  padding: 24rpx;
   background: #FFFFFF;
-  box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.1);
-  z-index: 100;
-  box-sizing: border-box;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }
 
-.action-btn {
+.btn {
   flex: 1;
-  height: 96rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 24rpx;
-  min-width: 0;
 }
 
-.action-btn text {
-  font-size: 32rpx;
-  font-weight: 700;
-  white-space: nowrap;
+.btn-cancel {
+  background: #F3F4F6;
+  color: #666666;
 }
 
-.action-btn.cancel {
-  background: #F1F5F9;
+.btn-save {
+  background: #F59E0B;
+  color: #FFFFFF;
 }
 
-.action-btn.cancel text {
-  color: #64748B;
-}
-
-.action-btn.save {
-  background: #FFFFFF;
-  border: 3rpx solid #667EEA;
-}
-
-.action-btn.save text {
-  color: #667EEA;
-}
-
-.action-btn.submit {
-  background: linear-gradient(135deg, #667EEA, #764BA2);
-  flex: 2;
-  box-shadow: 0 8rpx 24rpx rgba(102,126,234,0.3);
-}
-
-.action-btn.submit text {
+.btn-submit {
+  background: linear-gradient(135deg, #10B981, #059669);
   color: #FFFFFF;
 }

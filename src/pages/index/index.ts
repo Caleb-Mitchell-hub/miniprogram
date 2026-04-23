@@ -1,7 +1,7 @@
 /**
  * 首页/审批概览
  */
-// import { getPendingApprovals, getRecentOrders } from '../../services/api';
+import { getPendingApprovals, getMyOrders } from '../../services/api';
 
 // 格式化日期的简单实现
 function formatDate(date: Date | string | number, format: string): string {
@@ -13,9 +13,11 @@ function formatDate(date: Date | string | number, format: string): string {
 }
 
 const StatusMap: Record<string, { label: string; color: string }> = {
-    PENDING: { label: '待审批', color: '#F59E0B' },
+    DRAFT: { label: '草稿', color: '#909399' },
+    CONFIRMED: { label: '已提交', color: '#409EFF' },
     APPROVED: { label: '已审批', color: '#10B981' },
     REJECTED: { label: '已拒绝', color: '#EF4444' },
+    CANCELLED: { label: '已取消', color: '#909399' },
 };
 
 Page({
@@ -29,23 +31,15 @@ Page({
         },
         // 统计卡片
         stats: [
-            { value: 3, label: '待审批', color: '#F59E0B', icon: 'approval' },
-            { value: 5, label: '待入库', color: '#3B82F6', icon: 'inventory' },
-            { value: 2, label: '待出库', color: '#10B981', icon: 'sales' },
-            { value: 8, label: '今日订单', color: '#6366F1', icon: 'order' },
+            { value: 0, label: '待审批', color: '#F59E0B', icon: 'approval' },
+            { value: 0, label: '待入库', color: '#3B82F6', icon: 'inventory' },
+            { value: 0, label: '待出库', color: '#10B981', icon: 'sales' },
+            { value: 0, label: '今日订单', color: '#6366F1', icon: 'order' },
         ],
+        // 我的订单列表
+        orders: [] as any[],
         // 待我审批列表
-        pendingApprovals: [
-            { id: 1, orderNo: 'PO20260401001', orderType: 'purchase', orderTypeName: '采购', totalAmount: 15000, status: 'PENDING', statusName: '待审批' },
-            { id: 2, orderNo: 'SO20260401002', orderType: 'sales', orderTypeName: '销售', totalAmount: 28000, status: 'PENDING', statusName: '待审批' },
-            { id: 3, orderNo: 'PO20260401003', orderType: 'purchase', orderTypeName: '采购', totalAmount: 8500, status: 'PENDING', statusName: '待审批' },
-        ] as any[],
-        // 最近订单
-        recentOrders: [
-            { id: 1, orderNo: 'SO20260401001', orderType: 'sales', orderTypeName: '销售', customerName: '深圳科技有限公司', totalAmount: 45000, status: 'APPROVED', statusName: '已审批' },
-            { id: 2, orderNo: 'PO20260401002', orderType: 'purchase', orderTypeName: '采购', supplierName: '广州供应链公司', totalAmount: 32000, status: 'PENDING', statusName: '待审批' },
-            { id: 3, orderNo: 'SO20260401003', orderType: 'sales', orderTypeName: '销售', customerName: '北京贸易集团', totalAmount: 18000, status: 'APPROVED', statusName: '已审批' },
-        ] as any[],
+        pendingApprovals: [] as any[],
         // 快捷操作
         quickActions: [
             { type: 'purchase', label: '新建采购单', icon: 'purchase', color: '#6366F1' },
@@ -61,10 +55,50 @@ Page({
     onLoad() {
         this.initGreeting();
         this.initUserInfo();
+        this.loadData();
     },
 
     onShow() {
-        // 不需要每次都刷新
+        // 每次进入都刷新
+        this.loadData();
+    },
+
+    // 加载数据
+    loadData() {
+        this.setData({ loading: true });
+        // 并行加载我的订单和待审批列表
+        Promise.all([
+            getMyOrders({ page: 1, pageSize: 20 }),
+            getPendingApprovals({ page: 1, pageSize: 10 }),
+        ]).then(([ordersRes, approvalsRes]: [any, any]) => {
+            // 处理我的订单
+            const orders = (ordersRes.records || []).map((item: any) => ({
+                ...item,
+                amountStr: item.amount ? Number(item.amount).toLocaleString('zh-CN') : '0',
+            }));
+            // 处理待审批
+            const approvals = approvalsRes.records || [];
+            // 更新统计
+            const today = new Date().toISOString().split('T')[0];
+            const todayOrders = (ordersRes.records || []).filter((o: any) =>
+                o.createdAt && o.createdAt.startsWith(today)
+            );
+            this.setData({
+                orders,
+                pendingApprovals: approvals,
+                stats: [
+                    { value: approvals.length || 0, label: '待审批', color: '#F59E0B', icon: 'approval' },
+                    { value: 0, label: '待入库', color: '#3B82F6', icon: 'inventory' },
+                    { value: 0, label: '待出库', color: '#10B981', icon: 'sales' },
+                    { value: todayOrders.length || 0, label: '今日订单', color: '#6366F1', icon: 'order' },
+                ],
+                loading: false,
+                refreshing: false,
+            });
+        }).catch((err: any) => {
+            console.error('加载数据失败', err);
+            this.setData({ loading: false, refreshing: false });
+        });
     },
 
     // 下拉刷新
@@ -122,8 +156,8 @@ Page({
 
     // 审批项点击
     onApprovalItem(e: any) {
-        const { id, type } = e.currentTarget.dataset;
-        if (type === 'purchase') {
+        const { id, biztype } = e.currentTarget.dataset;
+        if (biztype === 'PURCHASE') {
             wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
         } else {
             wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
@@ -132,8 +166,8 @@ Page({
 
     // 订单项点击
     onOrderItem(e: any) {
-        const { id, type } = e.currentTarget.dataset;
-        if (type === 'purchase') {
+        const { id, biztype } = e.currentTarget.dataset;
+        if (biztype === 'PURCHASE') {
             wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
         } else {
             wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
