@@ -39,7 +39,34 @@ App({
       this.globalData.token = token;
       this.globalData.userInfo = userInfo;
       this.globalData.tenantId = tenantId;
+      this.initUserRole(userInfo);
     }
+  },
+
+  initUserRole: function(userInfo) {
+    if (!userInfo) return Promise.resolve();
+    this.globalData.isTenantAdmin = userInfo.isTenantAdmin === true || userInfo.role === 'TENANT_ADMIN';
+    this.globalData.isSystemAdmin = userInfo.role === 'SYSTEM_ADMIN';
+    return this.loadUserPermissions();
+  },
+
+  loadUserPermissions: function() {
+    var self = this;
+    return new Promise(function(resolve) {
+      var api = require('./services/api');
+      api.getCurrentUserPermissions().then(function(res) {
+        self.globalData.permissions = res.permissions || [];
+        resolve();
+      }).catch(function() {
+        self.globalData.permissions = [];
+        resolve();
+      });
+    });
+  },
+
+  hasPermission: function(permCode) {
+    if (this.globalData.isTenantAdmin) return true;
+    return this.globalData.permissions.includes(permCode);
   },
 
   checkLogin: function() {
