@@ -8,7 +8,8 @@ App({
     // ==================== 环境配置 ====================
     // DEBUG: true  - 使用内网地址（模拟器调试）
     // DEBUG: false - 使用公网地址（真机调试/正式版）
-    DEBUG: true,
+    // TODO: 上线前设置为false，或通过构建配置动态设置
+    DEBUG: false,
 
     // 内网地址（模拟器调试用）
     INTERNAL_URL: 'http://172.177.3.47:8080',
@@ -17,7 +18,7 @@ App({
     EXTERNAL_URL: 'http://47.94.112.63:8081',
 
     // 当前使用的API地址（根据DEBUG自动选择）
-    baseUrl: 'http://172.177.3.47:8080',
+    baseUrl: 'http://47.94.112.63:8081',
 
     token: '',
     userInfo: null,
@@ -71,8 +72,35 @@ App({
   },
 
   hasPermission: function(permCode) {
+    // 租户管理员拥有所有权限（由后端控制）
     if (this.globalData.isTenantAdmin) return true;
+    // 普通用户检查权限列表
     return this.globalData.permissions.includes(permCode);
+  },
+
+  // 检查是否有指定模块的查看权限（用于业务卡片显示控制）
+  // 注意：此方法仅控制UI显示，后端API也应做权限校验
+  hasModulePermission: function(moduleCode) {
+    // 租户管理员显示所有业务模块
+    if (this.globalData.isTenantAdmin) return true;
+    // 普通用户根据实际权限显示
+    return this.globalData.permissions.includes(moduleCode);
+  },
+
+  // 刷新用户权限（用于调试）
+  refreshPermissions: function() {
+    var self = this;
+    return new Promise(function(resolve, reject) {
+      var api = require('./services/api');
+      api.getCurrentUserPermissions().then(function(res) {
+        console.log('=== refreshPermissions ===', res);
+        self.globalData.permissions = Array.isArray(res) ? res : [];
+        resolve(self.globalData.permissions);
+      }).catch(function(err) {
+        console.error('刷新权限失败', err);
+        reject(err);
+      });
+    });
   },
 
   // ==================== 单据操作按钮公共方法 ====================

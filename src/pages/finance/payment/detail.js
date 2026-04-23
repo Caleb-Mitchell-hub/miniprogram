@@ -68,56 +68,43 @@ Page({
     },
 
     loadDetail: function(id) {
-        // TODO: 调用后端 API 获取付款单详情
-        // GET /api/finance/payment/{id}
         var self = this;
-        var mockData = {
-            id: 1,
-            billNo: 'PMT20260403001',
-            payableId: 1,
-            payableBillNo: 'AP20260401001',
-            supplierName: '苹果供应商',
-            totalAmount: '180,000',
-            paidAmount: '100,000',
-            remainAmount: '80,000',
-            paymentAmount: '50,000',
-            accountId: 1,
-            accountName: '基本户',
-            accountBalance: '500,000',
-            status: 'PARTIAL',
-            paymentDate: '2026-04-15',
-            createDate: '2026-04-03',
-            createBy: '张三',
-            remark: '部分付款',
-            processInstanceId: '',
-            // 关联的付款记录
-            paymentRecords: [
-                { id: 101, amount: '50,000', paymentDate: '2026-04-05', status: '已完成' },
-                { id: 102, amount: '50,000', paymentDate: '', status: '待确认' }
-            ]
-        };
-
-        var formData = {
-            payableId: mockData.payableId,
-            payableBillNo: mockData.payableBillNo,
-            supplierName: mockData.supplierName,
-            totalAmount: mockData.totalAmount,
-            paidAmount: mockData.paidAmount,
-            remainAmount: mockData.remainAmount,
-            paymentAmount: mockData.paymentAmount,
-            accountId: mockData.accountId,
-            accountName: mockData.accountName,
-            paymentDate: mockData.paymentDate,
-            remark: mockData.remark
-        };
-
-        this.setData({
-            formData: formData,
-            accountBalance: mockData.accountBalance,
-            paymentRecords: mockData.paymentRecords || [],
-            status: mockData.status,
-            bizType: 'PAYMENT',
-            processInstanceId: mockData.processInstanceId || '',
+        wx.showLoading({ title: '加载中...' });
+        Promise.all([
+            api_1.getPaymentDetail(id),
+            api_1.getAllAccounts()
+        ]).then(function(res) {
+            var detail = res[0] || {};
+            var accounts = res[1] || [];
+            self.setData({
+                formData: {
+                    payableId: detail.payableId || '',
+                    payableBillNo: detail.payableBillNo || '',
+                    supplierName: detail.supplierName || '',
+                    totalAmount: detail.totalAmount || '',
+                    paidAmount: detail.paidAmount || '',
+                    remainAmount: detail.remainAmount || '',
+                    paymentAmount: detail.paymentAmount || '',
+                    accountId: detail.accountId || '',
+                    accountName: detail.accountName || '',
+                    paymentDate: detail.paymentDate || '',
+                    remark: detail.remark || ''
+                },
+                accountBalance: detail.accountBalance || '0',
+                paymentRecords: detail.paymentRecords || [],
+                status: detail.status,
+                bizType: 'PAYMENT',
+                processInstanceId: detail.processInstanceId || '',
+                accountList: accounts
+            });
+            self.loadProcessInfo();
+        }).catch(function(err) {
+            console.error('加载付款单详情失败', err);
+            wx.showToast({ title: '加载失败', icon: 'none' });
+        }).finally(function() {
+            wx.hideLoading();
+        });
+    },
         });
         self.loadProcessInfo();
     },
@@ -227,16 +214,18 @@ Page({
 
     // 选择应付单
     onSelectPayable: function() {
+        var self = this;
         if (this.data.isView) return;
-        // TODO: 调用后端 API 获取可付款的应付单列表
-        // GET /api/finance/payable/unpaid
-        const mockPayableList = [
-            { id: 1, billNo: 'AP20260401001', supplierName: '苹果供应商', totalAmount: '180,000', remainAmount: '80,000' },
-            { id: 2, billNo: 'AP20260401002', supplierName: '三星配件商', totalAmount: '95,000', remainAmount: '95,000' },
-            { id: 4, billNo: 'AP20260401004', supplierName: '小米配件厂', totalAmount: '68,000', remainAmount: '38,000' }
-        ];
-        this.setData({ payableList: mockPayableList });
-        this.showPayablePicker();
+        wx.showLoading({ title: '加载中...' });
+        api_1.getUnpaidPayables().then(function(list) {
+            wx.hideLoading();
+            self.setData({ payableList: list || [] });
+            self.showPayablePicker();
+        }).catch(function(err) {
+            wx.hideLoading();
+            console.error('加载应付单列表失败', err);
+            wx.showToast({ title: '加载失败', icon: 'none' });
+        });
     },
 
     showPayablePicker: function() {
@@ -301,8 +290,7 @@ Page({
 
     // 提交保存
     onSubmit: function() {
-        const { formData } = this.data;
-        // 表单验证
+        var formData = this.data.formData;
         if (!formData.payableId) {
             wx.showToast({ title: '请选择应付单', icon: 'none' }); return;
         }
@@ -316,17 +304,25 @@ Page({
             wx.showToast({ title: '请选择付款账户', icon: 'none' }); return;
         }
 
-        // TODO: 调用后端 API 创建付款单
-        // POST /api/finance/payment
-        // body: { payableId, paymentAmount, accountId, paymentDate, remark }
+        var self = this;
         wx.showLoading({ title: '保存中...' });
-        setTimeout(() => {
-            wx.hideLoading();
+        api_1.createPayment({
+            payableId: formData.payableId,
+            paymentAmount: formData.paymentAmount,
+            accountId: formData.accountId,
+            paymentDate: formData.paymentDate,
+            remark: formData.remark
+        }).then(function() {
             wx.showToast({ title: '保存成功', icon: 'success' });
-            setTimeout(() => {
+            setTimeout(function() {
                 wx.navigateBack();
             }, 1500);
-        }, 1000);
+        }).catch(function(err) {
+            console.error('创建付款单失败', err);
+            wx.showToast({ title: '保存失败', icon: 'none' });
+        }).finally(function() {
+            wx.hideLoading();
+        });
     },
 
     // 编辑模式

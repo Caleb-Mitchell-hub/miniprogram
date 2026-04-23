@@ -2,6 +2,7 @@
 /**
  * HTTP 请求封装
  * 基于微信 wx.request Promise 化
+ * 统一错误处理，减少重复代码
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.request = request;
@@ -9,77 +10,180 @@ exports.get = get;
 exports.post = post;
 exports.put = put;
 exports.del = del;
-const app = getApp();
+
+var app = getApp();
+
+// 错误码对应的提示信息
+var ERROR_MESSAGES = {
+    400: '请求参数错误',
+    401: '登录已过期，请重新登录',
+    403: '没有权限访问该功能',
+    404: '请求资源不存在',
+    500: '服务器内部错误',
+    502: '网关错误',
+    503: '服务暂不可用',
+    504: '网关超时',
+};
+
+/**
+ * 显示错误提示
+ */
+function showError(message, duration) {
+    wx.showToast({
+        title: message || '请求失败',
+        icon: 'none',
+        duration: duration || 2000,
+        mask: true,
+    });
+}
+
+/**
+ * 处理错误响应
+ */
+function handleError(res) {
+    var message = res.message || res.msg || '请求失败';
+    var code = res.code;
+    var statusCode = res.statusCode;
+
+    // 根据错误码显示对应提示
+    if (ERROR_MESSAGES[code]) {
+        message = ERROR_MESSAGES[code];
+    } else if (ERROR_MESSAGES[statusCode]) {
+        message = ERROR_MESSAGES[statusCode];
+    }
+
+    showError(message);
+    return message;
+}
+
+/**
+ * 核心请求方法
+ */
 function request(options) {
-    const { url, method = 'GET', data, header = {} } = options;
-    const token = app?.globalData?.token;
+    var url = options.url;
+    var method = options.method || 'GET';
+    var data = options.data;
+    var header = options.header || {};
+    var showLoading = options.showLoading !== false; // 默认显示loading
+    var loadingText = options.loadingText || '加载中';
+
+    var token = app.globalData.token;
     if (token) {
-        header['Authorization'] = `Bearer ${token}`;
+        header['Authorization'] = 'Bearer ' + token;
     }
     if (!header['Content-Type']) {
         header['Content-Type'] = 'application/json';
     }
-    const baseUrl = app?.globalData?.baseUrl || 'http://172.177.3.47:8080';
-    const fullUrl = url.startsWith('http') ? url : baseUrl + url;
-    return new Promise((resolve, reject) => {
+
+    var baseUrl = app.globalData.baseUrl || 'http://47.94.112.63:8081';
+    var fullUrl = url.startsWith('http') ? url : baseUrl + url;
+
+    // 显示loading
+    if (showLoading) {
+        wx.showLoading({
+            title: loadingText,
+            mask: true,
+        });
+    }
+
+    return new Promise(function(resolve, reject) {
         wx.request({
             url: fullUrl,
-            method,
-            data,
-            header,
-            timeout: 10000, // 10秒超时
-            success: (res) => {
-                if (res.statusCode >= 200 && res.statusCode < 300) {
-                    const result = res.data;
+            method: method,
+            data: data,
+            header: header,
+            timeout: 10000,
+            success: function(res) {
+                // 隐藏loading
+                if (showLoading) {
+                    wx.hideLoading();
+                }
+
+                var statusCode = res.statusCode;
+
+                if (statusCode >= 200 && statusCode < 300) {
+                    var result = res.data;
                     if (result.code === 0 || result.code === 200) {
                         resolve(result.data);
-                    }
-                    else {
-                        wx.showToast({
-                            title: result.message || '请求失败',
-                            icon: 'none',
-                            duration: 2000,
-                        });
+                    } else {
+                        // 业务错误
+                        handleError(result);
                         reject(result);
                     }
-                }
-                else if (res.statusCode === 401) {
+                } else if (statusCode === 401) {
+                    // Token过期，清除登录状态
                     wx.removeStorageSync('token');
                     wx.removeStorageSync('userInfo');
-                    wx.showToast({
-                        title: '登录已过期，请重新登录',
-                        icon: 'none',
-                    });
-                    setTimeout(() => {
+                    wx.removeStorageSync('tenantId');
+                    app.globalData.token = '';
+                    app.globalData.userInfo = null;
+                    app.globalData.tenantId = null;
+
+                    showError('登录已过期，请重新登录', 2000);
+                    setTimeout(function() {
                         wx.reLaunch({ url: '/pages/login/index' });
-                    }, 1500);
+                    }, 2000);
                     reject(new Error('Unauthorized'));
-                }
-                else {
-                    wx.showToast({
-                        title: '网络请求失败',
-                        icon: 'none',
-                    });
-                    reject(new Error(`Request failed with status ${res.statusCode}`));
+                } else if (statusCode === 403) {
+                    showError('没有权限访问该功能', 2000);
+                    reject(new Error('Forbidden'));
+                } else {
+                    // 其他HTTP错误
+                    var errMsg = ERROR_MESSAGES[statusCode] || '网络请求失败';
+                    showError(errMsg);
+                    reject(new Error(errMsg));
                 }
             },
-            fail: (err) => {
-                // 不弹toast，避免频繁打扰用户
+            fail: function(err) {
+                // 隐藏loading
+                if (showLoading) {
+                    wx.hideLoading();
+                }
+
                 console.error('Request failed:', err);
+                showError('网络请求失败，请检查网络连接');
                 reject(err);
             },
         });
     });
 }
-function get(url, data) {
-    return request({ url, method: 'GET', data });
+
+/**
+ * GET请求
+ */
+function get(url, data, options) {
+    if (typeof data === 'object' && !options) {
+        options = { data: data };
+    }
+    return request(Object.assign({ url: url, method: 'GET' }, options || {}));
 }
-function post(url, data) {
-    return request({ url, method: 'POST', data });
+
+/**
+ * POST请求
+ */
+function post(url, data, options) {
+    if (typeof data === 'object' && !options) {
+        options = { data: data };
+    }
+    return request(Object.assign({ url: url, method: 'POST' }, options || {}));
 }
-function put(url, data) {
-    return request({ url, method: 'PUT', data });
+
+/**
+ * PUT请求
+ */
+function put(url, data, options) {
+    if (typeof data === 'object' && !options) {
+        options = { data: data };
+    }
+    return request(Object.assign({ url: url, method: 'PUT' }, options || {}));
 }
-function del(url, data) {
-    return request({ url, method: 'DELETE', data });
+
+/**
+ * DELETE请求
+ */
+function del(url, data, options) {
+    if (typeof data === 'object' && !options) {
+        options = { data: data };
+    }
+    return request(Object.assign({ url: url, method: 'DELETE' }, options || {}));
 }

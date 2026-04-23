@@ -1,14 +1,13 @@
 "use strict";
+var api = require('../../../services/api');
+
 Page({
     data: {
-        // 视图模式：create-创建, edit-编辑, view-查看
         viewMode: 'view',
         isCreate: false,
         id: null,
         isView: true,
-        // 账户信息
-        accountBalance: '680,000',
-        // 表单数据
+        accountBalance: '0',
         formData: {
             receivableId: '',
             receivableBillNo: '',
@@ -22,23 +21,12 @@ Page({
             receiptDate: '',
             remark: ''
         },
-        // 可选择的应收单列表
         receivableList: [],
-        // 可选择的账户列表
-        accountList: [
-            { id: 1, name: '基本户', balance: '680,000' },
-            { id: 2, name: '销售收款户', balance: '350,000' }
-        ],
-        // 关联的收款记录
+        accountList: [],
         receiptRecords: []
     },
 
     onLoad: function(options) {
-        // 状态说明：
-        // - isCreate: 是否为创建模式
-        // - isView: 是否为查看模式（与编辑模式相对）
-        // - viewMode: 'create' | 'edit' | 'view'
-
         if (options.action === 'create') {
             this.setData({
                 isCreate: true,
@@ -46,77 +34,75 @@ Page({
                 viewMode: 'create'
             });
             wx.setNavigationBarTitle({ title: '新建收款单' });
+            this.loadAccounts();
         } else if (options.id) {
             this.setData({ id: options.id, isCreate: false, viewMode: 'view' });
             wx.setNavigationBarTitle({ title: '收款单详情' });
             this.loadDetail(options.id);
         }
 
-        // 如果有带入的应收单ID
         if (options.receivableId) {
             this.setData({ 'formData.receivableId': options.receivableId });
         }
     },
 
     loadDetail: function(id) {
-        // TODO: 调用后端 API 获取收款单详情
-        // GET /api/finance/receipt/{id}
-        const mockData = {
-            id: 1,
-            billNo: 'RCT20260403001',
-            receivableId: 1,
-            receivableBillNo: 'AR20260401001',
-            customerName: '华润商贸',
-            totalAmount: '200,000',
-            receivedAmount: '80,000',
-            remainAmount: '120,000',
-            receiptAmount: '30,000',
-            accountId: 1,
-            accountName: '基本户',
-            accountBalance: '680,000',
-            status: 'partial',
-            receiptDate: '2026-04-20',
-            createDate: '2026-04-03',
-            createBy: '李四',
-            remark: '部分收款',
-            // 关联的收款记录
-            receiptRecords: [
-                { id: 201, amount: '50,000', receiptDate: '2026-04-05', status: '已完成' },
-                { id: 202, amount: '30,000', receiptDate: '', status: '待确认' }
-            ]
-        };
-
-        this.setData({
-            formData: {
-                receivableId: mockData.receivableId,
-                receivableBillNo: mockData.receivableBillNo,
-                customerName: mockData.customerName,
-                totalAmount: mockData.totalAmount,
-                receivedAmount: mockData.receivedAmount,
-                remainAmount: mockData.remainAmount,
-                receiptAmount: mockData.receiptAmount,
-                accountId: mockData.accountId,
-                accountName: mockData.accountName,
-                receiptDate: mockData.receiptDate,
-                remark: mockData.remark
-            },
-            accountBalance: mockData.accountBalance,
-            receiptRecords: mockData.receiptRecords || []
+        var self = this;
+        wx.showLoading({ title: '加载中...' });
+        Promise.all([
+            api.getReceiptDetail(id),
+            api.getAllAccounts()
+        ]).then(function(res) {
+            var detail = res[0] || {};
+            var accounts = res[1] || [];
+            self.setData({
+                formData: {
+                    receivableId: detail.receivableId || '',
+                    receivableBillNo: detail.receivableBillNo || '',
+                    customerName: detail.customerName || '',
+                    totalAmount: detail.totalAmount || '',
+                    receivedAmount: detail.receivedAmount || '',
+                    remainAmount: detail.remainAmount || '',
+                    receiptAmount: detail.receiptAmount || '',
+                    accountId: detail.accountId || '',
+                    accountName: detail.accountName || '',
+                    receiptDate: detail.receiptDate || '',
+                    remark: detail.remark || ''
+                },
+                accountBalance: detail.accountBalance || '0',
+                receiptRecords: detail.receiptRecords || [],
+                accountList: accounts
+            });
+        }).catch(function(err) {
+            console.error('加载收款单详情失败', err);
+            wx.showToast({ title: '加载失败', icon: 'none' });
+        }).finally(function() {
+            wx.hideLoading();
         });
     },
 
-    // 选择应收单
+    loadAccounts: function() {
+        var self = this;
+        api.getAllAccounts().then(function(accounts) {
+            self.setData({ accountList: accounts || [] });
+        }).catch(function(err) {
+            console.error('加载账户列表失败', err);
+        });
+    },
+
     onSelectReceivable: function() {
+        var self = this;
         if (this.data.isView) return;
-        // TODO: 调用后端 API 获取可收款的应收单列表
-        // GET /api/finance/receivable/unreceived
-        const mockReceivableList = [
-            { id: 1, billNo: 'AR20260401001', customerName: '华润商贸', totalAmount: '200,000', remainAmount: '120,000' },
-            { id: 2, billNo: 'AR20260401002', customerName: '深圳科技公司', totalAmount: '150,000', remainAmount: '150,000' },
-            { id: 3, billNo: 'AR20260401004', customerName: '上海贸易', totalAmount: '80,000', remainAmount: '45,000' }
-        ];
-        this.setData({ receivableList: mockReceivableList });
-        this.showReceivablePicker();
+        wx.showLoading({ title: '加载中...' });
+        api.getUnreceivedReceivables().then(function(list) {
+            wx.hideLoading();
+            self.setData({ receivableList: list || [] });
+            self.showReceivablePicker();
+        }).catch(function(err) {
+            wx.hideLoading();
+            console.error('加载应收单列表失败', err);
+            wx.showToast({ title: '加载失败', icon: 'none' });
+        });
     },
 
     showReceivablePicker: function() {
@@ -181,8 +167,7 @@ Page({
 
     // 提交保存
     onSubmit: function() {
-        const { formData } = this.data;
-        // 表单验证
+        var formData = this.data.formData;
         if (!formData.receivableId) {
             wx.showToast({ title: '请选择应收单', icon: 'none' }); return;
         }
@@ -196,17 +181,25 @@ Page({
             wx.showToast({ title: '请选择收款账户', icon: 'none' }); return;
         }
 
-        // TODO: 调用后端 API 创建收款单
-        // POST /api/finance/receipt
-        // body: { receivableId, receiptAmount, accountId, receiptDate, remark }
+        var self = this;
         wx.showLoading({ title: '保存中...' });
-        setTimeout(() => {
-            wx.hideLoading();
+        api.createReceipt({
+            receivableId: formData.receivableId,
+            receiptAmount: formData.receiptAmount,
+            accountId: formData.accountId,
+            receiptDate: formData.receiptDate,
+            remark: formData.remark
+        }).then(function() {
             wx.showToast({ title: '保存成功', icon: 'success' });
-            setTimeout(() => {
+            setTimeout(function() {
                 wx.navigateBack();
             }, 1500);
-        }, 1000);
+        }).catch(function(err) {
+            console.error('创建收款单失败', err);
+            wx.showToast({ title: '保存失败', icon: 'none' });
+        }).finally(function() {
+            wx.hideLoading();
+        });
     },
 
     // 编辑模式
