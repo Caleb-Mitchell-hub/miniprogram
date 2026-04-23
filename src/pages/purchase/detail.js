@@ -50,6 +50,8 @@ Page({
             var order = res[0];
             var items = res[1];
             var accounts = res[2];
+            console.log('=== 订单详情 ===', JSON.stringify(order, null, 2));
+            console.log('=== 账户列表 ===', JSON.stringify(accounts, null, 2));
             // 转换数据格式以匹配 wxml 期望的结构
             var statusMap = {
                 'DRAFT': '草稿',
@@ -90,10 +92,20 @@ Page({
             order.approvalRecords = order.approvalRecords || [];
             order.bizType = 'PURCHASE_ORDER';
             order.processInstanceId = order.processInstanceId || '';
+            // 根据状态判断可操作性
+            var canOperate = false;
+            var showWithdraw = false;
+            if (order.status === 'DRAFT') {
+                canOperate = true; // 草稿：可编辑、删除、提交
+            } else if (order.status === 'CONFIRMED') {
+                showWithdraw = true; // 已提交：显示收回按钮
+            }
             self.setData({
                 order: order,
                 items: items || [],
                 loading: false,
+                canOperate: canOperate,
+                showWithdraw: showWithdraw,
             });
             // 加载审批流程信息
             self.loadProcessInfo();
@@ -343,6 +355,39 @@ Page({
             })
             .catch(function(err) {
                 wx.showToast({ title: err.message || '操作失败', icon: 'none' });
+            })
+            .finally(function() {
+                self.setData({ actionLoading: false });
+            });
+    },
+
+    onWithdraw: function() {
+        var orderId = this.data.orderId;
+        var self = this;
+        wx.showModal({
+            title: '确认收回',
+            content: '确定要收回此采购订单吗？收回后将重新变为草稿状态',
+            success: function(res) {
+                if (res.confirm) {
+                    self.doWithdraw(orderId);
+                }
+            },
+        });
+    },
+
+    doWithdraw: function(orderId) {
+        var self = this;
+        this.setData({ actionLoading: true });
+        api_1.cancelPurchaseOrder(orderId)
+            .then(function() {
+                wx.showToast({ title: '已收回', icon: 'success' });
+                self.loadOrderDetail();
+                var pages = getCurrentPages();
+                var prevPage = pages[pages.length - 2];
+                if (prevPage) prevPage.data.needRefresh = true;
+            })
+            .catch(function(err) {
+                wx.showToast({ title: err.message || '收回失败', icon: 'none' });
             })
             .finally(function() {
                 self.setData({ actionLoading: false });

@@ -30,7 +30,7 @@ Page({
             diagramUrl: '',
             historyNodes: [],
         },
-        canOperate: true,
+        showWithdraw: false,
     },
 
     onLoad: function(options) {
@@ -52,7 +52,7 @@ Page({
             expectedDate: '2026-04-25',
             reason: '生产急需原材料',
             remark: '',
-            status: 'SUBMITTED',
+            status: 'CONFIRMED',
             statusName: '待审批',
             totalAmount: 5000,
             items: [
@@ -85,7 +85,11 @@ Page({
         };
 
         setTimeout(function() {
-            self.setData({ order: mockData, processInfo: mockProcessInfo });
+            self.setData({
+                order: mockData,
+                processInfo: mockProcessInfo,
+                showWithdraw: mockData.status === 'CONFIRMED'
+            });
         }, 300);
     },
 
@@ -149,6 +153,27 @@ Page({
                         self.loadData(order.id);
                     }).catch(function(err) {
                         wx.showToast({ title: err.message || '提交失败', icon: 'none' });
+                    });
+                }
+            }
+        });
+    },
+
+    onWithdraw: function() {
+        var self = this;
+        wx.showModal({
+            title: '确认收回',
+            content: '确定要收回此请购单吗？收回后将重新变为草稿状态',
+            success: function(res) {
+                if (res.confirm) {
+                    wx.showLoading({ title: '收回中...' });
+                    api_1.cancelProcurementRequest(self.data.id).then(function() {
+                        wx.hideLoading();
+                        wx.showToast({ title: '已收回', icon: 'success' });
+                        self.loadData(self.data.id);
+                    }).catch(function(err) {
+                        wx.hideLoading();
+                        wx.showToast({ title: err.message || '收回失败', icon: 'none' });
                     });
                 }
             }

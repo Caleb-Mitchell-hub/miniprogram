@@ -102,17 +102,24 @@
   />
 
   <!-- 底部操作栏 -->
-  <view class="action-bar" wx:if="{{canOperate}}">
-    <view class="action-btn delete" bindtap="onDelete" wx:if="{{order.status === 'DRAFT'}}">
+  <view class="action-bar" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn delete" bindtap="onDelete">
       <text>删除</text>
     </view>
-    <view class="action-btn edit" bindtap="onEdit" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn edit" bindtap="onEdit">
       <text>编辑</text>
     </view>
-    <view class="action-btn submit" bindtap="onSubmit" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn submit" bindtap="onSubmit">
       <text>提交审批</text>
     </view>
-    <view class="action-btn convert" bindtap="onConvert" wx:if="{{order.status === 'APPROVED'}}">
+  </view>
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED' && showWithdraw}}">
+    <view class="action-btn withdraw" bindtap="onWithdraw">
+      <text>收回</text>
+    </view>
+  </view>
+  <view class="action-bar" wx:if="{{order.status === 'APPROVED'}}">
+    <view class="action-btn convert" bindtap="onConvert">
       <text>转为采购单</text>
     </view>
   </view>

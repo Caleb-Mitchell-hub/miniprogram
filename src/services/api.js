@@ -9,16 +9,58 @@ exports.loginByPhone = loginByPhone;
 exports.getTenants = getTenants;
 exports.getCurrentUser = getCurrentUser;
 exports.getAllWarehouses = getAllWarehouses;
+exports.getWarehouseList = getWarehouseList;
+exports.getWarehouseDetail = getWarehouseDetail;
+exports.createWarehouse = createWarehouse;
+exports.updateWarehouse = updateWarehouse;
+exports.deleteWarehouse = deleteWarehouse;
+exports.getBankAccountList = getBankAccountList;
+exports.getBankAccountDetail = getBankAccountDetail;
+exports.createBankAccount = createBankAccount;
+exports.updateBankAccount = updateBankAccount;
+exports.setBankAccountStatus = setBankAccountStatus;
 exports.getProductList = getProductList;
 exports.createProduct = createProduct;
 exports.updateProduct = updateProduct;
 exports.deleteProduct = deleteProduct;
 exports.getCategoryTree = getCategoryTree;
+exports.createCategory = createCategory;
+exports.updateCategory = updateCategory;
+exports.deleteCategory = deleteCategory;
 exports.getInventoryList = getInventoryList;
 exports.getSupplierList = getSupplierList;
 exports.createSupplier = createSupplier;
+exports.updateSupplier = updateSupplier;
+exports.deleteSupplier = deleteSupplier;
+exports.getSupplierDetail = getSupplierDetail;
+exports.getSupplierPriceList = getSupplierPriceList;
+exports.getSupplierPriceDetail = getSupplierPriceDetail;
+exports.createSupplierPrice = createSupplierPrice;
+exports.batchSaveSupplierPrice = batchSaveSupplierPrice;
+exports.deleteSupplierPrice = deleteSupplierPrice;
+exports.getDictList = getDictList;
+exports.getDictDetail = getDictDetail;
+exports.createDict = createDict;
+exports.updateDict = updateDict;
+exports.deleteDict = deleteDict;
+exports.getDictItems = getDictItems;
+exports.createDictItem = createDictItem;
+exports.updateDictItem = updateDictItem;
+exports.deleteDictItem = deleteDictItem;
+exports.getCompaniesByTenant = getCompaniesByTenant;
+exports.getCompanyList = getCompanyList;
+exports.getCompanyDetail = getCompanyDetail;
+exports.createCompany = createCompany;
+exports.updateCompany = updateCompany;
+exports.deleteCompany = deleteCompany;
 exports.getCustomerList = getCustomerList;
 exports.createCustomer = createCustomer;
+exports.updateCustomer = updateCustomer;
+exports.deleteCustomer = deleteCustomer;
+exports.getCustomerClassList = getCustomerClassList;
+exports.createCustomerClass = createCustomerClass;
+exports.updateCustomerClass = updateCustomerClass;
+exports.deleteCustomerClass = deleteCustomerClass;
 exports.getPurchaseOrderList = getPurchaseOrderList;
 exports.getPurchaseOrderDetail = getPurchaseOrderDetail;
 exports.getPurchaseOrderItems = getPurchaseOrderItems;
@@ -70,6 +112,7 @@ exports.createStockOut = createStockOut;
 exports.submitStockOut = submitStockOut;
 exports.approveStockOut = approveStockOut;
 exports.rejectStockOut = rejectStockOut;
+exports.cancelStockOut = cancelStockOut;
 exports.getTransferOrderList = getTransferOrderList;
 exports.getTransferOrderDetail = getTransferOrderDetail;
 exports.createTransferOrder = createTransferOrder;
@@ -80,10 +123,12 @@ exports.getExpenseList = getExpenseList;
 exports.getExpenseDetail = getExpenseDetail;
 exports.createExpense = createExpense;
 exports.submitExpense = submitExpense;
+exports.cancelExpense = cancelExpense;
 exports.getProcurementRequestList = getProcurementRequestList;
 exports.getProcurementRequestDetail = getProcurementRequestDetail;
 exports.createProcurementRequest = createProcurementRequest;
 exports.submitProcurementRequest = submitProcurementRequest;
+exports.cancelProcurementRequest = cancelProcurementRequest;
 exports.approveProcurementRequest = approveProcurementRequest;
 exports.rejectProcurementRequest = rejectProcurementRequest;
 exports.getPaymentOrderList = getPaymentOrderList;
@@ -148,6 +193,67 @@ function getCurrentUser() {
 function getAllWarehouses() {
     return (0, request_1.get)('/api/warehouse/all');
 }
+/**
+ * 分页查询仓库
+ */
+function getWarehouseList(params) {
+    return (0, request_1.get)('/api/warehouse/list', params);
+}
+/**
+ * 获取仓库详情
+ */
+function getWarehouseDetail(id) {
+    return (0, request_1.get)(`/api/warehouse/${id}`);
+}
+/**
+ * 新增仓库
+ */
+function createWarehouse(data) {
+    return (0, request_1.post)('/api/warehouse', data);
+}
+/**
+ * 修改仓库
+ */
+function updateWarehouse(id, data) {
+    return (0, request_1.put)(`/api/warehouse/${id}`, data);
+}
+/**
+ * 删除仓库
+ */
+function deleteWarehouse(id) {
+    return (0, request_1.del)(`/api/warehouse/${id}`);
+}
+// ============ 账户模块 ============
+/**
+ * 分页查询银行账户
+ */
+function getBankAccountList(params) {
+    return (0, request_1.get)('/api/finance/bank-account/list', params);
+}
+/**
+ * 获取银行账户详情
+ */
+function getBankAccountDetail(id) {
+    return (0, request_1.get)(`/api/finance/bank-account/${id}`);
+}
+/**
+ * 新增银行账户
+ */
+function createBankAccount(data) {
+    return (0, request_1.post)('/api/finance/bank-account/create', data);
+}
+/**
+ * 修改银行账户
+ */
+function updateBankAccount(id, data) {
+    return (0, request_1.put)('/api/finance/bank-account/update', Object.assign({ id: id }, data));
+}
+/**
+ * 设置银行账户状态
+ */
+function setBankAccountStatus(id, status) {
+    return (0, request_1.put)('/api/finance/bank-account/status', { id: id, status: status });
+}
 // ============ 商品模块 ============
 /**
  * 分页查询商品
@@ -179,6 +285,24 @@ function deleteProduct(id) {
 function getCategoryTree() {
     return (0, request_1.get)('/api/product/category/tree');
 }
+/**
+ * 创建商品分类
+ */
+function createCategory(data) {
+    return (0, request_1.post)('/api/product/category/create', data);
+}
+/**
+ * 更新商品分类
+ */
+function updateCategory(id, data) {
+    return (0, request_1.put)(`/api/product/category/${id}`, data);
+}
+/**
+ * 删除商品分类
+ */
+function deleteCategory(id) {
+    return (0, request_1.del)(`/api/product/category/${id}`);
+}
 // ============ 库存模块 ============
 /**
  * 分页查询库存
@@ -199,6 +323,147 @@ function getSupplierList(params) {
 function createSupplier(data) {
     return (0, request_1.post)('/api/supplier', data);
 }
+/**
+ * 更新供应商
+ */
+function updateSupplier(id, data) {
+    return (0, request_1.put)(`/api/supplier/${id}`, data);
+}
+/**
+ * 删除供应商
+ */
+function deleteSupplier(id) {
+    return (0, request_1.del)(`/api/supplier/${id}`);
+}
+/**
+ * 获取供应商详情
+ */
+function getSupplierDetail(id) {
+    return (0, request_1.get)(`/api/supplier/${id}`);
+}
+// ============ 供应商价格模块 ============
+/**
+ * 获取供应商价格列表
+ */
+function getSupplierPriceList(params) {
+    return (0, request_1.get)('/api/supplier/price/list', params);
+}
+/**
+ * 获取供应商价格详情
+ */
+function getSupplierPriceDetail(id) {
+    return (0, request_1.get)(`/api/supplier/price/${id}`);
+}
+/**
+ * 创建供应商价格
+ */
+function createSupplierPrice(data) {
+    return (0, request_1.post)('/api/supplier/price/create', data);
+}
+/**
+ * 批量保存供应商价格
+ */
+function batchSaveSupplierPrice(data) {
+    return (0, request_1.post)('/api/supplier/price/batch', data);
+}
+/**
+ * 删除供应商价格
+ */
+function deleteSupplierPrice(id) {
+    return (0, request_1.del)(`/api/supplier/price/${id}`);
+}
+// ============ 数据字典模块 ============
+/**
+ * 获取字典列表
+ */
+function getDictList(params) {
+    return (0, request_1.get)('/api/system/dict/list', params);
+}
+/**
+ * 获取字典详情
+ */
+function getDictDetail(id) {
+    return (0, request_1.get)(`/api/system/dict/${id}`);
+}
+/**
+ * 创建字典
+ */
+function createDict(data) {
+    return (0, request_1.post)('/api/system/dict', data);
+}
+/**
+ * 更新字典
+ */
+function updateDict(id, data) {
+    return (0, request_1.put)(`/api/system/dict/${id}`, data);
+}
+/**
+ * 删除字典
+ */
+function deleteDict(id) {
+    return (0, request_1.del)(`/api/system/dict/${id}`);
+}
+/**
+ * 获取字典项列表
+ */
+function getDictItems(dictId) {
+    return (0, request_1.get)(`/api/system/dict/items/${dictId}`);
+}
+/**
+ * 创建字典项
+ */
+function createDictItem(data) {
+    return (0, request_1.post)('/api/system/dict/items', data);
+}
+/**
+ * 更新字典项
+ */
+function updateDictItem(id, data) {
+    return (0, request_1.put)(`/api/system/dict/items/${id}`, data);
+}
+/**
+ * 删除字典项
+ */
+function deleteDictItem(id) {
+    return (0, request_1.del)(`/api/system/dict/items/${id}`);
+}
+// ============ 公司管理模块 ============
+/**
+ * 获取公司列表（按租户）
+ */
+function getCompaniesByTenant(tenantId) {
+    return (0, request_1.get)(`/api/admin/companies/by-tenant/${tenantId}`);
+}
+/**
+ * 获取公司分页列表
+ */
+function getCompanyList(params) {
+    return (0, request_1.get)('/api/admin/companies/page', params);
+}
+/**
+ * 获取公司详情
+ */
+function getCompanyDetail(id) {
+    return (0, request_1.get)(`/api/admin/companies/${id}`);
+}
+/**
+ * 新增公司
+ */
+function createCompany(data) {
+    return (0, request_1.post)('/api/admin/companies', data);
+}
+/**
+ * 更新公司
+ */
+function updateCompany(id, data) {
+    return (0, request_1.put)(`/api/admin/companies/${id}`, data);
+}
+/**
+ * 删除公司
+ */
+function deleteCompany(id) {
+    return (0, request_1.del)(`/api/admin/companies/${id}`);
+}
 // ============ 客户模块 ============
 /**
  * 分页查询客户
@@ -211,6 +476,43 @@ function getCustomerList(params) {
  */
 function createCustomer(data) {
     return (0, request_1.post)('/api/customer', data);
+}
+/**
+ * 更新客户
+ */
+function updateCustomer(id, data) {
+    return (0, request_1.put)(`/api/customer/${id}`, data);
+}
+/**
+ * 删除客户
+ */
+function deleteCustomer(id) {
+    return (0, request_1.del)(`/api/customer/${id}`);
+}
+// ============ 客户分类模块 ============
+/**
+ * 获取客户分类列表
+ */
+function getCustomerClassList(params) {
+    return (0, request_1.get)('/api/customer/class/list', params);
+}
+/**
+ * 创建客户分类
+ */
+function createCustomerClass(data) {
+    return (0, request_1.post)('/api/customer/class/create', data);
+}
+/**
+ * 更新客户分类
+ */
+function updateCustomerClass(id, data) {
+    return (0, request_1.put)(`/api/customer/class/${id}`, data);
+}
+/**
+ * 删除客户分类
+ */
+function deleteCustomerClass(id) {
+    return (0, request_1.del)(`/api/customer/class/${id}`);
 }
 // ============ 采购订单模块 ============
 /**
@@ -535,6 +837,12 @@ function approveStockOut(id, approverId) {
 function rejectStockOut(id) {
     return (0, request_1.put)(`/api/inventory/stock-out/${id}/reject`);
 }
+/**
+ * 取消出库单
+ */
+function cancelStockOut(id) {
+    return (0, request_1.put)(`/api/inventory/stock-out/${id}/cancel`);
+}
 
 // ============ 调拨单模块 ============
 /**
@@ -599,6 +907,12 @@ function createExpense(data) {
 function submitExpense(id) {
     return (0, request_1.post)(`/api/expense/reimbursement/${id}/submit`);
 }
+/**
+ * 取消报销单
+ */
+function cancelExpense(id) {
+    return (0, request_1.put)(`/api/expense/reimbursement/${id}/cancel`);
+}
 
 // ============ 请购单模块 ============
 /**
@@ -630,6 +944,12 @@ function createProcurementRequest(data) {
  */
 function submitProcurementRequest(id) {
     return (0, request_1.put)(`/api/purchase-requisitions/${id}/submit`);
+}
+/**
+ * 取消请购单
+ */
+function cancelProcurementRequest(id) {
+    return (0, request_1.put)(`/api/purchase-requisitions/${id}/cancel`);
 }
 /**
  * 审批请购单

@@ -8,6 +8,7 @@ Page({
         loading: true,
         actionLoading: false,
         canOperate: false,
+        showWithdraw: false,
         processInfo: {
             currentTask: null,
             finished: false,
@@ -88,6 +89,7 @@ Page({
 
             // 判断是否能操作（草稿状态可以编辑删除）
             const canOperate = order.status === 'DRAFT';
+            const showWithdraw = order.status === 'CONFIRMED';
 
             self.setData({
                 order: {
@@ -115,6 +117,7 @@ Page({
                     processInstanceId: order.processInstanceId || '',
                 },
                 canOperate: canOperate,
+                showWithdraw: showWithdraw,
                 loading: false,
             });
             // 加载审批流程信息
@@ -318,5 +321,29 @@ Page({
     onDeleteAttachment: function(e) {
         const id = e.currentTarget.dataset.id;
         wx.showToast({ title: '删除附件功能开发中', icon: 'none' });
+    },
+
+    onWithdraw: function() {
+        const self = this;
+        wx.showModal({
+            title: '确认收回',
+            content: '确定要收回此销售订单吗？收回后将重新变为草稿状态',
+            success: function(res) {
+                if (res.confirm) {
+                    self.setData({ actionLoading: true });
+                    wx.showLoading({ title: '收回中...' });
+                    api_1.cancelSalesOrder(self.data.orderId).then(function() {
+                        wx.hideLoading();
+                        wx.showToast({ title: '已收回', icon: 'success' });
+                        self.loadOrderDetail();
+                    }).catch(function(err) {
+                        wx.hideLoading();
+                        wx.showToast({ title: err.message || '收回失败', icon: 'none' });
+                    }).finally(function() {
+                        self.setData({ actionLoading: false });
+                    });
+                }
+            }
+        });
     },
 });

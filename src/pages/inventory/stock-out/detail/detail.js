@@ -6,6 +6,7 @@ Page({
         orderId: null,
         order: {},
         loading: true,
+        showWithdraw: false,
         processInfo: {
             currentTask: null,
             finished: false,
@@ -64,6 +65,7 @@ Page({
                     processInstanceId: order.processInstanceId || '',
                     items: order.items || [],
                 },
+                showWithdraw: order.status === 'CONFIRMED',
                 loading: false,
             });
             self.loadProcessInfo();
@@ -209,6 +211,26 @@ Page({
                     }).catch(function(err) {
                         wx.hideLoading();
                         wx.showToast({ title: err.message || '提交失败', icon: 'none' });
+                    });
+                }
+            },
+        });
+    },
+    onWithdraw: function() {
+        var self = this;
+        wx.showModal({
+            title: '确认收回',
+            content: '确定要收回此出库单吗？收回后将重新变为草稿状态',
+            success: function(res) {
+                if (res.confirm) {
+                    wx.showLoading({ title: '收回中...' });
+                    api_1.cancelStockOut(self.data.orderId).then(function() {
+                        wx.hideLoading();
+                        wx.showToast({ title: '已收回', icon: 'success' });
+                        self.loadOrderDetail();
+                    }).catch(function(err) {
+                        wx.hideLoading();
+                        wx.showToast({ title: err.message || '收回失败', icon: 'none' });
                     });
                 }
             },

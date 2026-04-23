@@ -78,14 +78,6 @@
             </view>
           </view>
         </view>
-        <view class="card-footer" wx:if="{{item.status === 'DRAFT'}}">
-          <view class="action-btn edit" catchtap="onEdit" data-id="{{item.id}}">
-            <text>编辑</text>
-          </view>
-          <view class="action-btn delete" catchtap="onDelete" data-id="{{item.id}}">
-            <text>删除</text>
-          </view>
-        </view>
       </view>
 
       <!-- 空状态 -->

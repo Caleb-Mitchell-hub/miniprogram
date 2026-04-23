@@ -34,6 +34,7 @@ App({
     const token = wx.getStorageSync('token');
     const userInfo = wx.getStorageSync('userInfo');
     const tenantId = wx.getStorageSync('tenantId');
+    console.log('=== onLaunch userInfo ===', JSON.stringify(userInfo, null, 2));
 
     if (token && userInfo) {
       this.globalData.token = token;
@@ -47,7 +48,8 @@ App({
     if (!userInfo) return Promise.resolve();
     this.globalData.isTenantAdmin = userInfo.isTenantAdmin === true || userInfo.role === 'TENANT_ADMIN';
     this.globalData.isSystemAdmin = userInfo.role === 'SYSTEM_ADMIN';
-    return this.loadUserPermissions();
+    console.log('=== initUserRole ===', userInfo.role, this.globalData.isTenantAdmin);
+    return Promise.resolve();
   },
 
   loadUserPermissions: function() {
@@ -67,6 +69,32 @@ App({
   hasPermission: function(permCode) {
     if (this.globalData.isTenantAdmin) return true;
     return this.globalData.permissions.includes(permCode);
+  },
+
+  // ==================== 单据操作按钮公共方法 ====================
+  // 判断是否显示编辑按钮（仅草稿状态显示）
+  canEdit: function(status) {
+    return status === 'DRAFT';
+  },
+
+  // 判断是否显示删除按钮（仅草稿状态显示）
+  canDelete: function(status) {
+    return status === 'DRAFT';
+  },
+
+  // 判断是否显示提交按钮（仅草稿状态显示）
+  canSubmit: function(status) {
+    return status === 'DRAFT';
+  },
+
+  // 判断是否显示收回按钮（仅已提交状态显示）
+  canWithdraw: function(status) {
+    return status === 'CONFIRMED';
+  },
+
+  // 判断是否显示底部操作栏（草稿和已提交状态显示）
+  showActionBar: function(status) {
+    return status === 'DRAFT' || status === 'CONFIRMED';
   },
 
   checkLogin: function() {

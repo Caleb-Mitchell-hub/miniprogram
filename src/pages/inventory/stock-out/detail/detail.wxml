@@ -99,4 +99,9 @@
       <text>提交出库</text>
     </view>
   </view>
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED' && showWithdraw}}">
+    <view class="action-btn withdraw" bindtap="onWithdraw">
+      <text>收回</text>
+    </view>
+  </view>
 </view>

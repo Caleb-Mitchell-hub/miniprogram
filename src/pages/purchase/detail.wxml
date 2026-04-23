@@ -142,7 +142,8 @@
   />
 
   <!-- 底部操作栏 -->
-  <view class="action-bar" wx:if="{{canOperate}}">
+  <!-- 草稿状态：显示编辑、删除、提交 -->
+  <view class="action-bar" wx:if="{{order.status === 'DRAFT'}}">
     <view class="action-btn delete" bindtap="onDelete">
       <text>删除</text>
     </view>
@@ -152,5 +153,14 @@
     <view class="action-btn submit" bindtap="onSubmit">
       <text>提交审批</text>
     </view>
+  </view>
+  <!-- 已提交待审批状态：显示收回 -->
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED' && showWithdraw}}">
+    <view class="action-btn withdraw" bindtap="onWithdraw">
+      <text>收回</text>
+    </view>
+  </view>
+  <!-- 已取消状态：显示删除(可删除草稿和已取消的单据) -->
+  <view class="action-bar" wx:if="{{order.status === 'CANCELLED' || order.status === 'DRAFT'}}">
   </view>
 </view>
