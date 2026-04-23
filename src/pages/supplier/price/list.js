@@ -38,11 +38,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load supplier prices:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, supplierId: 1, supplierName: '苹果供应商', skuId: 101, skuName: 'iPhone 15', price: 6999, minQuantity: 10 },
-                ],
-                total: 1,
+                list: [],
+                total: 0,
             });
         }
         finally {

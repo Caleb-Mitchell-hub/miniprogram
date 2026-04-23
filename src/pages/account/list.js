@@ -39,12 +39,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load accounts:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, accountName: '基本户', bankName: '中国工商银行', bankAccount: '6222021234567890', status: 1 },
-                    { id: 2, accountName: '一般户', bankName: '中国建设银行', bankAccount: '6222021234567891', status: 1 },
-                ],
-                total: 2,
+                list: [],
+                total: 0,
             });
         }
         finally {

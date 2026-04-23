@@ -11,7 +11,7 @@
   </view>
 
   <scroll-view scroll-y class="warehouse-list" bindscrolltolower="onLoadMore">
-    <view class="warehouse-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}">
+    <view class="warehouse-card" wx:for="{{list}}" wx:key="id">
       <view class="card-header" bindtap="onItemTap" data-id="{{item.id}}">
         <text class="warehouse-name">{{item.warehouseName}}</text>
         <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
@@ -19,17 +19,11 @@
         </view>
       </view>
       <view class="card-body">
-        <view class="info-row">
-          <image class="info-icon" src="/assets/icons/location.png" mode="aspectFit" />
-          <text>{{item.address || '暂无地址'}}</text>
+        <view class="info-row" wx:if="{{item.address}}">
+          <text class="info-text">📍 {{item.address}}</text>
         </view>
-        <view class="info-row">
-          <image class="info-icon" src="/assets/icons/user.png" mode="aspectFit" />
-          <text>{{item.contactName || '暂无联系人'}}</text>
-        </view>
-        <view class="info-row">
-          <image class="info-icon" src="/assets/icons/phone.png" mode="aspectFit" />
-          <text>{{item.contactPhone || '暂无电话'}}</text>
+        <view class="info-row" wx:if="{{item.contactName}}">
+          <text class="info-text">👤 {{item.contactName}}{{item.contactPhone ? '  ' + item.contactPhone : ''}}</text>
         </view>
       </view>
       <view class="card-actions" wx:if="{{canManage}}">

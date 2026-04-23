@@ -196,6 +196,7 @@ Page({
     },
     // 登录成功处理
     handleLoginSuccess: function (res) {
+        console.log('=== 登录响应 ===', JSON.stringify(res, null, 2));
         var token = res.token || res.accessToken;
         var userInfo = res.user || res.userInfo;
         var tenantId = userInfo ? userInfo.tenantId : (res.tenantId || this.data.selectedTenant?.id);

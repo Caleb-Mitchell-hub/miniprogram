@@ -5,6 +5,7 @@ Page({
     data: {
         drawerOpen: false,
         userInfo: { realName: '用户', avatar: '' },
+        isTenantAdmin: false,
         greetingText: '您好',
         currentDate: '4月2日',
         weekday: '星期四',
@@ -26,12 +27,19 @@ Page({
         this.updateGreeting();
         this.updateDate();
         this.initUserInfo();
+        this.refreshAdminStatus();
         this.loadData();
         this.loadWeather();
     },
 
     onShow: function() {
+        this.refreshAdminStatus();
         this.loadData();
+    },
+
+    refreshAdminStatus: function() {
+        const app = getApp();
+        this.setData({ isTenantAdmin: app.globalData.isTenantAdmin || false });
     },
 
     // 加载所有数据（统计 + 订单）
@@ -161,6 +169,7 @@ Page({
     },
     openDrawer: function() { this.setData({ drawerOpen: true }); },
     closeDrawer: function() { this.setData({ drawerOpen: false }); },
+    goToBasicData: function() { this.closeDrawer(); wx.navigateTo({ url: '/pages/basic-data/index' }); },
     goToSettings: function() { this.closeDrawer(); wx.navigateTo({ url: '/pages/mine/settings' }); },
     goToHelp: function() { this.closeDrawer(); wx.showToast({ title: '帮助中心功能开发中', icon: 'none' }); },
     onLogout: function() {

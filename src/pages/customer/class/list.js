@@ -38,12 +38,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load customer classes:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, className: '大客户' },
-                    { id: 2, className: '普通客户' },
-                ],
-                total: 2,
+                list: [],
+                total: 0,
             });
         }
         finally {

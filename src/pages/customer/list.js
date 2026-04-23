@@ -29,20 +29,21 @@ Page({
     async loadData() {
         const { page, pageSize, keyword } = this.data;
         this.setData({ loading: true });
+        console.log('=== 加载客户列表 ===', { page, pageSize, keyword });
         try {
             const result = await (0, api_1.getCustomerList)({ page, pageSize, keyword: keyword || undefined });
+            console.log('=== 客户列表返回 ===', result);
             this.setData({
                 list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],
                 total: result.total,
             });
         }
         catch (error) {
-            console.error('Failed to load customers:', error);
+            console.error('=== 加载客户失败 ===', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, customerCode: 'CUS001', customerName: '某某商贸公司', customerType: 'ENTERPRISE', contactName: '王总', contactMobile: '13900139000', status: 1 },
-                ],
-                total: 1,
+                list: [],
+                total: 0,
             });
         }
         finally {

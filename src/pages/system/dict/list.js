@@ -38,12 +38,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load dicts:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, dictName: '支付方式', dictCode: 'PAYMENT_METHOD', description: '订单支付方式' },
-                    { id: 2, dictName: '结算方式', dictCode: 'SETTLEMENT_TYPE', description: '客户结算方式' },
-                ],
-                total: 2,
+                list: [],
+                total: 0,
             });
         }
         finally {

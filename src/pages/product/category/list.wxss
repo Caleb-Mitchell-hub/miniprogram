@@ -1,0 +1,160 @@
+/* 商品分类管理页面样式 */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F5F6F8;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #EEEEEE;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #F5F6F8;
+  border-radius: 36rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  padding: 0 32rpx;
+  margin-left: 24rpx;
+  background: #3B82F6;
+  border-radius: 36rpx;
+}
+
+.add-btn text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* 分类列表 */
+.category-list {
+  flex: 1;
+  padding: 24rpx;
+}
+
+/* 分类树 */
+.category-tree {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+/* 分类节点 */
+.tree-item {
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.tree-item:last-child {
+  border-bottom: none;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+}
+
+.tree-node.child {
+  padding-left: 64rpx;
+  background: #FAFAFA;
+}
+
+.node-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.node-name {
+  font-size: 30rpx;
+  color: #1A1A2E;
+  font-weight: 500;
+}
+
+.node-code {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 16rpx;
+}
+
+.node-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-edit,
+.action-delete {
+  font-size: 26rpx;
+  padding: 8rpx 16rpx;
+}
+
+.action-edit {
+  color: #3B82F6;
+}
+
+.action-delete {
+  color: #FF4D4F;
+}
+
+/* 子分类 */
+.tree-children {
+  background: #F5F5F5;
+}
+
+.tree-children .tree-node {
+  border-bottom: 1rpx solid #EEEEEE;
+}
+
+.tree-children .tree-node:last-child {
+  border-bottom: none;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: #999999;
+}

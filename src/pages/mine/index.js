@@ -14,6 +14,7 @@ Page({
     },
 
     onLoad() {
+        console.log('=== debug userInfo ===', wx.getStorageSync('userInfo'));
         this.refreshAdminStatus();
         this.loadUserInfo();
     },
@@ -25,12 +26,15 @@ Page({
 
     refreshAdminStatus() {
         const app = getApp();
+        console.log('=== refreshAdminStatus ===', app.globalData.isTenantAdmin, app.globalData.token ? '已登录' : '未登录');
         // 如果全局权限还没初始化，先调用initUserRole
         if (app.globalData.permissions && app.globalData.permissions.length === 0 && app.globalData.token) {
             app.initUserRole(app.globalData.userInfo).then(() => {
+                console.log('=== after initUserRole ===', app.globalData.isTenantAdmin);
                 this.setData({ isTenantAdmin: app.globalData.isTenantAdmin });
             });
         } else {
+            console.log('=== 直接设置 ===', app.globalData.isTenantAdmin);
             this.setData({ isTenantAdmin: app.globalData.isTenantAdmin });
         }
     },

@@ -119,7 +119,7 @@
                 <input class="table-input" type="number" placeholder="必填" bindinput="onGoodsQtyChange" data-index="{{index}}" value="{{item.quantity}}" />
               </view>
               <view class="table-cell price-cell">
-                <text class="price-text">¥{{item.price || 0}}</text>
+                <input class="table-input price-input" type="digit" placeholder="¥0" bindinput="onGoodsPriceChange" data-index="{{index}}" value="{{item.price}}" />
               </view>
               <view class="table-cell action-cell">
                 <view class="row-delete" bindtap="onRemoveGoods" data-index="{{index}}">

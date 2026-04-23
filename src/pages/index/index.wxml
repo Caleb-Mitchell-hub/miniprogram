@@ -169,6 +169,16 @@
     </view>
     <view class="drawer-body">
       <view class="drawer-menu-card">
+        <view class="drawer-menu-item" bindtap="goToBasicData" wx:if="{{isTenantAdmin}}">
+          <view class="menu-icon-wrap setting">
+            <view class="menu-icon-setting"></view>
+          </view>
+          <view class="menu-content">
+            <text class="menu-title">基础数据维护</text>
+            <text class="menu-desc">仓库、账户、商品等</text>
+          </view>
+          <view class="menu-arrow"></view>
+        </view>
         <view class="drawer-menu-item" bindtap="goToSettings">
           <view class="menu-icon-wrap setting">
             <view class="menu-icon-setting"></view>

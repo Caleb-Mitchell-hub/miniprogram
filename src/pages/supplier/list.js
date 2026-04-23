@@ -38,11 +38,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load suppliers:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, supplierCode: 'SUP001', supplierName: '苹果供应商', contactName: '张经理', contactMobile: '13800138001', status: 1 },
-                ],
-                total: 1,
+                list: [],
+                total: 0,
             });
         }
         finally {

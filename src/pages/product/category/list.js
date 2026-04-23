@@ -26,15 +26,9 @@ Page({
         }
         catch (error) {
             console.error('Failed to load categories:', error);
-            // mock数据
+            // 使用模拟数据
             this.setData({
-                treeData: [
-                    { id: 1, name: '电子产品', code: 'ELEC', children: [
-                        { id: 11, name: '手机', code: 'PHONE' },
-                        { id: 12, name: '电脑', code: 'PC' },
-                    ]},
-                    { id: 2, name: '办公用品', code: 'OFFICE', children: [] },
-                ],
+                treeData: [],
             });
         }
         finally {

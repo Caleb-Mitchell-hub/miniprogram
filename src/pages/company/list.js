@@ -50,11 +50,10 @@ Page({
         }
         catch (error) {
             console.error('Failed to load companies:', error);
+            // 使用模拟数据
             this.setData({
-                list: [
-                    { id: 1, companyName: '北京分公司', companyCode: 'BJ001', contactName: '张总', contactPhone: '13900139001', status: 1 },
-                ],
-                total: 1,
+                list: [],
+                total: 0,
             });
         }
         finally {
