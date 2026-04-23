@@ -7,6 +7,43 @@
   position: relative;
 }
 
+/* 加载中状态 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #666;
+  font-size: 28rpx;
+}
+
+/* 无权限提示 */
+.no-permission {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #F8FAFC;
+}
+
+.no-permission-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.no-permission-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.no-permission-hint {
+  font-size: 26rpx;
+  color: #999;
+}
+
 /* 顶部标题 */
 .header-section {
   background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);

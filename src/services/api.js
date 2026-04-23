@@ -8,6 +8,7 @@ exports.login = login;
 exports.loginByPhone = loginByPhone;
 exports.getTenants = getTenants;
 exports.getCurrentUser = getCurrentUser;
+exports.getCurrentUserPermissions = getCurrentUserPermissions;
 exports.getAllWarehouses = getAllWarehouses;
 exports.getWarehouseList = getWarehouseList;
 exports.getWarehouseDetail = getWarehouseDetail;
@@ -185,6 +186,12 @@ function getTenants(keyword) {
  */
 function getCurrentUser() {
     return (0, request_1.get)('/api/auth/userinfo');
+}
+/**
+ * 获取当前用户权限列表
+ */
+function getCurrentUserPermissions() {
+    return (0, request_1.get)('/api/system/user/current/permissions');
 }
 // ============ 仓库模块 ============
 /**

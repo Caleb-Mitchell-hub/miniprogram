@@ -22,6 +22,7 @@ App({
     token: '',
     userInfo: null,
     tenantId: null,
+    permissions: [],
   },
 
   onLaunch() {
@@ -41,6 +42,7 @@ App({
       this.globalData.userInfo = userInfo;
       this.globalData.tenantId = tenantId;
       this.initUserRole(userInfo);
+      this.loadUserPermissions();
     }
   },
 
@@ -57,9 +59,11 @@ App({
     return new Promise(function(resolve) {
       var api = require('./services/api');
       api.getCurrentUserPermissions().then(function(res) {
-        self.globalData.permissions = res.permissions || [];
+        console.log('=== loadUserPermissions ===', res);
+        self.globalData.permissions = Array.isArray(res) ? res : [];
         resolve();
-      }).catch(function() {
+      }).catch(function(err) {
+        console.error('获取权限失败', err);
         self.globalData.permissions = [];
         resolve();
       });
@@ -109,6 +113,7 @@ App({
     this.globalData.token = '';
     this.globalData.userInfo = null;
     this.globalData.tenantId = null;
+    this.globalData.permissions = [];
     wx.removeStorageSync('token');
     wx.removeStorageSync('userInfo');
     wx.removeStorageSync('tenantId');

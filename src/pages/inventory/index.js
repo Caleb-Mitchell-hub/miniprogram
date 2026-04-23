@@ -33,16 +33,45 @@ Page({
         // 库存列表
         inventoryList: [],
         loading: false,
+        // 权限
+        hasPermission: false,
+        permissionLoading: true,
     },
 
     onLoad: function() {
-        this.loadWarehouses();
-        this.loadInventory();
+        this.checkPermission();
+    },
+
+    checkPermission: function() {
+        const self = this;
+        api_1.getCurrentUserPermissions().then(function(permissions) {
+            console.log('用户权限列表:', permissions);
+            const hasPermission = permissions && permissions.includes('INVENTORY_VIEW');
+            self.setData({
+                hasPermission: hasPermission,
+                permissionLoading: false,
+            });
+            if (hasPermission) {
+                self.loadWarehouses();
+                self.loadInventory();
+            } else {
+                wx.showToast({ title: '您没有库存查看权限', icon: 'none' });
+            }
+        }).catch(function(err) {
+            console.error('获取权限失败', err);
+            self.setData({
+                hasPermission: false,
+                permissionLoading: false,
+            });
+            wx.showToast({ title: '获取权限失败', icon: 'none' });
+        });
     },
 
     onShow: function() {
-        this.loadWarehouses();
-        this.loadInventory();
+        if (this.data.hasPermission) {
+            this.loadWarehouses();
+            this.loadInventory();
+        }
     },
 
     // 根据角色加载仓库列表

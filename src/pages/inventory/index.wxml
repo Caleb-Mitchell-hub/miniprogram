@@ -1,5 +1,18 @@
 <view class="page-container">
-  <!-- 顶部标题 -->
+  <!-- 权限加载中 -->
+  <view class="loading-state" wx:if="{{permissionLoading}}">
+    <text>正在检查权限...</text>
+  </view>
+
+  <!-- 无权限提示 -->
+  <view class="no-permission" wx:if="{{!permissionLoading && !hasPermission}}">
+    <text class="no-permission-icon">🔒</text>
+    <text class="no-permission-text">您没有库存查看权限</text>
+    <text class="no-permission-hint">请联系管理员开通权限</text>
+  </view>
+
+  <!-- 权限正常的库存页面 -->
+  <block wx:if="{{hasPermission && !permissionLoading}}">
   <view class="header-section">
     <view class="header-top">
       <text class="page-title">库存查询</text>
@@ -181,5 +194,5 @@
         <text class="empty-desc">当前没有可查询的库存记录</text>
       </view>
     </view>
-  </view>
+  </block>
 </view>

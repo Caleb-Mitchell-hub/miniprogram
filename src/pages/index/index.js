@@ -22,12 +22,19 @@ Page({
         filterTime: 'all', timeLabel: '全部时间',
         orders: [],
         filteredOrders: [],
+        // 权限
+        permissions: [],
+        hasInventoryPermission: false,
+        hasSalesPermission: false,
+        hasPurchasePermission: false,
+        hasApprovalPermission: false,
     },
     onLoad: function() {
         this.updateGreeting();
         this.updateDate();
         this.initUserInfo();
         this.refreshAdminStatus();
+        this.loadPermissions();
         this.loadData();
         this.loadWeather();
     },
@@ -40,6 +47,26 @@ Page({
     refreshAdminStatus: function() {
         const app = getApp();
         this.setData({ isTenantAdmin: app.globalData.isTenantAdmin || false });
+    },
+
+    // 加载用户权限
+    loadPermissions: function() {
+        const self = this;
+        const app = getApp();
+        api_1.getCurrentUserPermissions().then(function(res) {
+            console.log('=== loadPermissions ===', res);
+            const permissions = Array.isArray(res) ? res : [];
+            app.globalData.permissions = permissions;
+            self.setData({
+                permissions: permissions,
+                hasInventoryPermission: permissions.includes('INVENTORY_VIEW'),
+                hasSalesPermission: permissions.includes('SALES_ORDER'),
+                hasPurchasePermission: permissions.includes('PURCHASE_ORDER'),
+                hasApprovalPermission: permissions.includes('APPROVAL_ALL') || permissions.includes('APPROVAL_PENDING'),
+            });
+        }).catch(function(err) {
+            console.error('加载权限失败', err);
+        });
     },
 
     // 加载所有数据（统计 + 订单）
