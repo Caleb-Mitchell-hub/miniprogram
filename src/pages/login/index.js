@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const api_1 = require('../../services/api');
-const app = getApp();
 Page({
     data: {
         loading: false,
@@ -68,7 +67,7 @@ Page({
                 });
             }
         }).catch(function (err) {
-            app.globalData.log('加载租户列表失败', err);
+            getApp().globalData.log('加载租户列表失败', err);
         });
     },
     // 租户搜索输入
@@ -86,7 +85,7 @@ Page({
                 _this.setData({ filteredTenants: data });
             }
         }).catch(function (err) {
-            app.globalData.log('搜索租户失败', err);
+            getApp().globalData.log('搜索租户失败', err);
         });
     },
     // 选择租户
@@ -197,7 +196,7 @@ Page({
     },
     // 登录成功处理
     handleLoginSuccess: function (res) {
-        app.globalData.log('=== 登录响应 ===', JSON.stringify(res, null, 2));
+        getApp().globalData.log('=== 登录响应 ===', JSON.stringify(res, null, 2));
         var token = res.token || res.accessToken;
         var userInfo = res.user || res.userInfo;
         var tenantId = userInfo ? userInfo.tenantId : (res.tenantId || this.data.selectedTenant?.id);
@@ -228,8 +227,10 @@ Page({
         app.globalData.tenantId = tenantId;
         app.initUserRole(userInfo);
 
-        // 直接跳转首页
-        wx.switchTab({ url: '/pages/index/index' });
+        // 先加载权限，再跳转首页
+        app.loadUserPermissions().then(function() {
+            wx.switchTab({ url: '/pages/index/index' });
+        });
     },
     // 登录失败处理
     handleLoginError: function (err) {

@@ -34,13 +34,84 @@ Page({
             pendingCount: 0,
         },
         loading: false,
+
+        // 权限配置：type -> 需要的权限码数组
+        permissionConfig: {
+            // 采购管理
+            procurement_request_list: ['PURCHASE_ORDER'],
+            purchase_list: ['PURCHASE_ORDER'],
+            purchase_create: ['PURCHASE_ORDER'],
+            purchase_payable: ['PURCHASE_ORDER'],
+            // 销售管理
+            sales_list: ['SALES_ORDER'],
+            sales_create: ['SALES_ORDER'],
+            sales_receivable: ['SALES_ORDER'],
+            // 库存管理
+            inventory: ['INVENTORY_VIEW'],
+            inventory_in: ['INVENTORY_VIEW'],
+            inventory_out: ['INVENTORY_VIEW'],
+            transfer_list: ['INVENTORY_VIEW'],
+            transfer_create: ['INVENTORY_VIEW'],
+            product: ['INVENTORY_VIEW'],
+            // 费用管理
+            expense_list: ['FINANCE_ALL'],
+            expense_transfer: ['FINANCE_ALL'],
+            expense_create: ['FINANCE_ALL'],
+            payment_list: ['FINANCE_ALL'],
+            receipt_list: ['FINANCE_ALL'],
+            // 数据中心
+            report: ['REPORT_ALL'],
+            approval: ['APPROVAL_ALL', 'APPROVAL_PENDING'],
+            // 仓库管理
+            warehouse_list: ['WAREHOUSE_ALL'],
+            warehouse_create: ['WAREHOUSE_ALL'],
+            // 账户管理
+            account_list: ['ACCOUNT_ALL'],
+            account_create: ['ACCOUNT_ALL'],
+        },
     },
 
     onLoad: function() {
-        this.loadData();
+        var app = getApp();
+        var self = this;
+        // 如果权限还没加载，先等待加载完成
+        if (!app.globalData.permissions || app.globalData.permissions.length === 0) {
+            app.loadUserPermissions().then(function() {
+                self.syncPermissions();
+                self.loadData();
+            });
+        } else {
+            self.syncPermissions();
+            self.loadData();
+        }
+    },
+
+    // 同步权限数据到data
+    syncPermissions: function() {
+        var app = getApp();
+        var permissions = app.globalData.permissions || [];
+        var isTenantAdmin = app.globalData.isTenantAdmin || false;
+        console.log('business permissions:', permissions, 'isTenantAdmin:', isTenantAdmin);
+        this.setData({
+            isTenantAdmin: isTenantAdmin,
+            permissions: permissions,
+        });
+    },
+
+    // 检查是否有指定类型的权限
+    hasPermission: function(type) {
+        var app = getApp();
+        var requiredPerms = this.data.permissionConfig[type];
+        if (!requiredPerms) return true; // 没配置的默认显示
+        if (app.globalData.isTenantAdmin) return true; // 管理员有所有权限
+        return requiredPerms.some(function(perm) {
+            return app.globalData.permissions.includes(perm);
+        });
     },
 
     onShow: function() {
+        // 更新权限数据
+        this.syncPermissions();
         this.loadData();
     },
 

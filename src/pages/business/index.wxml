@@ -23,6 +23,7 @@
       <text class="sum-num green">{{stats.salesAmount}}</text>
       <text class="sum-label">销售额</text>
     </view>
+    <block wx:if="{{permissions.indexOf('INVENTORY_VIEW') !== -1 || isTenantAdmin}}">
     <view class="sum-item">
       <view class="sum-icon danger">
         <view class="sum-icon"><text class="icon-warn">!</text></view>
@@ -30,6 +31,8 @@
       <text class="sum-num danger">{{stats.lowStock}}</text>
       <text class="sum-label">库存预警</text>
     </view>
+    </block>
+    <block wx:if="{{permissions.indexOf('APPROVAL_ALL') !== -1 || permissions.indexOf('APPROVAL_PENDING') !== -1 || isTenantAdmin}}">
     <view class="sum-item">
       <view class="sum-icon orange">
         <view class="icon-line"></view>
@@ -38,12 +41,14 @@
       <text class="sum-num orange">{{stats.pendingApproval}}</text>
       <text class="sum-label">待审批</text>
     </view>
+    </block>
   </view>
 
   <!-- 内容区 -->
   <view class="content-area">
 
-    <!-- 采购管理 -->
+    <!-- 采购管理 - 有PURCHASE_ORDER权限才显示整个区块 -->
+    <block wx:if="{{permissions.indexOf('PURCHASE_ORDER') !== -1 || isTenantAdmin}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon purchase">
@@ -75,8 +80,10 @@
         </view>
       </view>
     </view>
+    </block>
 
-    <!-- 销售管理 -->
+    <!-- 销售管理 - 有SALES_ORDER权限才显示整个区块 -->
+    <block wx:if="{{permissions.indexOf('SALES_ORDER') !== -1 || isTenantAdmin}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon sales">
@@ -101,8 +108,10 @@
         </view>
       </view>
     </view>
+    </block>
 
-    <!-- 库存管理 -->
+    <!-- 库存管理 - 有INVENTORY_VIEW权限才显示整个区块 -->
+    <block wx:if="{{permissions.indexOf('INVENTORY_VIEW') !== -1 || isTenantAdmin}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon inventory">
@@ -148,8 +157,10 @@
         </view>
       </view>
     </view>
+    </block>
 
-    <!-- 费用管理 -->
+    <!-- 费用管理 - 有FINANCE_ALL权限才显示整个区块 -->
+    <block wx:if="{{permissions.indexOf('FINANCE_ALL') !== -1 || isTenantAdmin}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon expense">
@@ -188,6 +199,7 @@
         </view>
       </view>
     </view>
+    </block>
 
     <!-- 数据中心 -->
     <view class="section-card">
@@ -198,6 +210,7 @@
         <text class="section-title">数据中心</text>
       </view>
       <view class="module-grid cols-2">
+        <block wx:if="{{permissions.indexOf('REPORT_ALL') !== -1 || isTenantAdmin}}">
         <view class="module-item" bindtap="onItemTap" data-type="report">
           <view class="item-icon report">
             <text class="icon-char">报</text>
@@ -205,6 +218,8 @@
           <text class="item-name">数据报表</text>
           <text class="item-count">经营分析</text>
         </view>
+        </block>
+        <block wx:if="{{permissions.indexOf('APPROVAL_ALL') !== -1 || permissions.indexOf('APPROVAL_PENDING') !== -1 || isTenantAdmin}}">
         <view class="module-item" bindtap="onItemTap" data-type="approval">
           <view class="item-icon approval">
             <text class="icon-char">审</text>
@@ -212,6 +227,7 @@
           <text class="item-name">审批中心</text>
           <text class="item-count">{{approvalStats.pendingCount}}笔待处理</text>
         </view>
+        </block>
       </view>
     </view>
 
