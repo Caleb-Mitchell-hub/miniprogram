@@ -116,7 +116,8 @@ Page({
     }
 
     api.getInventoryList(params).then(res => {
-      let records = res.records || [];
+      // 兼容后端返回结构：可能是 { records: [...] } 或直接是数组
+      let records = res.records || Array.isArray(res) ? res : [];
 
       // 关键词筛选
       if (keyword) {
