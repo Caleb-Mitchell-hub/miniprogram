@@ -15,60 +15,10 @@
   </view>
 
   <!-- 权限正常的库存页面 -->
-  <view class="inventory-header" wx:if="{{hasPermission && !permissionLoading}}">
-    <view class="header-top">
-      <text class="page-title">库存查询</text>
-      <view class="header-actions">
-        <view class="header-icon" bindtap="onScan">
-          <text class="icon-scan"></text>
-        </view>
-      </view>
-    </view>
+  <view class="filter-header" wx:if="{{hasPermission && !permissionLoading}}">
     <view class="search-box">
       <text class="icon-search"></text>
       <input class="search-input" placeholder="搜索商品名称、SKU编码" bindinput="onSearch" value="{{keyword}}" />
-    </view>
-
-    <!-- 统计卡片（位于筛选条件上方） -->
-    <view class="stats-container">
-      <view class="stats-grid">
-        <view class="stats-card primary">
-          <view class="stats-header">
-            <view class="stats-icon-bg">
-              <text class="icon-box"></text>
-            </view>
-          </view>
-          <view class="stats-value">{{stats.totalQuantity}}</view>
-          <text class="stats-label">总库存</text>
-        </view>
-        <view class="stats-card warning" bindtap="onStatsTap" data-type="warning">
-          <view class="stats-header">
-            <view class="stats-icon-bg">
-              <text class="icon-warning"></text>
-            </view>
-          </view>
-          <view class="stats-value warning">{{stats.lowStockCount}}</view>
-          <text class="stats-label">预警商品</text>
-        </view>
-        <view class="stats-card danger">
-          <view class="stats-header">
-            <view class="stats-icon-bg">
-              <text class="icon-danger"></text>
-            </view>
-          </view>
-          <view class="stats-value danger">{{stats.outOfStockCount}}</view>
-          <text class="stats-label">缺货商品</text>
-        </view>
-        <view class="stats-card money">
-          <view class="stats-header">
-            <view class="stats-icon-bg">
-              <text class="icon-money"></text>
-            </view>
-          </view>
-          <view class="stats-value">¥{{stats.totalAmount}}</view>
-          <text class="stats-label">库存总额</text>
-        </view>
-      </view>
     </view>
 
     <!-- 多条件筛选区域 -->
