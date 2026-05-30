@@ -15,6 +15,16 @@ Page({
     },
 
     onLoad: function() {
+        // 检查审批权限
+        var app = getApp();
+        var hasApprovalPerm = app.globalData.isTenantAdmin ||
+            app.globalData.permissions.includes('APPROVAL_ALL') ||
+            app.globalData.permissions.includes('APPROVAL_PENDING');
+        if (!hasApprovalPerm) {
+            wx.showToast({ title: '您没有审批权限', icon: 'none' });
+            setTimeout(function() { wx.navigateBack(); }, 1500);
+            return;
+        }
         this.loadData();
     },
 

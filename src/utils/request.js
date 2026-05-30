@@ -11,7 +11,14 @@ exports.post = post;
 exports.put = put;
 exports.del = del;
 
-var app = getApp();
+var app;
+
+function getAppInstance() {
+    if (!app) {
+        app = getApp();
+    }
+    return app;
+}
 
 // 错误码对应的提示信息
 var ERROR_MESSAGES = {
@@ -67,7 +74,7 @@ function request(options) {
     var showLoading = options.showLoading !== false; // 默认显示loading
     var loadingText = options.loadingText || '加载中';
 
-    var token = app.globalData.token;
+    var token = getAppInstance().globalData.token;
     if (token) {
         header['Authorization'] = 'Bearer ' + token;
     }
@@ -75,7 +82,7 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = app.globalData.baseUrl || 'http://47.94.112.63:8081';
+    var baseUrl = getAppInstance().globalData.baseUrl || 'http://172.177.3.43:8090';
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
 
     // 显示loading
@@ -115,9 +122,10 @@ function request(options) {
                     wx.removeStorageSync('token');
                     wx.removeStorageSync('userInfo');
                     wx.removeStorageSync('tenantId');
-                    app.globalData.token = '';
-                    app.globalData.userInfo = null;
-                    app.globalData.tenantId = null;
+                    var appInstance = getAppInstance();
+                    appInstance.globalData.token = '';
+                    appInstance.globalData.userInfo = null;
+                    appInstance.globalData.tenantId = null;
 
                     showError('登录已过期，请重新登录', 2000);
                     setTimeout(function() {

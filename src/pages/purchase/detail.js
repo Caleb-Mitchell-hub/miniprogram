@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const api_1 = require("../../services/api");
-const app = getApp();
 Page({
     data: {
         orderId: null,
@@ -27,7 +26,7 @@ Page({
 
     onLoad: function(options) {
         var id = options.id;
-        app.globalData.log('详情页接收到的id:', id, 'options:', options);
+        getApp().globalData.log('详情页接收到的id:', id, 'options:', options);
         if (id) {
             this.setData({ orderId: Number(id) });
             this.loadOrderDetail();
@@ -51,8 +50,8 @@ Page({
             var order = res[0];
             var items = res[1];
             var accounts = res[2];
-            app.globalData.log('=== 订单详情 ===', JSON.stringify(order, null, 2));
-            app.globalData.log('=== 账户列表 ===', JSON.stringify(accounts, null, 2));
+            getApp().globalData.log('=== 订单详情 ===', JSON.stringify(order, null, 2));
+            getApp().globalData.log('=== 账户列表 ===', JSON.stringify(accounts, null, 2));
             // 转换数据格式以匹配 wxml 期望的结构
             var statusMap = {
                 'DRAFT': '草稿',
@@ -111,7 +110,7 @@ Page({
             // 加载审批流程信息
             self.loadProcessInfo();
         }).catch(function(err) {
-            app.globalData.log('加载订单详情失败', err);
+            getApp().globalData.log('加载订单详情失败', err);
             self.setData({ loading: false });
             wx.showToast({ title: err.message || '加载失败', icon: 'none' });
         });
@@ -201,7 +200,7 @@ Page({
                 }
             });
         }).catch(function(err) {
-            app.globalData.log('加载审批信息失败，使用模拟数据');
+            getApp().globalData.log('加载审批信息失败，使用模拟数据');
             // 出错时使用模拟数据
             var mockHistoryNodes = [
                 { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },

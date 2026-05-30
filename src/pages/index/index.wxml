@@ -35,7 +35,7 @@
     <!-- 功能卡片（固定） -->
     <view class="stats-section">
       <view class="stats-row">
-        <view class="stat-card sales {{!hasSalesPermission ? 'disabled' : ''}}" bindtap="onCardTap" data-type="sales" wx:if="{{hasSalesPermission}}">
+        <view class="stat-card sales" bindtap="onCardTap" data-type="sales">
           <view class="card-accent"></view>
           <view class="stat-icon">
             <view class="icon-sales"></view>
@@ -48,7 +48,7 @@
             <text class="stat-label">本月销售</text>
           </view>
         </view>
-        <view class="stat-card purchase {{!hasPurchasePermission ? 'disabled' : ''}}" bindtap="onCardTap" data-type="purchase" wx:if="{{hasPurchasePermission}}">
+        <view class="stat-card purchase" bindtap="onCardTap" data-type="purchase">
           <view class="card-accent"></view>
           <view class="stat-icon">
             <view class="icon-purchase"></view>
@@ -63,7 +63,7 @@
         </view>
       </view>
       <view class="stats-row">
-        <view class="stat-card inventory {{inventoryData.alert ? 'alert' : ''}}" bindtap="onCardTap" data-type="inventory" wx:if="{{hasInventoryPermission}}">
+        <view class="stat-card inventory {{inventoryData.alert ? 'alert' : ''}}" bindtap="onCardTap" data-type="inventory">
           <view class="card-accent"></view>
           <view class="stat-icon">
             <view class="icon-inventory"></view>
@@ -73,7 +73,7 @@
             <text class="stat-label">当前库存</text>
           </view>
         </view>
-        <view class="stat-card approval {{!hasApprovalPermission ? 'disabled' : ''}}" bindtap="onCardTap" data-type="approval" wx:if="{{hasApprovalPermission}}">
+        <view class="stat-card approval" bindtap="onCardTap" data-type="approval">
           <view class="card-accent"></view>
           <view class="stat-icon">
             <view class="icon-approval"></view>

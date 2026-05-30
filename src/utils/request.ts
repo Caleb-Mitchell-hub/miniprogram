@@ -30,7 +30,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
     header['Content-Type'] = 'application/json';
   }
   
-  const baseUrl = app?.globalData?.baseUrl || 'https://wms.console.com/api';
+  const baseUrl = app?.globalData?.baseUrl || 'http://172.177.3.43:8090';
   const fullUrl = url.startsWith('http') ? url : baseUrl + url;
   
   return new Promise((resolve, reject) => {

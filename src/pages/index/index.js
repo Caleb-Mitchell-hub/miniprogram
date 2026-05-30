@@ -52,20 +52,24 @@ Page({
     // 加载用户权限
     loadPermissions: function() {
         var self = this;
-        var app = getApp();
         api_1.getCurrentUserPermissions().then(function(res) {
-            app.globalData.log('=== loadPermissions ===', res);
+            getApp().globalData.log('=== loadPermissions ===', res);
             var permissions = Array.isArray(res) ? res : [];
-            app.globalData.permissions = permissions;
+            var isTenantAdmin = getApp().globalData.isTenantAdmin || false;
+            getApp().globalData.permissions = permissions;
             self.setData({
                 permissions: permissions,
+                // 销售权限：普通用户需要SALES_ORDER，租户管理员直接显示
+                hasSalesPermission: isTenantAdmin || permissions.includes('SALES_ORDER'),
+                // 采购权限：普通用户需要PURCHASE_ORDER，租户管理员直接显示
+                hasPurchasePermission: isTenantAdmin || permissions.includes('PURCHASE_ORDER'),
+                // 库存权限：有INVENTORY_VIEW权限即可见
                 hasInventoryPermission: permissions.includes('INVENTORY_VIEW'),
-                hasSalesPermission: permissions.includes('SALES_ORDER'),
-                hasPurchasePermission: permissions.includes('PURCHASE_ORDER'),
+                // 审批权限：有APPROVAL_ALL或APPROVAL_PENDING权限即可见
                 hasApprovalPermission: permissions.includes('APPROVAL_ALL') || permissions.includes('APPROVAL_PENDING'),
             });
         }).catch(function(err) {
-            app.globalData.log('加载权限失败', err);
+            getApp().globalData.log('加载权限失败', err);
         });
     },
 
@@ -135,8 +139,10 @@ Page({
         const params = { page: 1, pageSize: 20 };
         if (filterType && filterType !== 'all') params.bizType = filterType;
         if (filterStatus && filterStatus !== 'all') params.status = filterStatus;
+        console.log('=== loadOrders params ===', params);
         return api_1.getMyOrders(params).then(function(res) {
-            if (res.records) {
+            console.log('=== loadOrders res ===', res);
+            if (res && res.records) {
                 const orders = (res.records || []).map(function(item) {
                     // 格式化金额为千分位，存入amountStr，原amount保持为数字
                     const numAmount = Number(item.amount) || 0;
@@ -154,9 +160,13 @@ Page({
                     stats[3].value = todayCount;
                     self.setData({ stats: stats });
                 }
+            } else {
+                console.log('=== loadOrders res is empty or no records ===', res);
+                self.setData({ orders: [], filteredOrders: [] });
             }
         }).catch(function(err) {
             console.error('加载订单失败', err);
+            self.setData({ orders: [], filteredOrders: [] });
         });
     },
 

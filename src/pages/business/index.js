@@ -35,47 +35,55 @@ Page({
         },
         loading: false,
 
-        // 权限配置：type -> 需要的权限码数组
+        // 权限前缀配置：模块key -> 权限码前缀数组（用于模块显隐判断）
+        MODULE_PREFIX_MAP: {
+            'PURCHASE_ORDER': ['PURCHASE_ORDER', 'PURCHASE', 'PURCHASE_REQUISITION', 'SUPPLIER'], // 采购
+            'SALES_ORDER': ['SALES_ORDER', 'SALES', 'CUSTOMER'],                                  // 销售
+            'INVENTORY': ['INVENTORY', 'STOCK_IN', 'STOCK_OUT', 'STOCK_TRANSFER', 'STOCK_CHECK', 'PRODUCT'], // 库存
+            'FINANCE': ['FINANCE', 'PAYMENT', 'RECEIPT', 'TRANSFER', 'RECEIVABLE', 'PAYABLE', 'EXPENSE', 'ACCOUNT'], // 费用
+            'REPORT': ['REPORT', 'INVENTORY_OVERVIEW'],                                          // 数据报表
+            'APPROVAL': ['APPROVAL'],                                                            // 审批
+        },
+
+        // 权限配置：type -> 需要的权限码（精确对应数据库菜单码）
         permissionConfig: {
             // 采购管理
-            procurement_request_list: ['PURCHASE_ORDER'],
+            procurement_request_list: ['PURCHASE_REQUISITION'],
             purchase_list: ['PURCHASE_ORDER'],
-            purchase_create: ['PURCHASE_ORDER'],
-            purchase_payable: ['PURCHASE_ORDER'],
+            purchase_payable: ['FINANCE_PAYABLE'],
             // 销售管理
             sales_list: ['SALES_ORDER'],
-            sales_create: ['SALES_ORDER'],
-            sales_receivable: ['SALES_ORDER'],
+            sales_receivable: ['FINANCE_RECEIVABLE'],
             // 库存管理
-            inventory: ['INVENTORY_VIEW'],
-            inventory_in: ['INVENTORY_VIEW'],
-            inventory_out: ['INVENTORY_VIEW'],
-            transfer_list: ['INVENTORY_VIEW'],
-            transfer_create: ['INVENTORY_VIEW'],
-            product: ['INVENTORY_VIEW'],
+            inventory: ['INVENTORY'],
+            inventory_in: ['STOCK_IN'],
+            inventory_out: ['STOCK_OUT'],
+            transfer_list: ['STOCK_TRANSFER'],
+            product: ['PRODUCT'],
             // 费用管理
-            expense_list: ['FINANCE_ALL'],
-            expense_transfer: ['FINANCE_ALL'],
-            expense_create: ['FINANCE_ALL'],
-            payment_list: ['FINANCE_ALL'],
-            receipt_list: ['FINANCE_ALL'],
+            payment_list: ['FINANCE_PAYMENT'],
+            receipt_list: ['FINANCE_RECEIPT'],
+            expense_transfer: ['FINANCE_TRANSFER'],
             // 数据中心
-            report: ['REPORT_ALL'],
-            approval: ['APPROVAL_ALL', 'APPROVAL_PENDING'],
+            report: ['REPORT'],
+            approval: ['APPROVAL_PENDING'],
             // 仓库管理
-            warehouse_list: ['WAREHOUSE_ALL'],
-            warehouse_create: ['WAREHOUSE_ALL'],
+            warehouse_list: ['WAREHOUSE'],
             // 账户管理
-            account_list: ['ACCOUNT_ALL'],
-            account_create: ['ACCOUNT_ALL'],
+            account_list: ['ACCOUNT'],
         },
     },
 
     onLoad: function() {
         var app = getApp();
         var self = this;
-        // 如果权限还没加载，先等待加载完成
-        if (!app.globalData.permissions || app.globalData.permissions.length === 0) {
+        // 如果权限还没加载（从未加载过），先等待加载完成
+        // 检查 globalData.permissions 是否为有效数组（有数据）
+        var hasPermissions = Array.isArray(app.globalData.permissions) && app.globalData.permissions.length > 0;
+        console.log('=== onLoad ===');
+        console.log('hasPermissions:', hasPermissions);
+        console.log('permissions length:', app.globalData.permissions?.length);
+        if (!hasPermissions) {
             app.loadUserPermissions().then(function() {
                 self.syncPermissions();
                 self.loadData();
@@ -90,11 +98,10 @@ Page({
     syncPermissions: function() {
         var app = getApp();
         var permissions = app.globalData.permissions || [];
-        var isTenantAdmin = app.globalData.isTenantAdmin || false;
-        console.log('business permissions:', permissions, 'isTenantAdmin:', isTenantAdmin);
+        var moduleVisibility = this.computeModuleVisibility();
         this.setData({
-            isTenantAdmin: isTenantAdmin,
             permissions: permissions,
+            moduleVisibility: moduleVisibility,
         });
     },
 
@@ -103,10 +110,56 @@ Page({
         var app = getApp();
         var requiredPerms = this.data.permissionConfig[type];
         if (!requiredPerms) return true; // 没配置的默认显示
-        if (app.globalData.isTenantAdmin) return true; // 管理员有所有权限
         return requiredPerms.some(function(perm) {
             return app.globalData.permissions.includes(perm);
         });
+    },
+
+    // 检查是否有某模块的权限（基于权限码前缀匹配）
+    hasModulePerm: function(moduleKey) {
+        var app = getApp();
+        var permissions = app.globalData.permissions || [];
+        var prefixMap = this.data.MODULE_PREFIX_MAP;
+        var prefixes = prefixMap ? prefixMap[moduleKey] : [moduleKey];
+        var matched = false;
+        for (var i = 0; i < permissions.length; i++) {
+            var perm = permissions[i];
+            for (var j = 0; j < prefixes.length; j++) {
+                var prefix = prefixes[j];
+                if (perm === prefix || perm.startsWith(prefix + '_')) {
+                    matched = true;
+                    break;
+                }
+            }
+            if (matched) break;
+        }
+        return matched;
+    },
+
+    // 计算所有模块的显隐状态
+    computeModuleVisibility: function() {
+        var app = getApp();
+        var permissions = app.globalData.permissions || [];
+        var permissionConfig = this.data.permissionConfig;
+        var moduleVisibility = {};
+
+        // 计算每个子项的显隐（精确匹配菜单码）
+        // 数据库中菜单码如 PURCHASE_ORDER、PURCHASE_REQUISITION 等直接对应子项权限
+        Object.keys(permissionConfig).forEach(function(type) {
+            var requiredPerms = permissionConfig[type];
+            if (!requiredPerms) {
+                moduleVisibility[type] = true;
+                return;
+            }
+            // 只要有任意一个所需权限码即显示（精确匹配）
+            var hasAny = requiredPerms.some(function(requiredPerm) {
+                return permissions.indexOf(requiredPerm) !== -1;
+            });
+            moduleVisibility[type] = hasAny;
+        });
+
+        console.log('=== moduleVisibility ===', moduleVisibility);
+        return moduleVisibility;
     },
 
     onShow: function() {

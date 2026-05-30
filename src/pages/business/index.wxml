@@ -23,7 +23,7 @@
       <text class="sum-num green">{{stats.salesAmount}}</text>
       <text class="sum-label">销售额</text>
     </view>
-    <block wx:if="{{permissions.indexOf('INVENTORY_VIEW') !== -1 || isTenantAdmin}}">
+    <block wx:if="{{moduleVisibility.inventory || moduleVisibility.inventory_in || moduleVisibility.inventory_out || moduleVisibility.transfer_list || moduleVisibility.product}}">
     <view class="sum-item">
       <view class="sum-icon danger">
         <view class="sum-icon"><text class="icon-warn">!</text></view>
@@ -32,7 +32,7 @@
       <text class="sum-label">库存预警</text>
     </view>
     </block>
-    <block wx:if="{{permissions.indexOf('APPROVAL_ALL') !== -1 || permissions.indexOf('APPROVAL_PENDING') !== -1 || isTenantAdmin}}">
+    <block wx:if="{{moduleVisibility.approval}}">
     <view class="sum-item">
       <view class="sum-icon orange">
         <view class="icon-line"></view>
@@ -47,8 +47,8 @@
   <!-- 内容区 -->
   <view class="content-area">
 
-    <!-- 采购管理 - 有PURCHASE_ORDER权限才显示整个区块 -->
-    <block wx:if="{{permissions.indexOf('PURCHASE_ORDER') !== -1 || isTenantAdmin}}">
+    <!-- 采购管理 - 有采购相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.procurement_request_list || moduleVisibility.purchase_list || moduleVisibility.purchase_payable}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon purchase">
@@ -57,21 +57,21 @@
         <text class="section-title">采购管理</text>
       </view>
       <view class="module-grid">
-        <view class="module-item" bindtap="onItemTap" data-type="procurement_request_list">
+        <view class="module-item" bindtap="onItemTap" data-type="procurement_request_list" wx:if="{{moduleVisibility.procurement_request_list}}">
           <view class="item-icon request">
             <text class="icon-char">请</text>
           </view>
           <text class="item-name">请购单</text>
           <text class="item-count">{{procurementStats.pendingCount}}笔待审批</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="purchase_list">
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_list" wx:if="{{moduleVisibility.purchase_list}}">
           <view class="item-icon purchase">
             <text class="icon-char">订</text>
           </view>
           <text class="item-name">采购订单</text>
           <text class="item-count">{{purchaseStats.pendingCount}}笔待审批</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="purchase_payable">
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_payable" wx:if="{{moduleVisibility.purchase_payable}}">
           <view class="item-icon payable">
             <text class="icon-char">应</text>
           </view>
@@ -82,8 +82,8 @@
     </view>
     </block>
 
-    <!-- 销售管理 - 有SALES_ORDER权限才显示整个区块 -->
-    <block wx:if="{{permissions.indexOf('SALES_ORDER') !== -1 || isTenantAdmin}}">
+    <!-- 销售管理 - 有销售相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.sales_list || moduleVisibility.sales_receivable}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon sales">
@@ -92,14 +92,14 @@
         <text class="section-title">销售管理</text>
       </view>
       <view class="module-grid cols-2">
-        <view class="module-item" bindtap="onItemTap" data-type="sales_list">
+        <view class="module-item" bindtap="onItemTap" data-type="sales_list" wx:if="{{moduleVisibility.sales_list}}">
           <view class="item-icon sales">
             <text class="icon-char">订</text>
           </view>
           <text class="item-name">销售订单</text>
           <text class="item-count">{{salesStats.pendingCount}}笔进行中</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="sales_receivable">
+        <view class="module-item" bindtap="onItemTap" data-type="sales_receivable" wx:if="{{moduleVisibility.sales_receivable}}">
           <view class="item-icon receivable">
             <text class="icon-char">应</text>
           </view>
@@ -110,8 +110,8 @@
     </view>
     </block>
 
-    <!-- 库存管理 - 有INVENTORY_VIEW权限才显示整个区块 -->
-    <block wx:if="{{permissions.indexOf('INVENTORY_VIEW') !== -1 || isTenantAdmin}}">
+    <!-- 库存管理 - 有库存相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.inventory || moduleVisibility.inventory_in || moduleVisibility.inventory_out || moduleVisibility.transfer_list || moduleVisibility.product}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon inventory">
@@ -120,35 +120,35 @@
         <text class="section-title">库存管理</text>
       </view>
       <view class="module-grid">
-        <view class="module-item" bindtap="onItemTap" data-type="inventory">
+        <view class="module-item" bindtap="onItemTap" data-type="inventory" wx:if="{{moduleVisibility.inventory}}">
           <view class="item-icon inventory">
             <text class="icon-char">查</text>
           </view>
           <text class="item-name">库存查询</text>
           <text class="item-count">实时库存</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="inventory_in">
+        <view class="module-item" bindtap="onItemTap" data-type="inventory_in" wx:if="{{moduleVisibility.inventory_in}}">
           <view class="item-icon inventory-in">
             <text class="icon-char">入</text>
           </view>
           <text class="item-name">入库单</text>
           <text class="item-count">采购入库</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="inventory_out">
+        <view class="module-item" bindtap="onItemTap" data-type="inventory_out" wx:if="{{moduleVisibility.inventory_out}}">
           <view class="item-icon inventory-out">
             <text class="icon-char">出</text>
           </view>
           <text class="item-name">出库单</text>
           <text class="item-count">销售出库</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="transfer_list">
+        <view class="module-item" bindtap="onItemTap" data-type="transfer_list" wx:if="{{moduleVisibility.transfer_list}}">
           <view class="item-icon transfer">
             <text class="icon-char">调</text>
           </view>
           <text class="item-name">调拨订单</text>
           <text class="item-count">仓库调拨</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="product">
+        <view class="module-item" bindtap="onItemTap" data-type="product" wx:if="{{moduleVisibility.product}}">
           <view class="item-icon product">
             <text class="icon-char">商</text>
           </view>
@@ -159,8 +159,8 @@
     </view>
     </block>
 
-    <!-- 费用管理 - 有FINANCE_ALL权限才显示整个区块 -->
-    <block wx:if="{{permissions.indexOf('FINANCE_ALL') !== -1 || isTenantAdmin}}">
+    <!-- 费用管理 - 有财务相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.expense_list || moduleVisibility.expense_transfer || moduleVisibility.payment_list || moduleVisibility.receipt_list}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon expense">
@@ -169,28 +169,28 @@
         <text class="section-title">费用管理</text>
       </view>
       <view class="module-grid">
-        <view class="module-item" bindtap="onItemTap" data-type="expense_list">
+        <view class="module-item" bindtap="onItemTap" data-type="expense_list" wx:if="{{moduleVisibility.expense_list}}">
           <view class="item-icon expense">
             <text class="icon-char">报</text>
           </view>
           <text class="item-name">报销单</text>
           <text class="item-count">费用报销</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="expense_transfer">
+        <view class="module-item" bindtap="onItemTap" data-type="expense_transfer" wx:if="{{moduleVisibility.expense_transfer}}">
           <view class="item-icon transfer-funds">
             <text class="icon-char">转</text>
           </view>
           <text class="item-name">内部转账</text>
           <text class="item-count">资金调拨</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="payment_list">
+        <view class="module-item" bindtap="onItemTap" data-type="payment_list" wx:if="{{moduleVisibility.payment_list}}">
           <view class="item-icon payment">
             <text class="icon-char">付</text>
           </view>
           <text class="item-name">付款单</text>
           <text class="item-count">应付账款</text>
         </view>
-        <view class="module-item" bindtap="onItemTap" data-type="receipt_list">
+        <view class="module-item" bindtap="onItemTap" data-type="receipt_list" wx:if="{{moduleVisibility.receipt_list}}">
           <view class="item-icon receipt">
             <text class="icon-char">收</text>
           </view>
@@ -201,7 +201,8 @@
     </view>
     </block>
 
-    <!-- 数据中心 -->
+    <!-- 数据中心 - 有报表或审批权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.report || moduleVisibility.approval}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon report">
@@ -210,7 +211,7 @@
         <text class="section-title">数据中心</text>
       </view>
       <view class="module-grid cols-2">
-        <block wx:if="{{permissions.indexOf('REPORT_ALL') !== -1 || isTenantAdmin}}">
+        <block wx:if="{{moduleVisibility.report}}">
         <view class="module-item" bindtap="onItemTap" data-type="report">
           <view class="item-icon report">
             <text class="icon-char">报</text>
@@ -219,7 +220,7 @@
           <text class="item-count">经营分析</text>
         </view>
         </block>
-        <block wx:if="{{permissions.indexOf('APPROVAL_ALL') !== -1 || permissions.indexOf('APPROVAL_PENDING') !== -1 || isTenantAdmin}}">
+        <block wx:if="{{moduleVisibility.approval}}">
         <view class="module-item" bindtap="onItemTap" data-type="approval">
           <view class="item-icon approval">
             <text class="icon-char">审</text>
@@ -230,6 +231,7 @@
         </block>
       </view>
     </view>
+    </block>
 
   </view>
 </view>

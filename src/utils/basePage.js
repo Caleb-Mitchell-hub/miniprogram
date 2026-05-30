@@ -6,6 +6,14 @@
 
 var toast = require('./toast');
 
+var app;
+function getAppInstance() {
+    if (!app) {
+        app = getApp();
+    }
+    return app;
+}
+
 module.exports = {
     data: {
         // 公共分页数据
@@ -54,8 +62,8 @@ module.exports = {
      * 检查登录状态
      */
     checkLogin: function() {
-        var app = getApp();
-        if (!app.checkLogin()) {
+        var appInstance = getAppInstance();
+        if (!appInstance.checkLogin()) {
             wx.reLaunch({ url: '/pages/login/index' });
             return false;
         }
@@ -94,20 +102,20 @@ module.exports = {
      * 保存当前页面状态到globalData
      */
     saveState: function(key, data) {
-        var app = getApp();
-        if (!app.globalData.pageState) {
-            app.globalData.pageState = {};
+        var appInstance = getAppInstance();
+        if (!appInstance.globalData.pageState) {
+            appInstance.globalData.pageState = {};
         }
-        app.globalData.pageState[key] = data;
+        appInstance.globalData.pageState[key] = data;
     },
 
     /**
      * 获取页面保存的状态
      */
     getState: function(key) {
-        var app = getApp();
-        if (app.globalData.pageState) {
-            return app.globalData.pageState[key];
+        var appInstance = getAppInstance();
+        if (appInstance.globalData.pageState) {
+            return appInstance.globalData.pageState[key];
         }
         return null;
     },
@@ -124,32 +132,32 @@ module.exports = {
      * 获取用户权限
      */
     getPermissions: function() {
-        var app = getApp();
-        return app.globalData.permissions || [];
+        var appInstance = getAppInstance();
+        return appInstance.globalData.permissions || [];
     },
 
     /**
      * 检查是否有指定权限
      */
     hasPermission: function(permCode) {
-        var app = getApp();
-        return app.hasPermission(permCode);
+        var appInstance = getAppInstance();
+        return appInstance.hasPermission(permCode);
     },
 
     /**
      * 获取当前用户信息
      */
     getUserInfo: function() {
-        var app = getApp();
-        return app.globalData.userInfo;
+        var appInstance = getAppInstance();
+        return appInstance.globalData.userInfo;
     },
 
     /**
      * 获取当前租户ID
      */
     getTenantId: function() {
-        var app = getApp();
-        return app.globalData.tenantId;
+        var appInstance = getAppInstance();
+        return appInstance.globalData.tenantId;
     },
 
     /**

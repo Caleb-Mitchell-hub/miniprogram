@@ -8,16 +8,16 @@ App({
     // ==================== 环境配置 ====================
     // DEBUG: true  - 使用内网地址（模拟器调试）
     // DEBUG: false - 使用公网地址（真机调试/正式版）
-    DEBUG: false,
+    DEBUG: true,
 
     // 内网地址（模拟器调试用）
-    INTERNAL_URL: 'http://172.177.3.47:8080',
+    INTERNAL_URL: 'http://172.177.3.43:8090',
 
     // 公网地址（真机调试/正式版 - 需要内网穿透）
-    EXTERNAL_URL: 'http://47.94.112.63:8081',
+    EXTERNAL_URL: 'http://172.177.3.43:8090',
 
     // 当前使用的API地址（根据DEBUG自动选择）
-    baseUrl: 'http://47.94.112.63:8081',
+    baseUrl: 'http://172.177.3.43:8090',
 
     token: '',
     userInfo: null,
@@ -66,11 +66,12 @@ App({
     return new Promise(function(resolve) {
       var api = require('./services/api');
       api.getCurrentUserPermissions().then(function(res) {
-        this.globalData.log('=== loadUserPermissions ===', res);
-        self.globalData.permissions = Array.isArray(res) ? res : [];
+        self.globalData.log('=== loadUserPermissions ===', res);
+        // 后端返回 Set<String>，需要转换为数组
+        self.globalData.permissions = Array.isArray(res) ? res : (res ? Array.from(res) : []);
         resolve();
       }).catch(function(err) {
-        this.globalData.log('获取权限失败', err);
+        self.globalData.log('获取权限失败', err);
         self.globalData.permissions = [];
         resolve();
       });
@@ -99,11 +100,11 @@ App({
     return new Promise(function(resolve, reject) {
       var api = require('./services/api');
       api.getCurrentUserPermissions().then(function(res) {
-        this.globalData.log('=== refreshPermissions ===', res);
-        self.globalData.permissions = Array.isArray(res) ? res : [];
+        self.globalData.log('=== refreshPermissions ===', res);
+        self.globalData.permissions = Array.isArray(res) ? res : (res ? Array.from(res) : []);
         resolve(self.globalData.permissions);
       }).catch(function(err) {
-        this.globalData.log('刷新权限失败', err);
+        self.globalData.log('刷新权限失败', err);
         reject(err);
       });
     });

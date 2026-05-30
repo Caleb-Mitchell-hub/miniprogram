@@ -34,6 +34,13 @@ Page({
     },
 
     onLoad: function() {
+        // 检查销售订单权限
+        var app = getApp();
+        if (!app.globalData.isTenantAdmin && !app.globalData.permissions.includes('SALES_ORDER')) {
+            wx.showToast({ title: '您没有销售订单权限', icon: 'none' });
+            setTimeout(function() { wx.navigateBack(); }, 1500);
+            return;
+        }
         this.loadCustomers();
         this.loadWarehouses();
         this.loadOrders();

@@ -34,6 +34,13 @@ Page({
     },
 
     onLoad: function() {
+        // 检查采购订单权限
+        var app = getApp();
+        if (!app.globalData.isTenantAdmin && !app.globalData.permissions.includes('PURCHASE_ORDER')) {
+            wx.showToast({ title: '您没有采购订单权限', icon: 'none' });
+            setTimeout(function() { wx.navigateBack(); }, 1500);
+            return;
+        }
         this.loadSuppliers();
         this.loadWarehouses();
         this.loadOrders();

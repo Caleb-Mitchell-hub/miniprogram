@@ -1,6 +1,28 @@
 Page({
   data: {},
 
+  onLoad() {
+    const app = getApp();
+    const hasPermissions = Array.isArray(app.globalData.permissions) && app.globalData.permissions.length > 0;
+    if (!hasPermissions) {
+      app.loadUserPermissions().then(() => {
+        this.syncPermissions();
+        this.loadData();
+      });
+    } else {
+      this.syncPermissions();
+      this.loadData();
+    }
+  },
+
+  syncPermissions() {
+    const app = getApp();
+    const permissions = app.globalData.permissions || [];
+    const isTenantAdmin = app.globalData.isTenantAdmin || false;
+    console.log('business permissions:', permissions, 'isTenantAdmin:', isTenantAdmin);
+    this.setData({ isTenantAdmin, permissions });
+  },
+
   onItemTap(e: any) {
     const { type } = e.currentTarget.dataset;
     switch (type) {
