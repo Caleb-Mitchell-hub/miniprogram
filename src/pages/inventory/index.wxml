@@ -8,7 +8,7 @@
   <!-- 无权限提示 -->
   <view class="no-permission" wx:if="{{!permissionLoading && !hasPermission}}">
     <view class="empty-icon">
-      <text>🔒</text>
+      <text class="icon-lock"></text>
     </view>
     <text class="empty-title">您没有库存查看权限</text>
     <text class="empty-desc">请联系管理员开通权限</text>
@@ -20,12 +20,12 @@
       <text class="page-title">库存查询</text>
       <view class="header-actions">
         <view class="header-icon" bindtap="onScan">
-          <text>📷</text>
+          <text class="icon-scan"></text>
         </view>
       </view>
     </view>
     <view class="search-box">
-      <text class="search-icon">🔍</text>
+      <text class="icon-search"></text>
       <input class="search-input" placeholder="搜索商品名称、SKU编码" bindinput="onSearch" value="{{keyword}}" />
     </view>
   </view>
@@ -36,7 +36,7 @@
       <view class="stats-card primary">
         <view class="stats-header">
           <view class="stats-icon-bg">
-            <text>📦</text>
+            <text class="icon-box"></text>
           </view>
         </view>
         <view class="stats-value">{{stats.totalQuantity}}</view>
@@ -45,7 +45,7 @@
       <view class="stats-card warning" bindtap="onStatsTap" data-type="warning">
         <view class="stats-header">
           <view class="stats-icon-bg">
-            <text>⚠️</text>
+            <text class="icon-warning"></text>
           </view>
         </view>
         <view class="stats-value warning">{{stats.lowStockCount}}</view>
@@ -54,7 +54,7 @@
       <view class="stats-card danger">
         <view class="stats-header">
           <view class="stats-icon-bg">
-            <text>🚫</text>
+            <text class="icon-danger"></text>
           </view>
         </view>
         <view class="stats-value danger">{{stats.outOfStockCount}}</view>
@@ -63,7 +63,7 @@
       <view class="stats-card money">
         <view class="stats-header">
           <view class="stats-icon-bg">
-            <text>💰</text>
+            <text class="icon-money"></text>
           </view>
         </view>
         <view class="stats-value">¥{{stats.totalAmount}}</view>
@@ -130,6 +130,22 @@
             </view>
           </view>
 
+          <!-- 商品详细信息 -->
+          <view class="product-detail">
+            <view class="detail-item">
+              <text class="detail-label">规格</text>
+              <text class="detail-value">{{item.spec || '-'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">单位</text>
+              <text class="detail-value">{{item.unit || '个'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">分类</text>
+              <text class="detail-value">{{item.categoryName || '-'}}</text>
+            </view>
+          </view>
+
           <view class="data-grid">
             <view class="data-item">
               <view class="data-value {{item.quantity <= 10 ? 'danger' : ''}}">{{item.quantity}}</view>
@@ -167,7 +183,7 @@
       <!-- 空状态 -->
       <view class="empty-state" wx:if="{{inventoryList.length === 0 && !loading}}">
         <view class="empty-icon">
-          <text>📭</text>
+          <text class="icon-box-empty"></text>
         </view>
         <text class="empty-title">暂无库存数据</text>
         <text class="empty-desc">当前没有可查询的库存记录</text>

@@ -13,12 +13,22 @@ page {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* ==================== 固定的头部区域 ==================== */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  padding-bottom: 100rpx;
+  border-radius: 0 0 48rpx 48rpx;
+}
+
 /* ==================== Header ==================== */
 .inventory-header {
-  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-  padding: 24rpx 32rpx 120rpx;
-  border-radius: 0 0 48rpx 48rpx;
   position: relative;
+  z-index: 101;
 }
 
 .header-top {
@@ -26,6 +36,8 @@ page {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 32rpx;
+  padding: 0 32rpx;
+  padding-top: 24rpx;
 }
 
 .page-title {
@@ -50,12 +62,9 @@ page {
   justify-content: center;
 }
 
-.header-icon text {
-  font-size: 24rpx;
-}
-
 /* 搜索框 */
 .search-box {
+  margin: 0 24rpx;
   background: #FFFFFF;
   border-radius: 24rpx;
   padding: 20rpx 28rpx;
@@ -65,9 +74,25 @@ page {
   box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.15);
 }
 
-.search-icon {
-  font-size: 28rpx;
-  color: #9CA3AF;
+.icon-search {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid #9CA3AF;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.icon-search::after {
+  content: '';
+  position: absolute;
+  width: 14rpx;
+  height: 3rpx;
+  background: #9CA3AF;
+  transform: rotate(45deg);
+  bottom: -6rpx;
+  right: -6rpx;
+  border-radius: 2rpx;
 }
 
 .search-input {
@@ -84,9 +109,9 @@ page {
 
 /* ==================== Stats Cards ==================== */
 .stats-container {
-  margin: -80rpx 24rpx 24rpx;
   position: relative;
-  z-index: 10;
+  z-index: 101;
+  margin: -80rpx 24rpx 24rpx;
 }
 
 .stats-grid {
@@ -139,8 +164,85 @@ page {
 .stats-card.danger .stats-icon-bg { background: rgba(239, 68, 68, 0.1); }
 .stats-card.money .stats-icon-bg { background: rgba(99, 102, 241, 0.1); }
 
-.stats-icon-bg text {
-  font-size: 28rpx;
+/* CSS 图标 */
+.icon-box {
+  width: 28rpx;
+  height: 24rpx;
+  border: 3rpx solid #10B981;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-box::before {
+  content: '';
+  position: absolute;
+  top: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18rpx;
+  height: 10rpx;
+  border: 3rpx solid #10B981;
+  border-bottom: none;
+  border-radius: 10rpx 10rpx 0 0;
+}
+
+.icon-warning {
+  width: 0;
+  height: 0;
+  border-left: 12rpx solid transparent;
+  border-right: 12rpx solid transparent;
+  border-bottom: 22rpx solid #F59E0B;
+  position: relative;
+}
+
+.icon-warning::after {
+  content: '!';
+  position: absolute;
+  top: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.icon-danger {
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid #EF4444;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-danger::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3rpx;
+  height: 12rpx;
+  background: #EF4444;
+  border-radius: 2rpx;
+}
+
+.icon-money {
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid #6366F1;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-money::before {
+  content: '¥';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16rpx;
+  font-weight: 700;
+  color: #6366F1;
 }
 
 .stats-value {
@@ -168,6 +270,10 @@ page {
 /* ==================== Warehouse Tabs ==================== */
 .warehouse-section {
   padding: 0 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: #F7F8FA;
 }
 
 .warehouse-tabs {
@@ -206,6 +312,10 @@ page {
   display: flex;
   gap: 16rpx;
   padding: 0 24rpx 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 98;
+  background: #F7F8FA;
 }
 
 .filter-chip {
@@ -294,7 +404,7 @@ page {
 
 .product-name-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 8rpx;
 }
@@ -349,6 +459,33 @@ page {
 .status-badge.out_of_stock {
   background: rgba(239, 68, 68, 0.1);
   color: #DC2626;
+}
+
+/* 商品详细信息 */
+.product-detail {
+  display: flex;
+  gap: 24rpx;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #F3F4F6;
+  margin-bottom: 16rpx;
+}
+
+.detail-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.detail-label {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #4B5563;
+  font-weight: 500;
 }
 
 /* 数据网格 */
@@ -436,8 +573,76 @@ page {
   margin-bottom: 32rpx;
 }
 
-.empty-icon text {
-  font-size: 80rpx;
+.icon-lock {
+  width: 20rpx;
+  height: 24rpx;
+  border: 3rpx solid #9CA3AF;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-lock::before {
+  content: '';
+  position: absolute;
+  top: -14rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 14rpx;
+  border: 3rpx solid #9CA3AF;
+  border-bottom: none;
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+.icon-box-empty {
+  width: 48rpx;
+  height: 40rpx;
+  border: 4rpx solid #9CA3AF;
+  border-radius: 6rpx;
+  position: relative;
+}
+
+.icon-box-empty::before {
+  content: '';
+  position: absolute;
+  top: -14rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32rpx;
+  height: 14rpx;
+  border: 4rpx solid #9CA3AF;
+  border-bottom: none;
+  border-radius: 14rpx 14rpx 0 0;
+}
+
+.icon-scan {
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid #FFFFFF;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-scan::before {
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border: 2rpx solid #FFFFFF;
+  border-radius: 2rpx;
+}
+
+.icon-scan::after {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  width: 6rpx;
+  height: 6rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
 }
 
 .empty-title {
@@ -488,10 +693,6 @@ page {
   justify-content: center;
   padding: 200rpx 0;
   background: #F7F8FA;
-}
-
-.no-permission .empty-icon {
-  background: rgba(239, 68, 68, 0.1);
 }
 
 /* ==================== Animations ==================== */
