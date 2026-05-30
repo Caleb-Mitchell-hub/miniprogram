@@ -136,6 +136,33 @@ page {
   flex-shrink: 0;
 }
 
+/* 输入框样式（品牌/规格/型号/批次号） */
+.filter-input {
+  flex: 1;
+  height: 56rpx;
+  padding: 0 16rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 32rpx;
+  border: 2rpx solid rgba(255,255,255,0.3);
+  font-size: 24rpx;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.filter-input.active {
+  background: rgba(255,255,255,0.95);
+  border-color: transparent;
+  color: #10B981;
+}
+
+.filter-input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.filter-input.active::placeholder {
+  color: #9CA3AF;
+}
+
 /* ==================== Inventory List ==================== */
 .inventory-section {
   padding: 0 24rpx;

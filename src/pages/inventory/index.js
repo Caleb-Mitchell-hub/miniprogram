@@ -34,31 +34,12 @@ Page({
       { values: ['all', 'normal', 'warning', 'out_of_stock'], labels: ['全部', '正常', '预警', '缺货'] }
     ],
 
-    // 品牌/规格/型号/批次号选项（后端返回或前端构建）
-    showBrandPicker: false,
-    brandColumns: [],
-    showSpecPicker: false,
-    specColumns: [],
-    showModelPicker: false,
-    modelColumns: [],
-    showBatchPicker: false,
-    batchColumns: [],
-
     // 状态标签
     statusLabels: {
       'all': '全部状态',
       'normal': '正常',
       'warning': '预警',
       'out_of_stock': '缺货'
-    },
-
-    // 统计
-    stats: {
-      totalQuantity: 0,
-      totalAmount: '0',
-      lowStockCount: 0,
-      outOfStockCount: 0,
-      totalProductCount: 0
     },
 
     // 搜索
@@ -111,6 +92,7 @@ Page({
   loadWarehouses() {
     const self = this;
     api.getAllWarehouses().then(res => {
+      console.log('仓库数据:', res);
       self.setData({
         warehouses: res || [],
         allWarehouses: res || []
@@ -150,24 +132,28 @@ Page({
         records = records.filter(item => item.status === filterStatus);
       }
 
-      // 品牌筛选
+      // 品牌筛选（模糊匹配）
       if (filterBrand) {
-        records = records.filter(item => (item.brand || '') === filterBrand);
+        const kw = filterBrand.toLowerCase();
+        records = records.filter(item => (item.brand || '').toLowerCase().includes(kw));
       }
 
-      // 规格筛选
+      // 规格筛选（模糊匹配）
       if (filterSpec) {
-        records = records.filter(item => (item.spec || '') === filterSpec);
+        const kw = filterSpec.toLowerCase();
+        records = records.filter(item => (item.spec || '').toLowerCase().includes(kw));
       }
 
-      // 型号筛选
+      // 型号筛选（模糊匹配）
       if (filterModel) {
-        records = records.filter(item => (item.model || '') === filterModel);
+        const kw = filterModel.toLowerCase();
+        records = records.filter(item => (item.model || '').toLowerCase().includes(kw));
       }
 
-      // 批次号筛选
+      // 批次号筛选（模糊匹配）
       if (filterBatch) {
-        records = records.filter(item => (item.batchNo || '') === filterBatch);
+        const kw = filterBatch.toLowerCase();
+        records = records.filter(item => (item.batchNo || '').toLowerCase().includes(kw));
       }
 
       // 计算库存状态
@@ -187,9 +173,6 @@ Page({
 
         return item;
       });
-
-      // 更新筛选项可选值（从数据中提取唯一值）
-      self._updateFilterOptions(records);
 
       // 统计
       const totalQuantity = records.reduce((sum, item) => sum + (item.quantity || 0), 0);
@@ -211,21 +194,6 @@ Page({
     }).catch(err => {
       console.error('加载库存失败', err);
       self.setData({ loading: false });
-    });
-  },
-
-  // 从数据中提取筛选项唯一值
-  _updateFilterOptions(records) {
-    const brands = [...new Set(records.map(item => item.brand).filter(Boolean))];
-    const specs = [...new Set(records.map(item => item.spec).filter(Boolean))];
-    const models = [...new Set(records.map(item => item.model).filter(Boolean))];
-    const batchs = [...new Set(records.map(item => item.batchNo).filter(Boolean))];
-
-    this.setData({
-      brandColumns: [{ values: brands }],
-      specColumns: [{ values: specs }],
-      modelColumns: [{ values: models }],
-      batchColumns: [{ values: batchs }]
     });
   },
 
@@ -278,85 +246,33 @@ Page({
     this.loadInventory();
   },
 
-  toggleBrandPicker() {
-    this.setData({ showBrandPicker: true });
-  },
+  // ========== 输入框筛选 ==========
 
-  closeBrandPicker() {
-    this.setData({ showBrandPicker: false });
-  },
-
-  onBrandChange(e) {
-    this.setData({
-      filterBrand: e.detail.values[0] || '',
-      showBrandPicker: false
-    });
+  onBrandInput(e) {
+    this.setData({ filterBrand: e.detail.value });
     this.loadInventory();
   },
 
-  toggleSpecPicker() {
-    this.setData({ showSpecPicker: true });
-  },
-
-  closeSpecPicker() {
-    this.setData({ showSpecPicker: false });
-  },
-
-  onSpecChange(e) {
-    this.setData({
-      filterSpec: e.detail.values[0] || '',
-      showSpecPicker: false
-    });
+  onSpecInput(e) {
+    this.setData({ filterSpec: e.detail.value });
     this.loadInventory();
   },
 
-  toggleModelPicker() {
-    this.setData({ showModelPicker: true });
-  },
-
-  closeModelPicker() {
-    this.setData({ showModelPicker: false });
-  },
-
-  onModelChange(e) {
-    this.setData({
-      filterModel: e.detail.values[0] || '',
-      showModelPicker: false
-    });
+  onModelInput(e) {
+    this.setData({ filterModel: e.detail.value });
     this.loadInventory();
   },
 
-  toggleBatchPicker() {
-    this.setData({ showBatchPicker: true });
-  },
-
-  closeBatchPicker() {
-    this.setData({ showBatchPicker: false });
-  },
-
-  onBatchChange(e) {
-    this.setData({
-      filterBatch: e.detail.values[0] || '',
-      showBatchPicker: false
-    });
+  onBatchInput(e) {
+    this.setData({ filterBatch: e.detail.value });
     this.loadInventory();
   },
 
   // ========== 搜索 ==========
 
-  // 搜索
   onSearch(e) {
     this.setData({ keyword: e.detail.value });
     this.loadInventory();
-  },
-
-  // 统计卡片点击
-  onStatsTap(e) {
-    const type = e.currentTarget.dataset.type;
-    if (type === 'warning') {
-      this.setData({ filterStatus: 'warning' });
-      this.loadInventory();
-    }
   },
 
   // 扫码

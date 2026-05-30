@@ -38,24 +38,12 @@
           <text class="filter-arrow"></text>
         </view>
       </view>
-      <!-- 第二行：更多筛选条件 -->
+      <!-- 第二行：更多筛选条件（输入框） -->
       <view class="filter-row secondary">
-        <view class="filter-item {{filterBrand ? 'active' : ''}}" bindtap="toggleBrandPicker">
-          <text class="filter-text">{{filterBrand || '品牌'}}</text>
-          <text class="filter-arrow"></text>
-        </view>
-        <view class="filter-item {{filterSpec ? 'active' : ''}}" bindtap="toggleSpecPicker">
-          <text class="filter-text">{{filterSpec || '规格'}}</text>
-          <text class="filter-arrow"></text>
-        </view>
-        <view class="filter-item {{filterModel ? 'active' : ''}}" bindtap="toggleModelPicker">
-          <text class="filter-text">{{filterModel || '型号'}}</text>
-          <text class="filter-arrow"></text>
-        </view>
-        <view class="filter-item {{filterBatch ? 'active' : ''}}" bindtap="toggleBatchPicker">
-          <text class="filter-text">{{filterBatch || '批次号'}}</text>
-          <text class="filter-arrow"></text>
-        </view>
+        <input class="filter-input {{filterBrand ? 'active' : ''}}" placeholder="品牌" bindinput="onBrandInput" value="{{filterBrand}}" />
+        <input class="filter-input {{filterSpec ? 'active' : ''}}" placeholder="规格" bindinput="onSpecInput" value="{{filterSpec}}" />
+        <input class="filter-input {{filterModel ? 'active' : ''}}" placeholder="型号" bindinput="onModelInput" value="{{filterModel}}" />
+        <input class="filter-input {{filterBatch ? 'active' : ''}}" placeholder="批次号" bindinput="onBatchInput" value="{{filterBatch}}" />
       </view>
     </view>
   </view>
@@ -83,26 +71,6 @@
   <!-- 状态选择弹窗 -->
   <van-popup show="{{showStatusPicker}}" position="bottom" bind:close="closeStatusPicker">
     <van-picker columns="{{statusColumns}}" bind:change="onStatusChange" />
-  </van-popup>
-
-  <!-- 品牌选择弹窗 -->
-  <van-popup show="{{showBrandPicker}}" position="bottom" bind:close="closeBrandPicker">
-    <van-picker columns="{{brandColumns}}" bind:change="onBrandChange" />
-  </van-popup>
-
-  <!-- 规格选择弹窗 -->
-  <van-popup show="{{showSpecPicker}}" position="bottom" bind:close="closeSpecPicker">
-    <van-picker columns="{{specColumns}}" bind:change="onSpecChange" />
-  </van-popup>
-
-  <!-- 型号选择弹窗 -->
-  <van-popup show="{{showModelPicker}}" position="bottom" bind:close="closeModelPicker">
-    <van-picker columns="{{modelColumns}}" bind:change="onModelChange" />
-  </van-popup>
-
-  <!-- 批次号选择弹窗 -->
-  <van-popup show="{{showBatchPicker}}" position="bottom" bind:close="closeBatchPicker">
-    <van-picker columns="{{batchColumns}}" bind:change="onBatchChange" />
   </van-popup>
 
   <!-- 库存列表 -->
