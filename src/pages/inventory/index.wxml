@@ -28,7 +28,90 @@
       <text class="icon-search"></text>
       <input class="search-input" placeholder="搜索商品名称、SKU编码" bindinput="onSearch" value="{{keyword}}" />
     </view>
+
+    <!-- 多条件筛选区域 -->
+    <view class="filter-section">
+      <!-- 第一行：仓库多选 + 状态 -->
+      <view class="filter-row">
+        <view class="filter-item warehouse-filter" bindtap="toggleWarehousePicker">
+          <text class="filter-icon icon-warehouse"></text>
+          <text class="filter-text {{selectedWarehouses.length > 0 ? 'active' : ''}}">
+            {{selectedWarehouses.length > 0 ? '已选'+selectedWarehouses.length+'个仓库' : '全部仓库'}}
+          </text>
+          <text class="filter-arrow"></text>
+        </view>
+        <view class="filter-item status-filter {{filterStatus !== 'all' ? 'active' : ''}}" bindtap="toggleStatusPicker">
+          <text class="filter-icon icon-status"></text>
+          <text class="filter-text">{{statusLabels[filterStatus]}}</text>
+          <text class="filter-arrow"></text>
+        </view>
+      </view>
+      <!-- 第二行：更多筛选条件 -->
+      <view class="filter-row secondary">
+        <view class="filter-item {{filterBrand ? 'active' : ''}}" bindtap="toggleBrandPicker">
+          <text class="filter-text">{{filterBrand || '品牌'}}</text>
+          <text class="filter-arrow"></text>
+        </view>
+        <view class="filter-item {{filterSpec ? 'active' : ''}}" bindtap="toggleSpecPicker">
+          <text class="filter-text">{{filterSpec || '规格'}}</text>
+          <text class="filter-arrow"></text>
+        </view>
+        <view class="filter-item {{filterModel ? 'active' : ''}}" bindtap="toggleModelPicker">
+          <text class="filter-text">{{filterModel || '型号'}}</text>
+          <text class="filter-arrow"></text>
+        </view>
+        <view class="filter-item {{filterBatch ? 'active' : ''}}" bindtap="toggleBatchPicker">
+          <text class="filter-text">{{filterBatch || '批次号'}}</text>
+          <text class="filter-arrow"></text>
+        </view>
+      </view>
+    </view>
   </view>
+
+  <!-- 仓库多选弹窗 -->
+  <van-popup show="{{showWarehousePicker}}" position="bottom" bind:close="closeWarehousePicker">
+    <view class="picker-popup">
+      <view class="picker-header">
+        <text class="picker-cancel" bindtap="closeWarehousePicker">取消</text>
+        <text class="picker-title">选择仓库</text>
+        <text class="picker-confirm" bindtap="confirmWarehousePicker">确定</text>
+      </view>
+      <view class="warehouse-list">
+        <van-checkbox-group value="{{selectedWarehouseIds}}">
+          <van-cell-group>
+            <van-cell wx:for="{{allWarehouses}}" wx:key="id" title="{{item.warehouseName}}" value="{{item.warehouseName}}" bindtap="toggleWarehouseItem" data-id="{{item.id}}">
+              <van-checkbox slot="icon" name="{{item.id}}" shape="square"></van-checkbox>
+            </van-cell>
+          </van-cell-group>
+        </van-checkbox-group>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 状态选择弹窗 -->
+  <van-popup show="{{showStatusPicker}}" position="bottom" bind:close="closeStatusPicker">
+    <van-picker columns="{{statusColumns}}" bind:change="onStatusChange" />
+  </van-popup>
+
+  <!-- 品牌选择弹窗 -->
+  <van-popup show="{{showBrandPicker}}" position="bottom" bind:close="closeBrandPicker">
+    <van-picker columns="{{brandColumns}}" bind:change="onBrandChange" />
+  </van-popup>
+
+  <!-- 规格选择弹窗 -->
+  <van-popup show="{{showSpecPicker}}" position="bottom" bind:close="closeSpecPicker">
+    <van-picker columns="{{specColumns}}" bind:change="onSpecChange" />
+  </van-popup>
+
+  <!-- 型号选择弹窗 -->
+  <van-popup show="{{showModelPicker}}" position="bottom" bind:close="closeModelPicker">
+    <van-picker columns="{{modelColumns}}" bind:change="onModelChange" />
+  </van-popup>
+
+  <!-- 批次号选择弹窗 -->
+  <van-popup show="{{showBatchPicker}}" position="bottom" bind:close="closeBatchPicker">
+    <van-picker columns="{{batchColumns}}" bind:change="onBatchChange" />
+  </van-popup>
 
   <!-- 统计卡片区域 -->
   <view class="stats-container" wx:if="{{hasPermission && !permissionLoading}}">
@@ -69,38 +152,6 @@
         <view class="stats-value">¥{{stats.totalAmount}}</view>
         <text class="stats-label">库存总额</text>
       </view>
-    </view>
-  </view>
-
-  <!-- 仓库选择 -->
-  <view class="warehouse-section" wx:if="{{hasPermission && !permissionLoading}}">
-    <scroll-view scroll-x class="warehouse-tabs">
-      <view class="warehouse-tab {{selectedWarehouse === null ? 'active' : ''}}" bindtap="onWarehouseChange" data-id="{{null}}">
-        <text>全部仓库</text>
-      </view>
-      <view class="warehouse-tab {{selectedWarehouse === item.id ? 'active' : ''}}"
-            wx:for="{{warehouses}}"
-            wx:key="id"
-            bindtap="onWarehouseChange"
-            data-id="{{item.id}}">
-        <text>{{item.warehouseName}}</text>
-      </view>
-    </scroll-view>
-  </view>
-
-  <!-- 筛选条件 -->
-  <view class="filter-bar" wx:if="{{hasPermission && !permissionLoading}}">
-    <view class="filter-chip {{filterStatus === 'all' ? 'active' : ''}}" bindtap="onStatusTap" data-status="all">
-      <text>全部</text>
-    </view>
-    <view class="filter-chip {{filterStatus === 'normal' ? 'active' : ''}}" bindtap="onStatusTap" data-status="normal">
-      <text>正常</text>
-    </view>
-    <view class="filter-chip {{filterStatus === 'warning' ? 'active' : ''}}" bindtap="onStatusTap" data-status="warning">
-      <text>预警</text>
-    </view>
-    <view class="filter-chip {{filterStatus === 'out_of_stock' ? 'active' : ''}}" bindtap="onStatusTap" data-status="out_of_stock">
-      <text>缺货</text>
     </view>
   </view>
 

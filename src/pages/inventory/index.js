@@ -16,8 +16,41 @@ Page({
     allWarehouses: [],
     selectedWarehouse: null,
 
+    // 多选相关
+    showWarehousePicker: false,
+    selectedWarehouseIds: [],
+    selectedWarehouses: [],
+
     // 筛选
     filterStatus: 'all',
+    filterBrand: '',
+    filterSpec: '',
+    filterModel: '',
+    filterBatch: '',
+
+    // 状态选择器
+    showStatusPicker: false,
+    statusColumns: [
+      { values: ['all', 'normal', 'warning', 'out_of_stock'], labels: ['全部', '正常', '预警', '缺货'] }
+    ],
+
+    // 品牌/规格/型号/批次号选项（后端返回或前端构建）
+    showBrandPicker: false,
+    brandColumns: [],
+    showSpecPicker: false,
+    specColumns: [],
+    showModelPicker: false,
+    modelColumns: [],
+    showBatchPicker: false,
+    batchColumns: [],
+
+    // 状态标签
+    statusLabels: {
+      'all': '全部状态',
+      'normal': '正常',
+      'warning': '预警',
+      'out_of_stock': '缺货'
+    },
 
     // 统计
     stats: {
@@ -92,11 +125,12 @@ Page({
     const self = this;
     self.setData({ loading: true });
 
-    const { selectedWarehouse, keyword, filterStatus } = self.data;
+    const { selectedWarehouseIds, keyword, filterStatus, filterBrand, filterSpec, filterModel, filterBatch } = self.data;
     const params = { page: 1, pageSize: 1000 };
 
-    if (selectedWarehouse) {
-      params.warehouseId = selectedWarehouse;
+    // 多选仓库
+    if (selectedWarehouseIds.length > 0) {
+      params.warehouseIds = selectedWarehouseIds.join(',');
     }
 
     api.getInventoryList(params).then(res => {
@@ -116,6 +150,26 @@ Page({
         records = records.filter(item => item.status === filterStatus);
       }
 
+      // 品牌筛选
+      if (filterBrand) {
+        records = records.filter(item => (item.brand || '') === filterBrand);
+      }
+
+      // 规格筛选
+      if (filterSpec) {
+        records = records.filter(item => (item.spec || '') === filterSpec);
+      }
+
+      // 型号筛选
+      if (filterModel) {
+        records = records.filter(item => (item.model || '') === filterModel);
+      }
+
+      // 批次号筛选
+      if (filterBatch) {
+        records = records.filter(item => (item.batchNo || '') === filterBatch);
+      }
+
       // 计算库存状态
       records = records.map(item => {
         item.stockAmount = ((item.quantity || 0) * (item.avgCost || 0)).toFixed(2);
@@ -133,6 +187,9 @@ Page({
 
         return item;
       });
+
+      // 更新筛选项可选值（从数据中提取唯一值）
+      self._updateFilterOptions(records);
 
       // 统计
       const totalQuantity = records.reduce((sum, item) => sum + (item.quantity || 0), 0);
@@ -157,24 +214,139 @@ Page({
     });
   },
 
-  // 仓库选择
-  onWarehouseChange(e) {
-    const id = e.currentTarget.dataset.id;
-    if (id === this.data.selectedWarehouse) return;
-    this.setData({ selectedWarehouse: id });
+  // 从数据中提取筛选项唯一值
+  _updateFilterOptions(records) {
+    const brands = [...new Set(records.map(item => item.brand).filter(Boolean))];
+    const specs = [...new Set(records.map(item => item.spec).filter(Boolean))];
+    const models = [...new Set(records.map(item => item.model).filter(Boolean))];
+    const batchs = [...new Set(records.map(item => item.batchNo).filter(Boolean))];
+
+    this.setData({
+      brandColumns: [{ values: brands }],
+      specColumns: [{ values: specs }],
+      modelColumns: [{ values: models }],
+      batchColumns: [{ values: batchs }]
+    });
+  },
+
+  // ========== 弹窗控制 ==========
+
+  toggleWarehousePicker() {
+    this.setData({ showWarehousePicker: true });
+  },
+
+  closeWarehousePicker() {
+    this.setData({ showWarehousePicker: false });
+  },
+
+  confirmWarehousePicker() {
+    const { selectedWarehouseIds, allWarehouses } = this.data;
+    const selected = allWarehouses.filter(w => selectedWarehouseIds.includes(w.id));
+    this.setData({
+      showWarehousePicker: false,
+      selectedWarehouses: selected
+    });
     this.loadInventory();
   },
+
+  toggleWarehouseItem(e) {
+    const id = e.currentTarget.dataset.id;
+    const { selectedWarehouseIds } = this.data;
+    const index = selectedWarehouseIds.indexOf(id);
+    if (index === -1) {
+      selectedWarehouseIds.push(id);
+    } else {
+      selectedWarehouseIds.splice(index, 1);
+    }
+    this.setData({ selectedWarehouseIds });
+  },
+
+  toggleStatusPicker() {
+    this.setData({ showStatusPicker: true });
+  },
+
+  closeStatusPicker() {
+    this.setData({ showStatusPicker: false });
+  },
+
+  onStatusChange(e) {
+    const status = e.detail.values[0];
+    this.setData({
+      filterStatus: status,
+      showStatusPicker: false
+    });
+    this.loadInventory();
+  },
+
+  toggleBrandPicker() {
+    this.setData({ showBrandPicker: true });
+  },
+
+  closeBrandPicker() {
+    this.setData({ showBrandPicker: false });
+  },
+
+  onBrandChange(e) {
+    this.setData({
+      filterBrand: e.detail.values[0] || '',
+      showBrandPicker: false
+    });
+    this.loadInventory();
+  },
+
+  toggleSpecPicker() {
+    this.setData({ showSpecPicker: true });
+  },
+
+  closeSpecPicker() {
+    this.setData({ showSpecPicker: false });
+  },
+
+  onSpecChange(e) {
+    this.setData({
+      filterSpec: e.detail.values[0] || '',
+      showSpecPicker: false
+    });
+    this.loadInventory();
+  },
+
+  toggleModelPicker() {
+    this.setData({ showModelPicker: true });
+  },
+
+  closeModelPicker() {
+    this.setData({ showModelPicker: false });
+  },
+
+  onModelChange(e) {
+    this.setData({
+      filterModel: e.detail.values[0] || '',
+      showModelPicker: false
+    });
+    this.loadInventory();
+  },
+
+  toggleBatchPicker() {
+    this.setData({ showBatchPicker: true });
+  },
+
+  closeBatchPicker() {
+    this.setData({ showBatchPicker: false });
+  },
+
+  onBatchChange(e) {
+    this.setData({
+      filterBatch: e.detail.values[0] || '',
+      showBatchPicker: false
+    });
+    this.loadInventory();
+  },
+
+  // ========== 搜索 ==========
 
   // 搜索
   onSearch(e) {
     this.setData({ keyword: e.detail.value });
-    this.loadInventory();
-  },
-
-  // 状态筛选
-  onStatusTap(e) {
-    const status = e.currentTarget.dataset.status;
-    this.setData({ filterStatus: status });
     this.loadInventory();
   },
 

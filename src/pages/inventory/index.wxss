@@ -27,8 +27,14 @@ page {
 
 /* ==================== Header ==================== */
 .inventory-header {
-  position: relative;
-  z-index: 101;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  padding-bottom: 24rpx;
+  border-radius: 0 0 48rpx 48rpx;
 }
 
 .header-top {
@@ -107,11 +113,80 @@ page {
   color: #9CA3AF;
 }
 
+/* ==================== 筛选区域 ==================== */
+.filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  padding: 16rpx 24rpx 8rpx;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.filter-row.secondary {
+  gap: 12rpx;
+}
+
+.filter-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 40rpx;
+  border: 2rpx solid rgba(255,255,255,0.3);
+  transition: all 0.3s;
+}
+
+.filter-item.active {
+  background: rgba(255,255,255,0.95);
+  border-color: transparent;
+}
+
+.filter-item .filter-text {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.9);
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-item .filter-text.active {
+  color: #10B981;
+}
+
+.filter-item .filter-arrow {
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 10rpx solid rgba(255,255,255,0.7);
+}
+
+.filter-item.active .filter-arrow {
+  border-top-color: #10B981;
+}
+
+.filter-icon {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
 /* ==================== Stats Cards ==================== */
 .stats-container {
-  position: relative;
-  z-index: 101;
-  margin: -80rpx 24rpx 24rpx;
+  margin: 340rpx 24rpx 24rpx;
 }
 
 .stats-grid {
@@ -265,76 +340,6 @@ page {
 .stats-label {
   font-size: 24rpx;
   color: #9CA3AF;
-}
-
-/* ==================== Warehouse Tabs ==================== */
-.warehouse-section {
-  padding: 0 24rpx;
-  position: sticky;
-  top: 0;
-  z-index: 99;
-  background: #F7F8FA;
-}
-
-.warehouse-tabs {
-  display: flex;
-  gap: 16rpx;
-  padding: 24rpx 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  white-space: nowrap;
-}
-
-.warehouse-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.warehouse-tab {
-  flex-shrink: 0;
-  padding: 16rpx 32rpx;
-  background: #FFFFFF;
-  border-radius: 40rpx;
-  font-size: 28rpx;
-  color: #6B7280;
-  border: 2rpx solid transparent;
-  transition: all 0.3s ease;
-  display: inline-block;
-}
-
-.warehouse-tab.active {
-  background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
-  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
-}
-
-/* ==================== Filter Bar ==================== */
-.filter-bar {
-  display: flex;
-  gap: 16rpx;
-  padding: 0 24rpx 24rpx;
-  position: sticky;
-  top: 0;
-  z-index: 98;
-  background: #F7F8FA;
-}
-
-.filter-chip {
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-  padding: 16rpx 24rpx;
-  background: #FFFFFF;
-  border-radius: 40rpx;
-  font-size: 26rpx;
-  color: #4B5563;
-  border: 2rpx solid #E5E7EB;
-  transition: all 0.2s;
-}
-
-.filter-chip.active {
-  border-color: #10B981;
-  color: #10B981;
-  background: rgba(16, 185, 129, 0.05);
 }
 
 /* ==================== Inventory List ==================== */
@@ -728,4 +733,44 @@ page {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ==================== Picker Popup ==================== */
+.picker-popup {
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  max-height: 600rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #E5E7EB;
+}
+
+.picker-cancel {
+  font-size: 28rpx;
+  color: #9CA3AF;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.picker-confirm {
+  font-size: 28rpx;
+  color: #10B981;
+  font-weight: 600;
+}
+
+.warehouse-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: env(safe-area-inset-bottom);
 }
