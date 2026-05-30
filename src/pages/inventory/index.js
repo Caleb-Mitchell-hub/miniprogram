@@ -53,21 +53,18 @@ Page({
       return;
     }
 
-    api.getCurrentUserPermissions().then(res => {
-      const hasPermission = res && res.permissions && res.permissions.includes('INVENTORY_VIEW');
-      self.setData({ hasPermission, permissionLoading: false });
-      if (hasPermission) {
-        self.loadWarehouses();
-        self.loadInventory();
-      } else {
-        wx.showToast({ title: '您没有库存查看权限', icon: 'none' });
-        setTimeout(() => wx.navigateBack(), 1500);
-      }
-    }).catch(() => {
-      self.setData({ hasPermission: false, permissionLoading: false });
-      wx.showToast({ title: '获取权限失败', icon: 'none' });
+    // 直接使用 app.ts 已加载的权限缓存
+    const permissions = app.globalData.permissions || [];
+    const hasPermission = permissions.includes('INVENTORY_VIEW');
+
+    self.setData({ hasPermission, permissionLoading: false });
+    if (hasPermission) {
+      self.loadWarehouses();
+      self.loadInventory();
+    } else {
+      wx.showToast({ title: '您没有库存查看权限', icon: 'none' });
       setTimeout(() => wx.navigateBack(), 1500);
-    });
+    }
   },
 
   onShow() {
