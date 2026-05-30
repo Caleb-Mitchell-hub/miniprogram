@@ -113,13 +113,9 @@ page {
   color: #9CA3AF;
 }
 
-/* ==================== 筛选区域 ==================== */
+/* ==================== 筛选区域（固定在顶部） ==================== */
 .filter-section {
-  position: sticky;
-  top: 0;
-  z-index: 99;
-  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-  padding: 16rpx 24rpx 8rpx;
+  padding: 16rpx 24rpx 16rpx;
 }
 
 .filter-row {
@@ -184,9 +180,9 @@ page {
   flex-shrink: 0;
 }
 
-/* ==================== Stats Cards ==================== */
+/* ==================== Stats Cards（位于固定头部内） ==================== */
 .stats-container {
-  margin: 340rpx 24rpx 24rpx;
+  margin: 0 24rpx 16rpx;
 }
 
 .stats-grid {
