@@ -11,14 +11,7 @@ exports.post = post;
 exports.put = put;
 exports.del = del;
 
-var app;
-
-function getAppInstance() {
-    if (!app) {
-        app = getApp();
-    }
-    return app;
-}
+var app = getApp();
 
 // 错误码对应的提示信息
 var ERROR_MESSAGES = {
@@ -74,7 +67,7 @@ function request(options) {
     var showLoading = options.showLoading !== false; // 默认显示loading
     var loadingText = options.loadingText || '加载中';
 
-    var token = getAppInstance().globalData.token;
+    var token = app.globalData.token;
     if (token) {
         header['Authorization'] = 'Bearer ' + token;
     }
@@ -82,7 +75,7 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = getAppInstance().globalData.baseUrl || 'http://172.177.3.43:8090';
+    var baseUrl = app.globalData.baseUrl || 'http://172.177.3.43:8090';
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
 
     // 显示loading
