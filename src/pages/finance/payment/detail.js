@@ -105,9 +105,6 @@ Page({
             wx.hideLoading();
         });
     },
-        });
-        self.loadProcessInfo();
-    },
 
     loadProcessInfo: function() {
         var self = this;
