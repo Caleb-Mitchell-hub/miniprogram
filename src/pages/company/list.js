@@ -69,11 +69,42 @@ Page({
         wx.showToast({ title: '详情开发中', icon: 'none' });
     },
     onAdd() {
-        wx.showToast({ title: '新增功能开发中', icon: 'none' });
+        wx.showModal({
+            title: '新增公司',
+            editable: true,
+            placeholderText: '请输入公司名称',
+            success: (res) => {
+                if (res.confirm && res.content) {
+                    (0, api_1.createCompany)({ companyName: res.content, status: 1 }).then(() => {
+                        wx.showToast({ title: '创建成功', icon: 'success' });
+                        this.setData({ page: 1, list: [] });
+                        this.loadData();
+                    }).catch((err) => {
+                        wx.showToast({ title: err.message || '创建失败', icon: 'none' });
+                    });
+                }
+            }
+        });
     },
     onEdit(e) {
         const { id } = e.currentTarget.dataset;
-        wx.showToast({ title: '编辑功能开发中', icon: 'none' });
+        const item = this.data.list.find(i => i.id === id);
+        wx.showModal({
+            title: '编辑公司',
+            editable: true,
+            content: item?.companyName || '',
+            success: (res) => {
+                if (res.confirm && res.content) {
+                    (0, api_1.updateCompany)(id, { companyName: res.content }).then(() => {
+                        wx.showToast({ title: '更新成功', icon: 'success' });
+                        this.setData({ page: 1, list: [] });
+                        this.loadData();
+                    }).catch((err) => {
+                        wx.showToast({ title: err.message || '更新失败', icon: 'none' });
+                    });
+                }
+            }
+        });
     },
     onDelete(e) {
         const { id } = e.currentTarget.dataset;

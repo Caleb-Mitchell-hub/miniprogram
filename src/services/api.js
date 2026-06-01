@@ -353,31 +353,31 @@ function getSupplierDetail(id) {
  * 获取供应商价格列表
  */
 function getSupplierPriceList(params) {
-    return (0, request_1.get)('/api/supplier/price/list', params);
+    return (0, request_1.get)('/api/purchase/supplier-price/list', params);
 }
 /**
  * 获取供应商价格详情
  */
 function getSupplierPriceDetail(id) {
-    return (0, request_1.get)(`/api/supplier/price/${id}`);
+    return (0, request_1.get)(`/api/purchase/supplier-price/${id}`);
 }
 /**
  * 创建供应商价格
  */
 function createSupplierPrice(data) {
-    return (0, request_1.post)('/api/supplier/price/create', data);
+    return (0, request_1.post)('/api/purchase/supplier-price', data);
 }
 /**
  * 批量保存供应商价格
  */
 function batchSaveSupplierPrice(data) {
-    return (0, request_1.post)('/api/supplier/price/batch', data);
+    return (0, request_1.post)('/api/purchase/supplier-price/batch', data);
 }
 /**
  * 删除供应商价格
  */
 function deleteSupplierPrice(id) {
-    return (0, request_1.del)(`/api/supplier/price/${id}`);
+    return (0, request_1.del)(`/api/purchase/supplier-price/${id}`);
 }
 // ============ 数据字典模块 ============
 /**

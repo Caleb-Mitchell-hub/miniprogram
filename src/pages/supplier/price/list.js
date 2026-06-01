@@ -54,7 +54,21 @@ Page({
         this.loadData();
     },
     onAdd() {
-        wx.showToast({ title: '新增功能开发中', icon: 'none' });
+        const list = this.data.list;
+        if (!list || list.length === 0) {
+            wx.showToast({ title: '请先添加供应商价格', icon: 'none' });
+            return;
+        }
+        wx.showModal({
+            title: '新增价格',
+            editable: true,
+            placeholderText: '请输入价格信息',
+            success: (res) => {
+                if (res.confirm && res.content) {
+                    wx.showToast({ title: '请使用供应商价格管理功能', icon: 'none' });
+                }
+            }
+        });
     },
     onEdit(e) {
         const { id } = e.currentTarget.dataset;

@@ -58,11 +58,42 @@ Page({
         wx.navigateTo({ url: `/pages/system/dict/items?dictId=${id}` });
     },
     onAdd() {
-        wx.showToast({ title: '新增功能开发中', icon: 'none' });
+        wx.showModal({
+            title: '新增字典',
+            editable: true,
+            placeholderText: '请输入字典名称',
+            success: (res) => {
+                if (res.confirm && res.content) {
+                    (0, api_1.createDict)({ dictName: res.content, dictCode: '', status: 1 }).then(() => {
+                        wx.showToast({ title: '创建成功', icon: 'success' });
+                        this.setData({ page: 1, list: [] });
+                        this.loadData();
+                    }).catch((err) => {
+                        wx.showToast({ title: err.message || '创建失败', icon: 'none' });
+                    });
+                }
+            }
+        });
     },
     onEdit(e) {
         const { id } = e.currentTarget.dataset;
-        wx.showToast({ title: '编辑功能开发中', icon: 'none' });
+        const item = this.data.list.find(i => i.id === id);
+        wx.showModal({
+            title: '编辑字典',
+            editable: true,
+            content: item?.dictName || '',
+            success: (res) => {
+                if (res.confirm && res.content) {
+                    (0, api_1.updateDict)(id, { dictName: res.content }).then(() => {
+                        wx.showToast({ title: '更新成功', icon: 'success' });
+                        this.setData({ page: 1, list: [] });
+                        this.loadData();
+                    }).catch((err) => {
+                        wx.showToast({ title: err.message || '更新失败', icon: 'none' });
+                    });
+                }
+            }
+        });
     },
     onDelete(e) {
         const { id } = e.currentTarget.dataset;

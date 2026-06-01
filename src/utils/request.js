@@ -11,7 +11,10 @@ exports.post = post;
 exports.put = put;
 exports.del = del;
 
-var app = getApp();
+// 获取 app 实例（延迟获取，避免模块加载时 app 未初始化）
+function getAppInstance() {
+  return getApp();
+}
 
 // 错误码对应的提示信息
 var ERROR_MESSAGES = {
@@ -67,7 +70,7 @@ function request(options) {
     var showLoading = options.showLoading !== false; // 默认显示loading
     var loadingText = options.loadingText || '加载中';
 
-    var token = app.globalData.token;
+    var token = getAppInstance().globalData.token;
     if (token) {
         header['Authorization'] = 'Bearer ' + token;
     }
@@ -75,7 +78,7 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = app.globalData.baseUrl || 'http://172.177.3.43:8090';
+    var baseUrl = getAppInstance().globalData.baseUrl || 'http://172.177.3.43:8090';
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
 
     // 显示loading
