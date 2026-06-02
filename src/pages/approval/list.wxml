@@ -1,33 +1,19 @@
-<!-- 审批中心 - 编辑式金融报刊风格 -->
+<!-- 审批中心 - 现代简约风格（与全局主题色 #6366F1 一致） -->
 <view class="page">
 
-  <!-- 报头 Masthead -->
-  <view class="masthead">
-    <view class="masthead-left">
-      <text class="kicker">AUDIT · 审批工作台</text>
-      <text class="display-title">审批中心</text>
+  <!-- 顶部统计卡片 -->
+  <view class="stat-bar">
+    <view class="stat-card primary">
+      <text class="stat-label">待审批</text>
+      <text class="stat-num">{{pendingCount}}</text>
     </view>
-    <view class="masthead-right">
-      <view class="counter">
-        <text class="counter-num">{{pendingCount}}</text>
-        <text class="counter-label">PENDING</text>
-      </view>
+    <view class="stat-card success">
+      <text class="stat-label">已通过</text>
+      <text class="stat-num">{{approvedList.length}}</text>
     </view>
-  </view>
-
-  <!-- 栏外信息条 -->
-  <view class="meta-bar">
-    <view class="meta-item">
-      <text class="meta-kicker">ISSUED</text>
-      <text class="meta-value">{{todayDate}}</text>
-    </view>
-    <view class="meta-item">
-      <text class="meta-kicker">SECTION</text>
-      <text class="meta-value">{{activeTab === 'pending' ? 'A · 待审批' : 'B · 已审批'}}</text>
-    </view>
-    <view class="meta-item">
-      <text class="meta-kicker">EDITOR</text>
-      <text class="meta-value">{{editorName}}</text>
+    <view class="stat-card neutral">
+      <text class="stat-label">今日</text>
+      <text class="stat-num">{{todayCount}}</text>
     </view>
   </view>
 
@@ -49,64 +35,80 @@
     <!-- 加载中 -->
     <view class="loading" wx:if="{{loading && (pendingList.length === 0 && approvedList.length === 0)}}">
       <view class="loading-bar"></view>
-      <text class="loading-text">LOADING · 正在载入</text>
+      <text class="loading-text">正在载入…</text>
     </view>
 
     <!-- 待审批 -->
     <view wx:if="{{activeTab === 'pending'}}">
       <view class="ledger">
-        <view class="ledger-item {{item.attachments && item.attachments.length > 0 ? 'has-attach' : ''}} {{actionId === item.id ? 'is-acting' : ''}}"
+        <view class="ledger-item"
               wx:for="{{pendingList}}"
               wx:key="id"
-              wx:for-index="idx"
-              style="animation-delay: {{idx * 60}}ms"
               data-id="{{item.id}}"
               data-type="{{item.bizType}}"
               bindtap="onItemTap">
-          <view class="ledger-bar"></view>
-          <view class="ledger-body">
-            <view class="ledger-row-top">
-              <text class="ledger-num">N°{{padZero(idx + 1)}}</text>
-              <text class="ledger-type">{{item.bizType === 'PURCHASE' ? 'PURCHASE ORDER' : 'SALES ORDER'}}</text>
-            </view>
-
-            <text class="ledger-order">{{item.bizNo || item.orderNo}}</text>
-
-            <text class="ledger-party">{{item.supplierName || item.customerName || '—'}}</text>
-
-            <view class="ledger-divider"></view>
-
-            <view class="ledger-row-amount">
-              <view class="amount-block">
-                <text class="amount-currency">¥</text>
-                <text class="amount-value">{{formatAmount(item.amount || item.totalAmount)}}</text>
+          <!-- 卡片顶部：业务类型 + 状态 + 时间 -->
+          <view class="card-top">
+            <view class="top-left">
+              <view class="biz-type {{item.bizType === 'PURCHASE' ? 'purchase' : 'sales'}}">
+                <text>{{item.bizTypeText || (item.bizType === 'PURCHASE' ? '采购订单' : '销售订单')}}</text>
               </view>
-              <view class="ledger-time-block">
-                <text class="time-kicker">CREATED</text>
-                <text class="time-value">{{item.createdAt}}</text>
+              <view class="status-tag pending">
+                <text>待审批</text>
               </view>
             </view>
+            <text class="top-time">{{formatRelativeTime(item.createdAt)}}</text>
+          </view>
 
-            <view class="ledger-attachments" wx:if="{{item.attachments && item.attachments.length > 0}}">
-              <view class="attach-chip" catchtap="onPreviewAttachment" data-id="{{item.id}}" data-type="{{item.bizType}}">
-                <text class="attach-glyph">¶</text>
-                <text class="attach-text">附件 · {{item.attachments.length}} 件</text>
+          <!-- 单号 -->
+          <view class="card-order">
+            <text class="order-no">{{item.bizNo || item.orderNo || '—'}}</text>
+          </view>
+
+          <!-- 金额 - 英雄区 -->
+          <view class="card-amount">
+            <text class="amount-currency">¥</text>
+            <text class="amount-value">{{formatAmount(item.amount || item.totalAmount)}}</text>
+            <text class="amount-unit">元</text>
+          </view>
+
+          <!-- 详细信息：制单人、提交时间、备注 -->
+          <view class="card-info">
+            <view class="info-row" wx:if="{{item.applicantName}}">
+              <text class="info-label">制单人</text>
+              <text class="info-value">{{item.applicantName}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">提交时间</text>
+              <text class="info-value">{{formatDateTime(item.createdAt)}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.comment}}">
+              <text class="info-label">备注</text>
+              <text class="info-value remark">{{item.comment}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.attachments && item.attachments.length > 0}}">
+              <text class="info-label">附件</text>
+              <view class="info-value attach-list">
+                <view class="attach-tag" catchtap="onPreviewAttachment" data-id="{{item.id}}" data-type="{{item.bizType}}">
+                  <text class="attach-icon">📎</text>
+                  <text class="attach-num">{{item.attachments.length}} 个附件</text>
+                </view>
               </view>
             </view>
+          </view>
 
-            <view class="ledger-actions" wx:if="{{actionId !== item.id}}">
-              <view class="action action-secondary" catchtap="onReject" data-id="{{item.id}}" data-type="{{item.bizType}}">
-                <text>REJECT · 拒绝</text>
-              </view>
-              <view class="action action-primary" catchtap="onApprove" data-id="{{item.id}}" data-type="{{item.bizType}}">
-                <text>APPROVE · 通过</text>
-              </view>
+          <!-- 操作按钮 -->
+          <view class="card-actions" wx:if="{{actionId !== item.id}}">
+            <view class="action-btn btn-reject" catchtap="onReject" data-id="{{item.id}}" data-type="{{item.bizType}}">
+              <text>拒绝</text>
             </view>
-
-            <view class="ledger-actions acting" wx:if="{{actionId === item.id}}">
-              <view class="action action-disabled">
-                <text>处理中…</text>
-              </view>
+            <view class="action-btn btn-approve" catchtap="onApprove" data-id="{{item.id}}" data-type="{{item.bizType}}">
+              <text>通过</text>
+            </view>
+          </view>
+          <view class="card-actions" wx:if="{{actionId === item.id}}">
+            <view class="action-btn btn-disabled">
+              <text>处理中…</text>
             </view>
           </view>
         </view>
@@ -114,48 +116,65 @@
 
       <!-- 空状态 -->
       <view class="empty-state" wx:if="{{pendingList.length === 0 && !loading}}">
-        <view class="empty-rule"></view>
-        <text class="empty-kicker">— ALL CLEAR —</text>
-        <text class="empty-title">今日无事可审</text>
-        <text class="empty-desc">所有待审批单据均已处理完毕</text>
+        <view class="empty-icon">
+          <text class="iconfont">✓</text>
+        </view>
+        <text class="empty-title">暂无待审批</text>
+        <text class="empty-desc">所有审批单据均已处理完毕</text>
       </view>
     </view>
 
     <!-- 已审批 -->
     <view wx:if="{{activeTab === 'approved'}}">
       <view class="ledger">
-        <view class="ledger-item {{item.action === 'APPROVED' ? 'is-approved' : 'is-rejected'}}"
+        <view class="ledger-item"
               wx:for="{{approvedList}}"
               wx:key="id"
-              wx:for-index="idx"
-              style="animation-delay: {{idx * 60}}ms"
               data-id="{{item.id}}"
               data-type="{{item.bizType}}"
               bindtap="onItemTap">
-          <view class="ledger-bar"></view>
-          <view class="ledger-body">
-            <view class="ledger-row-top">
-              <text class="ledger-num">N°{{padZero(idx + 1)}}</text>
-              <text class="ledger-type {{item.action === 'APPROVED' ? 'is-approved' : 'is-rejected'}}">
-                {{item.action === 'APPROVED' ? 'APPROVED · 已通过' : 'REJECTED · 已拒绝'}}
-              </text>
+          <!-- 卡片顶部 -->
+          <view class="card-top">
+            <view class="top-left">
+              <view class="biz-type {{item.bizType === 'PURCHASE' ? 'purchase' : 'sales'}}">
+                <text>{{item.bizTypeText || (item.bizType === 'PURCHASE' ? '采购订单' : '销售订单')}}</text>
+              </view>
+              <view class="status-tag {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}">
+                <text>{{item.statusText || (item.status === 'APPROVED' ? '已通过' : '已驳回')}}</text>
+              </view>
             </view>
+            <text class="top-time">{{formatRelativeTime(item.updatedAt)}}</text>
+          </view>
 
-            <text class="ledger-order">{{item.bizNo || item.orderNo}}</text>
+          <!-- 单号 -->
+          <view class="card-order">
+            <text class="order-no">{{item.bizNo || item.orderNo || '—'}}</text>
+          </view>
 
-            <text class="ledger-party">{{item.supplierName || item.customerName || '—'}}</text>
+          <!-- 金额 -->
+          <view class="card-amount">
+            <text class="amount-currency">¥</text>
+            <text class="amount-value">{{formatAmount(item.amount || item.totalAmount)}}</text>
+            <text class="amount-unit">元</text>
+          </view>
 
-            <view class="ledger-divider"></view>
-
-            <view class="ledger-row-amount">
-              <view class="amount-block">
-                <text class="amount-currency">¥</text>
-                <text class="amount-value">{{formatAmount(item.amount || item.totalAmount)}}</text>
-              </view>
-              <view class="ledger-time-block">
-                <text class="time-kicker">DECIDED</text>
-                <text class="time-value">{{item.approvedAt || item.updatedAt || '—'}}</text>
-              </view>
+          <!-- 详细信息 -->
+          <view class="card-info">
+            <view class="info-row" wx:if="{{item.applicantName}}">
+              <text class="info-label">制单人</text>
+              <text class="info-value">{{item.applicantName}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.approverName}}">
+              <text class="info-label">审批人</text>
+              <text class="info-value">{{item.approverName}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">{{item.status === 'APPROVED' ? '通过时间' : '驳回时间'}}</text>
+              <text class="info-value">{{formatDateTime(item.updatedAt)}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.comment}}">
+              <text class="info-label">{{item.status === 'APPROVED' ? '审批意见' : '驳回原因'}}</text>
+              <text class="info-value remark">{{item.comment}}</text>
             </view>
           </view>
         </view>
@@ -163,17 +182,12 @@
 
       <!-- 空状态 -->
       <view class="empty-state" wx:if="{{approvedList.length === 0 && !loading}}">
-        <view class="empty-rule"></view>
-        <text class="empty-kicker">— NO RECORD —</text>
-        <text class="empty-title">尚无审批记录</text>
-        <text class="empty-desc">审批完成后的记录将在此陈列</text>
+        <view class="empty-icon">
+          <text class="iconfont">∅</text>
+        </view>
+        <text class="empty-title">暂无审批记录</text>
+        <text class="empty-desc">审批完成后的记录将在此显示</text>
       </view>
     </view>
-
-    <!-- 底部签名 -->
-    <view class="colophon" wx:if="{{(activeTab === 'pending' && pendingList.length > 0) || (activeTab === 'approved' && approvedList.length > 0)}}">
-      <text class="colophon-text">— § —</text>
-    </view>
-
   </scroll-view>
 </view>

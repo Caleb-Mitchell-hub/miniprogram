@@ -8,19 +8,14 @@ Page({
         pendingList: [],
         approvedList: [],
         pendingCount: 0,
+        todayCount: 0,
         loading: false,
         refreshing: false,
         actionLoading: false,
         actionId: null,
-        // 编辑式头部信息
-        todayDate: '',
-        editorName: '',
     },
 
     onLoad: function() {
-        // 设置编辑式头部信息
-        this.setHeaderMeta();
-
         // 检查审批权限
         var app = getApp();
         var hasApprovalPerm = app.globalData.isTenantAdmin ||
@@ -32,24 +27,6 @@ Page({
             return;
         }
         this.loadData();
-    },
-
-    // 设置报头元数据
-    setHeaderMeta: function() {
-        var app = getApp();
-        var userInfo = app.globalData.userInfo || {};
-        var editorName = (userInfo.realName || userInfo.nickname || userInfo.username || 'GUEST').toUpperCase();
-
-        var now = new Date();
-        var y = now.getFullYear();
-        var m = String(now.getMonth() + 1).padStart(2, '0');
-        var d = String(now.getDate()).padStart(2, '0');
-        var todayDate = y + '.' + m + '.' + d;
-
-        this.setData({
-            todayDate: todayDate,
-            editorName: editorName,
-        });
     },
 
     onShow: function() {
@@ -82,10 +59,17 @@ Page({
         ]).then(function(res) {
             var pendingData = res[0] || {};
             var approvedData = res[1] || {};
+            var pendingList = pendingData.records || [];
+            // 计算今日待审批
+            var todayStr = self.formatDateOnly(new Date());
+            var todayCount = pendingList.filter(function(item) {
+                return self.formatDateOnly(new Date(item.createdAt)) === todayStr;
+            }).length;
             self.setData({
-                pendingList: pendingData.records || [],
+                pendingList: pendingList,
                 approvedList: approvedData.records || [],
                 pendingCount: pendingData.total || 0,
+                todayCount: todayCount,
                 loading: false
             });
         }).catch(function(err) {
@@ -207,11 +191,6 @@ Page({
         }
     },
 
-    // WXML辅助方法：补零
-    padZero: function(n) {
-        return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n);
-    },
-
     // WXML辅助方法：金额千分位
     formatAmount: function(n) {
         if (n === null || n === undefined || n === '') return '0';
@@ -220,5 +199,45 @@ Page({
         var parts = num.toFixed(2).split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         return parts.join('.');
+    },
+
+    // WXML辅助方法：完整日期时间 yyyy-MM-dd HH:mm
+    formatDateTime: function(time) {
+        if (!time) return '—';
+        var d = new Date(time);
+        if (isNaN(d.getTime())) return '—';
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        var h = String(d.getHours()).padStart(2, '0');
+        var min = String(d.getMinutes()).padStart(2, '0');
+        return y + '-' + m + '-' + day + ' ' + h + ':' + min;
+    },
+
+    // WXML辅助方法：相对时间
+    formatRelativeTime: function(time) {
+        if (!time) return '';
+        var d = new Date(time);
+        if (isNaN(d.getTime())) return '';
+        var now = new Date();
+        var diff = now.getTime() - d.getTime();
+        var minute = 60 * 1000;
+        var hour = 60 * minute;
+        var day = 24 * hour;
+
+        if (diff < minute) return '刚刚';
+        if (diff < hour) return Math.floor(diff / minute) + '分钟前';
+        if (diff < day) return Math.floor(diff / hour) + '小时前';
+        if (diff < 2 * day) return '昨天';
+        if (diff < 7 * day) return Math.floor(diff / day) + '天前';
+        return this.formatDateOnly(d);
+    },
+
+    // 内部辅助：仅日期 yyyy-MM-dd
+    formatDateOnly: function(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
     },
 });

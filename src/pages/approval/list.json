@@ -1,8 +1,8 @@
 {
   "navigationBarTitleText": "审批中心",
-  "navigationBarBackgroundColor": "#FAF8F4",
+  "navigationBarBackgroundColor": "#FFFFFF",
   "navigationBarTextStyle": "black",
-  "backgroundColor": "#FAF8F4",
+  "backgroundColor": "#F0F2F5",
   "enablePullDownRefresh": true,
   "onReachBottomDistance": 50
 }

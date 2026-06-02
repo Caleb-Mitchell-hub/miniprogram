@@ -7,18 +7,21 @@ const api = require('../../services/api');
 interface ApprovalItem {
   id: number | string;
   bizType: string;
-  bizTypeName?: string;
+  bizTypeText?: string;
   bizNo?: string;
   orderNo?: string;
   amount?: number;
   totalAmount?: number;
   supplierName?: string;
   customerName?: string;
+  applicantName?: string;
+  approverName?: string;
   createdAt?: string;
   updatedAt?: string;
   approvedAt?: string;
-  action?: string;
-  actionName?: string;
+  status?: string;
+  statusText?: string;
+  comment?: string;
   attachments?: Array<{ name: string; url?: string }>;
 }
 
@@ -28,19 +31,14 @@ Page({
     pendingList: [] as ApprovalItem[],
     approvedList: [] as ApprovalItem[],
     pendingCount: 0,
+    todayCount: 0,
     loading: false,
     refreshing: false,
     actionLoading: false,
     actionId: null as number | string | null,
-    // 编辑式头部信息
-    todayDate: '',
-    editorName: '',
   },
 
   onLoad() {
-    this.setHeaderMeta();
-
-    // 检查审批权限
     const app = getApp();
     const hasApprovalPerm = app.globalData.isTenantAdmin ||
       (app.globalData.permissions || []).includes('APPROVAL_ALL') ||
@@ -51,21 +49,6 @@ Page({
       return;
     }
     this.loadData();
-  },
-
-  // 设置报头元数据
-  setHeaderMeta() {
-    const app = getApp();
-    const userInfo = (app.globalData as any).userInfo || {};
-    const editorName = (userInfo.realName || userInfo.nickname || userInfo.username || 'GUEST').toUpperCase();
-
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    const todayDate = `${y}.${m}.${d}`;
-
-    this.setData({ todayDate, editorName });
   },
 
   onShow() {
@@ -95,10 +78,16 @@ Page({
       .then((res: any[]) => {
         const pendingData = res[0] || {};
         const approvedData = res[1] || {};
+        const pendingList: ApprovalItem[] = pendingData.records || [];
+        const todayStr = this.formatDateOnly(new Date());
+        const todayCount = pendingList.filter(
+          (item) => item.createdAt && this.formatDateOnly(new Date(item.createdAt)) === todayStr
+        ).length;
         this.setData({
-          pendingList: pendingData.records || [],
+          pendingList,
           approvedList: approvedData.records || [],
           pendingCount: pendingData.total || 0,
+          todayCount,
           loading: false,
         });
       })
@@ -120,7 +109,7 @@ Page({
 
   // 审批通过
   onApprove(e: any) {
-    const { id, type } = e.currentTarget.dataset;
+    const { id } = e.currentTarget.dataset;
     wx.showModal({
       title: '确认审批',
       content: '确定通过此审批单吗？审批通过后将自动生成应付/应收单。',
@@ -134,7 +123,7 @@ Page({
 
   // 审批拒绝
   onReject(e: any) {
-    const { id, type } = e.currentTarget.dataset;
+    const { id } = e.currentTarget.dataset;
     wx.showModal({
       title: '确认拒绝',
       content: '确定要拒绝此审批单吗？',
@@ -211,11 +200,7 @@ Page({
     }
   },
 
-  // WXML辅助方法
-  padZero(n: number): string {
-    return n < 10 ? '00' + n : n < 100 ? '0' + n : '' + n;
-  },
-
+  // WXML辅助方法：金额千分位
   formatAmount(n: number | string | null | undefined): string {
     if (n === null || n === undefined || n === '') return '0';
     const num = Number(n);
@@ -223,5 +208,45 @@ Page({
     const parts = num.toFixed(2).split('.');
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return parts.join('.');
+  },
+
+  // WXML辅助方法：完整日期时间
+  formatDateTime(time: string | null | undefined): string {
+    if (!time) return '—';
+    const d = new Date(time);
+    if (isNaN(d.getTime())) return '—';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const h = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+    return `${y}-${m}-${day} ${h}:${min}`;
+  },
+
+  // WXML辅助方法：相对时间
+  formatRelativeTime(time: string | null | undefined): string {
+    if (!time) return '';
+    const d = new Date(time);
+    if (isNaN(d.getTime())) return '';
+    const now = new Date();
+    const diff = now.getTime() - d.getTime();
+    const minute = 60 * 1000;
+    const hour = 60 * minute;
+    const day = 24 * hour;
+
+    if (diff < minute) return '刚刚';
+    if (diff < hour) return Math.floor(diff / minute) + '分钟前';
+    if (diff < day) return Math.floor(diff / hour) + '小时前';
+    if (diff < 2 * day) return '昨天';
+    if (diff < 7 * day) return Math.floor(diff / day) + '天前';
+    return this.formatDateOnly(d);
+  },
+
+  // 内部辅助
+  formatDateOnly(d: Date): string {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   },
 });
