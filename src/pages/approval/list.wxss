@@ -1,255 +1,572 @@
-/* 审批中心列表页样式 - 多彩活力风格 */
+/* 审批中心 - 编辑式金融报刊风格
+   灵感：FT / WSJ / Bloomberg Terminal
+   原则：墨水 + 纸张 + 排印 + 直角 + 大量留白 */
 
-.page-container {
+page {
+  --paper: #FAF8F4;
+  --paper-deep: #F2EFE8;
+  --ink: #0A0A0A;
+  --ink-mid: #3D3D3D;
+  --ink-soft: #6B6B6B;
+  --ink-faint: #A8A29A;
+  --hairline: #E5E0D8;
+  --amber: #B8851B;
+  --amber-soft: rgba(184, 133, 27, 0.08);
+  --success: #1B5E20;
+  --success-soft: rgba(27, 94, 32, 0.08);
+  --reject: #8B0000;
+  --reject-soft: rgba(139, 0, 0, 0.08);
+  background: var(--paper);
+}
+
+/* ========================= 页面 ========================= */
+.page {
   min-height: 100vh;
-  background: #F0F2F5;
-  padding-bottom: 120rpx;
-  overflow-y: hidden;
+  background: var(--paper);
+  padding-bottom: 80rpx;
+  /* 纸张纹理 - 极淡的水平线 */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 119rpx,
+    rgba(168, 162, 154, 0.04) 119rpx,
+    rgba(168, 162, 154, 0.04) 120rpx
+  );
+}
+
+/* ========================= 报头 Masthead ========================= */
+.masthead {
+  padding: 56rpx 40rpx 32rpx;
+  border-bottom: 2rpx solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   position: relative;
 }
 
-/* Tab切换 */
-.tab-bar {
-  display: flex;
-  background: #FFFFFF;
-  margin: 24rpx;
-  border-radius: 24rpx;
-  padding: 8rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+.masthead::before {
+  content: '';
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  bottom: -6rpx;
+  height: 1rpx;
+  background: var(--ink);
 }
 
-.tab-item {
+.masthead-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  display: block;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: var(--ink-soft);
+  margin-bottom: 16rpx;
+}
+
+.display-title {
+  display: block;
+  font-size: 72rpx;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -2rpx;
+  line-height: 0.95;
+}
+
+.masthead-right {
+  flex-shrink: 0;
+  padding-bottom: 8rpx;
+}
+
+.counter {
+  text-align: right;
+  border-left: 1rpx solid var(--ink);
+  padding-left: 32rpx;
+}
+
+.counter-num {
+  display: block;
+  font-size: 96rpx;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 0.9;
+  letter-spacing: -4rpx;
+  font-feature-settings: "tnum";
+}
+
+.counter-label {
+  display: block;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  color: var(--ink-soft);
+  margin-top: 6rpx;
+}
+
+/* ========================= 栏外信息条 ========================= */
+.meta-bar {
+  display: flex;
+  padding: 24rpx 40rpx;
+  border-bottom: 1rpx solid var(--hairline);
+  background: var(--paper-deep);
+}
+
+.meta-item {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8rpx;
-  padding: 20rpx 0;
-  border-radius: 18rpx;
-  position: relative;
+  flex-direction: column;
+  border-right: 1rpx solid var(--hairline);
+  padding-right: 16rpx;
+  margin-right: 16rpx;
 }
 
-.tab-item.active {
-  background: linear-gradient(135deg, #667EEA, #764BA2);
+.meta-item:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
 }
 
-.tab-label {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #999999;
-}
-
-.tab-item.active .tab-label {
-  color: #FFFFFF;
-}
-
-.tab-badge {
-  min-width: 40rpx;
-  height: 40rpx;
-  padding: 0 12rpx;
-  background: #F5576C;
-  color: #FFFFFF;
-  font-size: 22rpx;
-  border-radius: 20rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tab-item.active .tab-badge {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-/* 列表 */
-.approval-list {
-  padding: 0 24rpx;
-}
-
-.approval-card {
-  background: #FFFFFF;
-  border-radius: 24rpx;
-  padding: 28rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20rpx;
-}
-
-.biz-type {
-  padding: 10rpx 20rpx;
-  border-radius: 16rpx;
-  font-size: 26rpx;
-  font-weight: 600;
-}
-
-.biz-type.purchase {
-  background: linear-gradient(135deg, #667EEA20, #764BA220);
-  color: #667EEA;
-}
-
-.biz-type.sales {
-  background: linear-gradient(135deg, #11998E20, #38EF7D20);
-  color: #11998E;
-}
-
-.action-badge {
-  padding: 10rpx 20rpx;
-  border-radius: 16rpx;
-  font-size: 26rpx;
-  font-weight: 600;
-}
-
-.action-badge.pending {
-  background: #FEF3C7;
-  color: #F59E0B;
-}
-
-.action-badge.approved {
-  background: #D1FAE5;
-  color: #11998E;
-}
-
-.action-badge.rejected {
-  background: #FEE2E2;
-  color: #F5576C;
-}
-
-.card-body {
-  margin-bottom: 20rpx;
-}
-
-.biz-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12rpx;
-}
-
-.biz-no {
-  font-size: 30rpx;
+.meta-kicker {
+  font-size: 18rpx;
   font-weight: 700;
-  color: #1A1A2E;
+  letter-spacing: 2rpx;
+  color: var(--ink-faint);
+  margin-bottom: 4rpx;
 }
 
-.biz-amount {
+.meta-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.5rpx;
+}
+
+/* ========================= 排印式 Tab ========================= */
+.tabs {
+  display: flex;
+  padding: 0 40rpx;
+  border-bottom: 1rpx solid var(--ink);
+  background: var(--paper);
+}
+
+.tab {
+  padding: 28rpx 0;
+  margin-right: 64rpx;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.tab:last-child {
+  margin-right: 0;
+}
+
+.tab-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: -0.5rpx;
+  transition: color 0.2s ease;
+}
+
+.tab-num {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--ink-faint);
+  font-feature-settings: "tnum";
+  transition: color 0.2s ease;
+}
+
+.tab.active {
+  border-bottom: 6rpx solid var(--ink);
+  margin-bottom: -1rpx;
+}
+
+.tab.active .tab-text {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.tab.active .tab-num {
+  color: var(--amber);
+}
+
+/* ========================= 列表滚动容器 ========================= */
+.ledger-scroll {
+  height: calc(100vh - 380rpx);
+  padding-bottom: 40rpx;
+}
+
+/* ========================= Ledger 主列表 ========================= */
+.ledger {
+  padding: 0 40rpx;
+}
+
+.ledger-item {
+  display: flex;
+  padding: 36rpx 0 36rpx 24rpx;
+  border-bottom: 1rpx solid var(--hairline);
+  position: relative;
+  animation: ledgerIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: background 0.2s ease;
+}
+
+.ledger-item:active {
+  background: var(--paper-deep);
+}
+
+@keyframes ledgerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 左侧状态色条 */
+.ledger-bar {
+  width: 4rpx;
+  background: var(--amber);
+  margin-right: 24rpx;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.ledger-item.is-approved .ledger-bar {
+  background: var(--success);
+}
+
+.ledger-item.is-rejected .ledger-bar {
+  background: var(--reject);
+}
+
+.ledger-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 顶部行：编号 + 类型 */
+.ledger-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.ledger-num {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--ink-faint);
+  letter-spacing: 2rpx;
+  font-feature-settings: "tnum";
+}
+
+.ledger-type {
+  font-size: 20rpx;
+  font-weight: 800;
+  letter-spacing: 2.5rpx;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.ledger-type.is-approved {
+  color: var(--success);
+}
+
+.ledger-type.is-rejected {
+  color: var(--reject);
+}
+
+/* 主订单号 - 编辑式 display */
+.ledger-order {
+  display: block;
   font-size: 40rpx;
   font-weight: 800;
-  color: #F5576C;
+  color: var(--ink);
+  letter-spacing: -1rpx;
+  font-feature-settings: "tnum";
+  line-height: 1.1;
+  margin-bottom: 8rpx;
 }
 
-.biz-detail {
+/* 对方名称 */
+.ledger-party {
+  display: block;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  margin-bottom: 24rpx;
+  font-weight: 400;
+}
+
+/* 短分割线 - 编辑式分隔符 */
+.ledger-divider {
+  width: 64rpx;
+  height: 1rpx;
+  background: var(--ink);
+  margin: 24rpx 0;
+}
+
+/* 金额区 - 编辑式英雄元素 */
+.ledger-row-amount {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8rpx;
 }
 
-.party-name {
+.amount-block {
+  display: flex;
+  align-items: flex-start;
+}
+
+.amount-currency {
   font-size: 26rpx;
-  color: #666666;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-right: 6rpx;
+  margin-top: 8rpx;
 }
 
-.create-time {
+.amount-value {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -3rpx;
+  font-feature-settings: "tnum";
+  line-height: 0.95;
+}
+
+.ledger-item.is-approved .amount-value {
+  color: var(--ink-mid);
+}
+
+.ledger-item.is-rejected .amount-value {
+  color: var(--ink-mid);
+  text-decoration: line-through;
+  text-decoration-color: var(--reject);
+}
+
+.ledger-time-block {
+  text-align: right;
+  padding-bottom: 8rpx;
+}
+
+.time-kicker {
+  display: block;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: var(--ink-faint);
+  margin-bottom: 4rpx;
+}
+
+.time-value {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-feature-settings: "tnum";
+}
+
+/* 附件 chip - 直角 */
+.ledger-attachments {
+  margin-top: 24rpx;
+}
+
+.attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid var(--ink);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.attach-chip:active {
+  background: var(--ink);
+}
+
+.attach-chip:active .attach-glyph,
+.attach-chip:active .attach-text {
+  color: var(--paper);
+}
+
+.attach-glyph {
   font-size: 24rpx;
-  color: #999999;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: Georgia, serif;
 }
 
-.card-footer {
+.attach-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.5rpx;
+}
+
+/* ========================= 操作按钮 - 直角墨水 ========================= */
+.ledger-actions {
   display: flex;
   gap: 16rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid #F5F5F5;
-  align-items: center;
+  margin-top: 32rpx;
 }
 
-.attachment-preview {
-  display: flex;
-  align-items: center;
-  gap: 4rpx;
-  padding: 0 16rpx;
-  height: 64rpx;
-  background: linear-gradient(135deg, #667EEA20, #764BA220);
-  border-radius: 32rpx;
-}
-
-.attachment-icon {
-  font-size: 24rpx;
-}
-
-.attachment-count {
-  font-size: 24rpx;
-  color: #667EEA;
-  font-weight: 600;
-}
-
-.action-btn {
+.action {
   flex: 1;
-  height: 80rpx;
-  border-radius: 40rpx;
+  height: 84rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28rpx;
+  font-size: 26rpx;
   font-weight: 700;
-  border: none;
+  letter-spacing: 1.5rpx;
+  border-radius: 0;
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-reject {
-  background: #FEE2E2;
-  color: #F5576C;
+.action-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1rpx solid var(--ink);
 }
 
-.btn-approve {
-  background: linear-gradient(135deg, #11998E, #38EF7D);
-  color: #FFFFFF;
-  box-shadow: 0 4rpx 16rpx rgba(17, 153, 142, 0.3);
+.action-secondary:active {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.approved-footer {
-  justify-content: center;
+.action-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1rpx solid var(--ink);
+  position: relative;
 }
 
-.approved-time {
-  font-size: 24rpx;
-  color: #999999;
+.action-primary::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  background: var(--amber);
 }
 
-/* 空状态 */
-.empty-state {
+.action-primary:active {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.action-primary:active::after {
+  background: var(--ink);
+}
+
+.action-disabled {
+  background: var(--paper-deep);
+  color: var(--ink-faint);
+  border: 1rpx solid var(--hairline);
+  pointer-events: none;
+}
+
+/* ========================= 加载状态 ========================= */
+.loading {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 120rpx 0;
 }
 
-.empty-icon {
-  width: 160rpx;
-  height: 160rpx;
-  background: linear-gradient(135deg, #667EEA20, #764BA220);
-  border-radius: 40rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 32rpx;
+.loading-bar {
+  width: 80rpx;
+  height: 2rpx;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24rpx;
 }
 
-.empty-icon text {
-  font-size: 64rpx;
+.loading-bar::after {
+  content: '';
+  position: absolute;
+  left: -40rpx;
+  top: 0;
+  width: 40rpx;
+  height: 100%;
+  background: var(--amber);
+  animation: loadingSweep 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingSweep {
+  0% { left: -40rpx; }
+  100% { left: 80rpx; }
+}
+
+.loading-text {
+  font-size: 20rpx;
   font-weight: 700;
-  color: #667EEA;
+  letter-spacing: 3rpx;
+  color: var(--ink-soft);
+}
+
+/* ========================= 空状态 ========================= */
+.empty-state {
+  text-align: center;
+  padding: 160rpx 40rpx;
+}
+
+.empty-rule {
+  width: 80rpx;
+  height: 1rpx;
+  background: var(--ink);
+  margin: 0 auto 32rpx;
+}
+
+.empty-kicker {
+  display: block;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: var(--ink-soft);
+  margin-bottom: 16rpx;
 }
 
 .empty-title {
-  font-size: 34rpx;
-  font-weight: 700;
-  color: #1A1A2E;
+  display: block;
+  font-size: 44rpx;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -1rpx;
   margin-bottom: 12rpx;
 }
 
 .empty-desc {
+  display: block;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+}
+
+/* ========================= 底部签名 ========================= */
+.colophon {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.colophon-text {
   font-size: 28rpx;
-  color: #999999;
+  font-weight: 700;
+  color: var(--ink-faint);
+  letter-spacing: 8rpx;
 }

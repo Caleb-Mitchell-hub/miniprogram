@@ -1,71 +1,227 @@
+/**
+ * 审批中心 - TypeScript 版本（与 list.js 保持一致）
+ */
+const constants = require('../../utils/constants');
+const api = require('../../services/api');
+
+interface ApprovalItem {
+  id: number | string;
+  bizType: string;
+  bizTypeName?: string;
+  bizNo?: string;
+  orderNo?: string;
+  amount?: number;
+  totalAmount?: number;
+  supplierName?: string;
+  customerName?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  approvedAt?: string;
+  action?: string;
+  actionName?: string;
+  attachments?: Array<{ name: string; url?: string }>;
+}
+
 Page({
   data: {
     activeTab: 'pending',
-    pendingList: [
-      { id: 1, bizNo: 'PO20260401001', bizType: 'PURCHASE', bizTypeName: '采购', amount: 15000, supplierName: '苹果供应商', createdAt: '2026-04-01 10:00' },
-      { id: 2, bizNo: 'SO20260401002', bizType: 'SALES', bizTypeName: '销售', amount: 28000, customerName: '某某商贸公司', createdAt: '2026-04-01 09:30' },
-      { id: 3, bizNo: 'PO20260401003', bizType: 'PURCHASE', bizTypeName: '采购', amount: 8500, supplierName: '小米供应商', createdAt: '2026-04-01 08:45' },
-    ] as any[],
-    approvedList: [
-      { id: 4, bizNo: 'SO20260401004', bizType: 'SALES', bizTypeName: '销售', amount: 45000, customerName: '深圳科技公司', createdAt: '2026-03-31 16:00', action: 'APPROVED', actionName: '已通过', approvedAt: '2026-03-31 16:30' },
-      { id: 5, bizNo: 'PO20260401005', bizType: 'PURCHASE', bizTypeName: '采购', amount: 32000, supplierName: '华为供应商', createdAt: '2026-03-31 14:30', action: 'APPROVED', actionName: '已通过', approvedAt: '2026-03-31 15:00' },
-    ] as any[],
-    pendingCount: 3,
+    pendingList: [] as ApprovalItem[],
+    approvedList: [] as ApprovalItem[],
+    pendingCount: 0,
     loading: false,
     refreshing: false,
+    actionLoading: false,
+    actionId: null as number | string | null,
+    // 编辑式头部信息
+    todayDate: '',
+    editorName: '',
   },
 
-  onLoad() {},
+  onLoad() {
+    this.setHeaderMeta();
 
-  onBack() {
-    wx.navigateBack();
+    // 检查审批权限
+    const app = getApp();
+    const hasApprovalPerm = app.globalData.isTenantAdmin ||
+      (app.globalData.permissions || []).includes('APPROVAL_ALL') ||
+      (app.globalData.permissions || []).includes('APPROVAL_PENDING');
+    if (!hasApprovalPerm) {
+      wx.showToast({ title: '您没有审批权限', icon: 'none' });
+      setTimeout(() => { wx.navigateBack(); }, 1500);
+      return;
+    }
+    this.loadData();
+  },
+
+  // 设置报头元数据
+  setHeaderMeta() {
+    const app = getApp();
+    const userInfo = (app.globalData as any).userInfo || {};
+    const editorName = (userInfo.realName || userInfo.nickname || userInfo.username || 'GUEST').toUpperCase();
+
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const todayDate = `${y}.${m}.${d}`;
+
+    this.setData({ todayDate, editorName });
+  },
+
+  onShow() {
+    this.loadData();
   },
 
   onPullDownRefresh() {
-    this.setData({ refreshing: true });
-    setTimeout(() => {
-      this.setData({ refreshing: false });
-      wx.stopPullDownRefresh();
-    }, 500);
+    this.loadData()
+      .then(() => wx.stopPullDownRefresh())
+      .catch(() => wx.stopPullDownRefresh());
   },
 
+  // 切换Tab
   onTabChange(e: any) {
     const { key } = e.currentTarget.dataset;
     this.setData({ activeTab: key });
   },
 
+  // 加载数据
+  loadData(): Promise<void> {
+    this.setData({ loading: true });
+
+    return Promise.all([
+      api.getPendingApprovals({ page: 1, pageSize: 100 }),
+      api.getApprovedApprovals({ page: 1, pageSize: 100 }),
+    ])
+      .then((res: any[]) => {
+        const pendingData = res[0] || {};
+        const approvedData = res[1] || {};
+        this.setData({
+          pendingList: pendingData.records || [],
+          approvedList: approvedData.records || [],
+          pendingCount: pendingData.total || 0,
+          loading: false,
+        });
+      })
+      .catch((err: any) => {
+        console.error('加载审批列表失败', err);
+        this.setData({ loading: false });
+      });
+  },
+
+  // 点击审批项
   onItemTap(e: any) {
     const { id, type } = e.currentTarget.dataset;
-    if (type === 'PURCHASE') {
+    if (type === constants.BIZ_TYPE.PURCHASE) {
       wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
     } else {
       wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
     }
   },
 
+  // 审批通过
   onApprove(e: any) {
     const { id, type } = e.currentTarget.dataset;
     wx.showModal({
       title: '确认审批',
-      content: '确定通过此审批单吗？',
+      content: '确定通过此审批单吗？审批通过后将自动生成应付/应收单。',
       success: (res: any) => {
         if (res.confirm) {
-          wx.showToast({ title: '审批已通过', icon: 'success' });
+          this.doApprove(id, 'APPROVE');
         }
-      }
+      },
     });
   },
 
+  // 审批拒绝
   onReject(e: any) {
     const { id, type } = e.currentTarget.dataset;
     wx.showModal({
       title: '确认拒绝',
-      content: '确定拒绝此审批单吗？',
+      content: '确定要拒绝此审批单吗？',
+      editable: true,
+      placeholderText: '请输入拒绝原因（选填）',
       success: (res: any) => {
         if (res.confirm) {
-          wx.showToast({ title: '已拒绝', icon: 'success' });
+          const reason = res.content || '';
+          this.doApprove(id, 'REJECT', reason);
         }
-      }
+      },
     });
+  },
+
+  // 执行审批操作
+  doApprove(id: number | string, action: string, reason?: string) {
+    this.setData({ actionLoading: true, actionId: id });
+
+    const item = this.data.pendingList.find((it: ApprovalItem) => it.id === id);
+    if (!item) {
+      wx.showToast({ title: '审批单不存在', icon: 'none' });
+      this.setData({ actionLoading: false, actionId: null });
+      return;
+    }
+
+    const bizType = item.bizType;
+    let approvePromise: Promise<any>;
+
+    if (bizType === 'PURCHASE') {
+      approvePromise = api.approvePurchaseOrder(id, { approved: action === 'APPROVE', remark: reason || '' });
+    } else if (bizType === 'SALES') {
+      approvePromise = api.approveSalesOrder(id, { approved: action === 'APPROVE', remark: reason || '' });
+    } else {
+      wx.showToast({ title: '不支持的审批类型', icon: 'none' });
+      this.setData({ actionLoading: false, actionId: null });
+      return;
+    }
+
+    approvePromise
+      .then(() => {
+        wx.showToast({
+          title: action === 'APPROVE' ? '审批已通过' : '已拒绝',
+          icon: 'success',
+          duration: 1500,
+        });
+        this.loadData();
+      })
+      .catch((err: any) => {
+        console.error('审批操作失败', err);
+        wx.showToast({ title: '审批操作失败', icon: 'none' });
+      })
+      .finally(() => {
+        this.setData({ actionLoading: false, actionId: null });
+      });
+  },
+
+  // 预览附件
+  onPreviewAttachment(e: any) {
+    const { id } = e.currentTarget.dataset;
+    const order = this.data.pendingList.find((item: ApprovalItem) => item.id === id);
+
+    if (order && order.attachments && order.attachments.length > 0) {
+      if (order.attachments.length === 1) {
+        wx.showToast({ title: '预览功能开发中', icon: 'none' });
+      } else {
+        const names = order.attachments.map((a) => a.name);
+        wx.showActionSheet({
+          itemList: names,
+          success: (res: any) => {
+            wx.showToast({ title: '预览: ' + names[res.tapIndex], icon: 'none' });
+          },
+        });
+      }
+    }
+  },
+
+  // WXML辅助方法
+  padZero(n: number): string {
+    return n < 10 ? '00' + n : n < 100 ? '0' + n : '' + n;
+  },
+
+  formatAmount(n: number | string | null | undefined): string {
+    if (n === null || n === undefined || n === '') return '0';
+    const num = Number(n);
+    if (isNaN(num)) return '0';
+    const parts = num.toFixed(2).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
   },
 });

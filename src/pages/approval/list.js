@@ -12,9 +12,15 @@ Page({
         refreshing: false,
         actionLoading: false,
         actionId: null,
+        // 编辑式头部信息
+        todayDate: '',
+        editorName: '',
     },
 
     onLoad: function() {
+        // 设置编辑式头部信息
+        this.setHeaderMeta();
+
         // 检查审批权限
         var app = getApp();
         var hasApprovalPerm = app.globalData.isTenantAdmin ||
@@ -28,11 +34,30 @@ Page({
         this.loadData();
     },
 
+    // 设置报头元数据
+    setHeaderMeta: function() {
+        var app = getApp();
+        var userInfo = app.globalData.userInfo || {};
+        var editorName = (userInfo.realName || userInfo.nickname || userInfo.username || 'GUEST').toUpperCase();
+
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        var todayDate = y + '.' + m + '.' + d;
+
+        this.setData({
+            todayDate: todayDate,
+            editorName: editorName,
+        });
+    },
+
     onShow: function() {
         this.loadData();
     },
 
     onPullDownRefresh: function() {
+        var self = this;
         this.loadData().then(function() {
             wx.stopPullDownRefresh();
         }).catch(function() {
@@ -72,8 +97,7 @@ Page({
     // 点击审批项 - 跳转详情
     onItemTap: function(e) {
         var id = e.currentTarget.dataset.id;
-        var type = e.currentTarget.dataset.type;
-        var bizType = e.currentTarget.dataset.biztype;
+        var bizType = e.currentTarget.dataset.type;
 
         if (bizType === constants.BIZ_TYPE.PURCHASE) {
             wx.navigateTo({ url: '/pages/purchase/detail?id=' + id });
@@ -106,7 +130,7 @@ Page({
         wx.showModal({
             title: '确认拒绝',
             content: '确定要拒绝此审批单吗？',
-            inputType: 'text',
+            editable: true,
             placeholderText: '请输入拒绝原因（选填）',
             success: function(res) {
                 if (res.confirm) {
@@ -162,7 +186,7 @@ Page({
     // 预览附件
     onPreviewAttachment: function(e) {
         var id = e.currentTarget.dataset.id;
-        var index = e.currentTarget.dataset.index;
+        var type = e.currentTarget.dataset.type;
 
         // 查找对应的订单
         var list = this.data.pendingList;
@@ -181,5 +205,20 @@ Page({
                 });
             }
         }
+    },
+
+    // WXML辅助方法：补零
+    padZero: function(n) {
+        return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n);
+    },
+
+    // WXML辅助方法：金额千分位
+    formatAmount: function(n) {
+        if (n === null || n === undefined || n === '') return '0';
+        var num = Number(n);
+        if (isNaN(num)) return '0';
+        var parts = num.toFixed(2).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
     },
 });
