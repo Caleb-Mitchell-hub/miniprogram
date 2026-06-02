@@ -18,9 +18,10 @@ Page({
     onLoad: function() {
         // 检查审批权限
         var app = getApp();
+        var perms = app.globalData.permissions || [];
         var hasApprovalPerm = app.globalData.isTenantAdmin ||
-            app.globalData.permissions.includes('APPROVAL_ALL') ||
-            app.globalData.permissions.includes('APPROVAL_PENDING');
+            perms.indexOf('APPROVAL_ALL') !== -1 ||
+            perms.indexOf('APPROVAL_PENDING') !== -1;
         if (!hasApprovalPerm) {
             wx.showToast({ title: '您没有审批权限', icon: 'none' });
             setTimeout(function() { wx.navigateBack(); }, 1500);
@@ -63,6 +64,7 @@ Page({
             // 计算今日待审批
             var todayStr = self.formatDateOnly(new Date());
             var todayCount = pendingList.filter(function(item) {
+                if (!item.createdAt) return false;
                 return self.formatDateOnly(new Date(item.createdAt)) === todayStr;
             }).length;
             self.setData({
@@ -85,8 +87,10 @@ Page({
 
         if (bizType === constants.BIZ_TYPE.PURCHASE) {
             wx.navigateTo({ url: '/pages/purchase/detail?id=' + id });
-        } else {
+        } else if (bizType === constants.BIZ_TYPE.SALES) {
             wx.navigateTo({ url: '/pages/sales/detail?id=' + id });
+        } else {
+            wx.showToast({ title: '不支持的单据类型', icon: 'none' });
         }
     },
 
@@ -170,11 +174,10 @@ Page({
     // 预览附件
     onPreviewAttachment: function(e) {
         var id = e.currentTarget.dataset.id;
-        var type = e.currentTarget.dataset.type;
 
-        // 查找对应的订单
-        var list = this.data.pendingList;
-        var order = list.find(function(item) { return item.id === id; });
+        // 在待审批 + 已审批列表中查找
+        var allList = this.data.pendingList.concat(this.data.approvedList);
+        var order = allList.find(function(item) { return item.id === id; });
 
         if (order && order.attachments && order.attachments.length > 0) {
             if (order.attachments.length === 1) {
@@ -225,6 +228,8 @@ Page({
         var hour = 60 * minute;
         var day = 24 * hour;
 
+        // 处理未来时间(服务器/客户端时区差异)
+        if (diff < 0) return this.formatDateOnly(d);
         if (diff < minute) return '刚刚';
         if (diff < hour) return Math.floor(diff / minute) + '分钟前';
         if (diff < day) return Math.floor(diff / hour) + '小时前';

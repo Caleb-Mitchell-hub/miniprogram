@@ -80,9 +80,10 @@ Page({
         const approvedData = res[1] || {};
         const pendingList: ApprovalItem[] = pendingData.records || [];
         const todayStr = this.formatDateOnly(new Date());
-        const todayCount = pendingList.filter(
-          (item) => item.createdAt && this.formatDateOnly(new Date(item.createdAt)) === todayStr
-        ).length;
+        const todayCount = pendingList.filter((item) => {
+          if (!item.createdAt) return false;
+          return this.formatDateOnly(new Date(item.createdAt)) === todayStr;
+        }).length;
         this.setData({
           pendingList,
           approvedList: approvedData.records || [],
@@ -102,8 +103,10 @@ Page({
     const { id, type } = e.currentTarget.dataset;
     if (type === constants.BIZ_TYPE.PURCHASE) {
       wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
-    } else {
+    } else if (type === constants.BIZ_TYPE.SALES) {
       wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
+    } else {
+      wx.showToast({ title: '不支持的单据类型', icon: 'none' });
     }
   },
 
@@ -183,7 +186,9 @@ Page({
   // 预览附件
   onPreviewAttachment(e: any) {
     const { id } = e.currentTarget.dataset;
-    const order = this.data.pendingList.find((item: ApprovalItem) => item.id === id);
+    // 在待审批 + 已审批列表中查找
+    const allList = this.data.pendingList.concat(this.data.approvedList);
+    const order = allList.find((item: ApprovalItem) => item.id === id);
 
     if (order && order.attachments && order.attachments.length > 0) {
       if (order.attachments.length === 1) {
@@ -234,6 +239,8 @@ Page({
     const hour = 60 * minute;
     const day = 24 * hour;
 
+    // 处理未来时间(服务器/客户端时区差异)
+    if (diff < 0) return this.formatDateOnly(d);
     if (diff < minute) return '刚刚';
     if (diff < hour) return Math.floor(diff / minute) + '分钟前';
     if (diff < day) return Math.floor(diff / hour) + '小时前';
