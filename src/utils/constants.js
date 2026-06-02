@@ -7,7 +7,8 @@ module.exports = {
     // ============ 订单状态 ============
     ORDER_STATUS: {
         DRAFT: 'DRAFT',           // 草稿（未提交）
-        SUBMITTED: 'SUBMITTED',   // 已提交（待审批）
+        SUBMITTED: 'SUBMITTED',   // 已提交（待审批）- 旧命名
+        CONFIRMED: 'CONFIRMED',   // 已提交（待审批）- 后端实际使用
         APPROVED: 'APPROVED',     // 已审批通过
         REJECTED: 'REJECTED',     // 已拒绝
         CANCELLED: 'CANCELLED',   // 已取消
@@ -17,6 +18,7 @@ module.exports = {
     ORDER_STATUS_TEXT: {
         DRAFT: '草稿',
         SUBMITTED: '已提交',
+        CONFIRMED: '待审批',
         APPROVED: '已审核',
         REJECTED: '已驳回',
         CANCELLED: '已取消',
@@ -50,12 +52,12 @@ module.exports = {
     // ============ 状态流转规则 ============
     /**
      * 订单状态流转
-     * DRAFT → SUBMITTED → APPROVED/REJECTED
-     * 任何状态 → CANCELLED (仅限 DRAFT)
+     * DRAFT → SUBMITTED/CONFIRMED → APPROVED/REJECTED
      */
     ORDER_STATUS_FLOW: {
-        DRAFT: ['SUBMITTED', 'CANCELLED'],
+        DRAFT: ['SUBMITTED', 'CONFIRMED', 'CANCELLED'],
         SUBMITTED: ['APPROVED', 'REJECTED', 'CANCELLED'],
+        CONFIRMED: ['APPROVED', 'REJECTED', 'CANCELLED'],
         APPROVED: [],   // 终态，不可变更
         REJECTED: [],   // 终态，可修改后重新提交
         CANCELLED: [],  // 终态
@@ -80,18 +82,18 @@ module.exports = {
 
     /**
      * 根据订单状态判断是否可审批
-     * 只有 SUBMITTED（已提交）状态才能审批
+     * SUBMITTED/CONFIRMED（已提交）状态才能审批
      */
     canApprove: function(status) {
-        return status === 'SUBMITTED';
+        return status === 'SUBMITTED' || status === 'CONFIRMED';
     },
 
     /**
      * 根据订单状态判断是否可取消
-     * DRAFT 和 SUBMITTED 状态可取消
+     * DRAFT 和 SUBMITTED/CONFIRMED 状态可取消
      */
     canCancel: function(status) {
-        return ['DRAFT', 'SUBMITTED'].includes(status);
+        return ['DRAFT', 'SUBMITTED', 'CONFIRMED'].includes(status);
     },
 
     /**

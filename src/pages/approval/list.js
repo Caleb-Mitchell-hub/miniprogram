@@ -147,9 +147,9 @@ Page({
         var bizType = item.bizType;
 
         if (bizType === 'PURCHASE') {
-            approvePromise = api.approvePurchaseOrder(id, { approved: action === 'APPROVE', remark: reason || '' });
+            approvePromise = api.approvePurchaseOrder(id, { action: action, comment: reason || '' });
         } else if (bizType === 'SALES') {
-            approvePromise = api.approveSalesOrder(id, { approved: action === 'APPROVE', remark: reason || '' });
+            approvePromise = api.approveSalesOrder(id, { action: action, comment: reason || '' });
         } else {
             wx.showToast({ title: '不支持的审批类型', icon: 'none' });
             this.setData({ actionLoading: false, actionId: null });

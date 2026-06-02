@@ -13,7 +13,11 @@
   align-items: center;
 }
 
-.status-bar.SUBMITTED {
+.status-bar.DRAFT {
+  background: linear-gradient(135deg, #6B7280, #9CA3AF);
+}
+
+.status-bar.CONFIRMED {
   background: linear-gradient(135deg, #667EEA, #764BA2);
 }
 
@@ -23,6 +27,14 @@
 
 .status-bar.APPROVED {
   background: linear-gradient(135deg, #11998E, #38EF7D);
+}
+
+.status-bar.REJECTED {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+}
+
+.status-bar.CANCELLED {
+  background: linear-gradient(135deg, #9CA3AF, #6B7280);
 }
 
 .status-info {
@@ -364,4 +376,22 @@
   background: linear-gradient(135deg, #667EEA, #764BA2);
   color: #FFFFFF;
   box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+}
+
+.action-btn.approve {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(17, 153, 142, 0.4);
+}
+
+.action-btn.reject {
+  background: #FEE2E2;
+  color: #EF4444;
+  border: 2rpx solid #FECACA;
+}
+
+.action-btn.withdraw {
+  background: #F3F4F6;
+  color: #6B7280;
+  border: 2rpx solid #E5E7EB;
 }

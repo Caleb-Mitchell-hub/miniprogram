@@ -23,7 +23,7 @@
           <text class="node-assignee">审批人：{{currentTask.assigneeName}}</text>
         </view>
         <!-- 发送提醒按钮 - 仅待审批状态显示 -->
-        <view class="reminder-btn" bindtap="onSendReminder" wx:if="{{status === 'SUBMITTED'}}">
+        <view class="reminder-btn" bindtap="onSendReminder" wx:if="{{status === 'SUBMITTED' || status === 'CONFIRMED'}}">
           <text class="reminder-icon">🔔</text>
           <text class="reminder-text">发送提醒</text>
         </view>

@@ -569,9 +569,16 @@ function submitPurchaseOrder(id) {
 }
 /**
  * 审批采购订单
+ * 后端期望 @RequestParam(query string) 格式: ?action=APPROVE&warehouseId=&bankAccountId=&comment=
  */
 function approvePurchaseOrder(id, data) {
-    return (0, request_1.put)(`/api/purchase/order/${id}/approve`, data);
+    var params = [];
+    if (data.action) params.push('action=' + encodeURIComponent(data.action));
+    if (data.warehouseId) params.push('warehouseId=' + encodeURIComponent(data.warehouseId));
+    if (data.bankAccountId) params.push('bankAccountId=' + encodeURIComponent(data.bankAccountId));
+    if (data.comment) params.push('comment=' + encodeURIComponent(data.comment));
+    var queryString = params.length > 0 ? '?' + params.join('&') : '';
+    return (0, request_1.put)(`/api/purchase/order/${id}/approve` + queryString, {});
 }
 /**
  * 取消采购订单
@@ -606,9 +613,16 @@ function submitSalesOrder(id) {
 }
 /**
  * 审批销售订单
+ * 后端期望 @RequestParam(query string) 格式: ?action=APPROVE&warehouseId=&bankAccountId=
  */
 function approveSalesOrder(id, data) {
-    return (0, request_1.put)(`/api/sales/order/${id}/approve`, data);
+    var params = [];
+    if (data.action) params.push('action=' + encodeURIComponent(data.action));
+    if (data.warehouseId) params.push('warehouseId=' + encodeURIComponent(data.warehouseId));
+    if (data.bankAccountId) params.push('bankAccountId=' + encodeURIComponent(data.bankAccountId));
+    if (data.comment) params.push('comment=' + encodeURIComponent(data.comment));
+    var queryString = params.length > 0 ? '?' + params.join('&') : '';
+    return (0, request_1.put)(`/api/sales/order/${id}/approve` + queryString, {});
 }
 /**
  * 获取销售订单详情

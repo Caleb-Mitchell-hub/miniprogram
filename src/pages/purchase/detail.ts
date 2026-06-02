@@ -1,7 +1,7 @@
 /**
  * 采购订单详情页
  */
-import { getPurchaseOrderDetail, getPurchaseOrderItems, submitPurchaseOrder, approvePurchaseOrder, cancelPurchaseOrder, getAllAccounts } from '../../services/api';
+import { getPurchaseOrderDetail, getPurchaseOrderItems, submitPurchaseOrder, approvePurchaseOrder, cancelPurchaseOrder, deletePurchaseOrder, getAllAccounts } from '../../services/api';
 
 Page({
     data: {
@@ -255,5 +255,40 @@ Page({
         }
 
         wx.navigateTo({ url: `/pages/purchase/create?id=${orderId}` });
+    },
+
+    onDelete() {
+        const { orderId, order } = this.data;
+        if (!orderId) return;
+
+        if (order.status !== 'DRAFT' && order.status !== 'CANCELLED' && order.status !== 'REJECTED') {
+            wx.showToast({ title: '当前状态不允许删除', icon: 'none' });
+            return;
+        }
+
+        wx.showModal({
+            title: '确认删除',
+            content: '确定要删除此采购订单吗？删除后不可恢复。',
+            success: (res) => {
+                if (res.confirm) {
+                    this.doDelete(orderId as number);
+                }
+            },
+        });
+    },
+
+    doDelete(orderId: number) {
+        this.setData({ actionLoading: true });
+        deletePurchaseOrder(orderId)
+            .then(() => {
+                wx.showToast({ title: '已删除', icon: 'success' });
+                setTimeout(() => { wx.navigateBack(); }, 1000);
+            })
+            .catch((err: any) => {
+                wx.showToast({ title: err.message || '删除失败', icon: 'none' });
+            })
+            .finally(() => {
+                this.setData({ actionLoading: false });
+            });
     },
 });

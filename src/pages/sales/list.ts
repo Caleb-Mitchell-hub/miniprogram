@@ -112,9 +112,18 @@ Page({
 
         getSalesOrderList(params).then((res: any) => {
             const records = res.records || [];
+            const statusNameMap: Record<string, string> = {
+                DRAFT: '草稿',
+                CONFIRMED: '待审批',
+                SUBMITTED: '待审批',
+                APPROVED: '已审批',
+                REJECTED: '已驳回',
+                CANCELLED: '已取消',
+            };
             const list = records.map((item: any) => ({
                 ...item,
                 totalAmount: item.totalAmount ? Number(item.totalAmount).toLocaleString('zh-CN') : '0',
+                statusName: item.statusName || statusNameMap[item.status] || item.status || '',
             }));
 
             const orderList = page === 1 ? list : [...this.data.orderList, ...list];

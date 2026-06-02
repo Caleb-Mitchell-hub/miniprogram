@@ -532,6 +532,7 @@ export function submitSalesOrder(id: number) {
 
 /**
  * 审批销售订单
+ * 后端期望 @RequestParam(query string) 格式: ?action=APPROVE&warehouseId=&bankAccountId=
  */
 export function approveSalesOrder(id: number, data: {
   action: 'APPROVE' | 'REJECT';
@@ -539,7 +540,13 @@ export function approveSalesOrder(id: number, data: {
   bankAccountId?: number;
   comment?: string;
 }) {
-  return put(`/api/sales/order/${id}/approve`, data);
+  const params: string[] = [];
+  if (data.action) params.push('action=' + encodeURIComponent(data.action));
+  if (data.warehouseId) params.push('warehouseId=' + encodeURIComponent(data.warehouseId));
+  if (data.bankAccountId) params.push('bankAccountId=' + encodeURIComponent(data.bankAccountId));
+  if (data.comment) params.push('comment=' + encodeURIComponent(data.comment));
+  const queryString = params.length > 0 ? '?' + params.join('&') : '';
+  return put(`/api/sales/order/${id}/approve${queryString}`, {});
 }
 
 /**

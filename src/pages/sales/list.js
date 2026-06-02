@@ -126,9 +126,18 @@ Page({
 
         api_1.getSalesOrderList(params).then(function(res) {
             const records = res.records || [];
+            const statusNameMap = {
+                DRAFT: '草稿',
+                CONFIRMED: '待审批',
+                SUBMITTED: '待审批',
+                APPROVED: '已审批',
+                REJECTED: '已驳回',
+                CANCELLED: '已取消',
+            };
             const list = records.map(function(item) {
                 return Object.assign({}, item, {
                     totalAmount: item.totalAmount ? Number(item.totalAmount).toLocaleString('zh-CN') : '0',
+                    statusName: item.statusName || statusNameMap[item.status] || item.status || '',
                 });
             });
 

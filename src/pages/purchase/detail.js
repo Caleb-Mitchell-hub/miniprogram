@@ -447,4 +447,42 @@ Page({
 
         wx.navigateTo({ url: '/pages/purchase/create?id=' + orderId });
     },
+
+    onDelete: function() {
+        var orderId = this.data.orderId;
+        var order = this.data.order;
+        if (!orderId) return;
+
+        if (order.status !== 'DRAFT' && order.status !== 'CANCELLED' && order.status !== 'REJECTED') {
+            wx.showToast({ title: '当前状态不允许删除', icon: 'none' });
+            return;
+        }
+
+        var self = this;
+        wx.showModal({
+            title: '确认删除',
+            content: '确定要删除此采购订单吗？删除后不可恢复。',
+            success: function(res) {
+                if (res.confirm) {
+                    self.doDelete(orderId);
+                }
+            },
+        });
+    },
+
+    doDelete: function(orderId) {
+        var self = this;
+        this.setData({ actionLoading: true });
+        api_1.deletePurchaseOrder(orderId)
+            .then(function() {
+                wx.showToast({ title: '已删除', icon: 'success' });
+                setTimeout(function() { wx.navigateBack(); }, 1000);
+            })
+            .catch(function(err) {
+                wx.showToast({ title: err.message || '删除失败', icon: 'none' });
+            })
+            .finally(function() {
+                self.setData({ actionLoading: false });
+            });
+    },
 });
