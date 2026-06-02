@@ -113,7 +113,7 @@ Page({
                     approvalStatus: order.status,
                     approvalStatusName: statusMap[order.status] || order.status || '未知',
                     statusName: statusMap[order.status] || order.status || '未知',
-                    bizType: 'SALES_ORDER',
+                    bizType: 'SALES',
                     processInstanceId: order.processInstanceId || '',
                 },
                 canOperate: canOperate,

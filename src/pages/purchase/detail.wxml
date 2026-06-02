@@ -130,7 +130,7 @@
     wx:if="{{order.status !== 'DRAFT'}}"
     showToggle="{{true}}"
     status="{{order.status}}"
-    bizType="PURCHASE_ORDER"
+    bizType="PURCHASE"
     bizId="{{orderId}}"
     processInstanceId="{{order.processInstanceId}}"
     currentTask="{{processInfo.currentTask}}"

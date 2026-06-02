@@ -90,7 +90,7 @@ Page({
             order.paymentMethod = order.paymentMethod || '-';
             order.attachments = order.attachments || [];
             order.approvalRecords = order.approvalRecords || [];
-            order.bizType = 'PURCHASE_ORDER';
+            order.bizType = 'PURCHASE';
             order.processInstanceId = order.processInstanceId || '';
             // 根据状态判断可操作性
             var canOperate = false;
