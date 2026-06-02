@@ -140,20 +140,30 @@ Page({
     computeModuleVisibility: function() {
         var app = getApp();
         var permissions = app.globalData.permissions || [];
+        var isTenantAdmin = app.globalData.isTenantAdmin;
         var permissionConfig = this.data.permissionConfig;
         var moduleVisibility = {};
 
-        // 计算每个子项的显隐（精确匹配菜单码）
-        // 数据库中菜单码如 PURCHASE_ORDER、PURCHASE_REQUISITION 等直接对应子项权限
+        // 计算每个子项的显隐
         Object.keys(permissionConfig).forEach(function(type) {
             var requiredPerms = permissionConfig[type];
             if (!requiredPerms) {
                 moduleVisibility[type] = true;
                 return;
             }
-            // 只要有任意一个所需权限码即显示（精确匹配）
+            // 租户管理员拥有所有模块权限
+            if (isTenantAdmin) {
+                moduleVisibility[type] = true;
+                return;
+            }
+            // 普通用户：精确匹配 或 前缀匹配（如拥有 PURCHASE_REQUISITION_VIEW 也算有 PURCHASE_REQUISITION 菜单权限）
             var hasAny = requiredPerms.some(function(requiredPerm) {
-                return permissions.indexOf(requiredPerm) !== -1;
+                // 精确匹配
+                if (permissions.indexOf(requiredPerm) !== -1) return true;
+                // 前缀匹配：用户拥有子权限如 PURCHASE_REQUISITION_VIEW
+                return permissions.some(function(p) {
+                    return p === requiredPerm || p.indexOf(requiredPerm + '_') === 0;
+                });
             });
             moduleVisibility[type] = hasAny;
         });
