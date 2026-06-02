@@ -3,6 +3,7 @@
 .message-container {
   min-height: 100vh;
   background: #FAFAFA;
+  padding-bottom: 40rpx;
 }
 
 /* 页面头部 */
@@ -10,6 +11,23 @@
   background: #FFFFFF;
   padding: 48rpx 32rpx 24rpx;
   border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.header-right {
+  padding: 8rpx 16rpx;
+}
+
+.mark-read-text {
+  font-size: 24rpx;
+  color: #3B82F6;
+  font-weight: 500;
 }
 
 .page-header .page-title {
@@ -30,7 +48,7 @@
 .summary-bar {
   display: flex;
   background: #FFFFFF;
-  padding: 24rpx 20rpx 28rpx;
+  padding: 24rpx 16rpx 28rpx;
   border-bottom: 1px solid #E5E7EB;
 }
 
@@ -38,6 +56,7 @@
   flex: 1;
   text-align: center;
   position: relative;
+  padding: 8rpx 0;
 }
 
 .sum-item::after {
@@ -57,17 +76,23 @@
 
 /* 统计图标 */
 .sum-icon {
-  width: 48rpx;
-  height: 48rpx;
+  width: 56rpx;
+  height: 56rpx;
   margin: 0 auto 12rpx;
-  border-radius: 12rpx;
+  border-radius: 14rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
 
-.sum-icon.blue {
+.sum-icon .icon-char {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.sum-icon.approval {
   background: linear-gradient(135deg, #667EEA, #764BA2);
 }
 
@@ -75,52 +100,44 @@
   background: linear-gradient(135deg, #10B981, #059669);
 }
 
+.sum-icon.success {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
 .sum-icon.danger {
   background: linear-gradient(135deg, #DC2626, #F87171);
 }
 
-/* 图标内的小图标造型 */
-.sum-icon .icon-line {
-  width: 4rpx;
-  height: 16rpx;
-  background: rgba(255,255,255,0.9);
-  border-radius: 2rpx;
-  margin-right: 2rpx;
-}
-
-.sum-icon .icon-up {
-  width: 0;
-  height: 0;
-  border-left: 6rpx solid transparent;
-  border-right: 6rpx solid transparent;
-  border-bottom: 10rpx solid rgba(255,255,255,0.9);
-}
-
-.sum-icon .icon-down {
-  width: 0;
-  height: 0;
-  border-left: 6rpx solid transparent;
-  border-right: 6rpx solid transparent;
-  border-top: 10rpx solid rgba(255,255,255,0.9);
+.sum-icon.info {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
 }
 
 .sum-num {
   display: block;
-  font-size: 42rpx;
+  font-size: 38rpx;
   font-weight: 700;
   color: #111827;
+  line-height: 1.1;
 }
 
-.sum-num.blue {
-  color: #667EEA;
+.sum-num.approval {
+  color: #764BA2;
 }
 
 .sum-num.green {
   color: #10B981;
 }
 
+.sum-num.success {
+  color: #059669;
+}
+
 .sum-num.danger {
   color: #DC2626;
+}
+
+.sum-num.info {
+  color: #2563EB;
 }
 
 .sum-label {
@@ -128,35 +145,6 @@
   font-size: 22rpx;
   color: #6B7280;
   margin-top: 6rpx;
-}
-
-/* 趋势指示器 */
-.sum-trend {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 8rpx;
-  padding: 4rpx 10rpx;
-  border-radius: 6rpx;
-  font-size: 20rpx;
-}
-
-.sum-trend.up {
-  background: #D1FAE5;
-  color: #059669;
-}
-
-.sum-trend.down {
-  background: #FEE2E2;
-  color: #DC2626;
-}
-
-.trend-icon {
-  font-size: 18rpx;
-  margin-right: 2rpx;
-}
-
-.trend-text {
-  font-weight: 600;
 }
 
 /* 消息列表 */
@@ -175,12 +163,13 @@
 }
 
 .tab-item {
-  padding: 12rpx 24rpx;
+  padding: 12rpx 28rpx;
   font-size: 26rpx;
   color: #6B7280;
   background: #F3F4F6;
   border-radius: 8rpx;
   margin-right: 12rpx;
+  transition: all 0.2s;
 }
 
 .tab-item.active {
@@ -197,21 +186,43 @@
   display: flex;
   align-items: center;
   background: #FFFFFF;
-  padding: 28rpx;
+  padding: 24rpx;
   border-radius: 12rpx;
   margin-bottom: 16rpx;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  position: relative;
+  transition: all 0.2s;
+}
+
+.msg-card:active {
+  background: #F9FAFB;
+}
+
+.msg-card.read {
+  opacity: 0.7;
+}
+
+.msg-card.unread::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background: linear-gradient(180deg, #3B82F6, #2563EB);
+  border-radius: 12rpx 0 0 12rpx;
 }
 
 .msg-icon {
-  width: 88rpx;
-  height: 88rpx;
+  width: 80rpx;
+  height: 80rpx;
   border-radius: 16rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 24rpx;
+  margin-right: 20rpx;
   flex-shrink: 0;
+  position: relative;
 }
 
 .msg-icon.approval {
@@ -230,14 +241,26 @@
   background: linear-gradient(135deg, #3B82F6, #2563EB);
 }
 
-.icon-char {
-  font-size: 32rpx;
+.msg-icon .icon-char {
+  font-size: 30rpx;
   font-weight: 700;
   color: #FFFFFF;
 }
 
+.unread-dot {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #DC2626;
+  border: 2rpx solid #FFFFFF;
+  border-radius: 50%;
+}
+
 .msg-content {
   flex: 1;
+  min-width: 0;
 }
 
 .msg-header {
@@ -247,7 +270,7 @@
 }
 
 .msg-title {
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: 600;
   color: #111827;
   margin-right: 12rpx;
@@ -257,13 +280,28 @@
   display: block;
   font-size: 26rpx;
   color: #374151;
-  margin-bottom: 6rpx;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .msg-meta {
-  display: block;
   font-size: 22rpx;
   color: #9CA3AF;
+}
+
+.msg-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  flex-shrink: 0;
+  margin-left: 12rpx;
 }
 
 .status-tag {
@@ -272,6 +310,7 @@
   border-radius: 6rpx;
   font-size: 20rpx;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .status-tag.pending {
@@ -298,4 +337,170 @@
   font-size: 32rpx;
   color: #CBD5E1;
   margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #E5E7EB;
+  border-top-color: #3B82F6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 16rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.icon-empty {
+  width: 60rpx;
+  height: 60rpx;
+  background: #D1D5DB;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>") center/contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>") center/contain no-repeat;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 600;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 系统通知弹窗 */
+.system-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.system-modal-content {
+  width: 100%;
+  max-width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  animation: modalShow 0.25s ease-out;
+}
+
+@keyframes modalShow {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.modal-close {
+  font-size: 48rpx;
+  color: #9CA3AF;
+  line-height: 1;
+  padding: 0 8rpx;
+}
+
+.modal-body {
+  padding: 40rpx 32rpx;
+}
+
+.modal-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.modal-time {
+  display: block;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 24rpx;
+}
+
+.modal-footer {
+  padding: 16rpx 32rpx 32rpx;
+}
+
+.modal-btn {
+  height: 80rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.modal-btn.primary {
+  background: #111827;
+  color: #FFFFFF;
 }
