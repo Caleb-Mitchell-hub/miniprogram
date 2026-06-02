@@ -1,18 +1,143 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../services/api");
+/**
+ * 采购报表
+ * 后端接口: GET /api/report/purchase?startDate=&endDate=
+ * 返回字段: totalOrders, totalAmount, statusBreakdown, avgAmount, details
+ */
 Page({
     data: {
         timeIndex: 0,
         timeOptions: ['今日', '本周', '本月', '本季度', '本年'],
-        topSuppliers: [
-            { id: 1, rank: 1, name: '苹果供应商', count: 45, amount: '320,000' },
-            { id: 2, rank: 2, name: '三星配件商', count: 38, amount: '186,000' },
-            { id: 3, rank: 3, name: '华为供应商', count: 32, amount: '145,000' },
-            { id: 4, rank: 4, name: '小米配件厂', count: 28, amount: '98,000' },
-            { id: 5, rank: 5, name: 'OPPO供应商', count: 22, amount: '76,000' },
-        ]
+        totalAmount: '0',
+        totalOrders: 0,
+        avgAmount: '0',
+        statusBreakdown: [],
+        details: [],
+        loading: false,
     },
-    onTimeChange: function(e) {
+
+    onLoad: function () { this.loadData(); },
+    onShow: function () { this.loadData(); },
+
+    onPullDownRefresh: function () {
+        var self = this;
+        this.loadData()
+            .then(function () { wx.stopPullDownRefresh(); })
+            .catch(function () { wx.stopPullDownRefresh(); });
+    },
+
+    onTimeChange: function (e) {
         this.setData({ timeIndex: e.detail.value });
+        this.loadData();
+    },
+
+    loadData: function () {
+        var self = this;
+        var range = this.getDateRange(this.data.timeIndex);
+        this.setData({ loading: true });
+        return api_1.getPurchaseReport({
+            startDate: range.startDate,
+            endDate: range.endDate,
+        })
+            .then(function (res) {
+                var data = res || {};
+                var breakdown = data.statusBreakdown || {};
+                var breakdownArr = Object.keys(breakdown).map(function (k) {
+                    return { status: k, statusText: self.statusText(k), count: breakdown[k] };
+                });
+                var details = (data.details || []).slice(0, 20).map(function (d) {
+                    return {
+                        id: d.id,
+                        orderNo: d.orderNo || d.bizNo || '—',
+                        amount: self.formatAmount(d.totalAmount || d.amount),
+                        status: d.status,
+                        statusText: self.statusText(d.status),
+                        supplierName: d.supplierName || '—',
+                        createdAt: self.formatDate(d.createdAt),
+                    };
+                });
+                self.setData({
+                    totalAmount: self.formatAmount(data.totalAmount),
+                    totalOrders: data.totalOrders || 0,
+                    avgAmount: self.formatAmount(data.avgAmount),
+                    statusBreakdown: breakdownArr,
+                    details: details,
+                    loading: false,
+                });
+            })
+            .catch(function (err) {
+                console.error('加载采购报表失败', err);
+                self.setData({ loading: false });
+            });
+    },
+
+    getDateRange: function (idx) {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = now.getMonth();
+        var d = now.getDate();
+        var start = new Date();
+        var end = new Date();
+        if (idx == 0) {
+            start = new Date(y, m, d, 0, 0, 0);
+            end = new Date(y, m, d, 23, 59, 59);
+        } else if (idx == 1) {
+            var day = now.getDay() || 7;
+            start = new Date(y, m, d - (day - 1), 0, 0, 0);
+            end = new Date(y, m, d + (7 - day), 23, 59, 59);
+        } else if (idx == 2) {
+            start = new Date(y, m, 1, 0, 0, 0);
+            end = new Date(y, m + 1, 0, 23, 59, 59);
+        } else if (idx == 3) {
+            var q = Math.floor(m / 3);
+            start = new Date(y, q * 3, 1, 0, 0, 0);
+            end = new Date(y, q * 3 + 3, 0, 23, 59, 59);
+        } else if (idx == 4) {
+            start = new Date(y, 0, 1, 0, 0, 0);
+            end = new Date(y, 11, 31, 23, 59, 59);
+        }
+        return {
+            startDate: this.formatDateTime(start),
+            endDate: this.formatDateTime(end),
+        };
+    },
+
+    formatDateTime: function (d) {
+        var y = d.getFullYear();
+        var mo = String(d.getMonth() + 1).padStart(2, '0');
+        var da = String(d.getDate()).padStart(2, '0');
+        var h = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        var s = String(d.getSeconds()).padStart(2, '0');
+        return y + '-' + mo + '-' + da + ' ' + h + ':' + mi + ':' + s;
+    },
+
+    formatDate: function (time) {
+        if (!time) return '—';
+        var d = new Date(time);
+        if (isNaN(d.getTime())) return '—';
+        var y = d.getFullYear();
+        var mo = String(d.getMonth() + 1).padStart(2, '0');
+        var da = String(d.getDate()).padStart(2, '0');
+        return y + '-' + mo + '-' + da;
+    },
+
+    formatAmount: function (n) {
+        if (n === null || n === undefined || n === '') return '0';
+        var num = Number(n);
+        if (isNaN(num)) return '0';
+        var parts = num.toFixed(2).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+    },
+
+    statusText: function (s) {
+        var map = {
+            DRAFT: '草稿', SUBMITTED: '已提交', APPROVED: '已通过',
+            REJECTED: '已驳回', CANCELLED: '已取消', CONFIRMED: '已确认',
+        };
+        return map[s] || s || '—';
     },
 });

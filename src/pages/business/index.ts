@@ -57,7 +57,7 @@ Page({
         wx.showToast({ title: '转账付款开发中', icon: 'none' });
         break;
       case 'report':
-        wx.navigateTo({ url: '/pages/report/index' });
+        wx.navigateTo({ url: '/pages/report/center' });
         break;
       default:
         wx.showToast({ title: '功能开发中', icon: 'none' });

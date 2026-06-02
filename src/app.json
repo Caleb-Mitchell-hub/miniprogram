@@ -76,7 +76,6 @@
     "pages/report/inventory",
     "pages/report/finance",
     "pages/product/search",
-    "pages/report/index",
     "pages/document-config/index"
   ],
   "window": {

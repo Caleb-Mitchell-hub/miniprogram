@@ -11,4 +11,13 @@
 .filter-btn { display: inline-flex; align-items: center; background: #FFFFFF; padding: 16rpx 24rpx; border-radius: 12rpx; }
 .filter-btn text { font-size: 28rpx; color: #1A1A1A; }
 .content-card { background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
-.card-title { font-size: 30rpx; font-weight: 700; color: #1A1A1A; }
+.card-title { font-size: 30rpx; font-weight: 700; color: #1A1A1A; margin-bottom: 20rpx; }
+
+.finance-list { display: flex; flex-direction: column; }
+.finance-item { display: flex; justify-content: space-between; align-items: center; padding: 18rpx 0; border-bottom: 1rpx solid #F5F6FA; }
+.finance-item:last-child { border-bottom: none; }
+.finance-label { font-size: 28rpx; color: #6B7280; }
+.finance-value { font-size: 30rpx; font-weight: 600; color: #1A1A1A; }
+.finance-value.income { color: #10B981; }
+.finance-value.expense { color: #EF4444; }
+.finance-divider { height: 1rpx; background: #E5E7EB; margin: 8rpx 0; }

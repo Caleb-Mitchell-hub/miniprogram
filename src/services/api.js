@@ -157,6 +157,9 @@ exports.submitForApproval = submitForApproval;
 exports.getDashboardStats = getDashboardStats;
 exports.getMyOrders = getMyOrders;
 exports.getInventoryReport = getInventoryReport;
+exports.getInventoryTrend = getInventoryTrend;
+exports.getPurchaseSalesTrend = getPurchaseSalesTrend;
+exports.getReportSummary = getReportSummary;
 exports.getPurchaseReport = getPurchaseReport;
 exports.getSalesReport = getSalesReport;
 exports.getFinanceReport = getFinanceReport;
@@ -1131,20 +1134,38 @@ function getMyOrders(params) {
 /**
  * 库存报表
  */
-function getInventoryReport() {
-    return (0, request_1.get)('/api/report/inventory');
+function getInventoryReport(params) {
+    return (0, request_1.get)('/api/report/inventory', params || {});
+}
+/**
+ * 库存趋势
+ */
+function getInventoryTrend(params) {
+    return (0, request_1.get)('/api/report/inventory-trend', params || {});
+}
+/**
+ * 采销趋势
+ */
+function getPurchaseSalesTrend(params) {
+    return (0, request_1.get)('/api/report/purchase-sales-trend', params || {});
+}
+/**
+ * 总体概览
+ */
+function getReportSummary() {
+    return (0, request_1.get)('/api/report/summary');
 }
 /**
  * 采购报表
  */
-function getPurchaseReport() {
-    return (0, request_1.get)('/api/report/purchase');
+function getPurchaseReport(params) {
+    return (0, request_1.get)('/api/report/purchase', params || {});
 }
 /**
  * 销售报表
  */
-function getSalesReport() {
-    return (0, request_1.get)('/api/report/sales');
+function getSalesReport(params) {
+    return (0, request_1.get)('/api/report/sales', params || {});
 }
 /**
  * 财务报表

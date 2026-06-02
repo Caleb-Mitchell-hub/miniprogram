@@ -54,7 +54,7 @@ Page({
         wx.showToast({ title: '全部订单功能开发中', icon: 'none' });
         break;
       case 'report':
-        wx.navigateTo({ url: '/pages/report/index' });
+        wx.navigateTo({ url: '/pages/report/center' });
         break;
       case 'product':
         wx.navigateTo({ url: '/pages/product/search' });

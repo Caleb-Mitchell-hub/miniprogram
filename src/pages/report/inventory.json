@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "库存报表"
+  "navigationBarTitleText": "库存报表",
+  "enablePullDownRefresh": true
 }

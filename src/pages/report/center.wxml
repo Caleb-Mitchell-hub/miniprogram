@@ -1,5 +1,5 @@
 <view class="page-container">
-  <scroll-view class="content-section" scroll-y>
+  <scroll-view class="content-section" scroll-y enable-flex>
     <view class="header-card">
       <text class="header-title">报表中心</text>
       <text class="header-sub">数据统计分析</text>
@@ -17,7 +17,6 @@
           </view>
         </view>
         <view class="item-right">
-          <text class="item-trend up">+12.5%</text>
           <view class="arrow"></view>
         </view>
       </view>
@@ -33,7 +32,6 @@
           </view>
         </view>
         <view class="item-right">
-          <text class="item-trend up">+8.3%</text>
           <view class="arrow"></view>
         </view>
       </view>
@@ -49,7 +47,6 @@
           </view>
         </view>
         <view class="item-right">
-          <text class="item-trend down">-3.2%</text>
           <view class="arrow"></view>
         </view>
       </view>
@@ -65,7 +62,6 @@
           </view>
         </view>
         <view class="item-right">
-          <text class="item-trend up">+15.8%</text>
           <view class="arrow"></view>
         </view>
       </view>
@@ -79,30 +75,46 @@
             <text class="stat-icon">¥</text>
             <text class="stat-title">总销售额</text>
           </view>
-          <text class="stat-value">1,280,000</text>
+          <text class="stat-value">{{summary.salesAmount}}</text>
         </view>
         <view class="stat-card expense">
           <view class="stat-header">
             <text class="stat-icon">¥</text>
             <text class="stat-title">总采购额</text>
           </view>
-          <text class="stat-value">980,000</text>
+          <text class="stat-value">{{summary.purchaseAmount}}</text>
         </view>
       </view>
       <view class="stats-row">
         <view class="stat-card receivable">
           <view class="stat-header">
             <text class="stat-icon">¥</text>
-            <text class="stat-title">应收余额</text>
+            <text class="stat-title">销售单数</text>
           </view>
-          <text class="stat-value warning">424,000</text>
+          <text class="stat-value">{{summary.salesCount}}</text>
         </view>
         <view class="stat-card payable">
           <view class="stat-header">
             <text class="stat-icon">¥</text>
-            <text class="stat-title">应付余额</text>
+            <text class="stat-title">采购单数</text>
           </view>
-          <text class="stat-value warning">360,000</text>
+          <text class="stat-value">{{summary.purchaseCount}}</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card receivable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">库存货值</text>
+          </view>
+          <text class="stat-value warning">{{summary.inventoryValue}}</text>
+        </view>
+        <view class="stat-card payable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">毛利润</text>
+          </view>
+          <text class="stat-value warning">{{summary.profit}}</text>
         </view>
       </view>
     </view>

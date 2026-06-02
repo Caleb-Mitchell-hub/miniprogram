@@ -11,4 +11,23 @@
 .filter-btn { display: inline-flex; align-items: center; background: #FFFFFF; padding: 16rpx 24rpx; border-radius: 12rpx; }
 .filter-btn text { font-size: 28rpx; color: #1A1A1A; }
 .content-card { background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
-.card-title { font-size: 30rpx; font-weight: 700; color: #1A1A1A; }
+.card-title { font-size: 30rpx; font-weight: 700; color: #1A1A1A; margin-bottom: 20rpx; }
+
+/* 状态分布 */
+.breakdown-list { display: flex; flex-direction: column; gap: 16rpx; }
+.breakdown-item { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 20rpx; background: #F5F6FA; border-radius: 12rpx; }
+.breakdown-status { font-size: 28rpx; color: #1A1A1A; }
+.breakdown-count { font-size: 28rpx; font-weight: 700; color: #3B82F6; }
+
+/* 订单明细 */
+.detail-list { display: flex; flex-direction: column; gap: 16rpx; }
+.detail-item { padding: 20rpx; background: #F5F6FA; border-radius: 12rpx; }
+.detail-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.detail-row:last-child { margin-bottom: 0; }
+.detail-no { font-size: 28rpx; font-weight: 600; color: #1A1A1A; }
+.detail-amount { font-size: 28rpx; font-weight: 700; color: #EF4444; }
+.detail-meta { font-size: 24rpx; color: #6B7280; }
+.detail-status { font-size: 24rpx; color: #3B82F6; }
+
+/* 空状态 */
+.empty-tip { padding: 80rpx 0; text-align: center; color: #9CA3AF; font-size: 26rpx; }

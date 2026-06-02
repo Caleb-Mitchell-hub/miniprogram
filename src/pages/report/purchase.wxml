@@ -1,32 +1,50 @@
 <view class="page-container">
-  <scroll-view class="content-section" scroll-y>
+  <scroll-view class="content-section" scroll-y enable-flex>
     <view class="summary-card">
       <view class="summary-item">
-        <text class="summary-value">980000</text>
-        <text class="summary-label">本月采购额</text>
-        <text class="summary-trend up">+8.3%</text>
+        <text class="summary-value">{{totalAmount}}</text>
+        <text class="summary-label">采购额</text>
       </view>
       <view class="summary-item">
-        <text class="summary-value">245</text>
+        <text class="summary-value">{{totalOrders}}</text>
         <text class="summary-label">采购单数</text>
-        <text class="summary-trend up">+5.1%</text>
       </view>
       <view class="summary-item">
-        <text class="summary-value">36</text>
-        <text class="summary-label">供应商数</text>
-        <text class="summary-trend down">-1.5%</text>
+        <text class="summary-value">{{avgAmount}}</text>
+        <text class="summary-label">平均单额</text>
       </view>
     </view>
     <view class="filter-bar">
       <picker bindchange="onTimeChange" value="{{timeIndex}}" range="{{timeOptions}}">
-        <view class="filter-btn"><text>本月</text></view>
+        <view class="filter-btn"><text>{{timeOptions[timeIndex]}}</text></view>
       </picker>
     </view>
-    <view class="content-card">
-      <text class="card-title">采购趋势</text>
+    <view class="content-card" wx:if="{{statusBreakdown.length > 0}}">
+      <text class="card-title">状态分布</text>
+      <view class="breakdown-list">
+        <view class="breakdown-item" wx:for="{{statusBreakdown}}" wx:key="status">
+          <text class="breakdown-status">{{item.statusText}}</text>
+          <text class="breakdown-count">{{item.count}}</text>
+        </view>
+      </view>
     </view>
-    <view class="content-card">
-      <text class="card-title">供应商排行</text>
+    <view class="content-card" wx:if="{{details.length > 0}}">
+      <text class="card-title">采购明细(最近 20 条)</text>
+      <view class="detail-list">
+        <view class="detail-item" wx:for="{{details}}" wx:key="id">
+          <view class="detail-row">
+            <text class="detail-no">{{item.orderNo}}</text>
+            <text class="detail-amount">¥{{item.amount}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-meta">{{item.supplierName}} · {{item.createdAt}}</text>
+            <text class="detail-status">{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:if="{{details.length === 0 && !loading}}">
+      <text>暂无采购数据</text>
     </view>
   </scroll-view>
 </view>

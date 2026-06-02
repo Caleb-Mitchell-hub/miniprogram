@@ -815,22 +815,43 @@ export function getDashboardStats() {
 /**
  * 库存报表
  */
-export function getInventoryReport() {
-  return get('/api/report/inventory');
+export function getInventoryReport(params?: { warehouseId?: number }) {
+  return get('/api/report/inventory', params || {});
+}
+
+/**
+ * 库存趋势
+ */
+export function getInventoryTrend(params?: { startDate?: string; endDate?: string }) {
+  return get('/api/report/inventory-trend', params || {});
+}
+
+/**
+ * 采销趋势
+ */
+export function getPurchaseSalesTrend(params?: { startDate?: string; endDate?: string }) {
+  return get('/api/report/purchase-sales-trend', params || {});
+}
+
+/**
+ * 总体概览
+ */
+export function getReportSummary() {
+  return get('/api/report/summary');
 }
 
 /**
  * 采购报表
  */
-export function getPurchaseReport() {
-  return get('/api/report/purchase');
+export function getPurchaseReport(params?: { startDate?: string; endDate?: string }) {
+  return get('/api/report/purchase', params || {});
 }
 
 /**
  * 销售报表
  */
-export function getSalesReport() {
-  return get('/api/report/sales');
+export function getSalesReport(params?: { startDate?: string; endDate?: string }) {
+  return get('/api/report/sales', params || {});
 }
 
 /**

@@ -137,7 +137,7 @@ Page({
         } else if (type === 'inventory') {
             wx.switchTab({ url: '/pages/inventory/index' });
         } else if (type === 'report') {
-            wx.navigateTo({ url: '/pages/report/index' });
+            wx.navigateTo({ url: '/pages/report/center' });
         }
     },
 
