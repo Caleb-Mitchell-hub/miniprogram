@@ -1,122 +1,281 @@
 /**
- * 库存查询页面
+ * 库存查询页面 - 优化版
+ * 防抖+分页+服务端筛选
  */
-// import { getAllWarehouses, getInventoryList } from '../../services/api';
+
+import { getAllWarehouses, getInventoryList } from '../../services/api';
+
+// 防抖工具函数
+function debounce(fn: Function, delay: number) {
+  let timer: any = null;
+  return function (this: any) {
+    const context = this;
+    const args = arguments;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn.apply(context, args);
+    }, delay);
+  };
+}
+
+interface InventoryItem {
+  id: number;
+  warehouseId: number;
+  warehouseName: string;
+  skuId: number;
+  skuCode: string;
+  productName: string;
+  quantity: number;
+  availableQuantity: number;
+  lockedQuantity: number;
+  avgCost: number;
+  spec?: string;
+  unit?: string;
+  categoryName?: string;
+  brand?: string;
+  model?: string;
+  batchNo?: string;
+  costPrice?: number;
+  inTransitQuantity?: number;
+  stockAmount?: string;
+  status?: string;
+  statusText?: string;
+}
 
 Page({
-    data: {
-        // 仓库列表
-        warehouses: [
-            { id: 1, warehouseName: '深圳仓库', address: '深圳市南山区科技园' },
-            { id: 2, warehouseName: '广州仓库', address: '广州市天河区珠江新城' },
-            { id: 3, warehouseName: '东莞仓库', address: '东莞市松山湖高新区' },
-        ] as any[],
-        selectedWarehouse: null as any,
-        showWarehousePicker: false,
-        // 列表数据
-        list: [
-            { id: 1, skuCode: 'SKU001', productName: '商品A', warehouseName: '深圳仓库', quantity: 100, availableQuantity: 95, lockedQuantity: 5, avgCost: 25.50 },
-            { id: 2, skuCode: 'SKU002', productName: '商品B', warehouseName: '深圳仓库', quantity: 200, availableQuantity: 180, lockedQuantity: 20, avgCost: 18.00 },
-            { id: 3, skuCode: 'SKU003', productName: '商品C', warehouseName: '广州仓库', quantity: 150, availableQuantity: 150, lockedQuantity: 0, avgCost: 32.00 },
-            { id: 4, skuCode: 'SKU004', productName: '商品D', warehouseName: '东莞仓库', quantity: 80, availableQuantity: 80, lockedQuantity: 0, avgCost: 45.00 },
-            { id: 5, skuCode: 'SKU005', productName: '商品E', warehouseName: '深圳仓库', quantity: 60, availableQuantity: 55, lockedQuantity: 5, avgCost: 22.00 },
-        ] as any[],
-        total: 5,
-        page: 1,
-        pageSize: 20,
-        loading: false,
-        refreshing: false,
-        // 筛选
-        keyword: '',
-        skuId: null as number | null,
-    },
+  data: {
+    userRole: 'admin' as string,
+    userWarehouseId: null as any,
 
-    onLoad() {
-        // 使用模拟数据
-    },
+    // 仓库（单选）
+    warehouses: [] as any[],
+    selectedWarehouseId: null as any,
+    selectedWarehouseName: '全部仓库' as string,
+    showWarehousePicker: false,
 
-    onShow() {
-        // 刷新数据
-    },
+    // 筛选条件
+    keyword: '',
+    lowStockOnly: false,
+    filterBrand: '',
+    filterSpec: '',
+    filterModel: '',
+    filterBatch: '',
 
-    onPullDownRefresh() {
-        this.setData({ refreshing: true });
-        setTimeout(() => {
-            this.setData({ refreshing: false });
-            wx.stopPullDownRefresh();
-        }, 500);
-    },
+    // 高级筛选面板
+    showAdvancedFilter: false,
+    hasActiveAdvancedFilter: false,
 
-    // 点击仓库选择器
-    onWarehouseTap() {
-        this.setData({ showWarehousePicker: true });
-    },
+    // 分页
+    page: 1,
+    pageSize: 20,
+    total: 0,
+    hasMore: false,
 
-    // 选择仓库
-    onWarehouseSelect(e: any) {
-        const { id } = e.currentTarget.dataset;
-        if (!id) {
-            // 选择了"全部仓库"
-            this.setData({
-                selectedWarehouse: null,
-                showWarehousePicker: false,
-            });
+    // 数据
+    rawList: [] as InventoryItem[],
+    inventoryList: [] as InventoryItem[],
+    loading: false,
+    loadingMore: false,
+
+    // 权限
+    hasPermission: false,
+    permissionLoading: true,
+
+    // 统计
+    stats: {
+      totalQuantity: '0',
+      totalAmount: '0.00',
+      lowStockCount: 0,
+      outOfStockCount: 0,
+      totalProductCount: 0,
+    } as any,
+  },
+
+  _debouncedSearch: null as any,
+  _debouncedClientFilter: null as any,
+
+  onLoad() {
+    this.checkPermission();
+    this._debouncedSearch = debounce(this._doSearch, 500);
+    this._debouncedClientFilter = debounce(this._doClientFilter, 200);
+  },
+
+  checkPermission() {
+    const app = getApp<IAppOption>();
+    if (app.globalData.isTenantAdmin) {
+      this.setData({ hasPermission: true, permissionLoading: false });
+      this.loadWarehouses();
+      this.fetchInventory();
+      return;
+    }
+    const permissions: string[] = app.globalData.permissions || [];
+    const hasPermission = permissions.indexOf('INVENTORY_VIEW') !== -1;
+    this.setData({ hasPermission, permissionLoading: false });
+    if (hasPermission) {
+      this.loadWarehouses();
+      this.fetchInventory();
+    } else {
+      wx.showToast({ title: '您没有库存查看权限', icon: 'none' });
+      setTimeout(() => wx.navigateBack(), 1500);
+    }
+  },
+
+  onShow() {
+    if (this.data.hasPermission) {
+      this.loadWarehouses();
+      this.fetchInventory();
+    }
+  },
+
+  loadWarehouses() {
+    getAllWarehouses().then((res: any) => {
+      this.setData({ warehouses: res || [] });
+    }).catch((err: any) => {
+      console.error('加载仓库失败', err);
+    });
+  },
+
+  fetchInventory(page?: number) {
+    const p = page || 1;
+    const isFirstPage = p === 1;
+
+    this.setData(isFirstPage ? { loading: true } : { loadingMore: true });
+
+    const params: any = { page: p, pageSize: this.data.pageSize };
+    if (this.data.selectedWarehouseId) params.warehouseId = this.data.selectedWarehouseId;
+    if (this.data.lowStockOnly) params.lowStock = '1';
+    if (this.data.keyword) params.keyword = this.data.keyword;
+
+    getInventoryList(params).then((res: any) => {
+      let records: InventoryItem[] = res.records || (Array.isArray(res) ? res : []);
+
+      // 关键词模糊筛选（客户端）
+      if (this.data.keyword) {
+        const kw = this.data.keyword.toLowerCase();
+        records = records.filter((item: InventoryItem) =>
+          (item.productName || '').toLowerCase().indexOf(kw) !== -1 ||
+          (item.skuCode || '').toLowerCase().indexOf(kw) !== -1
+        );
+      }
+
+      // 计算库存状态
+      records = records.map((item: InventoryItem) => {
+        item.stockAmount = ((item.quantity || 0) * (item.avgCost || 0)).toFixed(2);
+        if (item.quantity === 0) {
+          item.status = 'out_of_stock';
+          item.statusText = '缺货';
+        } else if ((item.availableQuantity || 0) <= 10) {
+          item.status = 'warning';
+          item.statusText = '预警';
         } else {
-            const warehouse = this.data.warehouses.find((w: any) => w.id === id);
-            this.setData({
-                selectedWarehouse: warehouse,
-                showWarehousePicker: false,
-            });
+          item.status = 'normal';
+          item.statusText = '正常';
         }
-        // 重新加载数据
-        this.loadData();
-    },
+        return item;
+      });
 
-    // 关闭选择器
-    onPickerClose() {
-        this.setData({ showWarehousePicker: false });
-    },
+      const rawList = isFirstPage ? records : this.data.rawList.concat(records);
+      const hasMore = rawList.length < (res.total || 0);
 
-    // 阻止冒泡
-    noop() {},
+      this.setData({ rawList, page: p, total: res.total || rawList.length, hasMore, loading: false, loadingMore: false });
+      this.applyClientFilters();
+    }).catch((err: any) => {
+      console.error('加载库存失败', err);
+      this.setData({ loading: false, loadingMore: false });
+    });
+  },
 
-    // 搜索输入
-    onSearchInput(e: any) {
-        this.setData({ keyword: e.detail.value });
-    },
+  applyClientFilters() {
+    let records = this.data.rawList.slice();
+    const { filterBrand, filterSpec, filterModel, filterBatch } = this.data;
 
-    // 执行搜索
-    onSearch() {
-        this.setData({ page: 1, list: [] });
-        this.loadData();
-    },
+    if (filterBrand) {
+      const kw = filterBrand.toLowerCase();
+      records = records.filter(item => (item.brand || '').toLowerCase().indexOf(kw) !== -1);
+    }
+    if (filterSpec) {
+      const kw = filterSpec.toLowerCase();
+      records = records.filter(item => (item.spec || '').toLowerCase().indexOf(kw) !== -1);
+    }
+    if (filterModel) {
+      const kw = filterModel.toLowerCase();
+      records = records.filter(item => (item.model || '').toLowerCase().indexOf(kw) !== -1);
+    }
+    if (filterBatch) {
+      const kw = filterBatch.toLowerCase();
+      records = records.filter(item => (item.batchNo || '').toLowerCase().indexOf(kw) !== -1);
+    }
 
-    // 清除搜索
-    onClearSearch() {
-        this.setData({ keyword: '', page: 1, list: [] });
-        this.loadData();
-    },
+    const totalQuantity = records.reduce((sum, item) => sum + (item.quantity || 0), 0);
+    const totalAmount = records.reduce((sum, item) => sum + parseFloat(item.stockAmount || '0'), 0);
+    const lowStockCount = records.filter(item => item.status === 'warning').length;
+    const outOfStockCount = records.filter(item => item.status === 'out_of_stock').length;
 
-    // 加载数据
-    loadData() {
-        this.setData({ loading: true });
-        setTimeout(() => {
-            this.setData({ loading: false });
-        }, 500);
-    },
+    this.setData({
+      inventoryList: records,
+      stats: {
+        totalQuantity: totalQuantity.toLocaleString(),
+        totalAmount: totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        lowStockCount,
+        outOfStockCount,
+        totalProductCount: records.length,
+      },
+    });
+  },
 
-    // 列表项点击
-    onItemTap(e: any) {
-        const { id } = e.currentTarget.dataset;
-        wx.showToast({ title: '商品详情开发中', icon: 'none' });
-    },
+  // 搜索
+  onSearchInput(e: any) { this.setData({ keyword: e.detail.value }); this._debouncedSearch(); },
+  _doSearch() { this.setData({ page: 1, rawList: [] }); this.fetchInventory(1); },
+  onClearSearch() { this.setData({ keyword: '', page: 1, rawList: [] }); this.fetchInventory(1); },
 
-    // 扫码添加
-    onScan() {
-        wx.scanCode({
-            success: (res) => {
-                wx.showToast({ title: '扫码功能开发中', icon: 'none' });
-            }
-        });
-    },
+  // 仓库
+  toggleWarehousePicker() { this.setData({ showWarehousePicker: true }); },
+  closeWarehousePicker() { this.setData({ showWarehousePicker: false }); },
+  onWarehouseSelect(e: any) {
+    const { id, name } = e.currentTarget.dataset;
+    this.setData({
+      selectedWarehouseId: id || null,
+      selectedWarehouseName: name || '全部仓库',
+      showWarehousePicker: false,
+      page: 1, rawList: [],
+    });
+    this.fetchInventory(1);
+  },
+
+  // 低库存
+  toggleLowStock() { this.setData({ lowStockOnly: !this.data.lowStockOnly, page: 1, rawList: [] }); this.fetchInventory(1); },
+
+  // 高级筛选
+  toggleAdvancedFilter() { this.setData({ showAdvancedFilter: !this.data.showAdvancedFilter }); },
+  onBrandInput(e: any) { this.setData({ filterBrand: e.detail.value }); this._updateAdvanced(); this._debouncedClientFilter(); },
+  onSpecInput(e: any) { this.setData({ filterSpec: e.detail.value }); this._updateAdvanced(); this._debouncedClientFilter(); },
+  onModelInput(e: any) { this.setData({ filterModel: e.detail.value }); this._updateAdvanced(); this._debouncedClientFilter(); },
+  onBatchInput(e: any) { this.setData({ filterBatch: e.detail.value }); this._updateAdvanced(); this._debouncedClientFilter(); },
+  _doClientFilter() { this.applyClientFilters(); },
+  _updateAdvanced() {
+    const has = !!(this.data.filterBrand || this.data.filterSpec || this.data.filterModel || this.data.filterBatch);
+    this.setData({ hasActiveAdvancedFilter: has });
+  },
+
+  // 重置
+  resetFilters() {
+    this.setData({
+      keyword: '', lowStockOnly: false, filterBrand: '', filterSpec: '', filterModel: '', filterBatch: '',
+      selectedWarehouseId: null, selectedWarehouseName: '全部仓库',
+      showAdvancedFilter: false, hasActiveAdvancedFilter: false, page: 1, rawList: [],
+    });
+    this.fetchInventory(1);
+  },
+
+  // 分页
+  loadMore() { if (!this.data.hasMore || this.data.loadingMore) return; this.fetchInventory(this.data.page + 1); },
+
+  // 下拉刷新
+  onPullDownRefresh() { this.setData({ page: 1, rawList: [] }); this.fetchInventory(1); setTimeout(() => wx.stopPullDownRefresh(), 500); },
+
+  // 扫码
+  onScan() { wx.scanCode({ success: () => { wx.showToast({ title: '扫码功能开发中', icon: 'none' }); } }); },
+
+  // 点击商品
+  onItemTap(e: any) { const { id } = e.currentTarget.dataset; wx.navigateTo({ url: '/pages/product/detail?id=' + id }); },
 });

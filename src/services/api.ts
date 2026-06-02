@@ -191,6 +191,8 @@ export function getInventoryList(params: {
   pageSize?: number;
   warehouseId?: number;
   skuId?: number;
+  keyword?: string;
+  lowStock?: string;
 }) {
   return get<{
     records: Array<{

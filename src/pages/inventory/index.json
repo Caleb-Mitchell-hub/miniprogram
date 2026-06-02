@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "库存查询"
+  "navigationBarTitleText": "库存查询",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "van-popup": "@vant/weapp/popup/index"
+  }
 }

@@ -1,165 +1,165 @@
 /**
  * 库存查询页面 - 优化版
- * 现代仪表盘风格
+ * 现代仪表盘风格 + 防抖 + 分页 + 服务端筛选
  */
 
 const api = require('../../services/api');
 
+// 防抖工具函数
+function debounce(fn, delay) {
+  var timer = null;
+  return function () {
+    var context = this;
+    var args = arguments;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      fn.apply(context, args);
+    }, delay);
+  };
+}
+
 Page({
   data: {
-    // 当前用户角色：admin-管理员/老板, warehouse_keeper-库管员
+    // 用户权限
     userRole: 'admin',
     userWarehouseId: null,
 
-    // 仓库列表
+    // 仓库（单选，匹配后端接口）
     warehouses: [],
-    allWarehouses: [],
-    selectedWarehouse: null,
-
-    // 多选相关
+    selectedWarehouseId: null,
+    selectedWarehouseName: '全部仓库',
     showWarehousePicker: false,
-    selectedWarehouseIds: [],
-    selectedWarehouses: [],
 
-    // 筛选
-    filterStatus: 'all',
+    // 筛选条件
+    keyword: '',
+    lowStockOnly: false,           // 仅看低库存（可用量 < 10），对应后端 lowStock=1
     filterBrand: '',
     filterSpec: '',
     filterModel: '',
     filterBatch: '',
 
-    // 状态选择器
-    showStatusPicker: false,
-    statusColumns: [
-      { values: ['all', 'normal', 'warning', 'out_of_stock'], labels: ['全部', '正常', '预警', '缺货'] }
-    ],
+    // 高级筛选面板
+    showAdvancedFilter: false,
+    hasActiveAdvancedFilter: false, // 是否有高级筛选条件生效
 
-    // 状态标签
-    statusLabels: {
-      'all': '全部状态',
-      'normal': '正常',
-      'warning': '预警',
-      'out_of_stock': '缺货'
-    },
+    // 分页
+    page: 1,
+    pageSize: 20,
+    total: 0,
+    hasMore: false,
 
-    // 搜索
-    keyword: '',
-
-    // 库存列表
+    // 原始数据与展示数据（原始数据用于客户端二次筛选）
+    rawList: [],
     inventoryList: [],
     loading: false,
+    loadingMore: false,
+
+    // 权限
     hasPermission: false,
     permissionLoading: true,
   },
 
   onLoad() {
     this.checkPermission();
+    // 创建防抖函数
+    this._debouncedSearch = debounce(this._doSearch, 500);
+    this._debouncedClientFilter = debounce(this._doClientFilter, 200);
   },
 
   checkPermission() {
-    const self = this;
-    const app = getApp();
+    var self = this;
+    var app = getApp();
 
     if (app.globalData.isTenantAdmin) {
       this.setData({ hasPermission: true, permissionLoading: false });
       this.loadWarehouses();
-      this.loadInventory();
+      this.fetchInventory();
       return;
     }
 
-    // 直接使用 app.ts 已加载的权限缓存
-    const permissions = app.globalData.permissions || [];
-    const hasPermission = permissions.includes('INVENTORY_VIEW');
+    var permissions = app.globalData.permissions || [];
+    var hasPermission = permissions.indexOf('INVENTORY_VIEW') !== -1;
 
-    self.setData({ hasPermission, permissionLoading: false });
+    self.setData({ hasPermission: hasPermission, permissionLoading: false });
     if (hasPermission) {
       self.loadWarehouses();
-      self.loadInventory();
+      self.fetchInventory();
     } else {
       wx.showToast({ title: '您没有库存查看权限', icon: 'none' });
-      setTimeout(() => wx.navigateBack(), 1500);
+      setTimeout(function () { wx.navigateBack(); }, 1500);
     }
   },
 
   onShow() {
     if (this.data.hasPermission) {
       this.loadWarehouses();
-      this.loadInventory();
+      this.fetchInventory();
     }
   },
 
-  // 加载仓库列表
+  // ==================== 数据加载 ====================
+
   loadWarehouses() {
-    const self = this;
-    api.getAllWarehouses().then(res => {
-      console.log('仓库数据:', res);
-      self.setData({
-        warehouses: res || [],
-        allWarehouses: res || []
-      });
-    }).catch(err => {
+    var self = this;
+    api.getAllWarehouses().then(function (res) {
+      self.setData({ warehouses: res || [] });
+    }).catch(function (err) {
       console.error('加载仓库失败', err);
     });
   },
 
-  // 加载库存数据
-  loadInventory() {
-    const self = this;
-    self.setData({ loading: true });
+  /**
+   * 从后端获取库存数据（仅使用后端支持的参数）
+   * 品牌/规格/型号/批次号在客户端二次过滤
+   */
+  fetchInventory(page) {
+    var self = this;
+    var p = page || 1;
+    var isFirstPage = p === 1;
 
-    const { selectedWarehouseIds, keyword, filterStatus, filterBrand, filterSpec, filterModel, filterBatch } = self.data;
-    const params = { page: 1, pageSize: 1000 };
-
-    // 多选仓库
-    if (selectedWarehouseIds.length > 0) {
-      params.warehouseIds = selectedWarehouseIds.join(',');
+    if (isFirstPage) {
+      self.setData({ loading: true });
+    } else {
+      self.setData({ loadingMore: true });
     }
 
-    api.getInventoryList(params).then(res => {
-      console.log('API返回数据:', JSON.stringify(res));
-      // 兼容后端返回结构：可能是 { records: [...] } 或直接是数组
-      let records = res.records || (Array.isArray(res) ? res : []);
+    var params = {
+      page: p,
+      pageSize: self.data.pageSize
+    };
 
-      // 关键词筛选
-      if (keyword) {
-        const kw = keyword.toLowerCase();
-        records = records.filter(item =>
-          (item.productName || '').toLowerCase().includes(kw) ||
-          (item.skuCode || '').toLowerCase().includes(kw)
-        );
+    // 仓库（单选）
+    if (self.data.selectedWarehouseId) {
+      params.warehouseId = self.data.selectedWarehouseId;
+    }
+
+    // 低库存筛选（后端支持）
+    if (self.data.lowStockOnly) {
+      params.lowStock = '1';
+    }
+
+    // 关键词搜索 → 后端目前不支持直接的关键词搜索，
+    // 前端尝试用 skuId 参数做精确匹配，模糊搜索在客户端完成
+    // 这里传到后端，后端如果不支持会被忽略
+    if (self.data.keyword) {
+      params.keyword = self.data.keyword;
+    }
+
+    api.getInventoryList(params).then(function (res) {
+      var records = res.records || (Array.isArray(res) ? res : []);
+      var total = res.total || records.length;
+
+      // 关键词模糊筛选（客户端，后端可能不支持 keyword 参数）
+      if (self.data.keyword) {
+        var kw = self.data.keyword.toLowerCase();
+        records = records.filter(function (item) {
+          return (item.productName || '').toLowerCase().indexOf(kw) !== -1
+            || (item.skuCode || '').toLowerCase().indexOf(kw) !== -1;
+        });
       }
 
-      // 状态筛选
-      if (filterStatus !== 'all') {
-        records = records.filter(item => item.status === filterStatus);
-      }
-
-      // 品牌筛选（模糊匹配）
-      if (filterBrand) {
-        const kw = filterBrand.toLowerCase();
-        records = records.filter(item => (item.brand || '').toLowerCase().includes(kw));
-      }
-
-      // 规格筛选（模糊匹配）
-      if (filterSpec) {
-        const kw = filterSpec.toLowerCase();
-        records = records.filter(item => (item.spec || '').toLowerCase().includes(kw));
-      }
-
-      // 型号筛选（模糊匹配）
-      if (filterModel) {
-        const kw = filterModel.toLowerCase();
-        records = records.filter(item => (item.model || '').toLowerCase().includes(kw));
-      }
-
-      // 批次号筛选（模糊匹配）
-      if (filterBatch) {
-        const kw = filterBatch.toLowerCase();
-        records = records.filter(item => (item.batchNo || '').toLowerCase().includes(kw));
-      }
-
-      // 计算库存状态
-      records = records.map(item => {
+      // 计算库存状态与金额
+      records = records.map(function (item) {
         item.stockAmount = ((item.quantity || 0) * (item.avgCost || 0)).toFixed(2);
 
         if (item.quantity === 0) {
@@ -172,34 +172,104 @@ Page({
           item.status = 'normal';
           item.statusText = '正常';
         }
-
         return item;
       });
 
-      // 统计
-      const totalQuantity = records.reduce((sum, item) => sum + (item.quantity || 0), 0);
-      const totalAmount = records.reduce((sum, item) => sum + parseFloat(item.stockAmount || 0), 0);
-      const lowStockCount = records.filter(item => item.status === 'warning').length;
-      const outOfStockCount = records.filter(item => item.status === 'out_of_stock').length;
+      // 合并或替换列表
+      var rawList = isFirstPage ? records : self.data.rawList.concat(records);
+      var hasMore = rawList.length < (res.total || 0);
 
       self.setData({
-        inventoryList: records,
+        rawList: rawList,
+        page: p,
+        total: res.total || rawList.length,
+        hasMore: hasMore,
         loading: false,
-        stats: {
-          totalQuantity: totalQuantity.toLocaleString(),
-          totalAmount: totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-          lowStockCount,
-          outOfStockCount,
-          totalProductCount: records.length
-        }
+        loadingMore: false,
       });
-    }).catch(err => {
+
+      // 应用客户端二次筛选（品牌/规格/型号/批次）
+      self.applyClientFilters();
+    }).catch(function (err) {
       console.error('加载库存失败', err);
-      self.setData({ loading: false });
+      self.setData({ loading: false, loadingMore: false });
     });
   },
 
-  // ========== 弹窗控制 ==========
+  /**
+   * 客户端二次筛选：品牌/规格/型号/批次号
+   */
+  applyClientFilters() {
+    var self = this;
+    var records = self.data.rawList.slice();
+    var brand = self.data.filterBrand;
+    var spec = self.data.filterSpec;
+    var model = self.data.filterModel;
+    var batch = self.data.filterBatch;
+
+    if (brand) {
+      var kw = brand.toLowerCase();
+      records = records.filter(function (item) {
+        return (item.brand || '').toLowerCase().indexOf(kw) !== -1;
+      });
+    }
+    if (spec) {
+      var kw2 = spec.toLowerCase();
+      records = records.filter(function (item) {
+        return (item.spec || '').toLowerCase().indexOf(kw2) !== -1;
+      });
+    }
+    if (model) {
+      var kw3 = model.toLowerCase();
+      records = records.filter(function (item) {
+        return (item.model || '').toLowerCase().indexOf(kw3) !== -1;
+      });
+    }
+    if (batch) {
+      var kw4 = batch.toLowerCase();
+      records = records.filter(function (item) {
+        return (item.batchNo || '').toLowerCase().indexOf(kw4) !== -1;
+      });
+    }
+
+    // 统计
+    var totalQuantity = records.reduce(function (sum, item) { return sum + (item.quantity || 0); }, 0);
+    var totalAmount = records.reduce(function (sum, item) { return sum + parseFloat(item.stockAmount || 0); }, 0);
+    var lowStockCount = records.filter(function (item) { return item.status === 'warning'; }).length;
+    var outOfStockCount = records.filter(function (item) { return item.status === 'out_of_stock'; }).length;
+
+    self.setData({
+      inventoryList: records,
+      stats: {
+        totalQuantity: totalQuantity.toLocaleString(),
+        totalAmount: totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        lowStockCount: lowStockCount,
+        outOfStockCount: outOfStockCount,
+        totalProductCount: records.length
+      }
+    });
+  },
+
+  // ==================== 搜索 ====================
+
+  onSearchInput(e) {
+    this.setData({ keyword: e.detail.value });
+    // 防抖后执行搜索（重新拉取后端数据）
+    this._debouncedSearch();
+  },
+
+  _doSearch() {
+    this.setData({ page: 1, rawList: [] });
+    this.fetchInventory(1);
+  },
+
+  onClearSearch() {
+    this.setData({ keyword: '' });
+    this.setData({ page: 1, rawList: [] });
+    this.fetchInventory(1);
+  },
+
+  // ==================== 仓库选择（单选） ====================
 
   toggleWarehousePicker() {
     this.setData({ showWarehousePicker: true });
@@ -209,92 +279,121 @@ Page({
     this.setData({ showWarehousePicker: false });
   },
 
-  confirmWarehousePicker() {
-    const { selectedWarehouseIds, allWarehouses } = this.data;
-    const selected = allWarehouses.filter(w => selectedWarehouseIds.includes(w.id));
-    this.setData({
-      showWarehousePicker: false,
-      selectedWarehouses: selected
-    });
-    this.loadInventory();
-  },
-
-  toggleWarehouseItem(e) {
-    const id = e.currentTarget.dataset.id;
-    const { selectedWarehouseIds } = this.data;
-    const index = selectedWarehouseIds.indexOf(id);
-    if (index === -1) {
-      selectedWarehouseIds.push(id);
+  onWarehouseSelect(e) {
+    var id = e.currentTarget.dataset.id;
+    var name = e.currentTarget.dataset.name;
+    if (id) {
+      this.setData({
+        selectedWarehouseId: id,
+        selectedWarehouseName: name
+      });
     } else {
-      selectedWarehouseIds.splice(index, 1);
+      // 全部仓库
+      this.setData({
+        selectedWarehouseId: null,
+        selectedWarehouseName: '全部仓库'
+      });
     }
-    this.setData({ selectedWarehouseIds });
+    this.setData({ showWarehousePicker: false });
+    // 切换仓库后重新拉取
+    this.setData({ page: 1, rawList: [] });
+    this.fetchInventory(1);
   },
 
-  toggleStatusPicker() {
-    this.setData({ showStatusPicker: true });
+  // ==================== 低库存开关 ====================
+
+  toggleLowStock() {
+    this.setData({ lowStockOnly: !this.data.lowStockOnly });
+    this.setData({ page: 1, rawList: [] });
+    this.fetchInventory(1);
   },
 
-  closeStatusPicker() {
-    this.setData({ showStatusPicker: false });
-  },
+  // ==================== 高级筛选（品牌/规格/型号/批次号） ====================
 
-  onStatusChange(e) {
-    const status = e.detail.values[0];
-    this.setData({
-      filterStatus: status,
-      showStatusPicker: false
-    });
-    this.loadInventory();
+  toggleAdvancedFilter() {
+    this.setData({ showAdvancedFilter: !this.data.showAdvancedFilter });
   },
-
-  // ========== 输入框筛选 ==========
 
   onBrandInput(e) {
     this.setData({ filterBrand: e.detail.value });
-    this.loadInventory();
+    this._updateAdvancedFilterActive();
+    this._debouncedClientFilter();
   },
 
   onSpecInput(e) {
     this.setData({ filterSpec: e.detail.value });
-    this.loadInventory();
+    this._updateAdvancedFilterActive();
+    this._debouncedClientFilter();
   },
 
   onModelInput(e) {
     this.setData({ filterModel: e.detail.value });
-    this.loadInventory();
+    this._updateAdvancedFilterActive();
+    this._debouncedClientFilter();
   },
 
   onBatchInput(e) {
     this.setData({ filterBatch: e.detail.value });
-    this.loadInventory();
+    this._updateAdvancedFilterActive();
+    this._debouncedClientFilter();
   },
 
-  // ========== 搜索 ==========
-
-  onSearch(e) {
-    this.setData({ keyword: e.detail.value });
-    this.loadInventory();
+  _doClientFilter() {
+    this.applyClientFilters();
   },
 
-  // 扫码
+  _updateAdvancedFilterActive() {
+    var has = !!(this.data.filterBrand || this.data.filterSpec || this.data.filterModel || this.data.filterBatch);
+    this.setData({ hasActiveAdvancedFilter: has });
+  },
+
+  // ==================== 重置筛选 ====================
+
+  resetFilters() {
+    this.setData({
+      keyword: '',
+      lowStockOnly: false,
+      filterBrand: '',
+      filterSpec: '',
+      filterModel: '',
+      filterBatch: '',
+      selectedWarehouseId: null,
+      selectedWarehouseName: '全部仓库',
+      showAdvancedFilter: false,
+      hasActiveAdvancedFilter: false,
+      page: 1,
+      rawList: []
+    });
+    this.fetchInventory(1);
+  },
+
+  // ==================== 分页 ====================
+
+  loadMore() {
+    if (!this.data.hasMore || this.data.loadingMore) return;
+    this.fetchInventory(this.data.page + 1);
+  },
+
+  // ==================== 下拉刷新 ====================
+
+  onPullDownRefresh() {
+    this.setData({ page: 1, rawList: [] });
+    this.fetchInventory(1);
+    setTimeout(function () { wx.stopPullDownRefresh(); }, 500);
+  },
+
+  // ==================== 其他 ====================
+
   onScan() {
     wx.scanCode({
-      success: () => {
+      success: function () {
         wx.showToast({ title: '扫码功能开发中', icon: 'none' });
       }
     });
   },
 
-  // 点击商品
   onItemTap(e) {
-    const { id } = e.currentTarget.dataset;
+    var id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: '/pages/product/detail?id=' + id });
-  },
-
-  // 下拉刷新
-  onPullDownRefresh() {
-    this.loadInventory();
-    setTimeout(() => wx.stopPullDownRefresh(), 500);
   },
 });
