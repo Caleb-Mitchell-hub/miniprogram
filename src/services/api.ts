@@ -1448,6 +1448,126 @@ export function getBillTypeByCode(code: string) {
   return get(`/api/bill-types/code/${code}`);
 }
 
+// ============ 销售退货模块 ============
+
+/**
+ * 分页查询销售退货单
+ */
+export function getSalesReturnList(params: {
+  page?: number;
+  pageSize?: number;
+  status?: string;
+  customerId?: number;
+  warehouseId?: number;
+  returnNo?: string;
+  startDate?: string;
+  endDate?: string;
+}) {
+  return get<{ records: any[]; total: number }>('/api/sales-return/list', params);
+}
+
+/**
+ * 获取销售退货单详情
+ */
+export function getSalesReturnDetail(id: number) {
+  return get<any>(`/api/sales-return/${id}`);
+}
+
+/**
+ * 获取销售退货单明细
+ */
+export function getSalesReturnItems(id: number) {
+  return get<any[]>(`/api/sales-return/${id}/items`);
+}
+
+/**
+ * 创建销售退货单
+ */
+export function createSalesReturn(data: {
+  salesOrderId: number;
+  warehouseId: number;
+  returnDate: string;
+  returnReason?: string;
+  items: Array<{ skuId: number; quantity: number; unitPrice: number }>;
+}) {
+  return post('/api/sales-return', data);
+}
+
+/**
+ * 更新销售退货单
+ */
+export function updateSalesReturn(id: number, data: any) {
+  return put(`/api/sales-return/${id}`, data);
+}
+
+/**
+ * 删除销售退货单
+ */
+export function deleteSalesReturn(id: number) {
+  return del(`/api/sales-return/${id}`);
+}
+
+/**
+ * 提交销售退货单
+ */
+export function submitSalesReturn(id: number) {
+  return post(`/api/sales-return/${id}/submit`, {});
+}
+
+/**
+ * 取消销售退货单
+ */
+export function cancelSalesReturn(id: number) {
+  return post(`/api/sales-return/${id}/cancel`, {});
+}
+
+/**
+ * 审批销售退货单
+ */
+export function approveSalesReturn(id: number, data: {
+  action: 'APPROVE' | 'REJECT';
+  rejectReason?: string;
+}) {
+  const params: string[] = [];
+  if (data.action) params.push('action=' + encodeURIComponent(data.action));
+  if (data.rejectReason) params.push('rejectReason=' + encodeURIComponent(data.rejectReason));
+  const queryString = params.length > 0 ? '?' + params.join('&') : '';
+  return put(`/api/sales-return/${id}/approve${queryString}`, {});
+}
+
+/**
+ * 获取可退货的销售订单
+ */
+export function getReturnableSalesOrders(params: {
+  page?: number;
+  pageSize?: number;
+  customerId?: number;
+  orderNo?: string;
+}) {
+  return get<{ records: any[]; total: number }>('/api/sales/order/returnable', params);
+}
+
+/**
+ * 获取销售订单的可退货明细
+ */
+export function getReturnableSalesItems(salesOrderId: number) {
+  return get<{
+    salesOrderNo: string;
+    customerName: string;
+    items: Array<{
+      id: number;
+      skuId: number;
+      skuCode: string;
+      skuName: string;
+      unit: string;
+      originalQuantity: number;
+      returnedQuantity: number;
+      availableQuantity: number;
+      unitPrice: number;
+    }>;
+  }>(`/api/sales/order/${salesOrderId}/returnable-items`);
+}
+
 // ============ 公司模块 ============
 
 /**

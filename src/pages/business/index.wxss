@@ -281,6 +281,10 @@
   background: linear-gradient(135deg, #F5576C, #EF4444);
 }
 
+.item-icon.sales-return {
+  background: linear-gradient(135deg, #F59E0B, #F5576C);
+}
+
 .item-icon.inventory {
   background: linear-gradient(135deg, #667EEA, #764BA2);
 }

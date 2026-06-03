@@ -368,3 +368,8 @@
   background: linear-gradient(135deg, #667EEA, #764BA2);
   color: #FFFFFF;
 }
+
+.action-btn.return {
+  background: linear-gradient(135deg, #F59E0B, #F5576C);
+  color: #FFFFFF;
+}

@@ -28,6 +28,7 @@ module.exports = {
     BIZ_TYPE: {
         PURCHASE: 'PURCHASE',     // 采购
         SALES: 'SALES',           // 销售
+        SALES_RETURN: 'SALES_RETURN', // 销售退货
     },
 
     // ============ 审批动作 ============

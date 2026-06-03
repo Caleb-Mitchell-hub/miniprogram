@@ -83,7 +83,7 @@
     </block>
 
     <!-- 销售管理 - 有销售相关权限才显示整个区块 -->
-    <block wx:if="{{moduleVisibility.sales_list || moduleVisibility.sales_receivable}}">
+    <block wx:if="{{moduleVisibility.sales_list || moduleVisibility.sales_receivable || moduleVisibility.sales_return_list}}">
     <view class="section-card">
       <view class="section-header">
         <view class="section-icon sales">
@@ -91,13 +91,20 @@
         </view>
         <text class="section-title">销售管理</text>
       </view>
-      <view class="module-grid cols-2">
+      <view class="module-grid">
         <view class="module-item" bindtap="onItemTap" data-type="sales_list" wx:if="{{moduleVisibility.sales_list}}">
           <view class="item-icon sales">
             <text class="icon-char">订</text>
           </view>
           <text class="item-name">销售订单</text>
           <text class="item-count">{{salesStats.pendingCount}}笔进行中</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="sales_return_list" wx:if="{{moduleVisibility.sales_return_list}}">
+          <view class="item-icon sales-return">
+            <text class="icon-char">退</text>
+          </view>
+          <text class="item-name">销售退货</text>
+          <text class="item-count">{{salesReturnStats.pendingCount}}笔待审批</text>
         </view>
         <view class="module-item" bindtap="onItemTap" data-type="sales_receivable" wx:if="{{moduleVisibility.sales_receivable}}">
           <view class="item-icon receivable">

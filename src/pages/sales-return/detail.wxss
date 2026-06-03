@@ -1,0 +1,213 @@
+/* 退货单详情页 - 与销售订单详情页保持一致 */
+.page-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部状态栏 */
+.status-bar {
+  padding: 32rpx;
+  background: linear-gradient(135deg, #F59E0B, #F5576C);
+}
+
+.status-bar.DRAFT {
+  background: linear-gradient(135deg, #999999, #B0B3B9);
+}
+
+.status-bar.CONFIRMED {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.status-bar.APPROVED {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+}
+
+.status-bar.REJECTED {
+  background: linear-gradient(135deg, #EF4444, #F5576C);
+}
+
+.status-bar.CANCELLED {
+  background: linear-gradient(135deg, #999999, #B0B3B9);
+}
+
+.status-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 单据信息区域 */
+.section {
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #999999;
+}
+
+.info-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #1A1A2E;
+  text-align: right;
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.info-value.reject {
+  color: #EF4444;
+}
+
+/* 商品明细 */
+.goods-list {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.goods-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-info {
+  flex: 1;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #1A1A2E;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.goods-sku {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.goods-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 160rpx;
+}
+
+.goods-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4rpx 0;
+}
+
+.goods-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.goods-value {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 16rpx;
+}
+
+.goods-value.amount {
+  color: #F5576C;
+  font-weight: 600;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn.delete {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.action-btn.edit {
+  background: linear-gradient(135deg, #F59E0B, #F59E0B);
+  color: #FFFFFF;
+}
+
+.action-btn.submit {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+}
+
+.action-btn.cancel {
+  background: #F3F4F6;
+  color: #666666;
+}

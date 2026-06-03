@@ -18,6 +18,10 @@ Page({
         salesStats: {
             pendingCount: 0,
         },
+        // 销售退货统计
+        salesReturnStats: {
+            pendingCount: 0,
+        },
         // 财务统计
         payableStats: {
             pendingCount: 0,
@@ -38,7 +42,7 @@ Page({
         // 权限前缀配置：模块key -> 权限码前缀数组（用于模块显隐判断）
         MODULE_PREFIX_MAP: {
             'PURCHASE_ORDER': ['PURCHASE_ORDER', 'PURCHASE', 'PURCHASE_REQUISITION', 'SUPPLIER'], // 采购
-            'SALES_ORDER': ['SALES_ORDER', 'SALES', 'CUSTOMER'],                                  // 销售
+            'SALES_ORDER': ['SALES_ORDER', 'SALES', 'CUSTOMER', 'SALES_RETURN'],                                  // 销售
             'INVENTORY': ['INVENTORY', 'STOCK_IN', 'STOCK_OUT', 'STOCK_TRANSFER', 'STOCK_CHECK', 'PRODUCT'], // 库存
             'FINANCE': ['FINANCE', 'PAYMENT', 'RECEIPT', 'TRANSFER', 'RECEIVABLE', 'PAYABLE', 'EXPENSE', 'ACCOUNT'], // 费用
             'REPORT': ['REPORT', 'INVENTORY_OVERVIEW'],                                          // 数据报表
@@ -53,6 +57,7 @@ Page({
             purchase_payable: ['FINANCE_PAYABLE'],
             // 销售管理
             sales_list: ['SALES_ORDER'],
+            sales_return_list: ['SALES_RETURN'],
             sales_receivable: ['FINANCE_RECEIVABLE'],
             // 库存管理
             inventory: ['INVENTORY'],
@@ -267,6 +272,9 @@ Page({
                 break;
             case 'sales_create':
                 wx.navigateTo({ url: '/pages/sales/create' });
+                break;
+            case 'sales_return_list':
+                wx.navigateTo({ url: '/pages/sales-return/list' });
                 break;
             case 'sales_receivable':
                 wx.navigateTo({ url: '/pages/finance/receivable/index' });

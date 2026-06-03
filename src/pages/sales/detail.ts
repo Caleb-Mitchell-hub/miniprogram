@@ -167,4 +167,9 @@ Page({
         }
         wx.navigateTo({ url: '/pages/sales/create?id=' + orderId });
     },
+
+    onApplyReturn() {
+        const { orderId } = this.data;
+        wx.navigateTo({ url: '/pages/sales-return/create?salesOrderId=' + orderId });
+    },
 });
