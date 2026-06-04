@@ -5,44 +5,6 @@
   padding-bottom: 120rpx;
 }
 
-/* 顶部状态栏 */
-.status-bar {
-  padding: 32rpx;
-  background: linear-gradient(135deg, #F59E0B, #F5576C);
-}
-
-.status-bar.DRAFT {
-  background: linear-gradient(135deg, #999999, #B0B3B9);
-}
-
-.status-bar.CONFIRMED {
-  background: linear-gradient(135deg, #667EEA, #764BA2);
-}
-
-.status-bar.APPROVED {
-  background: linear-gradient(135deg, #11998E, #38EF7D);
-}
-
-.status-bar.REJECTED {
-  background: linear-gradient(135deg, #EF4444, #F5576C);
-}
-
-.status-bar.CANCELLED {
-  background: linear-gradient(135deg, #999999, #B0B3B9);
-}
-
-.status-info {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.status-text {
-  font-size: 36rpx;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
 /* 单据信息区域 */
 .section {
   padding: 24rpx;

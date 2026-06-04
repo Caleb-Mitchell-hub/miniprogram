@@ -181,6 +181,7 @@ exports.cancelSalesReturn = cancelSalesReturn;
 exports.approveSalesReturn = approveSalesReturn;
 exports.getReturnableSalesOrders = getReturnableSalesOrders;
 exports.getReturnableSalesItems = getReturnableSalesItems;
+exports.getCustomerDetail = getCustomerDetail;
 const request_1 = require("../utils/request");
 // ============ 认证模块 ============
 /**
@@ -231,6 +232,13 @@ function getWarehouseList(params) {
  */
 function getWarehouseDetail(id) {
     return (0, request_1.get)(`/api/warehouse/${id}`);
+}
+/**
+ * 获取客户详情（按 id）
+ * 用途：销售退货详情页用 customerId 查 customerName
+ */
+function getCustomerDetail(id) {
+    return (0, request_1.get)(`/api/customer/${id}`);
 }
 /**
  * 新增仓库

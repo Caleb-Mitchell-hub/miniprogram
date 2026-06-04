@@ -8,12 +8,18 @@ const {
   getReturnableSalesItems,
   getReturnableSalesOrders,
   createSalesReturn,
+  updateSalesReturn,
   submitSalesReturn,
+  getSalesReturnDetail,
+  getSalesReturnItems,
   getAllWarehouses,
 } = require('../../services/api');
 
 Page({
     data: {
+        // 编辑模式：returnId 非空即为「编辑草稿」
+        returnId: null,
+        editing: false,
         salesOrderId: null,
         // 基本信息
         currentUser: '',
@@ -53,7 +59,19 @@ Page({
         this.loadWarehouses();
         this.loadReturnableSalesOrders();
 
-        // 入口 2：来自销售订单详情
+        // 入口 2：编辑草稿（来自详情页的「编辑」按钮）
+        if (options.returnId) {
+            wx.setNavigationBarTitle({ title: '编辑退货单' });
+            this.setData({
+                returnId: Number(options.returnId),
+                editing: true,
+                salesOrderId: options.salesOrderId ? Number(options.salesOrderId) : null,
+            });
+            this.loadDraft(Number(options.returnId));
+            return;
+        }
+
+        // 入口 1：来自销售订单详情（已选好销售单）
         if (options.salesOrderId) {
             this.setData({ salesOrderId: Number(options.salesOrderId) });
             this.loadSalesOrderInfo(Number(options.salesOrderId));
@@ -64,8 +82,12 @@ Page({
         getAllWarehouses().then((res) => {
             const list = Array.isArray(res) ? res : (res.records || []);
             this.setData({ warehouses: list });
+            if (!list.length) {
+                wx.showToast({ title: '暂无启用状态的退货仓库，请先在PC端仓库管理中启用', icon: 'none', duration: 2500 });
+            }
         }).catch((err) => {
             console.error('加载仓库失败', err);
+            wx.showToast({ title: '加载仓库失败：' + (err.message || '网络错误'), icon: 'none', duration: 2500 });
         });
     },
 
@@ -73,15 +95,59 @@ Page({
         getReturnableSalesOrders({ page: 1, pageSize: 50 }).then((res) => {
             const list = (res && res.records) ? res.records : (Array.isArray(res) ? res : []);
             this.setData({ returnableOrders: list });
+            if (!list.length) {
+                console.warn('可退货销售订单为空：当前租户下没有已审批的销售订单');
+            }
         }).catch((err) => {
             console.error('加载可退货销售订单失败', err);
+            wx.showToast({ title: '加载销售订单失败：' + (err.message || '网络错误'), icon: 'none', duration: 2500 });
+        });
+    },
+
+    /**
+     * 加载草稿退货单（编辑模式）
+     */
+    loadDraft(returnId) {
+        wx.showLoading({ title: '加载中...' });
+        Promise.all([
+            getSalesReturnDetail(returnId),
+            getSalesReturnItems(returnId)
+        ]).then(([detail, items]) => {
+            const order = (detail && detail.order) ? detail.order : (detail || {});
+            const itemList = Array.isArray(items) ? items : (items.records || items.items || []);
+            const newItems = itemList.map((it) => ({
+                ...it,
+                availableQuantity: it.quantity, // 编辑时把 availableQuantity 设为当前数量
+                quantity: it.quantity || 0
+            }));
+            this.setData({
+                salesOrderId: order.salesOrderId || this.data.salesOrderId,
+                'form.salesOrderNo': order.salesOrderNo || '',
+                'form.customerName': order.customerName || '',
+                'form.warehouseId': order.warehouseId || null,
+                'form.warehouseName': order.warehouseName || '',
+                'form.returnDate': order.returnDate || new Date().toISOString().split('T')[0],
+                'form.returnReason': order.returnReason || '',
+                'form.returnDescription': order.returnDescription || '',
+                items: newItems,
+                totalAmount: order.totalAmount
+                    ? Number(order.totalAmount).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                    : '0.00',
+            });
+            wx.hideLoading();
+        }).catch((err) => {
+            wx.hideLoading();
+            console.error('加载草稿失败', err);
+            wx.showToast({ title: '加载草稿失败：' + (err.message || '网络错误'), icon: 'none', duration: 2500 });
         });
     },
 
     onPickSalesOrder() {
+        // 编辑模式下不允许改原销售单
+        if (this.data.editing) return;
         const { returnableOrders } = this.data;
         if (!returnableOrders.length) {
-            wx.showToast({ title: '暂无可退货销售订单', icon: 'none' });
+            wx.showToast({ title: '暂无可退货销售订单（需在PC端审批通过）', icon: 'none', duration: 2500 });
             return;
         }
         const itemList = returnableOrders.map((o) => `${o.orderNo}  ¥${o.totalAmount || 0}`);
@@ -116,15 +182,23 @@ Page({
         });
     },
 
-    onWarehouseChange(e) {
-        const index = e.detail.value;
+    onPickWarehouse() {
         const { warehouses } = this.data;
-        const warehouse = warehouses[index];
-        if (!warehouse) return;
-        this.setData({
-            warehouseIndex: index,
-            'form.warehouseId': warehouse.id,
-            'form.warehouseName': warehouse.warehouseName,
+        if (!warehouses.length) {
+            wx.showToast({ title: '暂无启用状态的退货仓库', icon: 'none', duration: 2500 });
+            return;
+        }
+        const itemList = warehouses.map((w) => w.warehouseName);
+        wx.showActionSheet({
+            itemList,
+            success: (res) => {
+                const warehouse = warehouses[res.tapIndex];
+                this.setData({
+                    warehouseIndex: res.tapIndex,
+                    'form.warehouseId': warehouse.id,
+                    'form.warehouseName': warehouse.warehouseName,
+                });
+            },
         });
     },
 
@@ -211,15 +285,21 @@ Page({
         }
         this.setData({ submitting: true });
         wx.showLoading({ title: '保存中...' });
-        createSalesReturn(this.buildPayload()).then((res) => {
-            const id = (res && res.id) || res;
+        const payload = this.buildPayload();
+        const editing = this.data.editing;
+        const editingId = this.data.returnId;
+        // 编辑模式 → updateSalesReturn；新建模式 → createSalesReturn
+        const savePromise = editing
+            ? updateSalesReturn(editingId, payload).then(() => editingId)
+            : createSalesReturn(payload).then((res) => (res && res.id) || res);
+        savePromise.then((id) => {
             if (submitAfterSave) {
                 return submitSalesReturn(id).then(() => id);
             }
             return id;
         }).then((id) => {
             wx.hideLoading();
-            wx.showToast({ title: submitAfterSave ? '提交成功' : '保存成功', icon: 'success' });
+            wx.showToast({ title: submitAfterSave ? '提交成功' : (editing ? '保存修改成功' : '保存成功'), icon: 'success' });
             // 通知列表页刷新
             const pages = getCurrentPages();
             if (pages.length > 1) {
@@ -233,7 +313,7 @@ Page({
             wx.hideLoading();
             this.setData({ submitting: false });
             console.error('保存失败', err);
-            wx.showToast({ title: err.message || '保存失败', icon: 'none' });
+            wx.showToast({ title: (err && err.message) || '保存失败', icon: 'none', duration: 2500 });
         });
     },
 

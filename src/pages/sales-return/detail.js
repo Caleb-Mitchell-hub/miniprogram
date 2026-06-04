@@ -9,6 +9,8 @@ const {
   deleteSalesReturn,
   getCurrentTask,
   getProcessHistory,
+  getCustomerDetail,
+  getWarehouseDetail,
 } = require('../../services/api');
 
 Page({
@@ -92,11 +94,29 @@ Page({
                     goods: goods,
                 });
 
-                this.setData({
-                    order,
-                    loading: false,
+                // 后端 getDetail 没填 customerName/warehouseName，这里并行补齐
+                const lookups = [];
+                if (orderData.customerId) {
+                    lookups.push(
+                        getCustomerDetail(orderData.customerId)
+                            .then((c) => { order.customerName = (c && c.customerName) || ''; })
+                            .catch(() => {})
+                    );
+                }
+                if (orderData.warehouseId) {
+                    lookups.push(
+                        getWarehouseDetail(orderData.warehouseId)
+                            .then((w) => { order.warehouseName = (w && w.warehouseName) || ''; })
+                            .catch(() => {})
+                    );
+                }
+                Promise.all(lookups).then(() => {
+                    this.setData({
+                        order,
+                        loading: false,
+                    });
+                    this.loadProcessInfo();
                 });
-                this.loadProcessInfo();
             });
         }).catch((err) => {
             console.error('加载退货单详情失败', err);
@@ -263,7 +283,11 @@ Page({
     },
 
     onEdit() {
-        const { orderId } = this.data;
-        wx.navigateTo({ url: '/pages/sales-return/create?salesOrderId=' + orderId });
+        const { order } = this.data;
+        // 编辑草稿：传 salesOrderId（让后端能拉可退明细）+ returnId（标记是编辑模式）
+        const salesOrderId = order && order.salesOrderId ? order.salesOrderId : '';
+        const url = '/pages/sales-return/create?returnId=' + this.data.orderId
+            + (salesOrderId ? '&salesOrderId=' + salesOrderId : '');
+        wx.navigateTo({ url });
     },
 });

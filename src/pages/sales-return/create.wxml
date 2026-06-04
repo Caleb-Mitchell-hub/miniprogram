@@ -11,14 +11,14 @@
         <text class="info-label">客户</text>
         <text class="info-value">{{form.customerName || '-'}}</text>
       </view>
-      <view class="info-row">
+      <view class="info-row" bindtap="onPickWarehouse">
         <text class="info-label">退货仓库</text>
-        <picker class="info-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}" range-key="warehouseName">
+        <view class="info-picker">
           <view class="picker-value">
             <text class="{{form.warehouseName ? '' : 'placeholder'}}">{{form.warehouseName || '点击选择'}}</text>
             <text class="arrow">›</text>
           </view>
-        </picker>
+        </view>
       </view>
       <view class="info-row" bindtap="onPickDate">
         <text class="info-label">退货日期</text>
@@ -90,10 +90,10 @@
   <!-- 底部操作栏 -->
   <view class="action-bar">
     <view class="action-btn draft" bindtap="onSaveDraft">
-      <text>保存草稿</text>
+      <text>{{editing ? '保存修改' : '保存草稿'}}</text>
     </view>
     <view class="action-btn submit" bindtap="onSubmit">
-      <text>提交审批</text>
+      <text>{{editing ? '提交修改' : '提交审批'}}</text>
     </view>
   </view>
 </view>
