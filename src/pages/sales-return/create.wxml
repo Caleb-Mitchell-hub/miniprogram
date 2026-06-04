@@ -3,17 +3,22 @@
   <view class="section">
     <view class="section-title">基本信息</view>
     <view class="info-card">
-      <view class="info-row">
+      <view class="info-row" bindtap="onPickSalesOrder">
         <text class="info-label">原销售单</text>
-        <text class="info-value">{{form.salesOrderNo || '未选择'}}</text>
+        <text class="info-value {{form.salesOrderNo ? '' : 'placeholder'}}">{{form.salesOrderNo || '点击选择'}} <text wx:if="{{!form.salesOrderNo}}" class="arrow">›</text></text>
       </view>
       <view class="info-row">
         <text class="info-label">客户</text>
         <text class="info-value">{{form.customerName || '-'}}</text>
       </view>
-      <view class="info-row" bindtap="onPickWarehouse">
+      <view class="info-row">
         <text class="info-label">退货仓库</text>
-        <text class="info-value">{{form.warehouseName || '点击选择'}} <text class="arrow">›</text></text>
+        <picker class="info-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}" range-key="warehouseName">
+          <view class="picker-value">
+            <text class="{{form.warehouseName ? '' : 'placeholder'}}">{{form.warehouseName || '点击选择'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
       </view>
       <view class="info-row" bindtap="onPickDate">
         <text class="info-label">退货日期</text>

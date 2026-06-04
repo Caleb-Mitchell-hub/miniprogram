@@ -130,6 +130,11 @@
   font-size: 30rpx;
   font-weight: 700;
   color: #1A1A2E;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .status-tag {

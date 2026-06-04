@@ -6,6 +6,7 @@
  */
 const {
   getReturnableSalesItems,
+  getReturnableSalesOrders,
   createSalesReturn,
   submitSalesReturn,
   getAllWarehouses,
@@ -29,8 +30,9 @@ Page({
         },
         // 仓库
         warehouses: [],
-        showWarehousePicker: false,
         warehouseIndex: 0,
+        // 可退货销售订单
+        returnableOrders: [],
         // 退货明细
         items: [],
         // 总金额
@@ -47,8 +49,9 @@ Page({
             'form.returnDate': new Date().toISOString().split('T')[0],
         });
 
-        // 加载仓库列表
+        // 加载仓库 + 可退货销售订单
         this.loadWarehouses();
+        this.loadReturnableSalesOrders();
 
         // 入口 2：来自销售订单详情
         if (options.salesOrderId) {
@@ -66,43 +69,62 @@ Page({
         });
     },
 
+    loadReturnableSalesOrders() {
+        getReturnableSalesOrders({ page: 1, pageSize: 50 }).then((res) => {
+            const list = (res && res.records) ? res.records : (Array.isArray(res) ? res : []);
+            this.setData({ returnableOrders: list });
+        }).catch((err) => {
+            console.error('加载可退货销售订单失败', err);
+        });
+    },
+
+    onPickSalesOrder() {
+        const { returnableOrders } = this.data;
+        if (!returnableOrders.length) {
+            wx.showToast({ title: '暂无可退货销售订单', icon: 'none' });
+            return;
+        }
+        const itemList = returnableOrders.map((o) => `${o.orderNo}  ¥${o.totalAmount || 0}`);
+        wx.showActionSheet({
+            itemList,
+            success: (res) => {
+                const order = returnableOrders[res.tapIndex];
+                this.setData({ salesOrderId: order.id });
+                this.loadSalesOrderInfo(order.id);
+            },
+        });
+    },
+
     loadSalesOrderInfo(salesOrderId) {
         wx.showLoading({ title: '加载中...' });
         getReturnableSalesItems(salesOrderId).then((res) => {
             wx.hideLoading();
-            const items = (res.items || []).map((it) => ({
+            const items = ((res && res.items) || []).map((it) => ({
                 ...it,
                 quantity: 0,
             }));
             this.setData({
-                'form.salesOrderNo': res.salesOrderNo || '',
-                'form.customerName': res.customerName || '',
+                'form.salesOrderNo': (res && res.salesOrderNo) || '',
+                'form.customerName': (res && res.customerName) || '',
                 items,
                 totalAmount: '0.00',
             });
         }).catch((err) => {
             wx.hideLoading();
             console.error('加载销售订单失败', err);
-            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+            wx.showToast({ title: (err && err.message) || '加载失败', icon: 'none' });
         });
     },
 
-    onPickWarehouse() {
+    onWarehouseChange(e) {
+        const index = e.detail.value;
         const { warehouses } = this.data;
-        if (!warehouses.length) {
-            wx.showToast({ title: '暂无仓库', icon: 'none' });
-            return;
-        }
-        const itemList = warehouses.map((w) => w.warehouseName);
-        wx.showActionSheet({
-            itemList,
-            success: (res) => {
-                const warehouse = warehouses[res.tapIndex];
-                this.setData({
-                    'form.warehouseId': warehouse.id,
-                    'form.warehouseName': warehouse.warehouseName,
-                });
-            },
+        const warehouse = warehouses[index];
+        if (!warehouse) return;
+        this.setData({
+            warehouseIndex: index,
+            'form.warehouseId': warehouse.id,
+            'form.warehouseName': warehouse.warehouseName,
         });
     },
 

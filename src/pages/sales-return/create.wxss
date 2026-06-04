@@ -61,6 +61,27 @@
   margin-left: 16rpx;
 }
 
+.info-value.placeholder {
+  color: #999999;
+}
+
+.info-picker {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.info-picker .picker-value {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 26rpx;
+  color: #1A1A2E;
+}
+
+.info-picker .placeholder {
+  color: #999999;
+}
+
 .info-value .arrow {
   color: #999999;
   font-size: 28rpx;

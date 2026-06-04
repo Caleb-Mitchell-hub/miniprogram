@@ -48,50 +48,57 @@ Page({
 
         this.setData({ loading: true });
 
-        Promise.all([
-            getSalesReturnDetail(orderId),
-            getSalesReturnItems(orderId),
-        ]).then(([order, items]) => {
-            // 状态名称映射（5 状态）
-            const statusMap = {
-                DRAFT: '草稿',
-                CONFIRMED: '待审批',
-                APPROVED: '已审批',
-                REJECTED: '已驳回',
-                CANCELLED: '已取消',
-            };
-            const statusName = statusMap[order.status] || order.status || '未知';
+        // 状态名称映射（5 状态）
+        const statusMap = {
+            DRAFT: '草稿',
+            CONFIRMED: '待审批',
+            APPROVED: '已审批',
+            REJECTED: '已驳回',
+            CANCELLED: '已取消',
+        };
 
-            // 转换 items 格式
-            const goods = (items || []).map((item) => ({
-                id: item.id || item.skuId,
-                skuId: item.skuId,
-                skuName: item.skuName || item.productName || '',
-                skuCode: item.skuCode || '',
-                unitPrice: item.unitPrice || 0,
-                quantity: item.quantity || 0,
-                unit: item.unit || '',
-                amount: (item.quantity || 0) * (item.unitPrice || 0),
-            }));
+        getSalesReturnDetail(orderId).then((res) => {
+            // 后端实际返回 { order, items } 嵌套结构，order 才是真正的单据数据
+            const orderData = (res && res.order) ? res.order : (res || {});
+            const statusName = statusMap[orderData.status] || orderData.status || '未知';
 
-            // 计算总金额
-            const totalAmount = goods.reduce((sum, item) => sum + item.amount, 0);
+            // 拉明细（明细接口直接返回数组，但兜底处理 records/items）
+            return getSalesReturnItems(orderId).then((items) => {
+                const itemList = Array.isArray(items) ? items : (items.records || items.items || []);
 
-            // 合并到 order 对象
-            order.approvalStatus = order.status;
-            order.approvalStatusName = statusName;
-            order.statusName = statusName;
-            order.totalAmount = totalAmount;
-            order.goods = goods;
+                const goods = (itemList || []).map((item) => ({
+                    id: item.id || item.skuId,
+                    skuId: item.skuId,
+                    skuName: item.skuName || item.productName || '',
+                    skuCode: item.skuCode || '',
+                    unitPrice: item.unitPrice || 0,
+                    quantity: item.quantity || 0,
+                    unit: item.unit || '',
+                    amount: (item.quantity || 0) * (item.unitPrice || 0),
+                }));
 
-            this.setData({
-                order,
-                loading: false,
+                // 总金额：优先用后端 totalAmount，否则前端累加
+                const totalAmount = orderData.totalAmount != null
+                    ? Number(orderData.totalAmount)
+                    : goods.reduce((sum, it) => sum + it.amount, 0);
+
+                const order = Object.assign({}, orderData, {
+                    approvalStatus: orderData.status,
+                    approvalStatusName: statusName,
+                    statusName: statusName,
+                    totalAmount: totalAmount,
+                    goods: goods,
+                });
+
+                this.setData({
+                    order,
+                    loading: false,
+                });
             });
         }).catch((err) => {
             console.error('加载退货单详情失败', err);
             this.setData({ loading: false });
-            wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+            wx.showToast({ title: (err && err.message) || '加载失败', icon: 'none' });
         });
     },
 
