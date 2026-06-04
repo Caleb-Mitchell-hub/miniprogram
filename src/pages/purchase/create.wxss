@@ -135,7 +135,7 @@
   flex: 2;
 }
 
-.table-cell.sku-header {
+.table-cell.specs-header {
   flex: 1.5;
 }
 
@@ -175,7 +175,7 @@
   box-sizing: border-box;
 }
 
-.table-cell.sku-cell {
+.table-cell.specs-cell {
   flex: 1.5;
   padding: 0 8rpx;
   box-sizing: border-box;
@@ -229,7 +229,7 @@
 }
 
 .table-cell.name-cell .table-input,
-.table-cell.sku-cell .table-input {
+.table-cell.specs-cell .table-input {
   text-align: left;
 }
 
@@ -586,7 +586,7 @@
   margin-bottom: 8rpx;
 }
 
-.goods-option-sku {
+.goods-option-specs {
   font-size: 24rpx;
   color: #999999;
 }
@@ -633,7 +633,7 @@
   margin-bottom: 8rpx;
 }
 
-.goods-option-sku {
+.goods-option-specs {
   font-size: 24rpx;
   color: #999999;
 }

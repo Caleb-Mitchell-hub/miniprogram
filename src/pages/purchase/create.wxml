@@ -115,8 +115,8 @@
         <!-- 表头 -->
         <view class="goods-table">
           <view class="table-header">
-            <view class="table-cell name-header">商品名称</view>
-            <view class="table-cell sku-header">SKU</view>
+            <view class="table-cell name-header">商品信息</view>
+            <view class="table-cell specs-header">规格</view>
             <view class="table-cell qty-header">数量</view>
             <view class="table-cell price-header">单价</view>
             <view class="table-cell action-header">操作</view>
@@ -127,11 +127,12 @@
             <view class="table-row" wx:for="{{goodsList}}" wx:key="id">
               <view class="table-cell name-cell" catchtap="onSelectGoods" data-index="{{index}}">
                 <view class="cell-display {{item.productName ? '' : 'placeholder'}}">
-                  <text>{{item.productName || '选择商品'}}</text>
+                  <text class="cell-name">{{item.productName || '选择商品'}}</text>
+                  <text class="cell-sub" wx:if="{{item.brand}}">{{item.brand}}</text>
                 </view>
               </view>
-              <view class="table-cell sku-cell">
-                <input class="table-input" placeholder="选填" bindinput="onGoodsSkuChange" data-index="{{index}}" value="{{item.skuCode}}" />
+              <view class="table-cell specs-cell">
+                <text class="cell-specs">{{item.specs || '-'}}</text>
               </view>
               <view class="table-cell qty-cell">
                 <input class="table-input" type="number" placeholder="必填" bindinput="onGoodsQtyChange" data-index="{{index}}" value="{{item.quantity}}" />
@@ -292,7 +293,7 @@
         <view class="goods-option" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
           <view class="goods-option-info">
             <text class="goods-option-name">{{item.productName}}</text>
-            <text class="goods-option-sku">SKU: {{item.skuCode}}</text>
+            <text class="goods-option-specs" wx:if="{{item.brand}}">品牌：{{item.brand}}</text>
           </view>
           <view class="goods-option-price">¥{{item.costPrice || item.price || 0}}</view>
         </view>

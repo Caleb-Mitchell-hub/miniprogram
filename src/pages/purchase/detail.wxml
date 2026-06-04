@@ -55,7 +55,7 @@
       <view class="goods-item" wx:for="{{order.goods}}" wx:key="id">
         <view class="goods-info">
           <text class="goods-name">{{item.productName}}</text>
-          <text class="goods-sku">SKU: {{item.skuCode}}</text>
+          <text class="goods-sku" wx:if="{{item.specs}}">规格：{{item.specs}}</text>
         </view>
         <view class="goods-detail">
           <view class="goods-row">
