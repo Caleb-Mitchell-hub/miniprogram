@@ -94,4 +94,9 @@
       </view>
     </view>
   </scroll-view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn" bindtap="onAdd">
+    <text class="add-icon">+</text>
+  </view>
 </view>

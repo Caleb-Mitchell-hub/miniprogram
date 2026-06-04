@@ -167,4 +167,8 @@ Page({
         const id = e.currentTarget.dataset.id;
         wx.navigateTo({ url: '/pages/sales-return/detail?id=' + id });
     },
+
+    onAdd() {
+        wx.navigateTo({ url: '/pages/sales-return/create' });
+    },
 });

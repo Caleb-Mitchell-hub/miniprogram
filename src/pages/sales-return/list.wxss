@@ -275,3 +275,25 @@
   color: #999999;
   font-size: 26rpx;
 }
+
+/* 新增按钮 */
+.add-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 200rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.4);
+}
+
+.add-icon {
+  font-size: 56rpx;
+  font-weight: 300;
+  color: #FFFFFF;
+  line-height: 1;
+}
