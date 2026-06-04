@@ -128,6 +128,22 @@
     </view>
   </view>
 
+  <!-- 审批流程组件（仅查看模式） -->
+  <approval-panel
+    wx:if="{{!isCreate && isView && formData.receivableId}}"
+    showToggle="{{true}}"
+    status="{{formData.status}}"
+    bizType="RECEIPT"
+    bizId="{{formData.receivableId}}"
+    processInstanceId="{{formData.processInstanceId || ''}}"
+    currentTask="{{processInfo.currentTask}}"
+    finished="{{processInfo.finished}}"
+    resultText="{{processInfo.resultText}}"
+    diagramUrl="{{processInfo.diagramUrl}}"
+    processNodes="{{processInfo.processNodes}}"
+    historyNodes="{{processInfo.historyNodes}}"
+  />
+
   <!-- 底部操作按钮 -->
   <view class="bottom-actions" wx:if="{{isCreate}}">
     <button class="btn-primary" bindtap="onSubmit">保存提交</button>

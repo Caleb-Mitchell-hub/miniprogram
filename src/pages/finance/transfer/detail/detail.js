@@ -6,6 +6,14 @@ Page({
         orderId: null,
         order: {},
         loading: true,
+        processInfo: {
+            currentTask: null,
+            finished: false,
+            resultText: '',
+            diagramUrl: '',
+            processNodes: [],
+            historyNodes: [],
+        },
     },
     onLoad: function(options) {
         var id = options.id;
@@ -48,71 +56,80 @@ Page({
                 },
                 loading: false,
             });
+            self.loadProcessInfo();
         }).catch(function(err) {
             console.error('加载转账详情失败', err);
+            self.setData({ loading: false, order: {} });
+            wx.showToast({ title: (err && err.message) || '加载失败', icon: 'none' });
+        });
+    },
+    loadProcessInfo: function() {
+        var self = this;
+        var order = this.data.order;
+        if (!order || !order.id) return;
+        Promise.all([
+            api_1.getCurrentTask('TRANSFER', order.id),
+            api_1.getProcessHistory('TRANSFER', order.id),
+        ]).then(function(results) {
+            var currentTask = results[0];
+            var historyData = results[1] || {};
+            var historyNodes = historyData.historyNodes || [];
+            var processNodes = historyNodes.map(function(node) {
+                var status = node.action;
+                var statusText = node.actionText || '';
+                var isCurrent = false;
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    statusText = '待审批';
+                    isCurrent = true;
+                }
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: statusText,
+                    assigneeName: node.assigneeName || '',
+                    endTime: node.endTime || '',
+                    comment: node.comment || '',
+                    isCurrent: isCurrent,
+                };
+            });
+            var activeCurrentTask = currentTask;
+            if (!activeCurrentTask && processNodes.length > 0) {
+                var pendingNode = processNodes.find(function(n) { return n.isCurrent; });
+                if (pendingNode) {
+                    activeCurrentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                }
+            }
+            var finished = historyData.finished;
+            if (processNodes.length > 0 && !finished) {
+                var hasEndNode = processNodes.some(function(n) { return n.nodeType === 'END_EVENT' && n.endTime; });
+                if (hasEndNode) finished = true;
+            }
             self.setData({
-                order: {
-                    id: 1,
-                    transferNo: 'TRF20260422001',
-                    fromAccountId: 1,
-                    fromAccountName: '基本户',
-                    fromAccountBalance: 500000,
-                    toAccountId: 2,
-                    toAccountName: '采购专户',
-                    toAccountBalance: 200000,
-                    amount: 50000,
-                    fee: 0,
-                    remark: '内部调拨资金',
-                    status: 'PENDING',
-                    statusName: '待处理',
-                    createdAt: '2026-04-22 10:30',
-                    transferTime: '',
+                processInfo: {
+                    currentTask: activeCurrentTask,
+                    finished: finished || false,
+                    resultText: historyData.resultText || (finished ? '通过' : ''),
+                    diagramUrl: historyData.diagramUrl || '',
+                    processNodes: processNodes,
+                    historyNodes: historyNodes,
                 },
-                loading: false,
+            });
+        }).catch(function(err) {
+            console.warn('加载审批流失败', err);
+            self.setData({
+                processInfo: {
+                    currentTask: null,
+                    finished: false,
+                    resultText: '',
+                    diagramUrl: '',
+                    processNodes: [],
+                    historyNodes: [],
+                },
             });
         });
     },
     onBack: function() {
         wx.navigateBack();
-    },
-    onDelete: function() {
-        var self = this;
-        wx.showModal({
-            title: '确认删除',
-            content: '确定要删除这笔转账记录吗？',
-            success: function(res) {
-                if (res.confirm) {
-                    wx.showLoading({ title: '删除中...' });
-                    api_1.cancelTransfer(self.data.orderId).then(function() {
-                        wx.hideLoading();
-                        wx.showToast({ title: '删除成功', icon: 'success' });
-                        setTimeout(function() { wx.navigateBack(); }, 1500);
-                    }).catch(function(err) {
-                        wx.hideLoading();
-                        wx.showToast({ title: err.message || '删除失败', icon: 'none' });
-                    });
-                }
-            },
-        });
-    },
-    onExecute: function() {
-        var self = this;
-        wx.showModal({
-            title: '确认执行',
-            content: '确定要执行这笔转账吗？',
-            success: function(res) {
-                if (res.confirm) {
-                    wx.showLoading({ title: '转账中...' });
-                    api_1.executeTransfer(self.data.orderId).then(function() {
-                        wx.hideLoading();
-                        wx.showToast({ title: '转账成功', icon: 'success' });
-                        self.loadOrderDetail();
-                    }).catch(function(err) {
-                        wx.hideLoading();
-                        wx.showToast({ title: err.message || '转账失败', icon: 'none' });
-                    });
-                }
-            },
-        });
     },
 });

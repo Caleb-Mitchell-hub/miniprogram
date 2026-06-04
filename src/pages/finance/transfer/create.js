@@ -1,72 +1,58 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../../services/api");
+
 Page({
     data: {
-        orderNo: '',
-        isEdit: false,
-        statusName: '',
-        currentUser: '张三',
+        currentUser: '',
         currentDate: '',
-        attachments: [],
+        isEdit: false,
+        orderId: null,
+        orderNo: '',
 
         form: {
-            type: 'transfer',
             transactionDate: '',
             fromAccountId: null,
             fromAccountName: '',
             toAccountId: null,
             toAccountName: '',
-            isExternal: false,
-            externalName: '',
-            externalBank: '',
             amount: '',
-            commission: '',
-            paymentMethod: null,
-            paymentMethodName: '',
-            referenceNo: '',
+            fee: '',
             remark: '',
         },
 
-        accounts: [
-            { id: 1, name: '基本户', balance: '1,250,000' },
-            { id: 2, name: '一般户', balance: '580,000' },
-            { id: 3, name: '微信钱包', balance: '35,200' },
-        ],
-
-        toAccounts: [
-            { id: 1, name: '基本户', balance: '1,250,000' },
-            { id: 2, name: '一般户', balance: '580,000' },
-            { id: 3, name: '微信钱包', balance: '35,200' },
-        ],
-
-        paymentMethods: ['同行转账', '跨行转账', '电子转账', '支票'],
-
-        fromAccountIndex: 0,
-        toAccountIndex: 0,
-        paymentMethodIndex: 0,
+        accounts: [],
+        fromAccountIndex: -1,
+        toAccountIndex: -1,
+        submitting: false,
     },
 
     onLoad: function(options) {
-        // 设置默认日期为今天
+        const app = getApp();
+        const userInfo = (app && app.globalData && app.globalData.userInfo) || {};
         const now = new Date();
-        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        const dateStr = now.getFullYear() + '-' +
+            String(now.getMonth() + 1).padStart(2, '0') + '-' +
+            String(now.getDate()).padStart(2, '0');
         this.setData({
+            currentUser: userInfo.realName || userInfo.username || '未知',
             currentDate: dateStr,
-            'form.transactionDate': dateStr
+            'form.transactionDate': dateStr,
         });
-
-        // 编辑模式
+        this.loadAccounts();
         if (options.id) {
-            this.setData({
-                isEdit: true,
-                orderNo: 'ZT' + dateStr.replace(/-/g, '') + '001'
-            });
+            this.setData({ isEdit: true, orderId: Number(options.id) });
         }
     },
 
-    onTypeChange: function(e) {
-        const type = e.currentTarget.dataset.type;
-        this.setData({ 'form.type': type });
+    loadAccounts: function() {
+        const self = this;
+        api_1.getAllAccounts().then(function(list) {
+            const accounts = Array.isArray(list) ? list : ((list && list.records) || []);
+            self.setData({ accounts: accounts });
+        }).catch(function(err) {
+            console.error('加载账户失败', err);
+        });
     },
 
     onDateChange: function(e) {
@@ -76,134 +62,104 @@ Page({
     onFromAccountChange: function(e) {
         const index = e.detail.value;
         const account = this.data.accounts[index];
+        if (!account) return;
         this.setData({
             fromAccountIndex: index,
             'form.fromAccountId': account.id,
-            'form.fromAccountName': account.name
+            'form.fromAccountName': account.accountName || account.name || '',
         });
     },
 
     onToAccountChange: function(e) {
         const index = e.detail.value;
-        const account = this.data.toAccounts[index];
+        const account = this.data.accounts[index];
+        if (!account) return;
         this.setData({
             toAccountIndex: index,
             'form.toAccountId': account.id,
-            'form.toAccountName': account.name
+            'form.toAccountName': account.accountName || account.name || '',
         });
-    },
-
-    onExternalToggle: function() {
-        this.setData({
-            'form.isExternal': !this.data.form.isExternal,
-            'form.toAccountId': null,
-            'form.toAccountName': ''
-        });
-    },
-
-    onExternalNameInput: function(e) {
-        this.setData({ 'form.externalName': e.detail.value });
-    },
-
-    onExternalBankInput: function(e) {
-        this.setData({ 'form.externalBank': e.detail.value });
     },
 
     onAmountInput: function(e) {
         this.setData({ 'form.amount': e.detail.value });
     },
 
-    onCommissionInput: function(e) {
-        this.setData({ 'form.commission': e.detail.value });
-    },
-
-    onPaymentMethodChange: function(e) {
-        const index = e.detail.value;
-        this.setData({
-            paymentMethodIndex: index,
-            'form.paymentMethod': this.data.paymentMethods[index],
-            'form.paymentMethodName': this.data.paymentMethods[index]
-        });
-    },
-
-    onReferenceInput: function(e) {
-        this.setData({ 'form.referenceNo': e.detail.value });
+    onFeeInput: function(e) {
+        this.setData({ 'form.fee': e.detail.value });
     },
 
     onRemarkInput: function(e) {
         this.setData({ 'form.remark': e.detail.value });
     },
 
-    onAddAttachment: function() {
-        wx.chooseImage({
-            count: 10 - this.data.attachments.length,
-            success: (res) => {
-                this.setData({
-                    attachments: this.data.attachments.concat(res.tempFilePaths)
-                });
-            }
-        });
+    onCancel: function() {
+        wx.navigateBack();
     },
 
-    onRemoveAttachment: function(e) {
-        const index = e.currentTarget.dataset.index;
-        this.data.attachments.splice(index, 1);
-        this.setData({ attachments: this.data.attachments });
+    validate: function() {
+        const f = this.data.form;
+        if (!f.transactionDate) {
+            wx.showToast({ title: '请选择交易日期', icon: 'none' });
+            return false;
+        }
+        if (!f.fromAccountId) {
+            wx.showToast({ title: '请选择转出账户', icon: 'none' });
+            return false;
+        }
+        if (!f.toAccountId) {
+            wx.showToast({ title: '请选择转入账户', icon: 'none' });
+            return false;
+        }
+        if (f.fromAccountId === f.toAccountId) {
+            wx.showToast({ title: '转出和转入账户不能相同', icon: 'none' });
+            return false;
+        }
+        if (!f.amount || parseFloat(f.amount) <= 0) {
+            wx.showToast({ title: '请输入有效金额', icon: 'none' });
+            return false;
+        }
+        return true;
+    },
+
+    buildPayload: function() {
+        const f = this.data.form;
+        return {
+            fromAccountId: f.fromAccountId,
+            toAccountId: f.toAccountId,
+            amount: parseFloat(f.amount),
+            fee: f.fee ? parseFloat(f.fee) : null,
+            remark: f.remark || null,
+        };
+    },
+
+    doSave: function() {
+        const self = this;
+        if (!this.validate()) return;
+        this.setData({ submitting: true });
+        wx.showLoading({ title: '转账中...' });
+        api_1.createTransfer(this.buildPayload()).then(function(res) {
+            wx.hideLoading();
+            self.setData({ submitting: false });
+            wx.showToast({ title: '转账成功', icon: 'success' });
+            setTimeout(function() {
+                const newId = (res && res.id) || res;
+                if (newId) {
+                    wx.redirectTo({ url: '/pages/finance/transfer/detail/detail?id=' + newId });
+                } else {
+                    wx.navigateBack();
+                }
+            }, 1200);
+        }).catch(function(err) {
+            wx.hideLoading();
+            self.setData({ submitting: false });
+            console.error('转账失败', err);
+            wx.showToast({ title: (err && err.message) || '转账失败', icon: 'none' });
+        });
     },
 
     onSave: function() {
-        this.validateAndSubmit('save');
-    },
-
-    onSaveAndSubmit: function() {
-        this.validateAndSubmit('submit');
-    },
-
-    validateAndSubmit: function(action) {
-        const { form } = this.data;
-
-        // 表单验证
-        if (!form.transactionDate) {
-            wx.showToast({ title: '请选择交易日期', icon: 'none' });
-            return;
-        }
-        if (!form.fromAccountId) {
-            wx.showToast({ title: '请选择转出账户', icon: 'none' });
-            return;
-        }
-        if (!form.toAccountId && !form.externalName) {
-            wx.showToast({ title: '请选择或输入转入账户', icon: 'none' });
-            return;
-        }
-        if (!form.amount || parseFloat(form.amount) <= 0) {
-            wx.showToast({ title: '请输入有效金额', icon: 'none' });
-            return;
-        }
-
-        const title = action === 'submit' ? '提交中...' : '保存中...';
-        wx.showLoading({ title: title });
-
-        setTimeout(() => {
-            wx.hideLoading();
-            wx.showToast({
-                title: action === 'submit' ? '提交成功' : '保存成功',
-                icon: 'success'
-            });
-            setTimeout(() => {
-                wx.navigateBack();
-            }, 1500);
-        }, 1000);
-    },
-
-    onCancel: function() {
-        wx.showModal({
-            title: '确认取消',
-            content: '确定要取消此次操作吗？',
-            success: (res) => {
-                if (res.confirm) {
-                    wx.navigateBack();
-                }
-            }
-        });
+        if (this.data.submitting) return;
+        this.doSave();
     },
 });

@@ -86,12 +86,18 @@ exports.getPayableList = getPayableList;
 exports.getPayableDetail = getPayableDetail;
 exports.getPayableSummary = getPayableSummary;
 exports.getUnpaidPayables = getUnpaidPayables;
+exports.createPayable = createPayable;
+exports.updatePayable = updatePayable;
+exports.deletePayable = deletePayable;
 exports.getReceiptList = getReceiptList;
 exports.getReceiptDetail = getReceiptDetail;
 exports.getReceivableList = getReceivableList;
 exports.getReceivableDetail = getReceivableDetail;
 exports.getReceivableSummary = getReceivableSummary;
 exports.getUnreceivedReceivables = getUnreceivedReceivables;
+exports.createReceivable = createReceivable;
+exports.updateReceivable = updateReceivable;
+exports.deleteReceivable = deleteReceivable;
 exports.createPayment = createPayment;
 exports.getPaymentList = getPaymentList;
 exports.getPaymentDetail = getPaymentDetail;
@@ -99,8 +105,6 @@ exports.createReceipt = createReceipt;
 exports.getTransferList = getTransferList;
 exports.getTransferDetail = getTransferDetail;
 exports.createTransfer = createTransfer;
-exports.executeTransfer = executeTransfer;
-exports.cancelTransfer = cancelTransfer;
 exports.getStockInList = getStockInList;
 exports.getStockInDetail = getStockInDetail;
 exports.createStockIn = createStockIn;
@@ -699,6 +703,25 @@ function getPayableSummary(params) {
 function getUnpaidPayables() {
     return (0, request_1.get)('/api/finance/payable/unpaid');
 }
+/**
+ * 创建应付单
+ * body: { supplierId, accountId, amount, dueDate?, remark? }
+ */
+function createPayable(data) {
+    return (0, request_1.post)('/api/finance/payable', data);
+}
+/**
+ * 更新应付单
+ */
+function updatePayable(id, data) {
+    return (0, request_1.put)(`/api/finance/payable/${id}`, data);
+}
+/**
+ * 删除应付单
+ */
+function deletePayable(id) {
+    return (0, request_1.del)(`/api/finance/payable/${id}`);
+}
 
 // ============ 应收单模块 ============
 /**
@@ -724,6 +747,25 @@ function getReceivableSummary(params) {
  */
 function getUnreceivedReceivables() {
     return (0, request_1.get)('/api/finance/receivable/unreceived');
+}
+/**
+ * 创建应收单
+ * body: { customerId, accountId, amount, dueDate?, remark? }
+ */
+function createReceivable(data) {
+    return (0, request_1.post)('/api/finance/receivable', data);
+}
+/**
+ * 更新应收单
+ */
+function updateReceivable(id, data) {
+    return (0, request_1.put)(`/api/finance/receivable/${id}`, data);
+}
+/**
+ * 删除应收单
+ */
+function deleteReceivable(id) {
+    return (0, request_1.del)(`/api/finance/receivable/${id}`);
 }
 
 // ============ 付款单模块 ============
@@ -780,22 +822,11 @@ function getTransferDetail(id) {
     return (0, request_1.get)(`/api/finance/transfer/${id}`);
 }
 /**
- * 创建内部转账
+ * 创建内部转账（后端 POST /api/finance/transfer 内部会同时执行转账动作）
+ * body: { fromAccountId, toAccountId, amount, fee?, remark? }
  */
 function createTransfer(data) {
     return (0, request_1.post)('/api/finance/transfer', data);
-}
-/**
- * 执行内部转账
- */
-function executeTransfer(id) {
-    return (0, request_1.put)(`/api/finance/transfer/${id}/execute`);
-}
-/**
- * 取消内部转账
- */
-function cancelTransfer(id) {
-    return (0, request_1.put)(`/api/finance/transfer/${id}/cancel`);
 }
 
 // ============ 入库单模块 ============

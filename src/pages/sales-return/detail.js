@@ -7,6 +7,8 @@ const {
   submitSalesReturn,
   cancelSalesReturn,
   deleteSalesReturn,
+  getCurrentTask,
+  getProcessHistory,
 } = require('../../services/api');
 
 Page({
@@ -94,11 +96,78 @@ Page({
                     order,
                     loading: false,
                 });
+                this.loadProcessInfo();
             });
         }).catch((err) => {
             console.error('加载退货单详情失败', err);
             this.setData({ loading: false });
             wx.showToast({ title: (err && err.message) || '加载失败', icon: 'none' });
+        });
+    },
+
+    loadProcessInfo() {
+        const { orderId, order } = this.data;
+        if (!orderId || !order || order.status === 'DRAFT' || !order.id) return;
+        Promise.all([
+            getCurrentTask('SALES_RETURN', order.id),
+            getProcessHistory('SALES_RETURN', order.id),
+        ]).then((results) => {
+            const currentTask = results[0];
+            const historyData = results[1] || {};
+            const historyNodes = historyData.historyNodes || [];
+            const processNodes = historyNodes.map((node) => {
+                let status = node.action;
+                let statusText = node.actionText || '';
+                let isCurrent = false;
+                if (node.nodeType === 'USER_TASK' && !node.endTime) {
+                    status = 'PENDING';
+                    statusText = '待审批';
+                    isCurrent = true;
+                }
+                return {
+                    nodeName: node.nodeName,
+                    status: status,
+                    statusText: statusText,
+                    assigneeName: node.assigneeName || '',
+                    endTime: node.endTime || '',
+                    comment: node.comment || '',
+                    isCurrent: isCurrent,
+                };
+            });
+            let activeCurrentTask = currentTask;
+            if (!activeCurrentTask && processNodes.length > 0) {
+                const pendingNode = processNodes.find((n) => n.isCurrent);
+                if (pendingNode) {
+                    activeCurrentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                }
+            }
+            let finished = historyData.finished;
+            if (processNodes.length > 0 && !finished) {
+                const hasEndNode = processNodes.some((n) => n.nodeType === 'END_EVENT' && n.endTime);
+                if (hasEndNode) finished = true;
+            }
+            this.setData({
+                processInfo: {
+                    currentTask: activeCurrentTask,
+                    finished: finished || false,
+                    resultText: historyData.resultText || (finished ? '通过' : ''),
+                    diagramUrl: historyData.diagramUrl || '',
+                    processNodes: processNodes,
+                    historyNodes: historyNodes,
+                },
+            });
+        }).catch((err) => {
+            console.warn('加载审批流失败', err);
+            this.setData({
+                processInfo: {
+                    currentTask: null,
+                    finished: false,
+                    resultText: '',
+                    diagramUrl: '',
+                    processNodes: [],
+                    historyNodes: [],
+                },
+            });
         });
     },
 

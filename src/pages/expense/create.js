@@ -1,11 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const api_1 = require("../../services/api");
+
 Page({
     data: {
         isEdit: false,
+        orderId: null,
         orderNo: '',
         statusName: '',
-        currentUser: '张三',
+        currentUser: '',
         currentDate: '',
         occurDate: '',
         remark: '',
@@ -13,41 +16,59 @@ Page({
             { amount: '', subject: '', object: '' }
         ],
         totalAmount: '0.00',
-        bankAccountIndex: 0,
-        bankAccount: '',
-        bankAccountName: '',
-        bankName: '',
-        bankAccountNo: '',
-        bankAccountList: ['基本户 尾号1234', '一般户 尾号5678', '采购专户 尾号9012', '费用户 尾号3456', '支付宝', '微信支付'],
+        bankAccountIndex: -1,
+        bankAccountId: null,
+        bankAccountList: [],
         attachments: [],
+        expenseTypeIndex: 0,
+        expenseType: 'TRAVEL',
+        expenseTypeList: [
+            { code: 'TRAVEL', name: '差旅费' },
+            { code: 'TRANSPORT', name: '交通费' },
+            { code: 'ENTERTAINMENT', name: '业务招待费' },
+            { code: 'OFFICE', name: '办公费' },
+            { code: 'OTHER', name: '其他' },
+        ],
+        submitting: false,
     },
     onLoad: function(options) {
+        const app = getApp();
+        const userInfo = (app && app.globalData && app.globalData.userInfo) || {};
         const now = new Date();
-        const dateStr = now.getFullYear() + '-' + 
-            String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+        const dateStr = now.getFullYear() + '-' +
+            String(now.getMonth() + 1).padStart(2, '0') + '-' +
             String(now.getDate()).padStart(2, '0');
-        this.setData({ currentDate: dateStr });
+        this.setData({
+            currentUser: userInfo.realName || userInfo.username || '未知',
+            currentDate: dateStr,
+            occurDate: dateStr,
+        });
+        this.loadBankAccounts();
         if (options.id) {
-            this.setData({ 
-                isEdit: true, 
-                orderNo: 'EX20260401001', 
-                statusName: '已提交',
-                expenseItems: [
-                    { amount: '2000', subject: '深圳出差机票', object: '南方航空' },
-                    { amount: '800', subject: '客户宴请', object: '华为科技' },
-                    { amount: '500', subject: '出租车费', object: '' },
-                ],
-                occurDate: '2026-04-01',
-                remark: '深圳出差拜访客户',
-                totalAmount: '3300.00',
-            });
+            this.setData({ isEdit: true, orderId: Number(options.id) });
         }
+    },
+    loadBankAccounts: function() {
+        const self = this;
+        api_1.getAllAccounts().then(function(list) {
+            const accounts = Array.isArray(list) ? list : ((list && list.records) || []);
+            self.setData({ bankAccountList: accounts });
+        }).catch(function(err) {
+            console.error('加载银行账户失败', err);
+        });
     },
     onOccurDateChange: function(e) {
         this.setData({ occurDate: e.detail.value });
     },
     onRemarkInput: function(e) {
         this.setData({ remark: e.detail.value });
+    },
+    onExpenseTypeChange: function(e) {
+        const index = e.detail.value;
+        this.setData({
+            expenseTypeIndex: index,
+            expenseType: this.data.expenseTypeList[index].code,
+        });
     },
     onAddExpenseItem: function() {
         const items = this.data.expenseItems;
@@ -88,21 +109,19 @@ Page({
     calculateTotal: function() {
         const items = this.data.expenseItems;
         let total = 0;
-        items.forEach(item => {
+        items.forEach(function(item) {
             total += parseFloat(item.amount || 0);
         });
         this.setData({ totalAmount: total.toFixed(2) });
     },
     onBankAccountChange: function(e) {
         const index = e.detail.value;
-        const names = ['基本户 尾号1234', '一般户 尾号5678', '采购专户 尾号9012', '费用户 尾号3456', '支付宝', '微信支付'];
-        const banks = ['中国工商银行深圳南山支行', '中国农业银行广州天河支行', '中国银行东莞分行', '招商银行深圳福田支行', '', ''];
-        const nos = ['6222 **** **** 1234', '6228 **** **** 5678', '6217 **** **** 9012', '6226 **** **** 3456', '', ''];
+        const list = this.data.bankAccountList;
+        const acc = list[index];
+        if (!acc) return;
         this.setData({
             bankAccountIndex: index,
-            bankAccountName: names[index],
-            bankName: banks[index],
-            bankAccountNo: nos[index],
+            bankAccountId: acc.id,
         });
     },
     onAddAttachment: function() {
@@ -127,14 +146,14 @@ Page({
     onCancel: function() {
         wx.navigateBack();
     },
-    onSave: function() {
+    validate: function() {
         if (!this.data.occurDate) {
             wx.showToast({ title: '请选择发生时间', icon: 'none' });
-            return;
+            return false;
         }
         if (!this.data.remark) {
             wx.showToast({ title: '请输入事由说明', icon: 'none' });
-            return;
+            return false;
         }
         const items = this.data.expenseItems;
         let hasValidItem = false;
@@ -146,49 +165,53 @@ Page({
         }
         if (!hasValidItem) {
             wx.showToast({ title: '请至少添加一笔费用明细', icon: 'none' });
-            return;
+            return false;
         }
-        wx.showToast({ title: '保存成功', icon: 'success' });
-        setTimeout(() => {
-            wx.navigateBack();
-        }, 1500);
+        return true;
     },
-    onSaveAndSubmit: function() {
-        if (!this.data.occurDate) {
-            wx.showToast({ title: '请选择发生时间', icon: 'none' });
-            return;
-        }
-        if (!this.data.remark) {
-            wx.showToast({ title: '请输入事由说明', icon: 'none' });
-            return;
-        }
-        const items = this.data.expenseItems;
-        let hasValidItem = false;
-        for (let item of items) {
-            if (item.amount || item.subject || item.object) {
-                hasValidItem = true;
-                break;
-            }
-        }
-        if (!hasValidItem) {
-            wx.showToast({ title: '请至少添加一笔费用明细', icon: 'none' });
-            return;
-        }
-        if (!this.data.bankAccount) {
+    buildPayload: function() {
+        const total = parseFloat(this.data.totalAmount) || 0;
+        return {
+            expenseType: this.data.expenseType,
+            amount: total,
+            reason: this.data.remark,
+            bankAccountId: this.data.bankAccountId,
+            remark: this.data.remark,
+        };
+    },
+    doSave: function(submitAfterSave) {
+        const self = this;
+        if (!this.validate()) return;
+        if (submitAfterSave && !this.data.bankAccountId) {
             wx.showToast({ title: '请选择支出账户', icon: 'none' });
             return;
         }
-        wx.showModal({
-            title: '确认提交',
-            content: '确定要保存并提交这笔报销单吗？',
-            success: (res) => {
-                if (res.confirm) {
-                    wx.showToast({ title: '提交成功', icon: 'success' });
-                    setTimeout(() => {
-                        wx.navigateBack();
-                    }, 1500);
-                }
+        this.setData({ submitting: true });
+        wx.showLoading({ title: '保存中...' });
+        api_1.createExpense(this.buildPayload()).then(function(res) {
+            const id = (res && res.id) || res;
+            if (submitAfterSave) {
+                return api_1.submitExpense(id);
             }
+            return id;
+        }).then(function() {
+            wx.hideLoading();
+            self.setData({ submitting: false });
+            wx.showToast({ title: submitAfterSave ? '提交成功' : '保存成功', icon: 'success' });
+            setTimeout(function() { wx.navigateBack(); }, 1200);
+        }).catch(function(err) {
+            wx.hideLoading();
+            self.setData({ submitting: false });
+            console.error('保存报销单失败', err);
+            wx.showToast({ title: (err && err.message) || '保存失败', icon: 'none' });
         });
+    },
+    onSave: function() {
+        if (this.data.submitting) return;
+        this.doSave(false);
+    },
+    onSaveAndSubmit: function() {
+        if (this.data.submitting) return;
+        this.doSave(true);
     },
 });
