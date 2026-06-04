@@ -133,7 +133,7 @@
     wx:if="{{status !== 'DRAFT'}}"
     showToggle="{{true}}"
     status="{{status}}"
-    bizType="PAYMENT"
+    bizType="PAYMENT_ORDER"
     bizId="{{id}}"
     processInstanceId="{{processInstanceId}}"
     currentTask="{{processInfo.currentTask}}"

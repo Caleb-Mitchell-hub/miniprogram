@@ -89,8 +89,6 @@ exports.getUnpaidPayables = getUnpaidPayables;
 exports.createPayable = createPayable;
 exports.updatePayable = updatePayable;
 exports.deletePayable = deletePayable;
-exports.getReceiptList = getReceiptList;
-exports.getReceiptDetail = getReceiptDetail;
 exports.getReceivableList = getReceivableList;
 exports.getReceivableDetail = getReceivableDetail;
 exports.getReceivableSummary = getReceivableSummary;
@@ -98,10 +96,13 @@ exports.getUnreceivedReceivables = getUnreceivedReceivables;
 exports.createReceivable = createReceivable;
 exports.updateReceivable = updateReceivable;
 exports.deleteReceivable = deleteReceivable;
-exports.createPayment = createPayment;
-exports.getPaymentList = getPaymentList;
-exports.getPaymentDetail = getPaymentDetail;
-exports.createReceipt = createReceipt;
+// ============ 付款单模块（已删除）============
+// 原 getPaymentList / getPaymentDetail / createPayment 函数（指向不存在的 /api/finance/payment/*）已删除，
+// 请使用下面的 getPaymentOrderList / getPaymentOrderDetail / createPaymentOrder（指向 /api/finance/payment-order/*）
+
+// ============ 收款单模块（已删除）============
+// 原 getReceiptList / getReceiptDetail / createReceipt 函数（指向不存在的 /api/finance/receipt/*）已删除，
+// 请使用下面的 getReceiptOrderList / getReceiptOrderDetail / createReceiptOrder（指向 /api/finance/receipt-order/*）
 exports.getTransferList = getTransferList;
 exports.getTransferDetail = getTransferDetail;
 exports.createTransfer = createTransfer;
@@ -768,45 +769,13 @@ function deleteReceivable(id) {
     return (0, request_1.del)(`/api/finance/receivable/${id}`);
 }
 
-// ============ 付款单模块 ============
-/**
- * 分页查询付款单
- */
-function getPaymentList(params) {
-    return (0, request_1.get)('/api/finance/payment/list', params);
-}
-/**
- * 获取付款单详情
- */
-function getPaymentDetail(id) {
-    return (0, request_1.get)(`/api/finance/payment/${id}`);
-}
-/**
- * 创建付款单
- */
-function createPayment(data) {
-    return (0, request_1.post)('/api/finance/payment', data);
-}
+// ============ 付款单模块（已删除）============
+// 原 getPaymentList / getPaymentDetail / createPayment 函数（指向不存在的 /api/finance/payment/*）已删除，
+// 请使用下面的 getPaymentOrderList / getPaymentOrderDetail / createPaymentOrder（指向 /api/finance/payment-order/*）
 
-// ============ 收款单模块 ============
-/**
- * 分页查询收款单
- */
-function getReceiptList(params) {
-    return (0, request_1.get)('/api/finance/receipt/list', params);
-}
-/**
- * 获取收款单详情
- */
-function getReceiptDetail(id) {
-    return (0, request_1.get)(`/api/finance/receipt/${id}`);
-}
-/**
- * 创建收款单
- */
-function createReceipt(data) {
-    return (0, request_1.post)('/api/finance/receipt', data);
-}
+// ============ 收款单模块（已删除）============
+// 原 getReceiptList / getReceiptDetail / createReceipt 函数（指向不存在的 /api/finance/receipt/*）已删除，
+// 请使用下面的 getReceiptOrderList / getReceiptOrderDetail / createReceiptOrder（指向 /api/finance/receipt-order/*）
 
 // ============ 内部转账模块 ============
 /**

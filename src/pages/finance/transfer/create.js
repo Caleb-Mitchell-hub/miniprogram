@@ -22,6 +22,7 @@ Page({
         },
 
         accounts: [],
+        toAccounts: [],
         fromAccountIndex: -1,
         toAccountIndex: -1,
         submitting: false,
@@ -49,7 +50,7 @@ Page({
         const self = this;
         api_1.getAllAccounts().then(function(list) {
             const accounts = Array.isArray(list) ? list : ((list && list.records) || []);
-            self.setData({ accounts: accounts });
+            self.setData({ accounts: accounts, toAccounts: accounts });
         }).catch(function(err) {
             console.error('加载账户失败', err);
         });
@@ -63,16 +64,23 @@ Page({
         const index = e.detail.value;
         const account = this.data.accounts[index];
         if (!account) return;
+        // 转入账户需排除已选的转出账户
+        const toAccounts = this.data.accounts.filter(a => a.id !== account.id);
         this.setData({
             fromAccountIndex: index,
+            toAccountIndex: -1,
+            toAccounts: toAccounts,
             'form.fromAccountId': account.id,
             'form.fromAccountName': account.accountName || account.name || '',
+            // 重新选择转出时清空转入
+            'form.toAccountId': null,
+            'form.toAccountName': '',
         });
     },
 
     onToAccountChange: function(e) {
         const index = e.detail.value;
-        const account = this.data.accounts[index];
+        const account = this.data.toAccounts[index];
         if (!account) return;
         this.setData({
             toAccountIndex: index,

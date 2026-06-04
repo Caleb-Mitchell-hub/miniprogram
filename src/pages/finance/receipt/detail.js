@@ -24,6 +24,7 @@ Page({
         receivableList: [],
         accountList: [],
         receiptRecords: [],
+        status: '',
         processInfo: {
             currentTask: null,
             finished: false,
@@ -58,27 +59,30 @@ Page({
         var self = this;
         wx.showLoading({ title: '加载中...' });
         Promise.all([
-            api.getReceiptDetail(id),
+            api.getReceiptOrderDetail(id),
             api.getAllAccounts()
         ]).then(function(res) {
             var detail = res[0] || {};
             var accounts = res[1] || [];
+            // 后端 ReceiptOrder → 前端 formData 字段映射
             self.setData({
                 formData: {
-                    receivableId: detail.receivableId || '',
-                    receivableBillNo: detail.receivableBillNo || '',
+                    receivableId: detail.relatedAccountReceivableId || '',
+                    receivableBillNo: detail.relatedAccountReceivableNo || '',
                     customerName: detail.customerName || '',
-                    totalAmount: detail.totalAmount || '',
-                    receivedAmount: detail.receivedAmount || '',
-                    remainAmount: detail.remainAmount || '',
-                    receiptAmount: detail.receiptAmount || '',
+                    totalAmount: detail.amount || '',
+                    receivedAmount: detail.writeOffAmount || '',
+                    remainAmount: '',
+                    receiptAmount: detail.amount || '',
                     accountId: detail.accountId || '',
                     accountName: detail.accountName || '',
                     receiptDate: detail.receiptDate || '',
                     remark: detail.remark || ''
                 },
-                accountBalance: detail.accountBalance || '0',
-                receiptRecords: detail.receiptRecords || [],
+                accountBalance: '0',
+                receiptRecords: [],
+                status: detail.status || '',
+                processInstanceId: detail.processInstanceId || '',
                 accountList: accounts
             });
             self.loadProcessInfo();
@@ -92,11 +96,11 @@ Page({
 
     loadProcessInfo: function() {
         var self = this;
-        var bizId = this.data.formData.receivableId || this.data.id;
-        if (!bizId) return;
+        var orderId = this.data.id;
+        if (!orderId) return;
         Promise.all([
-            api.getCurrentTask('RECEIPT', bizId),
-            api.getProcessHistory('RECEIPT', bizId),
+            api.getCurrentTask('RECEIPT_ORDER', orderId),
+            api.getProcessHistory('RECEIPT_ORDER', orderId),
         ]).then(function(results) {
             var currentTask = results[0];
             var historyData = results[1] || {};
@@ -202,7 +206,6 @@ Page({
         });
     },
 
-    // 选择账户
     onSelectAccount: function() {
         if (this.data.isView) return;
         const list = this.data.accountList;
@@ -220,10 +223,8 @@ Page({
         });
     },
 
-    // 输入收款金额
     onReceiptAmountInput: function(e) {
         const amount = e.detail.value;
-        // 验证金额不能超过可收金额
         if (parseFloat(amount) > parseFloat(this.data.formData.remainAmount)) {
             wx.showToast({ title: '收款金额不能超过可收金额', icon: 'none' });
             return;
@@ -231,17 +232,14 @@ Page({
         this.setData({ 'formData.receiptAmount': amount });
     },
 
-    // 选择收款日期
     onDateChange: function(e) {
         this.setData({ 'formData.receiptDate': e.detail.value });
     },
 
-    // 输入备注
     onRemarkInput: function(e) {
         this.setData({ 'formData.remark': e.detail.value });
     },
 
-    // 提交保存
     onSubmit: function() {
         var formData = this.data.formData;
         if (!formData.receivableId) {
@@ -258,14 +256,18 @@ Page({
         }
 
         var self = this;
+        var app = getApp();
+        var applicantId = (app && app.globalData && app.globalData.userInfo && app.globalData.userInfo.id) || 1;
         wx.showLoading({ title: '保存中...' });
-        api.createReceipt({
-            receivableId: formData.receivableId,
-            receiptAmount: formData.receiptAmount,
+        // 后端 ReceiptOrder 实体：customerId/accountId/amount/receiptMethod/receiptDate/relatedAccountReceivableId/writeOffAmount/remark
+        api.createReceiptOrder({
+            relatedAccountReceivableId: formData.receivableId,
+            amount: parseFloat(formData.receiptAmount),
+            writeOffAmount: parseFloat(formData.receiptAmount),
             accountId: formData.accountId,
             receiptDate: formData.receiptDate,
             remark: formData.remark
-        }).then(function() {
+        }, applicantId).then(function() {
             wx.showToast({ title: '保存成功', icon: 'success' });
             setTimeout(function() {
                 wx.navigateBack();
@@ -278,7 +280,6 @@ Page({
         });
     },
 
-    // 编辑模式
     onEdit: function() {
         this.setData({
             isView: false,
@@ -287,7 +288,6 @@ Page({
         wx.setNavigationBarTitle({ title: '编辑收款单' });
     },
 
-    // 查看关联应收单详情
     onViewReceivable: function() {
         const receivableId = this.data.formData.receivableId;
         if (receivableId) {

@@ -1,5 +1,15 @@
 "use strict";
-var api_1 = require("../../../services/api");
+var api = require('../../../services/api');
+
+// 付款单状态映射
+var STATUS_MAP = {
+    DRAFT: '草稿',
+    PENDING: '待审批',
+    APPROVED: '已审批',
+    PAID: '已付款',
+    CANCELLED: '已取消'
+};
+
 Page({
     data: {
         // 视图模式：create-创建, edit-编辑, view-查看
@@ -7,14 +17,16 @@ Page({
         isCreate: false,
         id: null,
         isView: true,
+        status: '',
         // 账户信息
-        accountBalance: '500,000',
-        // 表单数据
+        accountBalance: '0',
+        // 表单数据（前端字段名，wxml 引用）
         formData: {
             payableId: '',
             payableBillNo: '',
             supplierName: '',
             totalAmount: '',
+            paidAmount: '',
             remainAmount: '',
             paymentAmount: '',
             accountId: '',
@@ -25,10 +37,7 @@ Page({
         // 可选择的应付单列表
         payableList: [],
         // 可选择的账户列表
-        accountList: [
-            { id: 1, name: '基本户', balance: '500,000' },
-            { id: 2, name: '采购专户', balance: '200,000' }
-        ],
+        accountList: [],
         // 关联的付款记录
         paymentRecords: [],
         // 审批流程信息
@@ -43,11 +52,6 @@ Page({
     },
 
     onLoad: function(options) {
-        // 状态说明：
-        // - isCreate: 是否为创建模式
-        // - isView: 是否为查看模式（与编辑模式相对）
-        // - viewMode: 'create' | 'edit' | 'view'
-
         if (options.action === 'create') {
             this.setData({
                 isCreate: true,
@@ -56,12 +60,11 @@ Page({
             });
             wx.setNavigationBarTitle({ title: '新建付款单' });
         } else if (options.id) {
-            this.setData({ id: options.id, isCreate: false, viewMode: 'view' });
+            this.setData({ id: Number(options.id), isCreate: false, viewMode: 'view' });
             wx.setNavigationBarTitle({ title: '付款单详情' });
             this.loadDetail(options.id);
         }
 
-        // 如果有带入的应付单ID
         if (options.payableId) {
             this.setData({ 'formData.payableId': options.payableId });
         }
@@ -71,29 +74,29 @@ Page({
         var self = this;
         wx.showLoading({ title: '加载中...' });
         Promise.all([
-            api_1.getPaymentDetail(id),
-            api_1.getAllAccounts()
+            api.getPaymentOrderDetail(id),
+            api.getAllAccounts()
         ]).then(function(res) {
             var detail = res[0] || {};
             var accounts = res[1] || [];
+            // 后端 PaymentOrder → 前端 formData 字段映射
             self.setData({
                 formData: {
-                    payableId: detail.payableId || '',
-                    payableBillNo: detail.payableBillNo || '',
+                    payableId: detail.relatedAccountPayableId || '',
+                    payableBillNo: detail.relatedAccountPayableNo || '',
                     supplierName: detail.supplierName || '',
-                    totalAmount: detail.totalAmount || '',
-                    paidAmount: detail.paidAmount || '',
-                    remainAmount: detail.remainAmount || '',
-                    paymentAmount: detail.paymentAmount || '',
+                    totalAmount: detail.amount || '',
+                    paidAmount: detail.writeOffAmount || '',
+                    remainAmount: '',
+                    paymentAmount: detail.amount || '',
                     accountId: detail.accountId || '',
                     accountName: detail.accountName || '',
                     paymentDate: detail.paymentDate || '',
                     remark: detail.remark || ''
                 },
-                accountBalance: detail.accountBalance || '0',
-                paymentRecords: detail.paymentRecords || [],
-                status: detail.status,
-                bizType: 'PAYMENT',
+                accountBalance: '0',
+                paymentRecords: [],
+                status: detail.status || '',
                 processInstanceId: detail.processInstanceId || '',
                 accountList: accounts
             });
@@ -108,36 +111,24 @@ Page({
 
     loadProcessInfo: function() {
         var self = this;
-        var formData = this.data.formData;
-        if (!formData.payableId) return;
-
+        var orderId = this.data.id;
+        if (!orderId) return;
         Promise.all([
-            api_1.getCurrentTask('PAYMENT', formData.payableId),
-            api_1.getProcessHistory('PAYMENT', formData.payableId),
+            api.getCurrentTask('PAYMENT_ORDER', orderId),
+            api.getProcessHistory('PAYMENT_ORDER', orderId),
         ]).then(function(results) {
             var currentTask = results[0];
             var historyData = results[1] || {};
             var historyNodes = historyData.historyNodes || [];
-
-            if (!historyNodes || historyNodes.length === 0) {
-                historyNodes = [
-                    { nodeName: '提交付款', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: formData.createBy || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
-                    { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
-                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
-                ];
-            }
-
             var processNodes = historyNodes.map(function(node) {
                 var status = node.action;
                 var statusText = node.actionText || '';
                 var isCurrent = false;
-
                 if (node.nodeType === 'USER_TASK' && !node.endTime) {
                     status = 'PENDING';
                     statusText = '待审批';
                     isCurrent = true;
                 }
-
                 return {
                     nodeName: node.nodeName,
                     status: status,
@@ -148,23 +139,21 @@ Page({
                     isCurrent: isCurrent
                 };
             });
-
-            if (!currentTask && processNodes.length > 0) {
+            var activeCurrentTask = currentTask;
+            if (!activeCurrentTask && processNodes.length > 0) {
                 var pendingNode = processNodes.find(function(n) { return n.isCurrent; });
                 if (pendingNode) {
-                    currentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
+                    activeCurrentTask = { taskName: pendingNode.nodeName, assigneeName: pendingNode.assigneeName };
                 }
             }
-
             var finished = historyData.finished;
             if (processNodes.length > 0 && !finished) {
                 var hasEndNode = processNodes.some(function(n) { return n.nodeType === 'END_EVENT' && n.endTime; });
                 if (hasEndNode) finished = true;
             }
-
             self.setData({
                 processInfo: {
-                    currentTask: currentTask,
+                    currentTask: activeCurrentTask,
                     finished: finished || false,
                     resultText: historyData.resultText || (finished ? '通过' : ''),
                     diagramUrl: historyData.diagramUrl || '',
@@ -173,37 +162,15 @@ Page({
                 }
             });
         }).catch(function(err) {
-            console.error('加载审批信息失败，使用模拟数据');
-            var mockHistoryNodes = [
-                { nodeName: '提交付款', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
-                { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '财务小王', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
-                { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
-            ];
-            var mockProcessNodes = mockHistoryNodes.map(function(node) {
-                var status = node.action;
-                var isCurrent = false;
-                if (node.nodeType === 'USER_TASK' && !node.endTime) {
-                    status = 'PENDING';
-                    isCurrent = true;
-                }
-                return {
-                    nodeName: node.nodeName,
-                    status: status,
-                    statusText: node.actionText,
-                    assigneeName: node.assigneeName,
-                    endTime: node.endTime,
-                    comment: node.comment,
-                    isCurrent: isCurrent
-                };
-            });
+            console.warn('加载审批流失败', err);
             self.setData({
                 processInfo: {
-                    currentTask: { taskName: '财务审批', assigneeName: '财务小王' },
-                    finished: true,
-                    resultText: '通过',
+                    currentTask: null,
+                    finished: false,
+                    resultText: '',
                     diagramUrl: '',
-                    processNodes: mockProcessNodes,
-                    historyNodes: mockHistoryNodes,
+                    processNodes: [],
+                    historyNodes: []
                 }
             });
         });
@@ -214,7 +181,7 @@ Page({
         var self = this;
         if (this.data.isView) return;
         wx.showLoading({ title: '加载中...' });
-        api_1.getUnpaidPayables().then(function(list) {
+        api.getUnpaidPayables().then(function(list) {
             wx.hideLoading();
             self.setData({ payableList: list || [] });
             self.showPayablePicker();
@@ -267,7 +234,6 @@ Page({
     // 输入付款金额
     onPaymentAmountInput: function(e) {
         const amount = e.detail.value;
-        // 验证金额不能超过可付金额
         if (parseFloat(amount) > parseFloat(this.data.formData.remainAmount)) {
             wx.showToast({ title: '付款金额不能超过可付金额', icon: 'none' });
             return;
@@ -294,22 +260,23 @@ Page({
         if (!formData.paymentAmount || parseFloat(formData.paymentAmount) <= 0) {
             wx.showToast({ title: '请输入付款金额', icon: 'none' }); return;
         }
-        if (parseFloat(formData.paymentAmount) > parseFloat(formData.remainAmount)) {
-            wx.showToast({ title: '付款金额不能超过可付金额', icon: 'none' }); return;
-        }
         if (!formData.accountId) {
             wx.showToast({ title: '请选择付款账户', icon: 'none' }); return;
         }
 
         var self = this;
+        var app = getApp();
+        var applicantId = (app && app.globalData && app.globalData.userInfo && app.globalData.userInfo.id) || 1;
         wx.showLoading({ title: '保存中...' });
-        api_1.createPayment({
-            payableId: formData.payableId,
-            paymentAmount: formData.paymentAmount,
+        // 后端 PaymentOrder 实体：supplierId/accountId/amount/paymentMethod/paymentDate/relatedAccountPayableId/writeOffAmount/remark
+        api.createPaymentOrder({
+            relatedAccountPayableId: formData.payableId,
+            amount: parseFloat(formData.paymentAmount),
+            writeOffAmount: parseFloat(formData.paymentAmount),
             accountId: formData.accountId,
             paymentDate: formData.paymentDate,
             remark: formData.remark
-        }).then(function() {
+        }, applicantId).then(function() {
             wx.showToast({ title: '保存成功', icon: 'success' });
             setTimeout(function() {
                 wx.navigateBack();

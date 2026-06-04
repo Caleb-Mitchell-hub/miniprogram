@@ -130,12 +130,12 @@
 
   <!-- 审批流程组件（仅查看模式） -->
   <approval-panel
-    wx:if="{{!isCreate && isView && formData.receivableId}}"
+    wx:if="{{!isCreate && isView && id}}"
     showToggle="{{true}}"
-    status="{{formData.status}}"
-    bizType="RECEIPT"
-    bizId="{{formData.receivableId}}"
-    processInstanceId="{{formData.processInstanceId || ''}}"
+    status="{{status}}"
+    bizType="RECEIPT_ORDER"
+    bizId="{{id}}"
+    processInstanceId="{{processInstanceId || ''}}"
     currentTask="{{processInfo.currentTask}}"
     finished="{{processInfo.finished}}"
     resultText="{{processInfo.resultText}}"

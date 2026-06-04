@@ -1,6 +1,15 @@
 "use strict";
 var api = require('../../../services/api');
 
+// 付款单状态映射（DRAFT/PENDING/APPROVED/PAID/CANCELLED）
+var STATUS_MAP = {
+    DRAFT: '草稿',
+    PENDING: '待审批',
+    APPROVED: '已审批',
+    PAID: '已付款',
+    CANCELLED: '已取消'
+};
+
 Page({
     data: {
         keyword: '',
@@ -23,20 +32,34 @@ Page({
 
     loadData: function() {
         var self = this;
-        var params = { page: 1, pageSize: 100 };
-        if (this.data.keyword) params.keyword = this.data.keyword;
-        if (this.data.filterStatus !== 'all') params.status = this.data.filterStatus;
-
-        api.getPaymentList(params).then(function(res) {
-            var records = res.records || [];
+        api.getPaymentOrderList().then(function(list) {
+            // 后端返回 List<PaymentOrder>（非分页）
+            var records = Array.isArray(list) ? list : [];
+            // 字段映射：PaymentOrder → 前端展示
+            var items = records.map(function(it) {
+                return {
+                    id: it.id,
+                    billNo: it.paymentNo,
+                    supplierName: it.supplierName,
+                    relatedBillNo: it.relatedAccountPayableNo,
+                    totalAmount: it.amount,
+                    paidAmount: it.writeOffAmount || 0,
+                    accountName: it.accountName,
+                    paymentMethod: it.paymentMethod,
+                    paymentDate: it.paymentDate,
+                    createDate: it.createdAt,
+                    status: it.status,
+                    statusText: STATUS_MAP[it.status] || it.status
+                };
+            });
             var totalAmount = 0;
             var paidAmount = 0;
-            records.forEach(function(item) {
+            items.forEach(function(item) {
                 totalAmount += Number(item.totalAmount) || 0;
                 paidAmount += Number(item.paidAmount) || 0;
             });
             self.setData({
-                list: records,
+                list: items,
                 stats: {
                     totalAmount: totalAmount > 0 ? totalAmount.toLocaleString() : '0',
                     paidAmount: paidAmount > 0 ? paidAmount.toLocaleString() : '0',

@@ -1,5 +1,4 @@
 <view class="page-container">
-  <!-- 表单区域 -->
   <scroll-view scroll-y class="form-scroll">
     <view class="form-section">
       <!-- 基本信息 -->
@@ -23,25 +22,6 @@
           <view class="form-item">
             <text class="form-label">制单时间</text>
             <text class="form-value gray">{{currentDate}}</text>
-          </view>
-        </view>
-      </view>
-
-      <!-- 交易类型 -->
-      <view class="form-group">
-        <view class="form-title">交易类型</view>
-        <view class="type-selector">
-          <view class="type-item {{form.type === 'transfer' ? 'active' : ''}}" bindtap="onTypeChange" data-type="transfer">
-            <view class="type-icon transfer"></view>
-            <text>转账</text>
-          </view>
-          <view class="type-item {{form.type === 'income' ? 'active' : ''}}" bindtap="onTypeChange" data-type="income">
-            <view class="type-icon income"></view>
-            <text>收款</text>
-          </view>
-          <view class="type-item {{form.type === 'expense' ? 'active' : ''}}" bindtap="onTypeChange" data-type="expense">
-            <view class="type-icon expense"></view>
-            <text>付款</text>
           </view>
         </view>
       </view>
@@ -74,29 +54,12 @@
         <view class="form-row">
           <view class="form-item full">
             <text class="form-label required">转入账户</text>
-            <view class="account-row">
-              <picker class="form-picker flex-1" bindchange="onToAccountChange" value="{{toAccountIndex}}" range="{{toAccounts}}" range-key="name">
-                <view class="picker-value">
-                  <text class="{{form.toAccountId ? '' : 'placeholder'}}">{{form.toAccountName || '请选择账户'}}</text>
-                  <text class="arrow">▼</text>
-                </view>
-              </picker>
-              <view class="external-toggle {{form.isExternal ? 'active' : ''}}" bindtap="onExternalToggle">
-                <text>外部</text>
+            <picker class="form-picker" bindchange="onToAccountChange" value="{{toAccountIndex}}" range="{{toAccounts}}" range-key="name">
+              <view class="picker-value">
+                <text class="{{form.toAccountId ? '' : 'placeholder'}}">{{form.toAccountName || '请选择账户'}}</text>
+                <text class="arrow">▼</text>
               </view>
-            </view>
-          </view>
-        </view>
-        <view class="form-row" wx:if="{{form.isExternal}}">
-          <view class="form-item full">
-            <text class="form-label">外部账户名称</text>
-            <input class="form-input" placeholder="请输入外部账户名称" bindinput="onExternalNameInput" value="{{form.externalName}}" />
-          </view>
-        </view>
-        <view class="form-row" wx:if="{{form.isExternal}}">
-          <view class="form-item full">
-            <text class="form-label">开户行（选填）</text>
-            <input class="form-input" placeholder="请输入开户行" bindinput="onExternalBankInput" value="{{form.externalBank}}" />
+            </picker>
           </view>
         </view>
       </view>
@@ -106,7 +69,7 @@
         <view class="form-title">金额信息</view>
         <view class="form-row">
           <view class="form-item full">
-            <text class="form-label required">交易金额</text>
+            <text class="form-label required">转账金额</text>
             <view class="amount-row">
               <text class="currency">¥</text>
               <input class="amount-input" type="digit" placeholder="0.00" bindinput="onAmountInput" value="{{form.amount}}" />
@@ -118,25 +81,8 @@
             <text class="form-label">手续费（选填）</text>
             <view class="amount-row">
               <text class="currency">¥</text>
-              <input class="amount-input" type="digit" placeholder="0.00" bindinput="onCommissionInput" value="{{form.commission}}" />
+              <input class="amount-input" type="digit" placeholder="0.00" bindinput="onFeeInput" value="{{form.fee}}" />
             </view>
-          </view>
-        </view>
-        <view class="form-row">
-          <view class="form-item full">
-            <text class="form-label">支付方式</text>
-            <picker class="form-picker" bindchange="onPaymentMethodChange" value="{{paymentMethodIndex}}" range="{{paymentMethods}}">
-              <view class="picker-value">
-                <text class="{{form.paymentMethod ? '' : 'placeholder'}}">{{form.paymentMethodName || '请选择支付方式'}}</text>
-                <text class="arrow">▼</text>
-              </view>
-            </picker>
-          </view>
-        </view>
-        <view class="form-row">
-          <view class="form-item full">
-            <text class="form-label">参考号/支票号（选填）</text>
-            <input class="form-input" placeholder="请输入参考号" bindinput="onReferenceInput" value="{{form.referenceNo}}" />
           </view>
         </view>
       </view>
@@ -150,26 +96,6 @@
           </view>
         </view>
       </view>
-
-      <!-- 附件上传 -->
-      <view class="form-group">
-        <view class="form-title">附件</view>
-        <view class="upload-section">
-          <view class="upload-title">凭证附件</view>
-          <view class="upload-list">
-            <view class="upload-item" wx:for="{{attachments}}" wx:key="index">
-              <image class="upload-image" src="{{item}}" mode="aspectFill" />
-              <view class="upload-remove" bindtap="onRemoveAttachment" data-index="{{index}}">
-                <text>X</text>
-              </view>
-            </view>
-            <view class="upload-add" bindtap="onAddAttachment" wx:if="{{attachments.length < 10}}">
-              <text class="add-icon">+</text>
-            </view>
-          </view>
-          <text class="upload-hint">最多上传10张附件照片</text>
-        </view>
-      </view>
     </view>
   </scroll-view>
 
@@ -178,11 +104,8 @@
     <view class="btn btn-cancel" bindtap="onCancel">
       <text>取消</text>
     </view>
-    <view class="btn btn-save" bindtap="onSave">
+    <view class="btn btn-submit" bindtap="onSave">
       <text>保存</text>
-    </view>
-    <view class="btn btn-submit" bindtap="onSaveAndSubmit">
-      <text>保存提交</text>
     </view>
   </view>
 </view>

@@ -1,6 +1,15 @@
 "use strict";
 var api = require('../../../services/api');
 
+// 收款单状态映射（DRAFT/PENDING/APPROVED/RECEIVED/CANCELLED）
+var STATUS_MAP = {
+    DRAFT: '草稿',
+    PENDING: '待审批',
+    APPROVED: '已审批',
+    RECEIVED: '已收款',
+    CANCELLED: '已取消'
+};
+
 Page({
     data: {
         keyword: '',
@@ -23,20 +32,34 @@ Page({
 
     loadData: function() {
         var self = this;
-        var params = { page: 1, pageSize: 100 };
-        if (this.data.keyword) params.keyword = this.data.keyword;
-        if (this.data.filterStatus !== 'all') params.status = this.data.filterStatus;
-
-        api.getReceiptList(params).then(function(res) {
-            var records = res.records || [];
+        api.getReceiptOrderList().then(function(list) {
+            // 后端返回 List<ReceiptOrder>（非分页）
+            var records = Array.isArray(list) ? list : [];
+            // 字段映射：ReceiptOrder → 前端展示
+            var items = records.map(function(it) {
+                return {
+                    id: it.id,
+                    billNo: it.receiptNo,
+                    customerName: it.customerName,
+                    relatedBillNo: it.relatedAccountReceivableNo,
+                    totalAmount: it.amount,
+                    receivedAmount: it.writeOffAmount || 0,
+                    accountName: it.accountName,
+                    receiptMethod: it.receiptMethod,
+                    receiptDate: it.receiptDate,
+                    createDate: it.createdAt,
+                    status: it.status,
+                    statusText: STATUS_MAP[it.status] || it.status
+                };
+            });
             var totalAmount = 0;
             var receivedAmount = 0;
-            records.forEach(function(item) {
+            items.forEach(function(item) {
                 totalAmount += Number(item.totalAmount) || 0;
                 receivedAmount += Number(item.receivedAmount) || 0;
             });
             self.setData({
-                list: records,
+                list: items,
                 stats: {
                     totalAmount: totalAmount > 0 ? totalAmount.toLocaleString() : '0',
                     receivedAmount: receivedAmount > 0 ? receivedAmount.toLocaleString() : '0',
