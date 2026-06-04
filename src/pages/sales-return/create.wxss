@@ -78,6 +78,11 @@
   box-sizing: border-box;
 }
 
+.description-input {
+  min-height: 200rpx;
+  line-height: 1.6;
+}
+
 /* 商品明细 */
 .goods-list {
   background: #FFFFFF;

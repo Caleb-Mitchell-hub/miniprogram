@@ -34,6 +34,19 @@
     </view>
   </view>
 
+  <!-- 退货详细说明（与 PC 端对齐） -->
+  <view class="section">
+    <view class="section-title">退货详细说明</view>
+    <view class="info-card">
+      <textarea class="reason-input description-input"
+                placeholder="请输入客户退货的详细原因说明（如：包装破损 / 数量不对 / 质量问题 等）"
+                value="{{form.returnDescription}}"
+                bindinput="onDescriptionInput"
+                maxlength="2000"
+                auto-height />
+    </view>
+  </view>
+
   <!-- 商品明细 -->
   <view class="section" wx:if="{{items.length > 0}}">
     <view class="section-title">

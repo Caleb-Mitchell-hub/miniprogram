@@ -164,6 +164,18 @@ exports.getPurchaseReport = getPurchaseReport;
 exports.getSalesReport = getSalesReport;
 exports.getFinanceReport = getFinanceReport;
 exports.uploadImage = uploadImage;
+// ============ 销售退货模块 ============
+exports.getSalesReturnList = getSalesReturnList;
+exports.getSalesReturnDetail = getSalesReturnDetail;
+exports.getSalesReturnItems = getSalesReturnItems;
+exports.createSalesReturn = createSalesReturn;
+exports.updateSalesReturn = updateSalesReturn;
+exports.deleteSalesReturn = deleteSalesReturn;
+exports.submitSalesReturn = submitSalesReturn;
+exports.cancelSalesReturn = cancelSalesReturn;
+exports.approveSalesReturn = approveSalesReturn;
+exports.getReturnableSalesOrders = getReturnableSalesOrders;
+exports.getReturnableSalesItems = getReturnableSalesItems;
 const request_1 = require("../utils/request");
 // ============ 认证模块 ============
 /**
@@ -1218,4 +1230,78 @@ function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
             fail: reject,
         });
     });
+}
+// ============ 销售退货模块 ============
+/**
+ * 分页查询销售退货单
+ */
+function getSalesReturnList(params) {
+    return (0, request_1.get)('/api/sales-return/list', params);
+}
+/**
+ * 获取销售退货单详情
+ */
+function getSalesReturnDetail(id) {
+    return (0, request_1.get)(`/api/sales-return/${id}`);
+}
+/**
+ * 获取销售退货单明细
+ */
+function getSalesReturnItems(id) {
+    return (0, request_1.get)(`/api/sales-return/${id}/items`);
+}
+/**
+ * 创建销售退货单（DRAFT）
+ * 入参对齐后端 SalesReturnCreateRequest
+ */
+function createSalesReturn(data) {
+    return (0, request_1.post)('/api/sales-return', data);
+}
+/**
+ * 更新销售退货单（仅 DRAFT）
+ */
+function updateSalesReturn(id, data) {
+    return (0, request_1.put)(`/api/sales-return/${id}`, data);
+}
+/**
+ * 删除销售退货单（仅 DRAFT）
+ */
+function deleteSalesReturn(id) {
+    return (0, request_1.del)(`/api/sales-return/${id}`);
+}
+/**
+ * 提交销售退货单进入审批
+ */
+function submitSalesReturn(id) {
+    return (0, request_1.post)(`/api/sales-return/${id}/submit`, {});
+}
+/**
+ * 取消销售退货单
+ */
+function cancelSalesReturn(id) {
+    return (0, request_1.post)(`/api/sales-return/${id}/cancel`, {});
+}
+/**
+ * 审批销售退货单
+ */
+function approveSalesReturn(id, data) {
+    const params = [];
+    if (data.action)
+        params.push('action=' + encodeURIComponent(data.action));
+    if (data.rejectReason)
+        params.push('rejectReason=' + encodeURIComponent(data.rejectReason));
+    const queryString = params.length > 0 ? '?' + params.join('&') : '';
+    return (0, request_1.put)(`/api/sales-return/${id}/approve${queryString}`, {});
+}
+/**
+ * 获取可退货的销售订单
+ */
+function getReturnableSalesOrders(params) {
+    return (0, request_1.get)('/api/sales/order/returnable', params);
+}
+/**
+ * 获取销售订单的可退货明细
+ */
+function getReturnableSalesItems(salesOrderId) {
+    return (0, request_1.get)(`/api/sales/order/${salesOrderId}/returnable-items`);
 }

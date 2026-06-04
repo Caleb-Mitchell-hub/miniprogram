@@ -25,6 +25,7 @@ Page({
             warehouseName: '',
             returnDate: '',
             returnReason: '',
+            returnDescription: '',
         },
         // 仓库
         warehouses: [],
@@ -126,6 +127,10 @@ Page({
         this.setData({ 'form.returnReason': e.detail.value });
     },
 
+    onDescriptionInput(e) {
+        this.setData({ 'form.returnDescription': e.detail.value });
+    },
+
     onQtyInput(e) {
         const skuId = e.currentTarget.dataset.skuId;
         const val = e.detail.value;
@@ -165,6 +170,7 @@ Page({
             warehouseId: this.data.form.warehouseId,
             returnDate: this.data.form.returnDate,
             returnReason: this.data.form.returnReason,
+            returnDescription: this.data.form.returnDescription,
             items: this.data.items
                 .filter((it) => it.quantity > 0)
                 .map((it) => ({
