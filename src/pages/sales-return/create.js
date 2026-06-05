@@ -93,9 +93,20 @@ Page({
 
     loadReturnableSalesOrders() {
         getReturnableSalesOrders({ page: 1, pageSize: 50 }).then((res) => {
-            const list = (res && res.records) ? res.records : (Array.isArray(res) ? res : []);
+            const rawList = (res && res.records) ? res.records : (Array.isArray(res) ? res : []);
+            const list = rawList.map((item, index) => ({
+                ...item,
+                id: item.id || item.salesOrderId || item.orderId || null,
+                orderNo: item.orderNo || item.salesOrderNo || item.bizNo || `销售订单${index + 1}`,
+                totalAmount: item.totalAmount != null ? item.totalAmount : (item.amount || 0),
+            })).filter((item) => item.id);
             this.setData({ returnableOrders: list });
             if (!list.length) {
+                if (rawList.length) {
+                    console.warn('可退货销售订单原始数据存在，但缺少可用 id：', rawList);
+                    wx.showToast({ title: '销售订单数据异常，请联系管理员排查', icon: 'none', duration: 2500 });
+                    return;
+                }
                 console.warn('可退货销售订单为空：当前租户下没有已审批的销售订单');
             }
         }).catch((err) => {
@@ -150,11 +161,19 @@ Page({
             wx.showToast({ title: '暂无可退货销售订单（需在PC端审批通过）', icon: 'none', duration: 2500 });
             return;
         }
-        const itemList = returnableOrders.map((o) => `${o.orderNo}  ¥${o.totalAmount || 0}`);
+        const itemList = returnableOrders.map((o, index) => {
+            const orderNo = o.orderNo || o.salesOrderNo || o.bizNo || `销售订单${index + 1}`;
+            const amount = Number(o.totalAmount || o.amount || 0);
+            return `${orderNo}  ¥${amount}`;
+        });
         wx.showActionSheet({
             itemList,
             success: (res) => {
                 const order = returnableOrders[res.tapIndex];
+                if (!order || !order.id) {
+                    wx.showToast({ title: '销售订单数据异常，请重新进入页面', icon: 'none', duration: 2500 });
+                    return;
+                }
                 this.setData({ salesOrderId: order.id });
                 this.loadSalesOrderInfo(order.id);
             },
