@@ -55,8 +55,8 @@
   </view>
 
   <!-- 业务类型多选下拉面板 -->
-  <view class="dropdown-mask" wx:if="{{bizTypeDropdownOpen}}" bindtap="onCloseBizTypeDropdown" catchtouchmove="true"></view>
-  <view class="dropdown-panel {{bizTypeDropdownOpen ? 'open' : ''}}">
+  <view class="dropdown-mask" wx:if="{{bizTypeDropdownOpen}}" bindtap="onCloseBizTypeDropdown"></view>
+  <view class="dropdown-panel" wx:if="{{bizTypeDropdownOpen}}">
     <view class="dropdown-header">
       <text class="dropdown-title">选择业务类型</text>
       <text class="dropdown-reset" bindtap="onBizTypeSelectAll">全部重置</text>
@@ -67,7 +67,6 @@
         wx:for="{{bizTypeOptions}}"
         wx:key="value"
         data-value="{{item.value}}"
-        data-checked="{{filterBizTypes.indexOf(item.value) >= 0}}"
         bindtap="onBizTypeCheck">
         <view class="checkbox-box {{filterBizTypes.indexOf(item.value) >= 0 ? 'checked' : ''}}">
           <text wx:if="{{filterBizTypes.indexOf(item.value) >= 0}}">✓</text>

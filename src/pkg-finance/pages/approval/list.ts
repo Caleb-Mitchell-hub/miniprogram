@@ -97,11 +97,11 @@ Page({
   },
 
   onBizTypeCheck(e: any) {
-    const { value, checked } = e.currentTarget.dataset;
+    const { value } = e.currentTarget.dataset;
     const filterBizTypes = [...this.data.filterBizTypes];
-    if (checked) {
-      const idx = filterBizTypes.indexOf(value);
-      if (idx >= 0) filterBizTypes.splice(idx, 1);
+    const idx = filterBizTypes.indexOf(value);
+    if (idx >= 0) {
+      filterBizTypes.splice(idx, 1);
     } else {
       filterBizTypes.push(value);
     }

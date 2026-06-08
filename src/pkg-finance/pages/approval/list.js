@@ -81,11 +81,10 @@ Page({
 
     onBizTypeCheck: function(e) {
         var value = e.currentTarget.dataset.value;
-        var checked = e.currentTarget.dataset.checked;
         var filterBizTypes = this.data.filterBizTypes.slice();
-        if (checked) {
-            var idx = filterBizTypes.indexOf(value);
-            if (idx >= 0) filterBizTypes.splice(idx, 1);
+        var idx = filterBizTypes.indexOf(value);
+        if (idx >= 0) {
+            filterBizTypes.splice(idx, 1);
         } else {
             filterBizTypes.push(value);
         }

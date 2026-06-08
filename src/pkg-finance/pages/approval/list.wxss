@@ -251,12 +251,6 @@ page {
   z-index: 101;
   display: flex;
   flex-direction: column;
-  transform: translateY(100%);
-  transition: transform 0.25s ease;
-}
-
-.dropdown-panel.open {
-  transform: translateY(0);
 }
 
 .dropdown-header {
