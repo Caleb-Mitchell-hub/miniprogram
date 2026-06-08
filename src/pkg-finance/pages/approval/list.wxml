@@ -68,8 +68,8 @@
         wx:key="value"
         data-value="{{item.value}}"
         bindtap="onBizTypeCheck">
-        <view class="checkbox-box {{filterBizTypes.indexOf(item.value) >= 0 ? 'checked' : ''}}">
-          <text wx:if="{{filterBizTypes.indexOf(item.value) >= 0}}">✓</text>
+        <view class="checkbox-box {{item.checked ? 'checked' : ''}}">
+          <text wx:if="{{item.checked}}">✓</text>
         </view>
         <text class="checkbox-label">{{item.label}}</text>
       </view>

@@ -17,16 +17,16 @@ Page({
         filterBizTypeLabel: '业务类型',
         bizTypeDropdownOpen: false,
         bizTypeOptions: [
-            { value: 'SALES', label: '销售订单' },
-            { value: 'PURCHASE', label: '采购订单' },
-            { value: 'SALES_RETURN', label: '销售退货' },
-            { value: 'PURCHASE_REQUISITION', label: '采购申请' },
-            { value: 'STOCK_IN', label: '入库单' },
-            { value: 'STOCK_OUT', label: '出库单' },
-            { value: 'TRANSFER', label: '调拨单' },
-            { value: 'PAYMENT', label: '付款单' },
-            { value: 'RECEIPT', label: '收款单' },
-            { value: 'EXPENSE', label: '报销单' },
+            { value: 'SALES', label: '销售订单', checked: false },
+            { value: 'PURCHASE', label: '采购订单', checked: false },
+            { value: 'SALES_RETURN', label: '销售退货', checked: false },
+            { value: 'PURCHASE_REQUISITION', label: '采购申请', checked: false },
+            { value: 'STOCK_IN', label: '入库单', checked: false },
+            { value: 'STOCK_OUT', label: '出库单', checked: false },
+            { value: 'TRANSFER', label: '调拨单', checked: false },
+            { value: 'PAYMENT', label: '付款单', checked: false },
+            { value: 'RECEIPT', label: '收款单', checked: false },
+            { value: 'EXPENSE', label: '报销单', checked: false },
         ],
         filterTime: '',
         timeOptions: [
@@ -73,7 +73,16 @@ Page({
     },
 
     onToggleBizTypeDropdown: function() {
-        this.setData({ bizTypeDropdownOpen: !this.data.bizTypeDropdownOpen });
+        var opening = !this.data.bizTypeDropdownOpen;
+        if (opening) {
+            var filterBizTypes = this.data.filterBizTypes;
+            var options = this.data.bizTypeOptions.map(function(item) {
+                return Object.assign({}, item, { checked: filterBizTypes.indexOf(item.value) >= 0 });
+            });
+            this.setData({ bizTypeDropdownOpen: true, bizTypeOptions: options });
+        } else {
+            this.setData({ bizTypeDropdownOpen: false });
+        }
     },
 
     onCloseBizTypeDropdown: function() {
@@ -90,11 +99,21 @@ Page({
             filterBizTypes.push(value);
         }
         var label = filterBizTypes.length === 0 ? '业务类型' : '已选' + filterBizTypes.length + '项';
-        this.setData({ filterBizTypes: filterBizTypes, filterBizTypeLabel: label });
+        // 同步更新 bizTypeOptions 中的 checked，确保 checkbox 渲染
+        var options = this.data.bizTypeOptions.map(function(item) {
+            if (item.value === value) {
+                return Object.assign({}, item, { checked: idx < 0 });
+            }
+            return item;
+        });
+        this.setData({ filterBizTypes: filterBizTypes, filterBizTypeLabel: label, bizTypeOptions: options });
     },
 
     onBizTypeSelectAll: function() {
-        this.setData({ filterBizTypes: [], filterBizTypeLabel: '业务类型' });
+        var options = this.data.bizTypeOptions.map(function(item) {
+            return Object.assign({}, item, { checked: false });
+        });
+        this.setData({ filterBizTypes: [], filterBizTypeLabel: '业务类型', bizTypeOptions: options });
     },
 
     onBizTypeConfirm: function() {

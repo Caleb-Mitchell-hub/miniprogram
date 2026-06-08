@@ -236,14 +236,14 @@ page {
 .dropdown-mask {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 100;
 }
 
 .dropdown-panel {
   position: fixed;
-  left: 24rpx;
-  right: 24rpx;
+  left: 0;
+  right: 0;
   bottom: 0;
   max-height: 60vh;
   background: var(--card-bg);
@@ -259,6 +259,7 @@ page {
   justify-content: space-between;
   padding: 28rpx 28rpx 18rpx;
   border-bottom: 1rpx solid var(--line-color);
+  flex-shrink: 0;
 }
 
 .dropdown-title {
@@ -275,6 +276,7 @@ page {
 
 .dropdown-body {
   flex: 1;
+  height: 0;
   min-height: 0;
   padding: 12rpx 0;
 }
@@ -319,6 +321,7 @@ page {
   padding: 16rpx 28rpx;
   padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid var(--line-color);
+  flex-shrink: 0;
 }
 
 .dropdown-btn.confirm {
