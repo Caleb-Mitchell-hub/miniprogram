@@ -1,7 +1,7 @@
 /**
  * 销售订单列表页
  */
-import { getSalesOrderList, deleteSalesOrder, getCustomerList, getAllWarehouses } from '../../services/api';
+import { getSalesOrderList, deleteSalesOrder, getCustomerList, getAllWarehouses } from '../../../services/api';
 
 Page({
     data: {

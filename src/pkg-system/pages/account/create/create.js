@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 /**
  * 新增/编辑账户页面
  */
-const api_1 = require("../../../services/api");
+const api_1 = require('../../../../services/api');
 Page({
     data: {
         id: null,

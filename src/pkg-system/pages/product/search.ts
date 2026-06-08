@@ -1,7 +1,7 @@
 /**
  * 商品查询页面
  */
-// import { getProductList, getCategoryTree } from '../../services/api';
+// import { getProductList, getCategoryTree } from '../../../services/api';
 
 Page({
   data: {

@@ -1,7 +1,7 @@
 /**
  * 供应商管理页面
  */
-import { getSupplierList } from '../../services/api';
+import { getSupplierList } from '../../../services/api';
 
 Page({
   data: {

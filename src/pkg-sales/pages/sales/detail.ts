@@ -1,7 +1,7 @@
 /**
  * 销售订单详情页
  */
-import { getSalesOrderDetail, getSalesOrderItems, submitSalesOrder, cancelSalesOrder, getAllAccounts } from '../../services/api';
+import { getSalesOrderDetail, getSalesOrderItems, submitSalesOrder, cancelSalesOrder, getAllAccounts } from '../../../services/api';
 
 Page({
     data: {

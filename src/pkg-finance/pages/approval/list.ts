@@ -1,8 +1,8 @@
 /**
  * 审批中心 - TypeScript 版本（与 list.js 保持一致）
  */
-const constants = require('../../utils/constants');
-const api = require('../../services/api');
+const constants = require('../../../utils/constants');
+const api = require('../../../services/api');
 
 interface ApprovalItem {
   id: number | string;

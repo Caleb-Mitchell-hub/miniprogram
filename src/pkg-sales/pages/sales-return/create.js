@@ -13,7 +13,7 @@ const {
   getSalesReturnDetail,
   getSalesReturnItems,
   getAllWarehouses,
-} = require('../../services/api');
+} = require('../../../services/api');
 
 Page({
     data: {

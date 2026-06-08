@@ -1,5 +1,5 @@
 "use strict";
-var api = require('../../../services/api');
+var api = require('../../../../services/api');
 
 // 收款单状态映射（DRAFT/PENDING/APPROVED/RECEIVED/CANCELLED）
 var STATUS_MAP = {

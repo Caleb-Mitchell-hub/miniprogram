@@ -1,7 +1,7 @@
 /**
  * 采购订单列表页
  */
-import { getPurchaseOrderList, deletePurchaseOrder, getSupplierList, getAllWarehouses } from '../../services/api';
+import { getPurchaseOrderList, deletePurchaseOrder, getSupplierList, getAllWarehouses } from '../../../services/api';
 
 Page({
     data: {

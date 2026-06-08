@@ -1,6 +1,6 @@
 "use strict";
-var constants = require('../../utils/constants');
-var api = require('../../services/api');
+var constants = require('../../../utils/constants');
+var api = require('../../../services/api');
 
 Page({
     data: {

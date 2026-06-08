@@ -3,7 +3,7 @@
  * 现代仪表盘风格 + 防抖 + 分页 + 服务端筛选
  */
 
-const api = require('../../services/api');
+const api = require('../../../services/api');
 
 // 防抖工具函数
 function debounce(fn, delay) {

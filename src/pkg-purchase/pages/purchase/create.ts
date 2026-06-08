@@ -1,8 +1,8 @@
 /**
  * 创建采购订单页
  */
-import { getSupplierList, getAllWarehouses, getAllAccounts, getProductList, createPurchaseOrder, updatePurchaseOrder, getPurchaseOrderDetail, getPurchaseOrderItems } from '../../services/api';
-import { formatDate } from '../../utils/index';
+import { getSupplierList, getAllWarehouses, getAllAccounts, getProductList, createPurchaseOrder, updatePurchaseOrder, getPurchaseOrderDetail, getPurchaseOrderItems } from '../../../services/api';
+import { formatDate } from '../../../utils/index';
 
 interface SupplierItem {
     id: number;

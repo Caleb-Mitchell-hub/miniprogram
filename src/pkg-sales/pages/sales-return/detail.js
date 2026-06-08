@@ -11,7 +11,7 @@ const {
   getProcessHistory,
   getCustomerDetail,
   getWarehouseDetail,
-} = require('../../services/api');
+} = require('../../../services/api');
 
 Page({
     data: {

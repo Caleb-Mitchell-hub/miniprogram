@@ -1,5 +1,5 @@
 "use strict";
-var api = require('../../../services/api');
+var api = require('../../../../services/api');
 
 Page({
     data: {

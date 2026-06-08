@@ -1,7 +1,7 @@
 /**
  * 销售退货单列表页
  */
-import { getSalesReturnList, getCustomerList } from '../../services/api';
+import { getSalesReturnList, getCustomerList } from '../../../services/api';
 
 Page({
     data: {

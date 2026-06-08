@@ -1,7 +1,7 @@
 /**
  * 采购订单详情页
  */
-import { getPurchaseOrderDetail, getPurchaseOrderItems, submitPurchaseOrder, approvePurchaseOrder, cancelPurchaseOrder, deletePurchaseOrder, getAllAccounts } from '../../services/api';
+import { getPurchaseOrderDetail, getPurchaseOrderItems, submitPurchaseOrder, approvePurchaseOrder, cancelPurchaseOrder, deletePurchaseOrder, getAllAccounts } from '../../../services/api';
 
 Page({
     data: {

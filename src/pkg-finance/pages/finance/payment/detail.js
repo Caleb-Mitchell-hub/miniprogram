@@ -1,5 +1,5 @@
 "use strict";
-var api = require('../../../services/api');
+var api = require('../../../../services/api');
 
 // 付款单状态映射
 var STATUS_MAP = {

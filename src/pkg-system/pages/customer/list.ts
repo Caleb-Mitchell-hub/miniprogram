@@ -1,7 +1,7 @@
 /**
  * 客户管理页面
  */
-import { getCustomerList } from '../../services/api';
+import { getCustomerList } from '../../../services/api';
 
 Page({
   data: {

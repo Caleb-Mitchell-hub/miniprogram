@@ -3,7 +3,7 @@
  * 防抖+分页+服务端筛选
  */
 
-import { getAllWarehouses, getInventoryList } from '../../services/api';
+import { getAllWarehouses, getInventoryList } from '../../../services/api';
 
 // 防抖工具函数
 function debounce(fn: Function, delay: number) {

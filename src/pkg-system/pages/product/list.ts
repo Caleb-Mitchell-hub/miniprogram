@@ -1,7 +1,7 @@
 /**
  * 商品列表页
  */
-import { getProductList } from '../../services/api';
+import { getProductList } from '../../../services/api';
 
 interface ProductItem {
   id: number;

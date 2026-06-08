@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const api_1 = require("../../../services/api");
+const api_1 = require('../../../../../services/api');
 Page({
     data: {
         orderId: null,

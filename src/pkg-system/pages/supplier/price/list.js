@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 /**
  * 供应商价格管理页面
  */
-const api_1 = require("../../../services/api");
+const api_1 = require('../../../../services/api');
 Page({
     data: {
         list: [],

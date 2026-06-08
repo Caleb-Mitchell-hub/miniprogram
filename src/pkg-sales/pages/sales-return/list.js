@@ -1,7 +1,7 @@
 /**
  * 销售退货单列表页
  */
-const { getSalesReturnList, getCustomerList } = require('../../services/api');
+const { getSalesReturnList, getCustomerList } = require('../../../services/api');
 
 Page({
     data: {

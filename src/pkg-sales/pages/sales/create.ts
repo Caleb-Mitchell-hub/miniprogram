@@ -1,7 +1,7 @@
 /**
  * 创建/编辑销售订单页
  */
-import { getCustomerList, getAllWarehouses, getAllAccounts, getProductSkuList, createSalesOrder, getSalesOrderDetail, getSalesOrderItems, updateSalesOrder } from '../../services/api';
+import { getCustomerList, getAllWarehouses, getAllAccounts, getProductSkuList, createSalesOrder, getSalesOrderDetail, getSalesOrderItems, updateSalesOrder } from '../../../services/api';
 
 interface GoodsItem {
   id: number;

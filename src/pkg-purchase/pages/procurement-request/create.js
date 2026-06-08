@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const api_1 = require("../../services/api");
-const index_1 = require("../../utils/index");
+const api_1 = require('../../../services/api');
+const index_1 = require('../../../utils/index');
 Page({
     data: {
         isEdit: false,
