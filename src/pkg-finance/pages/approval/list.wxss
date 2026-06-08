@@ -147,8 +147,55 @@ page {
   color: var(--white);
 }
 
+.filter-bar {
+  margin-bottom: 20rpx;
+}
+
+.biz-filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.biz-filter-inner {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 4rpx 0;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 28rpx;
+  background: var(--card-bg);
+  color: var(--text-regular);
+  font-size: 24rpx;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.04);
+}
+
+.filter-chip.active {
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.time-filter-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.filter-chip.time {
+  flex: 1;
+  max-width: 150rpx;
+}
+
 .approval-scroll {
-  height: calc(100vh - 308rpx);
+  height: calc(100vh - 464rpx);
 }
 
 .record-list {

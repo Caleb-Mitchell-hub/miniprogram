@@ -34,6 +34,29 @@ Page({
     loading: false,
     actionId: null as number | null,
     currentDateLabel: '',
+    filterBizType: '',
+    filterTime: '',
+    bizTypeOptions: [
+      { value: '', label: '全部' },
+      { value: 'SALES', label: '销售订单' },
+      { value: 'PURCHASE', label: '采购订单' },
+      { value: 'SALES_RETURN', label: '销售退货' },
+      { value: 'PURCHASE_REQUISITION', label: '采购申请' },
+      { value: 'STOCK_IN', label: '入库单' },
+      { value: 'STOCK_OUT', label: '出库单' },
+      { value: 'TRANSFER', label: '调拨单' },
+      { value: 'PAYMENT', label: '付款单' },
+      { value: 'RECEIPT', label: '收款单' },
+      { value: 'EXPENSE', label: '报销单' },
+    ] as { value: string; label: string }[],
+    timeOptions: [
+      { value: '', label: '全部' },
+      { value: 'today', label: '今天' },
+      { value: '7d', label: '近7天' },
+      { value: '30d', label: '近30天' },
+    ] as { value: string; label: string }[],
+    _pendingAll: [] as ApprovalItem[],
+    _approvedAll: [] as ApprovalItem[],
   },
 
   onLoad() {
@@ -65,6 +88,48 @@ Page({
     this.setData({ activeTab: key });
   },
 
+  onFilterBizType(e: any) {
+    const { type } = e.currentTarget.dataset;
+    this.setData({ filterBizType: type });
+    this.applyFilter();
+  },
+
+  onFilterTime(e: any) {
+    const { time } = e.currentTarget.dataset;
+    this.setData({ filterTime: time });
+    this.applyFilter();
+  },
+
+  applyFilter() {
+    const { filterBizType, filterTime, _pendingAll, _approvedAll } = this.data as any;
+
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    let timeStart: number | null = null;
+    if (filterTime === 'today') {
+      timeStart = todayStart;
+    } else if (filterTime === '7d') {
+      timeStart = todayStart - 7 * 24 * 60 * 60 * 1000;
+    } else if (filterTime === '30d') {
+      timeStart = todayStart - 30 * 24 * 60 * 60 * 1000;
+    }
+
+    const filterFn = (item: ApprovalItem) => {
+      if (filterBizType && item.bizType !== filterBizType) return false;
+      if (timeStart) {
+        if (!item.createdAt) return false;
+        const itemTime = new Date(item.createdAt).getTime();
+        if (Number.isNaN(itemTime) || itemTime < timeStart) return false;
+      }
+      return true;
+    };
+
+    this.setData({
+      pendingList: _pendingAll.filter(filterFn),
+      approvedList: _approvedAll.filter(filterFn),
+    });
+  },
+
   loadData(): Promise<void> {
     this.setData({ loading: true });
     return Promise.all([
@@ -73,21 +138,22 @@ Page({
     ]).then((res: any[]) => {
       const pendingData = res[0] || {};
       const approvedData = res[1] || {};
-      const pendingList = this.normalizeApprovalList(pendingData.records || [], true);
-      const approvedList = this.normalizeApprovalList(approvedData.records || [], false);
+      const _pendingAll = this.normalizeApprovalList(pendingData.records || [], true);
+      const _approvedAll = this.normalizeApprovalList(approvedData.records || [], false);
       const todayStr = this.formatDateOnly(new Date());
-      const todayCount = pendingList.filter((item: ApprovalItem) => {
+      const todayCount = _pendingAll.filter((item: ApprovalItem) => {
         if (!item.createdAt) return false;
         return this.formatDateOnly(new Date(item.createdAt)) === todayStr;
       }).length;
       this.setData({
-        pendingList,
-        approvedList,
-        pendingCount: pendingData.total || pendingList.length,
+        _pendingAll,
+        _approvedAll,
+        pendingCount: pendingData.total || _pendingAll.length,
         todayCount,
         loading: false,
         currentDateLabel: this.formatLedgerDate(new Date()),
       });
+      this.applyFilter();
     }).catch((err: any) => {
       console.error('加载审批列表失败', err);
       this.setData({ loading: false });

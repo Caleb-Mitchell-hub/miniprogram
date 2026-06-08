@@ -11,7 +11,30 @@ Page({
         todayCount: 0,
         loading: false,
         actionId: null,
-        currentDateLabel: ''
+        currentDateLabel: '',
+        filterBizType: '',
+        filterTime: '',
+        bizTypeOptions: [
+            { value: '', label: '全部' },
+            { value: 'SALES', label: '销售订单' },
+            { value: 'PURCHASE', label: '采购订单' },
+            { value: 'SALES_RETURN', label: '销售退货' },
+            { value: 'PURCHASE_REQUISITION', label: '采购申请' },
+            { value: 'STOCK_IN', label: '入库单' },
+            { value: 'STOCK_OUT', label: '出库单' },
+            { value: 'TRANSFER', label: '调拨单' },
+            { value: 'PAYMENT', label: '付款单' },
+            { value: 'RECEIPT', label: '收款单' },
+            { value: 'EXPENSE', label: '报销单' },
+        ],
+        timeOptions: [
+            { value: '', label: '全部' },
+            { value: 'today', label: '今天' },
+            { value: '7d', label: '近7天' },
+            { value: '30d', label: '近30天' },
+        ],
+        _pendingAll: [],
+        _approvedAll: [],
     },
 
     onLoad: function() {
@@ -47,6 +70,50 @@ Page({
         this.setData({ activeTab: key });
     },
 
+    onFilterBizType: function(e) {
+        var type = e.currentTarget.dataset.type;
+        this.setData({ filterBizType: type });
+        this.applyFilter();
+    },
+
+    onFilterTime: function(e) {
+        var time = e.currentTarget.dataset.time;
+        this.setData({ filterTime: time });
+        this.applyFilter();
+    },
+
+    applyFilter: function() {
+        var self = this;
+        var filterBizType = this.data.filterBizType;
+        var filterTime = this.data.filterTime;
+
+        var now = new Date();
+        var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var timeStart = null;
+        if (filterTime === 'today') {
+            timeStart = todayStart;
+        } else if (filterTime === '7d') {
+            timeStart = todayStart - 7 * 24 * 60 * 60 * 1000;
+        } else if (filterTime === '30d') {
+            timeStart = todayStart - 30 * 24 * 60 * 60 * 1000;
+        }
+
+        var filterFn = function(item) {
+            if (filterBizType && item.bizType !== filterBizType) return false;
+            if (timeStart) {
+                if (!item.createdAt) return false;
+                var itemTime = new Date(item.createdAt).getTime();
+                if (isNaN(itemTime) || itemTime < timeStart) return false;
+            }
+            return true;
+        };
+
+        this.setData({
+            pendingList: this.data._pendingAll.filter(filterFn),
+            approvedList: this.data._approvedAll.filter(filterFn),
+        });
+    },
+
     loadData: function() {
         var self = this;
         this.setData({ loading: true });
@@ -56,21 +123,22 @@ Page({
         ]).then(function(res) {
             var pendingData = res[0] || {};
             var approvedData = res[1] || {};
-            var pendingList = self.normalizeApprovalList(pendingData.records || [], true);
-            var approvedList = self.normalizeApprovalList(approvedData.records || [], false);
+            var _pendingAll = self.normalizeApprovalList(pendingData.records || [], true);
+            var _approvedAll = self.normalizeApprovalList(approvedData.records || [], false);
             var todayStr = self.formatDateOnly(new Date());
-            var todayCount = pendingList.filter(function(item) {
+            var todayCount = _pendingAll.filter(function(item) {
                 if (!item.createdAt) return false;
                 return self.formatDateOnly(new Date(item.createdAt)) === todayStr;
             }).length;
             self.setData({
-                pendingList: pendingList,
-                approvedList: approvedList,
-                pendingCount: pendingData.total || pendingList.length,
+                _pendingAll: _pendingAll,
+                _approvedAll: _approvedAll,
+                pendingCount: pendingData.total || _pendingAll.length,
                 todayCount: todayCount,
                 loading: false,
                 currentDateLabel: self.formatLedgerDate(new Date())
             });
+            self.applyFilter();
         }).catch(function(err) {
             console.error('加载审批列表失败', err);
             self.setData({ loading: false });

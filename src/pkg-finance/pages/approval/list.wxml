@@ -35,6 +35,31 @@
     </view>
   </view>
 
+  <view class="filter-bar">
+    <scroll-view scroll-x class="biz-filter-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="biz-filter-inner">
+        <view
+          class="filter-chip {{filterBizType === item.value ? 'active' : ''}}"
+          wx:for="{{bizTypeOptions}}"
+          wx:key="value"
+          data-type="{{item.value}}"
+          bindtap="onFilterBizType">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="time-filter-row">
+      <view
+        class="filter-chip time {{filterTime === item.value ? 'active' : ''}}"
+        wx:for="{{timeOptions}}"
+        wx:key="value"
+        data-time="{{item.value}}"
+        bindtap="onFilterTime">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
   <scroll-view scroll-y class="approval-scroll" enable-flex>
     <view class="loading-block" wx:if="{{loading && pendingList.length === 0 && approvedList.length === 0}}">
       <view class="loading-line"></view>
