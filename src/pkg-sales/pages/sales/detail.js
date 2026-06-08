@@ -147,17 +147,7 @@ Page({
             var historyData = results[1] || {};
             var historyNodes = historyData.historyNodes || [];
 
-            // 如果没有真实数据，使用模拟数据
-            if (!historyNodes || historyNodes.length === 0) {
-                historyNodes = [
-                    { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: order.creatorName || '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
-                    { nodeName: '销售主管审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '李经理', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
-                    { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'PENDING', actionText: '待审批', assigneeName: '财务小王', startTime: '2026-04-22 14:01', endTime: '', comment: '' },
-                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
-                ];
-            }
-
-            // 将历史节点转换为流程节点
+            // 仅使用后端真实审批数据，不再回退模拟流程
             var processNodes = historyNodes.map(function(node, index) {
                 var status = node.action;
                 var statusText = node.actionText || '';
@@ -204,38 +194,15 @@ Page({
                 }
             });
         }).catch(function(err) {
-            console.error('加载审批信息失败，使用模拟数据');
-            var mockHistoryNodes = [
-                { nodeName: '提交申请', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
-                { nodeName: '销售主管审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '李经理', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '同意' },
-                { nodeName: '财务审批', nodeType: 'USER_TASK', action: 'PENDING', actionText: '待审批', assigneeName: '财务小王', startTime: '2026-04-22 14:01', endTime: '', comment: '' },
-                { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
-            ];
-            var mockProcessNodes = mockHistoryNodes.map(function(node) {
-                var status = node.action;
-                var isCurrent = false;
-                if (node.nodeType === 'USER_TASK' && !node.endTime) {
-                    status = 'PENDING';
-                    isCurrent = true;
-                }
-                return {
-                    nodeName: node.nodeName,
-                    status: status,
-                    statusText: node.actionText,
-                    assigneeName: node.assigneeName,
-                    endTime: node.endTime,
-                    comment: node.comment,
-                    isCurrent: isCurrent
-                };
-            });
+            console.warn('加载审批信息失败', err);
             self.setData({
                 processInfo: {
-                    currentTask: { taskName: '财务审批', assigneeName: '财务小王' },
+                    currentTask: null,
                     finished: false,
                     resultText: '',
                     diagramUrl: '',
-                    processNodes: mockProcessNodes,
-                    historyNodes: mockHistoryNodes,
+                    processNodes: [],
+                    historyNodes: [],
                 }
             });
         });

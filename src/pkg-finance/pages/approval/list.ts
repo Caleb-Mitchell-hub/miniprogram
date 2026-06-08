@@ -12,6 +12,7 @@ interface ApprovalItem {
   bizTypeText?: string;
   bizNo?: string;
   amount?: number;
+  creatorName?: string;
   applicantName?: string;
   companyName?: string;
   currentNodeName?: string;
@@ -97,6 +98,7 @@ Page({
   normalizeApprovalList(list: any[], isPending: boolean): ApprovalItem[] {
     return (list || []).map((item) => {
       const amount = Number(item.amount || 0);
+      const creatorName = item.creatorName || item.applicantName || '—';
       return {
         ...item,
         instanceId: item.instanceId,
@@ -106,11 +108,12 @@ Page({
         bizTypeText: item.bizTypeText || item.bizType,
         bizNo: item.bizNo || '—',
         amount: Number.isNaN(amount) ? 0 : amount,
+        creatorName,
         applicantName: item.applicantName || '—',
         companyName: item.companyName || '—',
-        currentNodeName: item.currentNodeName || (isPending ? '待处理' : '审批完成'),
-        status: item.status || (isPending ? 'PENDING' : ''),
-        statusText: item.statusText || (isPending ? '审批中' : ''),
+        currentNodeName: item.currentNodeName || '',
+        status: item.status || '',
+        statusText: item.statusText || '',
         createdAt: item.createdAt,
         updatedAt: item.updatedAt,
         handledAt: item.handledAt,

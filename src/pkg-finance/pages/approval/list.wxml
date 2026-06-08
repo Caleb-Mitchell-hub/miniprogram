@@ -1,31 +1,24 @@
 <view class="approval-page">
-  <view class="paper-hero">
-    <view class="hero-caption-row">
-      <text class="hero-caption">APPROVAL LEDGER</text>
-      <text class="hero-date">{{currentDateLabel}}</text>
+  <view class="page-header">
+    <view>
+      <text class="page-title">审批中心</text>
+      <text class="page-subtitle">统一查看待办与已办审批</text>
     </view>
-    <view class="hero-main-row">
-      <view class="hero-main-block">
-        <text class="hero-title">审批中心</text>
-        <text class="hero-subtitle">处理待办、回看已办，统一查看 11 类业务审批流转</text>
-      </view>
-      <view class="hero-seal">审</view>
+    <text class="page-date">{{currentDateLabel}}</text>
+  </view>
+
+  <view class="summary-panel">
+    <view class="summary-card accent">
+      <text class="summary-label">待我审批</text>
+      <text class="summary-value">{{pendingCount}}</text>
     </view>
-    <view class="hero-stat-row">
-      <view class="hero-stat-card urgency">
-        <text class="hero-stat-label">待处理</text>
-        <text class="hero-stat-value">{{pendingCount}}</text>
-      </view>
-      <view class="hero-stat-divider"></view>
-      <view class="hero-stat-card success">
-        <text class="hero-stat-label">已处理</text>
-        <text class="hero-stat-value">{{approvedList.length}}</text>
-      </view>
-      <view class="hero-stat-divider"></view>
-      <view class="hero-stat-card today">
-        <text class="hero-stat-label">今日新增</text>
-        <text class="hero-stat-value">{{todayCount}}</text>
-      </view>
+    <view class="summary-card">
+      <text class="summary-label">我已审批</text>
+      <text class="summary-value">{{approvedList.length}}</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">今日新增</text>
+      <text class="summary-value">{{todayCount}}</text>
     </view>
   </view>
 
@@ -45,11 +38,11 @@
   <scroll-view scroll-y class="approval-scroll" enable-flex>
     <view class="loading-block" wx:if="{{loading && pendingList.length === 0 && approvedList.length === 0}}">
       <view class="loading-line"></view>
-      <text class="loading-text">正在核对审批台账…</text>
+      <text class="loading-text">正在加载审批数据…</text>
     </view>
 
     <view class="record-list" wx:if="{{activeTab === 'pending'}}">
-      <view class="paper-record pending"
+      <view class="approval-card"
             wx:for="{{pendingList}}"
             wx:key="instanceId"
             data-id="{{item.bizId}}"
@@ -57,37 +50,34 @@
             data-node-instance-id="{{item.currentNodeId}}"
             data-type="{{item.bizType}}"
             bindtap="onItemTap">
-        <view class="record-topline">
-          <view class="record-top-left">
+        <view class="card-header-row">
+          <view class="card-header-left">
             <view class="biz-pill biz-{{item.bizType}}">
               <text>{{item.bizTypeText || item.bizType}}</text>
             </view>
-            <view class="stamp-badge pending">
-              <view class="stamp-dot pulse"></view>
+            <view class="status-badge pending">
+              <view class="status-dot pending"></view>
               <text>待审批</text>
             </view>
           </view>
-          <text class="record-relative-time">{{formatRelativeTime(item.createdAt)}}</text>
+          <text class="card-time">{{formatRelativeTime(item.createdAt)}}</text>
         </view>
 
-        <view class="record-no-row">
-          <text class="record-no">{{item.bizNo || '—'}}</text>
-        </view>
-
-        <view class="amount-sheet pending">
-          <text class="currency-mark">¥</text>
-          <text class="amount-number">{{formatAmount(item.amount)}}</text>
-          <text class="amount-unit">元</text>
+        <view class="card-main-row">
+          <view class="card-main-left">
+            <text class="card-no">{{item.bizNo || '—'}}</text>
+            <text class="card-company">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="card-amount-block">
+            <text class="card-amount-label">金额</text>
+            <text class="card-amount">¥{{formatAmount(item.amount)}}</text>
+          </view>
         </view>
 
         <view class="record-meta-grid">
           <view class="meta-row">
-            <text class="meta-label">申请人</text>
-            <text class="meta-value">{{item.applicantName || '—'}}</text>
-          </view>
-          <view class="meta-row">
-            <text class="meta-label">当前节点</text>
-            <text class="meta-value highlight">{{item.currentNodeName || '待处理'}}</text>
+            <text class="meta-label">制单人</text>
+            <text class="meta-value">{{item.creatorName || '—'}}</text>
           </view>
           <view class="meta-row">
             <text class="meta-label">所属公司</text>
@@ -96,6 +86,10 @@
           <view class="meta-row">
             <text class="meta-label">提交时间</text>
             <text class="meta-value">{{formatDateTime(item.createdAt)}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">当前节点</text>
+            <text class="meta-value highlight">{{item.currentNodeName || '—'}}</text>
           </view>
         </view>
 
@@ -122,52 +116,53 @@
     </view>
 
     <view class="record-list" wx:if="{{activeTab === 'approved'}}">
-      <view class="paper-record approved"
+      <view class="approval-card approved"
             wx:for="{{approvedList}}"
             wx:key="instanceId"
             data-id="{{item.bizId}}"
             data-instance-id="{{item.instanceId}}"
             data-type="{{item.bizType}}"
             bindtap="onItemTap">
-        <view class="record-topline">
-          <view class="record-top-left">
+        <view class="card-header-row">
+          <view class="card-header-left">
             <view class="biz-pill biz-{{item.bizType}}">
               <text>{{item.bizTypeText || item.bizType}}</text>
             </view>
-            <view class="stamp-badge {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}">
-              <view class="stamp-dot {{item.status === 'APPROVED' ? 'solid-approved' : 'solid-rejected'}}"></view>
+            <view class="status-badge {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}">
+              <view class="status-dot {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}"></view>
               <text>{{item.statusText || (item.status === 'APPROVED' ? '已通过' : '已驳回')}}</text>
             </view>
           </view>
-          <text class="record-relative-time">{{formatRelativeTime(item.handledAt || item.updatedAt)}}</text>
+          <text class="card-time">{{formatRelativeTime(item.handledAt || item.updatedAt)}}</text>
         </view>
 
-        <view class="record-no-row">
-          <text class="record-no">{{item.bizNo || '—'}}</text>
-        </view>
-
-        <view class="amount-sheet approved">
-          <text class="currency-mark">¥</text>
-          <text class="amount-number">{{formatAmount(item.amount)}}</text>
-          <text class="amount-unit">元</text>
+        <view class="card-main-row">
+          <view class="card-main-left">
+            <text class="card-no">{{item.bizNo || '—'}}</text>
+            <text class="card-company">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="card-amount-block">
+            <text class="card-amount-label">金额</text>
+            <text class="card-amount">¥{{formatAmount(item.amount)}}</text>
+          </view>
         </view>
 
         <view class="record-meta-grid">
           <view class="meta-row">
-            <text class="meta-label">申请人</text>
-            <text class="meta-value">{{item.applicantName || '—'}}</text>
-          </view>
-          <view class="meta-row">
-            <text class="meta-label">处理节点</text>
-            <text class="meta-value highlight">{{item.currentNodeName || '审批完成'}}</text>
+            <text class="meta-label">制单人</text>
+            <text class="meta-value">{{item.creatorName || '—'}}</text>
           </view>
           <view class="meta-row">
             <text class="meta-label">所属公司</text>
             <text class="meta-value">{{item.companyName || '—'}}</text>
           </view>
           <view class="meta-row">
-            <text class="meta-label">处理时间</text>
-            <text class="meta-value">{{formatDateTime(item.handledAt || item.updatedAt)}}</text>
+            <text class="meta-label">提交时间</text>
+            <text class="meta-value">{{formatDateTime(item.createdAt)}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">当前节点</text>
+            <text class="meta-value highlight">{{item.currentNodeName || '—'}}</text>
           </view>
           <view class="meta-row" wx:if="{{item.comment}}">
             <text class="meta-label">审批意见</text>

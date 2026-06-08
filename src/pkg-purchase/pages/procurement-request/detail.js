@@ -20,7 +20,7 @@ Page({
             purchaseOrderNo: '',
             convertedAt: '',
             supplierName: '',
-            bizType: 'PROCUREMENT_REQUEST',
+            bizType: 'PURCHASE_REQUISITION',
             processInstanceId: '',
         },
         processInfo: {
@@ -43,54 +43,51 @@ Page({
 
     loadData: function(id) {
         var self = this;
-        // 模拟数据 - 后端完成后替换为真实API
-        var mockData = {
-            id: id,
-            requestNo: 'PR20260422001',
-            createdAt: '2026-04-22 10:30',
-            applicantName: '张三',
-            expectedDate: '2026-04-25',
-            reason: '生产急需原材料',
-            remark: '',
-            status: 'CONFIRMED',
-            statusName: '待审批',
-            totalAmount: 5000,
-            items: [
-                { id: 1, skuName: '原材料A', skuCode: 'SKU001', quantity: 100, unit: '个', unitPrice: 30, amount: 3000 },
-                { id: 2, skuName: '原材料B', skuCode: 'SKU002', quantity: 50, unit: '个', unitPrice: 40, amount: 2000 },
-            ],
-            purchaseOrderId: null,
-            purchaseOrderNo: '',
-            convertedAt: '',
-            supplierName: '',
-            bizType: 'PROCUREMENT_REQUEST',
-            processInstanceId: 'proc-001',
+        if (!id) return;
+
+        var statusMap = {
+            'DRAFT': '草稿',
+            'CONFIRMED': '已提交',
+            'APPROVED': '已审批',
+            'REJECTED': '已驳回',
+            'CANCELLED': '已取消',
         };
 
-        // 模拟审批信息
-        var mockProcessInfo = {
-            currentTask: {
-                taskId: 'task-001',
-                taskName: '部门主管审批',
-                assigneeName: '李经理',
-            },
-            finished: false,
-            resultText: '',
-            diagramUrl: '',
-            historyNodes: [
-                { nodeName: '提交申请', nodeType: 'START_EVENT', assigneeName: '张三', action: 'SUBMIT', actionText: '提交', startTime: '2026-04-22 10:00', comment: '' },
-                { nodeName: '部门主管审批', nodeType: 'USER_TASK', assigneeName: '李经理', action: 'PENDING', actionText: '待审批', startTime: '2026-04-22 10:05', comment: '' },
-                { nodeName: '完成', nodeType: 'END_EVENT', assigneeName: '', action: 'FINISH', actionText: '完成', startTime: '', comment: '' },
-            ],
-        };
+        api_1.getProcurementRequestDetail(id).then(function(order) {
+            var items = order.items || [];
+            var totalAmount = items.reduce(function(sum, it) {
+                return sum + (it.amount || (it.quantity || 0) * (it.unitPrice || 0));
+            }, 0);
 
-        setTimeout(function() {
+            var orderData = {
+                id: order.id,
+                requestNo: order.requestNo || order.requisitionNo || '',
+                createdAt: order.createdAt || '',
+                applicantName: order.applicantName || '',
+                expectedDate: order.expectedDate || '',
+                reason: order.reason || order.title || '',
+                remark: order.remark || '',
+                status: order.status,
+                statusName: statusMap[order.status] || order.status || '未知',
+                totalAmount: totalAmount,
+                items: items,
+                purchaseOrderId: order.purchaseOrderId || null,
+                purchaseOrderNo: order.purchaseOrderNo || '',
+                convertedAt: order.convertedAt || '',
+                supplierName: order.supplierName || '',
+                bizType: 'PURCHASE_REQUISITION',
+                processInstanceId: order.processInstanceId || '',
+            };
+
             self.setData({
-                order: mockData,
-                processInfo: mockProcessInfo,
-                showWithdraw: mockData.status === 'CONFIRMED'
+                order: orderData,
+                showWithdraw: order.status === 'CONFIRMED',
             });
-        }, 300);
+            self.loadProcessInfo();
+        }).catch(function(err) {
+            console.warn('加载请购单详情失败', err);
+            wx.showToast({ title: (err && err.message) || '加载失败', icon: 'none' });
+        });
     },
 
     // 加载审批流程信息

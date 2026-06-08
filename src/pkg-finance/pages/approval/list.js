@@ -81,6 +81,7 @@ Page({
     normalizeApprovalList: function(list, isPending) {
         return (list || []).map(function(item) {
             var amount = Number(item.amount || 0);
+            var creatorName = item.creatorName || item.applicantName || '—';
             return Object.assign({}, item, {
                 instanceId: item.instanceId,
                 currentNodeId: item.currentNodeId,
@@ -89,11 +90,12 @@ Page({
                 bizTypeText: item.bizTypeText || item.bizType,
                 bizNo: item.bizNo || '—',
                 amount: isNaN(amount) ? 0 : amount,
+                creatorName: creatorName,
                 applicantName: item.applicantName || '—',
                 companyName: item.companyName || '—',
-                currentNodeName: item.currentNodeName || (isPending ? '待处理' : '审批完成'),
-                status: item.status || (isPending ? 'PENDING' : ''),
-                statusText: item.statusText || (isPending ? '审批中' : ''),
+                currentNodeName: item.currentNodeName || '',
+                status: item.status || '',
+                statusText: item.statusText || '',
                 createdAt: item.createdAt,
                 updatedAt: item.updatedAt,
                 handledAt: item.handledAt,

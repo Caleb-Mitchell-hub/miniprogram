@@ -1,11 +1,4 @@
 <view class="page-container">
-  <!-- 顶部状态栏 -->
-  <view class="status-bar {{order.approvalStatus}}">
-    <view class="status-info">
-      <text class="status-text">{{order.approvalStatusName}}</text>
-    </view>
-  </view>
-
   <!-- 单据信息 -->
   <view class="section">
     <view class="section-title">单据信息</view>

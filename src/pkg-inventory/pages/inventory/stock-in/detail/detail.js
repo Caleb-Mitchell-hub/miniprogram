@@ -113,13 +113,6 @@ Page({
             var currentTask = results[0];
             var historyData = results[1] || {};
             var historyNodes = historyData.historyNodes || [];
-            if (!historyNodes || historyNodes.length === 0) {
-                historyNodes = [
-                    { nodeName: '提交入库', nodeType: 'START_EVENT', action: 'SUBMIT', actionText: '提交', assigneeName: '张三', startTime: '2026-04-22 10:00', endTime: '2026-04-22 10:00', comment: '' },
-                    { nodeName: '仓库主管审批', nodeType: 'USER_TASK', action: 'APPROVE', actionText: '通过', assigneeName: '李经理', startTime: '2026-04-22 10:01', endTime: '2026-04-22 14:00', comment: '验收合格' },
-                    { nodeName: '完成', nodeType: 'END_EVENT', action: 'FINISH', actionText: '完成', assigneeName: '', startTime: '', endTime: '', comment: '' },
-                ];
-            }
             var processNodes = historyNodes.map(function(node) {
                 var status = node.action;
                 var statusText = node.actionText || '';
@@ -161,19 +154,14 @@ Page({
                 },
             });
         }).catch(function(err) {
-            console.error('加载审批信息失败，使用模拟数据');
-            var mockProcessNodes = [
-                { nodeName: '提交入库', status: 'SUBMIT', statusText: '提交', assigneeName: '张三', endTime: '2026-04-22 10:00', comment: '', isCurrent: false },
-                { nodeName: '仓库主管审批', status: 'APPROVE', statusText: '通过', assigneeName: '李经理', endTime: '2026-04-22 14:00', comment: '验收合格', isCurrent: false },
-                { nodeName: '完成', status: 'FINISH', statusText: '完成', assigneeName: '', endTime: '', comment: '', isCurrent: false },
-            ];
+            console.warn('加载审批信息失败', err);
             self.setData({
                 processInfo: {
                     currentTask: null,
-                    finished: true,
-                    resultText: '通过',
+                    finished: false,
+                    resultText: '',
                     diagramUrl: '',
-                    processNodes: mockProcessNodes,
+                    processNodes: [],
                     historyNodes: [],
                 },
             });
