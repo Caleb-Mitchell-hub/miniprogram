@@ -154,15 +154,56 @@ page {
   margin-bottom: 20rpx;
 }
 
-.biz-filter-scroll {
-  width: 100%;
+.filter-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.filter-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 28rpx;
+  background: var(--card-bg);
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
+}
+
+.filter-trigger.active {
+  background: var(--primary-soft);
+}
+
+.filter-trigger-label {
+  font-size: 24rpx;
+  color: var(--text-regular);
+  font-weight: 500;
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.biz-filter-inner {
-  display: inline-flex;
+.filter-trigger.active .filter-trigger-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.filter-trigger-arrow {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  transition: transform 0.2s;
+}
+.filter-trigger-arrow.open {
+  transform: rotate(180deg);
+}
+
+.time-filter-row {
+  flex: 1;
+  display: flex;
   gap: 12rpx;
-  padding: 4rpx 0;
 }
 
 .filter-chip {
@@ -186,15 +227,117 @@ page {
   font-weight: 600;
 }
 
-.time-filter-row {
-  display: flex;
-  gap: 12rpx;
-  margin-top: 16rpx;
-}
-
 .filter-chip.time {
   flex: 1;
   max-width: 150rpx;
+}
+
+/* 下拉多选面板 */
+.dropdown-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.dropdown-panel {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 0;
+  max-height: 60vh;
+  background: var(--card-bg);
+  border-radius: 28rpx 28rpx 0 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+.dropdown-panel.open {
+  transform: translateY(0);
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 18rpx;
+  border-bottom: 1rpx solid var(--line-color);
+}
+
+.dropdown-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dropdown-reset {
+  font-size: 24rpx;
+  color: var(--primary);
+  padding: 8rpx 16rpx;
+}
+
+.dropdown-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12rpx 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 22rpx 28rpx;
+}
+
+.dropdown-item:active {
+  background: #f8fafc;
+}
+
+.checkbox-box {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.checkbox-box.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.checkbox-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.dropdown-footer {
+  padding: 16rpx 28rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--line-color);
+}
+
+.dropdown-btn.confirm {
+  width: 100%;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
 }
 
 .approval-scroll {

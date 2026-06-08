@@ -12,10 +12,10 @@ Page({
         loading: false,
         actionId: null,
         currentDateLabel: '',
-        filterBizType: '',
-        filterTime: '',
+        filterBizTypes: [],
+        filterBizTypeLabel: '业务类型',
+        bizTypeDropdownOpen: false,
         bizTypeOptions: [
-            { value: '', label: '全部' },
             { value: 'SALES', label: '销售订单' },
             { value: 'PURCHASE', label: '采购订单' },
             { value: 'SALES_RETURN', label: '销售退货' },
@@ -27,6 +27,7 @@ Page({
             { value: 'RECEIPT', label: '收款单' },
             { value: 'EXPENSE', label: '报销单' },
         ],
+        filterTime: '',
         timeOptions: [
             { value: '', label: '全部' },
             { value: 'today', label: '今天' },
@@ -70,9 +71,34 @@ Page({
         this.setData({ activeTab: key });
     },
 
-    onFilterBizType: function(e) {
-        var type = e.currentTarget.dataset.type;
-        this.setData({ filterBizType: type });
+    onToggleBizTypeDropdown: function() {
+        this.setData({ bizTypeDropdownOpen: !this.data.bizTypeDropdownOpen });
+    },
+
+    onCloseBizTypeDropdown: function() {
+        this.setData({ bizTypeDropdownOpen: false });
+    },
+
+    onBizTypeCheck: function(e) {
+        var value = e.currentTarget.dataset.value;
+        var checked = e.currentTarget.dataset.checked;
+        var filterBizTypes = this.data.filterBizTypes.slice();
+        if (checked) {
+            var idx = filterBizTypes.indexOf(value);
+            if (idx >= 0) filterBizTypes.splice(idx, 1);
+        } else {
+            filterBizTypes.push(value);
+        }
+        var label = filterBizTypes.length === 0 ? '业务类型' : '已选' + filterBizTypes.length + '项';
+        this.setData({ filterBizTypes: filterBizTypes, filterBizTypeLabel: label });
+    },
+
+    onBizTypeSelectAll: function() {
+        this.setData({ filterBizTypes: [], filterBizTypeLabel: '业务类型' });
+    },
+
+    onBizTypeConfirm: function() {
+        this.setData({ bizTypeDropdownOpen: false });
         this.applyFilter();
     },
 
@@ -83,8 +109,7 @@ Page({
     },
 
     applyFilter: function() {
-        var self = this;
-        var filterBizType = this.data.filterBizType;
+        var filterBizTypes = this.data.filterBizTypes;
         var filterTime = this.data.filterTime;
 
         var now = new Date();
@@ -99,7 +124,7 @@ Page({
         }
 
         var filterFn = function(item) {
-            if (filterBizType && item.bizType !== filterBizType) return false;
+            if (filterBizTypes.length > 0 && filterBizTypes.indexOf(item.bizType) === -1) return false;
             if (timeStart) {
                 if (!item.createdAt) return false;
                 var itemTime = new Date(item.createdAt).getTime();

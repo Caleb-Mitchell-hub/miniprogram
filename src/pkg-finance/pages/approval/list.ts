@@ -34,10 +34,10 @@ Page({
     loading: false,
     actionId: null as number | null,
     currentDateLabel: '',
-    filterBizType: '',
-    filterTime: '',
+    filterBizTypes: [] as string[],
+    filterBizTypeLabel: '业务类型',
+    bizTypeDropdownOpen: false,
     bizTypeOptions: [
-      { value: '', label: '全部' },
       { value: 'SALES', label: '销售订单' },
       { value: 'PURCHASE', label: '采购订单' },
       { value: 'SALES_RETURN', label: '销售退货' },
@@ -88,9 +88,33 @@ Page({
     this.setData({ activeTab: key });
   },
 
-  onFilterBizType(e: any) {
-    const { type } = e.currentTarget.dataset;
-    this.setData({ filterBizType: type });
+  onToggleBizTypeDropdown() {
+    this.setData({ bizTypeDropdownOpen: !this.data.bizTypeDropdownOpen });
+  },
+
+  onCloseBizTypeDropdown() {
+    this.setData({ bizTypeDropdownOpen: false });
+  },
+
+  onBizTypeCheck(e: any) {
+    const { value, checked } = e.currentTarget.dataset;
+    const filterBizTypes = [...this.data.filterBizTypes];
+    if (checked) {
+      const idx = filterBizTypes.indexOf(value);
+      if (idx >= 0) filterBizTypes.splice(idx, 1);
+    } else {
+      filterBizTypes.push(value);
+    }
+    const label = filterBizTypes.length === 0 ? '业务类型' : `已选${filterBizTypes.length}项`;
+    this.setData({ filterBizTypes, filterBizTypeLabel: label });
+  },
+
+  onBizTypeSelectAll() {
+    this.setData({ filterBizTypes: [], filterBizTypeLabel: '业务类型' });
+  },
+
+  onBizTypeConfirm() {
+    this.setData({ bizTypeDropdownOpen: false });
     this.applyFilter();
   },
 
@@ -101,7 +125,7 @@ Page({
   },
 
   applyFilter() {
-    const { filterBizType, filterTime, _pendingAll, _approvedAll } = this.data as any;
+    const { filterBizTypes, filterTime, _pendingAll, _approvedAll } = this.data as any;
 
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -115,7 +139,7 @@ Page({
     }
 
     const filterFn = (item: ApprovalItem) => {
-      if (filterBizType && item.bizType !== filterBizType) return false;
+      if (filterBizTypes.length > 0 && !filterBizTypes.includes(item.bizType)) return false;
       if (timeStart) {
         if (!item.createdAt) return false;
         const itemTime = new Date(item.createdAt).getTime();
