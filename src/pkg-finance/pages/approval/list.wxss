@@ -17,10 +17,13 @@ page {
 }
 
 .approval-page {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--page-bg);
-  padding: 24rpx 24rpx 40rpx;
+  padding: 24rpx 24rpx 0;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .page-header {
@@ -195,7 +198,9 @@ page {
 }
 
 .approval-scroll {
-  height: calc(100vh - 464rpx);
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 40rpx;
 }
 
 .record-list {
