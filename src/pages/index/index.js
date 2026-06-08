@@ -206,7 +206,7 @@ Page({
     },
     openDrawer: function() { this.setData({ drawerOpen: true }); },
     closeDrawer: function() { this.setData({ drawerOpen: false }); },
-    goToBasicData: function() { this.closeDrawer(); wx.navigateTo({ url: '/pages/basic-data/index' }); },
+    goToBasicData: function() { this.closeDrawer(); wx.navigateTo({ url: '/pkg-system/pages/basic-data/index' }); },
     goToSettings: function() { this.closeDrawer(); wx.navigateTo({ url: '/pages/mine/settings' }); },
     goToHelp: function() { this.closeDrawer(); wx.showToast({ title: '帮助中心功能开发中', icon: 'none' }); },
     onLogout: function() {
@@ -228,7 +228,7 @@ Page({
     },
     onCardTap: function(e) {
         const type = e.currentTarget.dataset.type;
-        const urls = { sales: '/pages/sales/list', purchase: '/pages/purchase/list', inventory: '/pages/inventory/index', approval: '/pages/approval/list' };
+        const urls = { sales: '/pkg-sales/pages/sales/list', purchase: '/pkg-purchase/pages/purchase/list', inventory: '/pkg-inventory/pages/inventory/index', approval: '/pkg-finance/pages/approval/list' };
         wx.navigateTo({ url: urls[type] });
     },
     onTypeTap: function() {
@@ -278,10 +278,10 @@ Page({
     },
     onOrderTap: function(e) {
         const { id, type } = e.currentTarget.dataset;
-        let url = '/pages/purchase/detail';
-        if (type === 'SALES') url = '/pages/sales/detail';
-        else if (type === 'PROCUREMENT_REQUEST') url = '/pages/procurement-request/detail';
-        else if (type === 'TRANSFER') url = '/pages/transfer/list';
+        let url = '/pkg-purchase/pages/purchase/detail';
+        if (type === 'SALES') url = '/pkg-sales/pages/sales/detail';
+        else if (type === 'PROCUREMENT_REQUEST') url = '/pkg-purchase/pages/procurement-request/detail';
+        else if (type === 'TRANSFER') url = '/pkg-system/pages/transfer/list';
         wx.navigateTo({ url: url + '?id=' + id });
     },
 });

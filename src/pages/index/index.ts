@@ -131,13 +131,13 @@ Page({
     onQuickAction(e: any) {
         const { type } = e.currentTarget.dataset;
         if (type === 'purchase') {
-            wx.navigateTo({ url: '/pages/purchase/create' });
+            wx.navigateTo({ url: '/pkg-purchase/pages/purchase/create' });
         } else if (type === 'sales') {
-            wx.navigateTo({ url: '/pages/sales/create' });
+            wx.navigateTo({ url: '/pkg-sales/pages/sales/create' });
         } else if (type === 'inventory') {
-            wx.switchTab({ url: '/pages/inventory/index' });
+            wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
         } else if (type === 'report') {
-            wx.navigateTo({ url: '/pages/report/center' });
+            wx.navigateTo({ url: '/pkg-system/pages/report/center' });
         }
     },
 
@@ -145,22 +145,22 @@ Page({
     onStatTap(e: any) {
         const { index } = e.currentTarget.dataset;
         if (index === 0) {
-            wx.navigateTo({ url: '/pages/approval/list' });
+            wx.navigateTo({ url: '/pkg-finance/pages/approval/list' });
         }
     },
 
     // 查看全部审批
     onViewAllApprovals() {
-        wx.navigateTo({ url: '/pages/approval/list' });
+        wx.navigateTo({ url: '/pkg-finance/pages/approval/list' });
     },
 
     // 审批项点击
     onApprovalItem(e: any) {
         const { id, biztype } = e.currentTarget.dataset;
         if (biztype === 'PURCHASE') {
-            wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
+            wx.navigateTo({ url: `/pkg-purchase/pages/purchase/detail?id=${id}` });
         } else {
-            wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
+            wx.navigateTo({ url: `/pkg-sales/pages/sales/detail?id=${id}` });
         }
     },
 
@@ -168,9 +168,9 @@ Page({
     onOrderItem(e: any) {
         const { id, biztype } = e.currentTarget.dataset;
         if (biztype === 'PURCHASE') {
-            wx.navigateTo({ url: `/pages/purchase/detail?id=${id}` });
+            wx.navigateTo({ url: `/pkg-purchase/pages/purchase/detail?id=${id}` });
         } else {
-            wx.navigateTo({ url: `/pages/sales/detail?id=${id}` });
+            wx.navigateTo({ url: `/pkg-sales/pages/sales/detail?id=${id}` });
         }
     },
 });

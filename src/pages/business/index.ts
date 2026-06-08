@@ -27,28 +27,28 @@ Page({
     const { type } = e.currentTarget.dataset;
     switch (type) {
       case 'purchase_list':
-        wx.navigateTo({ url: '/pages/purchase/list' });
+        wx.navigateTo({ url: '/pkg-purchase/pages/purchase/list' });
         break;
       case 'purchase_create':
-        wx.navigateTo({ url: '/pages/purchase/create' });
+        wx.navigateTo({ url: '/pkg-purchase/pages/purchase/create' });
         break;
       case 'sales_list':
-        wx.navigateTo({ url: '/pages/sales/list' });
+        wx.navigateTo({ url: '/pkg-sales/pages/sales/list' });
         break;
       case 'sales_create':
-        wx.navigateTo({ url: '/pages/sales/create' });
+        wx.navigateTo({ url: '/pkg-sales/pages/sales/create' });
         break;
       case 'inventory':
-        wx.switchTab({ url: '/pages/inventory/index' });
+        wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
         break;
       case 'product':
-        wx.navigateTo({ url: '/pages/product/search' });
+        wx.navigateTo({ url: '/pkg-system/pages/product/search' });
         break;
       case 'transfer_list':
-        wx.navigateTo({ url: '/pages/transfer/list' });
+        wx.navigateTo({ url: '/pkg-system/pages/transfer/list' });
         break;
       case 'transfer_create':
-        wx.navigateTo({ url: '/pages/transfer/create' });
+        wx.navigateTo({ url: '/pkg-system/pages/transfer/create' });
         break;
       case 'expense':
         wx.showToast({ title: '费用报销开发中', icon: 'none' });
@@ -57,7 +57,7 @@ Page({
         wx.showToast({ title: '转账付款开发中', icon: 'none' });
         break;
       case 'report':
-        wx.navigateTo({ url: '/pages/report/center' });
+        wx.navigateTo({ url: '/pkg-system/pages/report/center' });
         break;
       default:
         wx.showToast({ title: '功能开发中', icon: 'none' });
@@ -68,13 +68,13 @@ Page({
     const { type } = e.currentTarget.dataset;
     switch (type) {
       case 'purchase':
-        wx.navigateTo({ url: '/pages/purchase/create' });
+        wx.navigateTo({ url: '/pkg-purchase/pages/purchase/create' });
         break;
       case 'sales':
-        wx.navigateTo({ url: '/pages/sales/create' });
+        wx.navigateTo({ url: '/pkg-sales/pages/sales/create' });
         break;
       case 'inventory':
-        wx.switchTab({ url: '/pages/inventory/index' });
+        wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
         break;
       case 'scan':
         wx.scanCode({

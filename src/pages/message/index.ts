@@ -197,13 +197,13 @@ Page({
     if (!msg.read) this.markAsRead(msg);
     switch (msg.type) {
       case 'approval':
-        wx.navigateTo({ url: '/pages/approval/list' });
+        wx.navigateTo({ url: '/pkg-finance/pages/approval/list' });
         break;
       case 'done':
-        wx.navigateTo({ url: '/pages/approval/list?tab=done' });
+        wx.navigateTo({ url: '/pkg-finance/pages/approval/list?tab=done' });
         break;
       case 'inventory':
-        wx.switchTab({ url: '/pages/inventory/index' });
+        wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
         break;
       case 'system':
         this.setData({ showSystemModal: true, currentSystemMsg: msg });

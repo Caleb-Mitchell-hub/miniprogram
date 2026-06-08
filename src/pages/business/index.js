@@ -251,78 +251,78 @@ Page({
         switch (type) {
             // ========== 采购管理 ==========
             case 'purchase_list':
-                wx.navigateTo({ url: '/pages/purchase/list' });
+                wx.navigateTo({ url: '/pkg-purchase/pages/purchase/list' });
                 break;
             case 'purchase_create':
-                wx.navigateTo({ url: '/pages/purchase/create' });
+                wx.navigateTo({ url: '/pkg-purchase/pages/purchase/create' });
                 break;
             case 'purchase_payable':
-                wx.navigateTo({ url: '/pages/finance/payable/index' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/payable/index' });
                 break;
             case 'procurement_request_list':
-                wx.navigateTo({ url: '/pages/procurement-request/list' });
+                wx.navigateTo({ url: '/pkg-purchase/pages/procurement-request/list' });
                 break;
             case 'procurement_request_create':
-                wx.navigateTo({ url: '/pages/procurement-request/create' });
+                wx.navigateTo({ url: '/pkg-purchase/pages/procurement-request/create' });
                 break;
 
             // ========== 销售管理 ==========
             case 'sales_list':
-                wx.navigateTo({ url: '/pages/sales/list' });
+                wx.navigateTo({ url: '/pkg-sales/pages/sales/list' });
                 break;
             case 'sales_create':
-                wx.navigateTo({ url: '/pages/sales/create' });
+                wx.navigateTo({ url: '/pkg-sales/pages/sales/create' });
                 break;
             case 'sales_return_list':
-                wx.navigateTo({ url: '/pages/sales-return/list' });
+                wx.navigateTo({ url: '/pkg-sales/pages/sales-return/list' });
                 break;
             case 'sales_receivable':
-                wx.navigateTo({ url: '/pages/finance/receivable/index' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/receivable/index' });
                 break;
 
             // ========== 库存管理 ==========
             case 'inventory':
-                wx.navigateTo({ url: '/pages/inventory/index' });
+                wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
                 break;
             case 'inventory_in':
-                wx.navigateTo({ url: '/pages/inventory/stock-in/list' });
+                wx.navigateTo({ url: '/pkg-inventory/pages/inventory/stock-in/list' });
                 break;
             case 'inventory_out':
-                wx.navigateTo({ url: '/pages/inventory/stock-out/list' });
+                wx.navigateTo({ url: '/pkg-inventory/pages/inventory/stock-out/list' });
                 break;
             case 'transfer_list':
-                wx.navigateTo({ url: '/pages/transfer/list' });
+                wx.navigateTo({ url: '/pkg-system/pages/transfer/list' });
                 break;
             case 'transfer_create':
-                wx.navigateTo({ url: '/pages/transfer/create' });
+                wx.navigateTo({ url: '/pkg-system/pages/transfer/create' });
                 break;
             case 'product':
-                wx.navigateTo({ url: '/pages/product/search' });
+                wx.navigateTo({ url: '/pkg-system/pages/product/search' });
                 break;
 
             // ========== 费用管理 ==========
             case 'expense_list':
-                wx.navigateTo({ url: '/pages/expense/list' });
+                wx.navigateTo({ url: '/pkg-system/pages/expense/list' });
                 break;
             case 'expense_transfer':
-                wx.navigateTo({ url: '/pages/finance/transfer/create' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/transfer/create' });
                 break;
             case 'expense_create':
-                wx.navigateTo({ url: '/pages/finance/transfer/index' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/transfer/index' });
                 break;
             case 'payment_list':
-                wx.navigateTo({ url: '/pages/finance/payment/index' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/payment/index' });
                 break;
             case 'receipt_list':
-                wx.navigateTo({ url: '/pages/finance/receipt/index' });
+                wx.navigateTo({ url: '/pkg-finance/pages/finance/receipt/index' });
                 break;
 
             // ========== 数据中心 ==========
             case 'report':
-                wx.navigateTo({ url: '/pages/report/center' });
+                wx.navigateTo({ url: '/pkg-system/pages/report/center' });
                 break;
             case 'approval':
-                wx.navigateTo({ url: '/pages/approval/list' });
+                wx.navigateTo({ url: '/pkg-finance/pages/approval/list' });
                 break;
 
             // ========== 其他 ==========

@@ -54,13 +54,13 @@ Page({
         wx.showToast({ title: '全部订单功能开发中', icon: 'none' });
         break;
       case 'report':
-        wx.navigateTo({ url: '/pages/report/center' });
+        wx.navigateTo({ url: '/pkg-system/pages/report/center' });
         break;
       case 'product':
-        wx.navigateTo({ url: '/pages/product/search' });
+        wx.navigateTo({ url: '/pkg-system/pages/product/search' });
         break;
       case 'inventory':
-        wx.switchTab({ url: '/pages/inventory/index' });
+        wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
         break;
       case 'accounts':
         wx.showToast({ title: '账户管理功能开发中', icon: 'none' });

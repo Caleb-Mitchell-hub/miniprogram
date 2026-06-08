@@ -99,7 +99,7 @@ Page({
                 this.showContact();
                 break;
             case 'document-config':
-                wx.navigateTo({ url: '/pages/document-config/index' });
+                wx.navigateTo({ url: '/pkg-system/pages/document-config/index' });
                 break;
             default:
                 wx.showToast({ title: '功能开发中', icon: 'none' });
