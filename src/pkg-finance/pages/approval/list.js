@@ -8,6 +8,7 @@ Page({
         pendingList: [],
         approvedList: [],
         pendingCount: 0,
+        approvedCount: 0,
         todayCount: 0,
         loading: false,
         actionId: null,
@@ -158,6 +159,7 @@ Page({
                 _pendingAll: _pendingAll,
                 _approvedAll: _approvedAll,
                 pendingCount: pendingData.total || _pendingAll.length,
+                approvedCount: approvedData.total || _approvedAll.length,
                 todayCount: todayCount,
                 loading: false,
                 currentDateLabel: self.formatLedgerDate(new Date())

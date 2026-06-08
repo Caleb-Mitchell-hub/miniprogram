@@ -14,7 +14,7 @@
     </view>
     <view class="summary-card">
       <text class="summary-label">我已审批</text>
-      <text class="summary-value">{{approvedList.length}}</text>
+      <text class="summary-value">{{approvedCount}}</text>
     </view>
     <view class="summary-card">
       <text class="summary-label">今日新增</text>
@@ -30,7 +30,7 @@
       </view>
       <view class="segment-item {{activeTab === 'approved' ? 'active' : ''}}" data-key="approved" bindtap="onTabChange">
         <text class="segment-text">我已审批</text>
-        <text class="segment-badge">{{approvedList.length}}</text>
+        <text class="segment-badge">{{approvedCount}}</text>
       </view>
     </view>
   </view>
