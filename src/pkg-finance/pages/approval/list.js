@@ -10,13 +10,11 @@ Page({
         pendingCount: 0,
         todayCount: 0,
         loading: false,
-        refreshing: false,
-        actionLoading: false,
         actionId: null,
+        currentDateLabel: ''
     },
 
     onLoad: function() {
-        // 检查审批权限
         var app = getApp();
         var perms = app.globalData.permissions || [];
         var hasApprovalPerm = app.globalData.isTenantAdmin ||
@@ -27,6 +25,7 @@ Page({
             setTimeout(function() { wx.navigateBack(); }, 1500);
             return;
         }
+        this.setData({ currentDateLabel: this.formatLedgerDate(new Date()) });
         this.loadData();
     },
 
@@ -43,25 +42,22 @@ Page({
         });
     },
 
-    // 切换Tab
     onTabChange: function(e) {
         var key = e.currentTarget.dataset.key;
         this.setData({ activeTab: key });
     },
 
-    // 加载数据
     loadData: function() {
         var self = this;
         this.setData({ loading: true });
-
         return Promise.all([
-            api.getPendingApprovals({ page: 1, pageSize: 100 }),
-            api.getApprovedApprovals({ page: 1, pageSize: 100 })
+            api.getApprovalPending({ page: 1, pageSize: 100 }),
+            api.getApprovalDone({ page: 1, pageSize: 100 })
         ]).then(function(res) {
             var pendingData = res[0] || {};
             var approvedData = res[1] || {};
-            var pendingList = pendingData.records || [];
-            // 计算今日待审批
+            var pendingList = self.normalizeApprovalList(pendingData.records || [], true);
+            var approvedList = self.normalizeApprovalList(approvedData.records || [], false);
             var todayStr = self.formatDateOnly(new Date());
             var todayCount = pendingList.filter(function(item) {
                 if (!item.createdAt) return false;
@@ -69,96 +65,126 @@ Page({
             }).length;
             self.setData({
                 pendingList: pendingList,
-                approvedList: approvedData.records || [],
-                pendingCount: pendingData.total || 0,
+                approvedList: approvedList,
+                pendingCount: pendingData.total || pendingList.length,
                 todayCount: todayCount,
-                loading: false
+                loading: false,
+                currentDateLabel: self.formatLedgerDate(new Date())
             });
         }).catch(function(err) {
             console.error('加载审批列表失败', err);
             self.setData({ loading: false });
+            wx.showToast({ title: '加载审批列表失败', icon: 'none' });
         });
     },
 
-    // 点击审批项 - 跳转详情
-    onItemTap: function(e) {
-        var id = e.currentTarget.dataset.id;
-        var bizType = e.currentTarget.dataset.type;
+    normalizeApprovalList: function(list, isPending) {
+        return (list || []).map(function(item) {
+            var amount = Number(item.amount || 0);
+            return Object.assign({}, item, {
+                instanceId: item.instanceId,
+                currentNodeId: item.currentNodeId,
+                bizId: item.bizId,
+                bizType: item.bizType,
+                bizTypeText: item.bizTypeText || item.bizType,
+                bizNo: item.bizNo || '—',
+                amount: isNaN(amount) ? 0 : amount,
+                applicantName: item.applicantName || '—',
+                companyName: item.companyName || '—',
+                currentNodeName: item.currentNodeName || (isPending ? '待处理' : '审批完成'),
+                status: item.status || (isPending ? 'PENDING' : ''),
+                statusText: item.statusText || (isPending ? '审批中' : ''),
+                createdAt: item.createdAt,
+                updatedAt: item.updatedAt,
+                handledAt: item.handledAt,
+                comment: item.comment || ''
+            });
+        });
+    },
 
-        if (bizType === constants.BIZ_TYPE.PURCHASE) {
-            wx.navigateTo({ url: '/pkg-purchase/pages/purchase/detail?id=' + id });
-        } else if (bizType === constants.BIZ_TYPE.SALES) {
-            wx.navigateTo({ url: '/pkg-sales/pages/sales/detail?id=' + id });
-        } else {
-            wx.showToast({ title: '不支持的单据类型', icon: 'none' });
+    onItemTap: function(e) {
+        var bizId = e.currentTarget.dataset.id;
+        var bizType = e.currentTarget.dataset.type;
+        var targetUrl = this.getBizDetailUrl(bizType, bizId);
+        if (!targetUrl) {
+            wx.showToast({ title: '该单据类型暂未接入详情页', icon: 'none' });
+            return;
+        }
+        wx.navigateTo({ url: targetUrl });
+    },
+
+    getBizDetailUrl: function(bizType, bizId) {
+        switch (bizType) {
+            case constants.BIZ_TYPE.PURCHASE:
+                return '/pkg-purchase/pages/purchase/detail?id=' + bizId;
+            case constants.BIZ_TYPE.SALES:
+                return '/pkg-sales/pages/sales/detail?id=' + bizId;
+            case constants.BIZ_TYPE.SALES_RETURN:
+                return '/pkg-sales/pages/sales-return/detail?id=' + bizId;
+            case 'PURCHASE_REQUISITION':
+                return '/pkg-purchase/pages/procurement-request/detail?id=' + bizId;
+            case 'STOCK_IN':
+                return '/pkg-inventory/pages/inventory/stock-in/detail/detail?id=' + bizId;
+            case 'STOCK_OUT':
+                return '/pkg-inventory/pages/inventory/stock-out/detail/detail?id=' + bizId;
+            case 'TRANSFER':
+                return '/pkg-finance/pages/finance/transfer/detail/detail?id=' + bizId;
+            case 'PAYMENT':
+                return '/pkg-finance/pages/finance/payment/detail?id=' + bizId;
+            case 'RECEIPT':
+                return '/pkg-finance/pages/finance/receipt/detail?id=' + bizId;
+            case 'EXPENSE':
+                return '/pkg-system/pages/expense/detail/detail?id=' + bizId;
+            default:
+                return '';
         }
     },
 
-    // 审批通过
     onApprove: function(e) {
-        var id = e.currentTarget.dataset.id;
+        var nodeInstanceId = e.currentTarget.dataset.nodeInstanceId;
+        var instanceId = e.currentTarget.dataset.instanceId;
         var self = this;
-
         wx.showModal({
-            title: '确认审批',
-            content: '确定通过此审批单吗？审批通过后将自动生成应付/应收单。',
+            title: '确认通过',
+            content: '确定通过该审批节点吗？',
             success: function(res) {
                 if (res.confirm) {
-                    self.doApprove(id, 'APPROVE');
+                    self.submitApprovalAction(instanceId, nodeInstanceId, 'approve', '');
                 }
             }
         });
     },
 
-    // 审批拒绝
     onReject: function(e) {
-        var id = e.currentTarget.dataset.id;
+        var nodeInstanceId = e.currentTarget.dataset.nodeInstanceId;
+        var instanceId = e.currentTarget.dataset.instanceId;
         var self = this;
-
         wx.showModal({
             title: '确认拒绝',
-            content: '确定要拒绝此审批单吗？',
+            content: '请输入拒绝原因',
             editable: true,
             placeholderText: '请输入拒绝原因（选填）',
             success: function(res) {
                 if (res.confirm) {
-                    var reason = res.content || '';
-                    self.doApprove(id, 'REJECT', reason);
+                    self.submitApprovalAction(instanceId, nodeInstanceId, 'reject', res.content || '');
                 }
             }
         });
     },
 
-    // 执行审批操作
-    doApprove: function(id, action, reason) {
+    submitApprovalAction: function(instanceId, nodeInstanceId, action, comment) {
         var self = this;
-        this.setData({ actionLoading: true, actionId: id });
-
-        // 根据审批单类型找到对应的记录
-        var item = this.data.pendingList.find(function(item) { return item.id === id; });
-        if (!item) {
-            wx.showToast({ title: '审批单不存在', icon: 'none' });
-            this.setData({ actionLoading: false, actionId: null });
+        if (!nodeInstanceId) {
+            wx.showToast({ title: '节点信息缺失', icon: 'none' });
             return;
         }
-
-        // 根据业务类型调用不同的审批API
-        var approvePromise;
-        var bizType = item.bizType;
-
-        if (bizType === 'PURCHASE') {
-            approvePromise = api.approvePurchaseOrder(id, { action: action, comment: reason || '' });
-        } else if (bizType === 'SALES') {
-            approvePromise = api.approveSalesOrder(id, { action: action, comment: reason || '' });
-        } else {
-            wx.showToast({ title: '不支持的审批类型', icon: 'none' });
-            this.setData({ actionLoading: false, actionId: null });
-            return;
-        }
-
-        approvePromise.then(function() {
+        this.setData({ actionId: instanceId });
+        var request = action === 'approve'
+            ? api.approveApprovalNode({ nodeInstanceId: nodeInstanceId, comment: comment || '' })
+            : api.rejectApprovalNode({ nodeInstanceId: nodeInstanceId, comment: comment || '' });
+        request.then(function() {
             wx.showToast({
-                title: action === 'APPROVE' ? '审批已通过' : '已拒绝',
+                title: action === 'approve' ? '审批已通过' : '已拒绝',
                 icon: 'success',
                 duration: 1500
             });
@@ -167,44 +193,19 @@ Page({
             console.error('审批操作失败', err);
             wx.showToast({ title: '审批操作失败', icon: 'none' });
         }).finally(function() {
-            self.setData({ actionLoading: false, actionId: null });
+            self.setData({ actionId: null });
         });
     },
 
-    // 预览附件
-    onPreviewAttachment: function(e) {
-        var id = e.currentTarget.dataset.id;
-
-        // 在待审批 + 已审批列表中查找
-        var allList = this.data.pendingList.concat(this.data.approvedList);
-        var order = allList.find(function(item) { return item.id === id; });
-
-        if (order && order.attachments && order.attachments.length > 0) {
-            if (order.attachments.length === 1) {
-                wx.showToast({ title: '预览功能开发中', icon: 'none' });
-            } else {
-                var names = order.attachments.map(function(a) { return a.name; });
-                wx.showActionSheet({
-                    itemList: names,
-                    success: function(res) {
-                        wx.showToast({ title: '预览: ' + names[res.tapIndex], icon: 'none' });
-                    }
-                });
-            }
-        }
-    },
-
-    // WXML辅助方法：金额千分位
     formatAmount: function(n) {
-        if (n === null || n === undefined || n === '') return '0';
+        if (n === null || n === undefined || n === '') return '0.00';
         var num = Number(n);
-        if (isNaN(num)) return '0';
+        if (isNaN(num)) return '0.00';
         var parts = num.toFixed(2).split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         return parts.join('.');
     },
 
-    // WXML辅助方法：完整日期时间 yyyy-MM-dd HH:mm
     formatDateTime: function(time) {
         if (!time) return '—';
         var d = new Date(time);
@@ -217,7 +218,6 @@ Page({
         return y + '-' + m + '-' + day + ' ' + h + ':' + min;
     },
 
-    // WXML辅助方法：相对时间
     formatRelativeTime: function(time) {
         if (!time) return '';
         var d = new Date(time);
@@ -227,8 +227,6 @@ Page({
         var minute = 60 * 1000;
         var hour = 60 * minute;
         var day = 24 * hour;
-
-        // 处理未来时间(服务器/客户端时区差异)
         if (diff < 0) return this.formatDateOnly(d);
         if (diff < minute) return '刚刚';
         if (diff < hour) return Math.floor(diff / minute) + '分钟前';
@@ -238,11 +236,17 @@ Page({
         return this.formatDateOnly(d);
     },
 
-    // 内部辅助：仅日期 yyyy-MM-dd
     formatDateOnly: function(d) {
         var y = d.getFullYear();
         var m = String(d.getMonth() + 1).padStart(2, '0');
         var day = String(d.getDate()).padStart(2, '0');
         return y + '-' + m + '-' + day;
     },
+
+    formatLedgerDate: function(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '.' + m + '.' + day;
+    }
 });

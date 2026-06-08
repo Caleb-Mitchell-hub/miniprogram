@@ -153,6 +153,14 @@ exports.approveReceiptOrder = approveReceiptOrder;
 exports.receiveReceiptOrder = receiveReceiptOrder;
 exports.cancelReceiptOrder = cancelReceiptOrder;
 exports.deleteReceiptOrder = deleteReceiptOrder;
+exports.getApprovalPending = getApprovalPending;
+exports.getApprovalDone = getApprovalDone;
+exports.getApprovalNodesByInstance = getApprovalNodesByInstance;
+exports.getApprovalDetailByBiz = getApprovalDetailByBiz;
+exports.approveApprovalNode = approveApprovalNode;
+exports.rejectApprovalNode = rejectApprovalNode;
+exports.withdrawApprovalInstance = withdrawApprovalInstance;
+exports.getRecallAvailability = getRecallAvailability;
 exports.getPendingApprovals = getPendingApprovals;
 exports.getApprovedApprovals = getApprovedApprovals;
 exports.getProcessHistory = getProcessHistory;
@@ -1108,18 +1116,68 @@ function deleteReceiptOrder(id) {
     return (0, request_1.del)(`/api/finance/receipt-order/${id}`);
 }
 
-// ============ 审批中心 ============
+// ============ 审批中心（新引擎） ============
 /**
- * 待我审批
+ * 当前用户待办审批（新审批引擎）
  */
-function getPendingApprovals(params) {
-    return (0, request_1.get)('/api/approval/pending', params);
+function getApprovalPending(params) {
+    return (0, request_1.get)('/api/approval-node-instance/pending', params);
 }
 /**
- * 我已审批
+ * 当前用户已办审批（新审批引擎）
+ */
+function getApprovalDone(params) {
+    return (0, request_1.get)('/api/approval-node-instance/done', params);
+}
+/**
+ * 按审批实例查询节点链
+ */
+function getApprovalNodesByInstance(instanceId) {
+    return (0, request_1.get)('/api/approval-node-instance/by-instance', { instanceId: instanceId });
+}
+/**
+ * 按业务单据查询最新审批实例 + 节点链
+ */
+function getApprovalDetailByBiz(bizType, bizId) {
+    return (0, request_1.get)('/api/approval-node-instance/by-biz', { bizType: bizType, bizId: bizId });
+}
+/**
+ * 审批通过当前节点
+ */
+function approveApprovalNode(data) {
+    return (0, request_1.post)('/api/approval-node-instance/approve', data);
+}
+/**
+ * 审批拒绝当前节点
+ */
+function rejectApprovalNode(data) {
+    return (0, request_1.post)('/api/approval-node-instance/reject', data);
+}
+/**
+ * 收回审批实例
+ */
+function withdrawApprovalInstance(data) {
+    return (0, request_1.post)('/api/approval-node-instance/withdraw', data);
+}
+/**
+ * 获取单据是否可收回
+ */
+function getRecallAvailability(bizType, bizId) {
+    return (0, request_1.get)('/api/approval-node-instance/recall-availability', { bizType: bizType, bizId: bizId });
+}
+
+// ============ 审批中心（兼容旧调用） ============
+/**
+ * 待我审批（兼容旧调用，内部转新引擎）
+ */
+function getPendingApprovals(params) {
+    return getApprovalPending(params);
+}
+/**
+ * 我已审批（兼容旧调用，内部转新引擎）
  */
 function getApprovedApprovals(params) {
-    return (0, request_1.get)('/api/approval/done', params);
+    return getApprovalDone(params);
 }
 // ============ 审批流程模块 ============
 /**
