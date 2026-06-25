@@ -1,32 +1,54 @@
 /* ==================== 悬浮机器人按钮 ==================== */
 .ai-robot-btn {
   position: fixed;
-  right: 24rpx;
   z-index: 999;
   width: 88rpx;
   height: 88rpx;
   border-radius: 50%;
   background: #FFFFFF;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15), 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.18), 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.3s ease, transform 0.15s ease;
+  transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), top 0s, box-shadow 0.3s ease, transform 0.15s ease;
 }
 
+/* 拖拽中 — 放大 + 取消过渡 */
 .ai-robot-btn.dragging {
   transform: scale(1.12);
-  box-shadow: 0 12rpx 40rpx rgba(16, 185, 129, 0.3), 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 14rpx 44rpx rgba(16, 185, 129, 0.35), 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+  transition: left 0s, top 0s, box-shadow 0.3s ease, transform 0.15s ease;
+  z-index: 1002;
 }
 
+/* 对话框打开时 — 机器人置于对话框之上 */
+.ai-robot-btn.dialog-open {
+  z-index: 1002;
+}
+
+/* ==================== 折叠状态 ==================== */
+
+/* 左侧折叠 — 让按钮阴影向内透出 */
+.ai-robot-btn.side-left.collapsed {
+  box-shadow: 4rpx 8rpx 32rpx rgba(0, 0, 0, 0.12), 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 右侧折叠 */
+.ai-robot-btn.side-right.collapsed {
+  box-shadow: -4rpx 8rpx 32rpx rgba(0, 0, 0, 0.12), 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ==================== 机器人图片 ==================== */
 .ai-robot-img {
   width: 68rpx;
   height: 68rpx;
   border-radius: 50%;
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
+/* ==================== 呼吸光环 ==================== */
 .ai-robot-glow {
   position: absolute;
   top: -8rpx;
@@ -37,11 +59,72 @@
   border: 3rpx solid rgba(16, 185, 129, 0.3);
   animation: ai-glow-pulse 2s ease-in-out infinite;
   z-index: 1;
+  pointer-events: none;
+}
+
+/* 折叠时减弱光环 */
+.ai-robot-btn.collapsed .ai-robot-glow {
+  opacity: 0.55;
+}
+
+/* 拖拽时增强光环 */
+.ai-robot-btn.dragging .ai-robot-glow {
+  border-color: rgba(16, 185, 129, 0.55);
+  opacity: 1;
 }
 
 @keyframes ai-glow-pulse {
   0%, 100% { transform: scale(1); opacity: 0.5; }
   50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ==================== 拖拽提示点（折叠时显示） ==================== */
+.ai-drag-hint {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  pointer-events: none;
+}
+
+/* 左侧折叠：提示点靠右侧（露出的部分） */
+.ai-robot-btn.side-left .ai-drag-hint {
+  right: 6rpx;
+}
+
+/* 右侧折叠：提示点靠左侧 */
+.ai-robot-btn.side-right .ai-drag-hint {
+  left: 6rpx;
+}
+
+.ai-hint-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.ai-hint-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.5);
+}
+
+/* 折叠状态呼吸动画 - 提示用户可拖拽 */
+.ai-robot-btn.collapsed .ai-hint-dot {
+  animation: ai-hint-fade 2.5s ease-in-out infinite;
+}
+
+.ai-robot-btn.collapsed .ai-hint-dot:nth-child(1) { animation-delay: 0s; }
+.ai-robot-btn.collapsed .ai-hint-dot:nth-child(2) { animation-delay: 0.4s; }
+.ai-robot-btn.collapsed .ai-hint-dot:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes ai-hint-fade {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
 }
 
 /* ==================== 遮罩层 ==================== */

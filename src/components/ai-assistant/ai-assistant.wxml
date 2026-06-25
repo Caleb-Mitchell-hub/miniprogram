@@ -60,8 +60,8 @@
 
 <!-- 悬浮机器人按钮 -->
 <view
-  class="ai-robot-btn {{btnDragging ? 'dragging' : ''}}"
-  style="top: {{btnY}}px;"
+  class="ai-robot-btn side-{{side}} {{collapsed ? 'collapsed' : ''}} {{btnDragging ? 'dragging' : ''}} {{dialogVisible ? 'dialog-open' : ''}}"
+  style="left: {{posX}}px; top: {{posY}}px;"
   bindtap="onRobotTap"
   catchtouchstart="onTouchStart"
   catchtouchmove="onTouchMove"
@@ -69,4 +69,12 @@
 >
   <image class="ai-robot-img" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
   <view class="ai-robot-glow"></view>
+  <!-- 拖拽手柄指示（折叠时显示） -->
+  <view class="ai-drag-hint" wx:if="{{collapsed && !btnDragging}}">
+    <view class="ai-hint-dots">
+      <view class="ai-hint-dot"></view>
+      <view class="ai-hint-dot"></view>
+      <view class="ai-hint-dot"></view>
+    </view>
+  </view>
 </view>

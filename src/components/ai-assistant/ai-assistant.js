@@ -1,6 +1,7 @@
 /**
  * AI 助手组件
- * 悬浮机器人 + 底部对话面板
+ * 躲猫猫式悬浮机器人 + 底部对话面板
+ * 折叠时仅露出1/4圆边，可上下左右自由拖拽，松手吸附到最近边缘
  */
 
 const AI_CONFIG = {
@@ -25,31 +26,43 @@ Component({
     conversationId: '',
     // 对话框显隐
     dialogVisible: false,
-    // 悬浮按钮Y坐标 (px)
-    btnY: 400,
+    // 按钮X坐标 (px)
+    posX: 0,
+    // 按钮Y坐标 (px)
+    posY: 300,
+    // 贴边侧: 'left' | 'right'
+    side: 'right',
+    // 是否折叠（只露出1/4）
+    collapsed: true,
     // 是否正在拖拽
     btnDragging: false,
     // 滚动目标
     scrollToId: '',
     // 消息ID计数器
     _msgId: 0,
-    // 屏幕高度
-    _screenHeight: 0,
-    // 触摸起始Y
-    _touchStartY: 0,
-    // 按钮初始Y（拖拽开始时的位置）
-    _btnStartY: 0,
-    // 是否发生了拖拽移动
-    _hasMoved: false,
   },
 
   lifetimes: {
     attached() {
-      // 获取屏幕高度
       const sysInfo = wx.getSystemInfoSync();
+      const rpx = sysInfo.windowWidth / 750;
+
+      // 缓存屏幕参数
+      this._screenWidth = sysInfo.windowWidth;
+      this._screenHeight = sysInfo.windowHeight;
+      this._btnSize = 88 * rpx;        // 按钮宽度 88rpx → px
+      this._visible = 22 * rpx;        // 折叠时露出 22rpx
+      this._hidden = 66 * rpx;         // 折叠时隐藏 66rpx
+      this._margin = 12 * rpx;         // 展开时距边缘 12rpx
+      this._rpx = rpx;
+
+      // 初始位置：右侧折叠，屏幕中间偏上
+      const initY = sysInfo.windowHeight * 0.45;
+      const initX = this._getCollapsedX('right');
+
       this.setData({
-        _screenHeight: sysInfo.windowHeight,
-        btnY: sysInfo.windowHeight * 0.45, // 初始位置在屏幕中间偏上
+        posX: initX,
+        posY: initY,
       });
 
       // 加载历史消息
@@ -61,57 +74,139 @@ Component({
   },
 
   methods: {
-    // ==================== 悬浮按钮拖拽 ====================
+    // ==================== 位置计算 ====================
+
+    /**
+     * 计算折叠状态下的X坐标
+     * 左侧折叠：按钮右侧仅露出 22rpx，其余 66rpx 在屏幕外
+     * 右侧折叠：按钮左侧仅露出 22rpx，其余 66rpx 在屏幕外
+     */
+    _getCollapsedX(side) {
+      if (side === 'left') {
+        return -(this._hidden);
+      } else {
+        return this._screenWidth - this._visible;
+      }
+    },
+
+    /**
+     * 计算展开状态下的X坐标（按钮完全在屏幕内）
+     */
+    _getExpandedX(side) {
+      if (side === 'left') {
+        return this._margin;
+      } else {
+        return this._screenWidth - this._btnSize - this._margin;
+      }
+    },
+
+    /**
+     * 展开按钮（滑入屏幕内）
+     */
+    _expandButton() {
+      const x = this._getExpandedX(this.data.side);
+      // 用setData设置，并同步data（setData是异步的，但我们强制同步data）
+      this.data.posX = x;
+      this.data.collapsed = false;
+      this.setData({ posX: x, collapsed: false });
+    },
+
+    /**
+     * 折叠按钮（3/4 隐藏到屏幕外）
+     */
+    _collapseButton() {
+      const x = this._getCollapsedX(this.data.side);
+      this.data.posX = x;
+      this.data.collapsed = true;
+      this.setData({ posX: x, collapsed: true });
+    },
+
+    // ==================== 拖拽逻辑 ====================
 
     onTouchStart(e) {
       this.setData({ btnDragging: true });
-      this.data._touchStartY = e.touches[0].clientY;
-      this.data._btnStartY = this.data.btnY;
-      this.data._hasMoved = false;
+      this._touchStartX = e.touches[0].clientX;
+      this._touchStartY = e.touches[0].clientY;
+      this._hasMoved = false;
+
+      // 折叠状态下开始拖拽，先展开按钮再开始拖
+      if (this.data.collapsed) {
+        const expandedX = this._getExpandedX(this.data.side);
+        this.data.posX = expandedX;
+        this.data.collapsed = false;
+        this.setData({ posX: expandedX, collapsed: false });
+        this._dragStartX = expandedX;
+      } else {
+        this._dragStartX = this.data.posX;
+      }
+      this._dragStartY = this.data.posY;
     },
 
     onTouchMove(e) {
-      const moveY = e.touches[0].clientY - this.data._touchStartY;
-      if (Math.abs(moveY) > 5) {
-        this.data._hasMoved = true;
+      const dx = e.touches[0].clientX - this._touchStartX;
+      const dy = e.touches[0].clientY - this._touchStartY;
+
+      // 移动超过 3px 视为拖拽
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        this._hasMoved = true;
       }
-      let newY = this.data._btnStartY + moveY;
-      // 限制范围：屏幕 10% ~ 85%
-      const minY = this.data._screenHeight * 0.1;
-      const maxY = this.data._screenHeight * 0.85;
+
+      let newX = this._dragStartX + dx;
+      let newY = this._dragStartY + dy;
+
+      // 边界限制：至少保留 20rpx 在屏幕内（防止完全移出屏幕）
+      const minVisible = 20 * this._rpx;
+      const minX = -(this._btnSize - minVisible);
+      const maxX = this._screenWidth - minVisible;
+      const minY = 0;
+      const maxY = this._screenHeight - this._btnSize;
+
+      newX = Math.max(minX, Math.min(maxX, newX));
       newY = Math.max(minY, Math.min(maxY, newY));
-      this.setData({ btnY: newY });
+
+      this.setData({ posX: newX, posY: newY });
     },
 
     onTouchEnd() {
       this.setData({ btnDragging: false });
-      // 松手后吸附到三等分点
-      const h = this.data._screenHeight;
-      const y = this.data.btnY;
-      const third = h / 3;
-      let snapY;
-      if (y < third) {
-        snapY = h * 0.12;  // 吸附到上1/3
-      } else if (y < third * 2) {
-        snapY = h * 0.45;  // 吸附到中间
-      } else {
-        snapY = h * 0.78;  // 吸附到下1/3
+
+      if (this._hasMoved) {
+        // 判断吸附到哪一侧：按钮中心点在哪半边就贴哪边
+        const centerX = this.data.posX + this._btnSize / 2;
+        const newSide = centerX < this._screenWidth / 2 ? 'left' : 'right';
+
+        if (newSide !== this.data.side) {
+          this.setData({ side: newSide });
+        }
+
+        // 拖拽结束 → 折叠回边缘
+        this._collapseButton();
       }
-      this.setData({ btnY: snapY });
+      // 如果没有移动（纯点击），由 onRobotTap 处理
     },
 
-    // ==================== 机器人点击 ====================
+    // ==================== 点击机器人 ====================
 
     onRobotTap() {
-      // 如果发生了拖拽移动，不触发点击
-      if (this.data._hasMoved) return;
-      this.setData({ dialogVisible: true });
+      // 发生了拖拽移动则不触发点击
+      if (this._hasMoved) return;
+
+      // 展开 + 打开对话框
+      this._expandButton();
+      // 延迟一帧打开对话框，让展开动画先执行
+      setTimeout(() => {
+        this.setData({ dialogVisible: true });
+      }, 150);
     },
 
     // ==================== 对话框 ====================
 
     onCloseDialog() {
       this.setData({ dialogVisible: false });
+      // 对话框收起后折叠按钮
+      setTimeout(() => {
+        this._collapseButton();
+      }, 350);
     },
 
     // ==================== 输入 ====================
@@ -177,13 +272,11 @@ Component({
             const answer = body.answer || '（AI 未返回内容）';
             const conversationId = body.conversation_id || '';
 
-            // 保存会话ID
             if (conversationId && conversationId !== that.data.conversationId) {
               that.setData({ conversationId });
               wx.setStorageSync(AI_CONFIG.STORAGE_KEY_CONVERSATION_ID, conversationId);
             }
 
-            // 添加AI回复
             const aiMsg = {
               id: ++that.data._msgId,
               role: 'ai',
