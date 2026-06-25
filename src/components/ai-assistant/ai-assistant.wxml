@@ -62,7 +62,6 @@
 <view
   class="ai-robot-btn side-{{side}} {{collapsed ? 'collapsed' : ''}} {{btnDragging ? 'dragging' : ''}} {{dialogVisible ? 'dialog-open' : ''}}"
   style="left: {{posX}}px; top: {{posY}}px;"
-  bindtap="onRobotTap"
   catchtouchstart="onTouchStart"
   catchtouchmove="onTouchMove"
   catchtouchend="onTouchEnd"

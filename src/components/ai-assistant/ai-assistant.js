@@ -124,21 +124,12 @@ Component({
     // ==================== 拖拽逻辑 ====================
 
     onTouchStart(e) {
-      this.setData({ btnDragging: true });
       this._touchStartX = e.touches[0].clientX;
       this._touchStartY = e.touches[0].clientY;
       this._hasMoved = false;
 
-      // 折叠状态下开始拖拽，先展开按钮再开始拖
-      if (this.data.collapsed) {
-        const expandedX = this._getExpandedX(this.data.side);
-        this.data.posX = expandedX;
-        this.data.collapsed = false;
-        this.setData({ posX: expandedX, collapsed: false });
-        this._dragStartX = expandedX;
-      } else {
-        this._dragStartX = this.data.posX;
-      }
+      // 记录拖拽起始位置：用当前实际位置（折叠时用折叠位置，展开时用展开位置）
+      this._dragStartX = this.data.posX;
       this._dragStartY = this.data.posY;
     },
 
@@ -146,10 +137,23 @@ Component({
       const dx = e.touches[0].clientX - this._touchStartX;
       const dy = e.touches[0].clientY - this._touchStartY;
 
-      // 移动超过 3px 视为拖拽
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-        this._hasMoved = true;
+      // 移动超过 5px 视为拖拽
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        if (!this._hasMoved) {
+          this._hasMoved = true;
+          this.setData({ btnDragging: true });
+          // 首次移动：如果是折叠状态，先展开并以展开位置为拖拽起点
+          if (this.data.collapsed) {
+            const expandedX = this._getExpandedX(this.data.side);
+            this.data.posX = expandedX;
+            this.data.collapsed = false;
+            this.setData({ posX: expandedX, collapsed: false });
+            this._dragStartX = expandedX;
+          }
+        }
       }
+
+      if (!this._hasMoved) return;
 
       let newX = this._dragStartX + dx;
       let newY = this._dragStartY + dy;
@@ -181,23 +185,19 @@ Component({
 
         // 拖拽结束 → 折叠回边缘
         this._collapseButton();
+      } else {
+        // 无移动 = 纯点击 → 展开按钮 + 打开对话框
+        this._expandButton();
+        // 等待展开动画完成后弹出对话框
+        setTimeout(() => {
+          this.setData({ dialogVisible: true });
+        }, 180);
       }
-      // 如果没有移动（纯点击），由 onRobotTap 处理
     },
 
     // ==================== 点击机器人 ====================
 
-    onRobotTap() {
-      // 发生了拖拽移动则不触发点击
-      if (this._hasMoved) return;
-
-      // 展开 + 打开对话框
-      this._expandButton();
-      // 延迟一帧打开对话框，让展开动画先执行
-      setTimeout(() => {
-        this.setData({ dialogVisible: true });
-      }, 150);
-    },
+    // onRobotTap 已废弃，点击逻辑合并到 onTouchEnd 中处理
 
     // ==================== 对话框 ====================
 
