@@ -1,0 +1,72 @@
+<!-- 遮罩层 -->
+<view class="ai-mask {{dialogVisible ? 'show' : ''}}" bindtap="onCloseDialog"></view>
+
+<!-- 对话面板 - 底部滑出 -->
+<view class="ai-dialog {{dialogVisible ? 'show' : ''}}">
+  <!-- 头部 -->
+  <view class="ai-dialog-header">
+    <view class="ai-dialog-title">
+      <text class="ai-title-icon">🤖</text>
+      <text>AI 助手</text>
+    </view>
+    <view class="ai-dialog-actions">
+      <text class="ai-action-btn" bindtap="onClearHistory">清空</text>
+      <text class="ai-action-btn ai-close-btn" bindtap="onCloseDialog">✕</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="ai-message-list" scroll-y scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="{{false}}">
+    <view class="ai-message-empty" wx:if="{{messages.length === 0}}">
+      <text class="ai-empty-icon">💬</text>
+      <text class="ai-empty-text">有什么可以帮助你的？</text>
+    </view>
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="ai-message-item {{item.role === 'user' ? 'ai-msg-user' : 'ai-msg-ai'}}">
+      <view class="ai-bubble">
+        <text class="ai-bubble-text">{{item.content}}</text>
+      </view>
+      <text class="ai-bubble-time">{{item.time}}</text>
+    </view>
+    <!-- 加载中 -->
+    <view class="ai-message-item ai-msg-ai" wx:if="{{loading}}">
+      <view class="ai-bubble ai-bubble-loading">
+        <view class="ai-loading-dots">
+          <view class="ai-dot"></view>
+          <view class="ai-dot"></view>
+          <view class="ai-dot"></view>
+        </view>
+      </view>
+    </view>
+    <view id="msg-bottom" style="height: 4rpx;"></view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="ai-input-bar">
+    <input
+      class="ai-input"
+      value="{{inputValue}}"
+      placeholder="输入问题，Enter 发送"
+      bindinput="onInputChange"
+      bindconfirm="onSendMessage"
+      confirm-type="send"
+      disabled="{{loading}}"
+      maxlength="500"
+    />
+    <view class="ai-send-btn {{inputValue ? 'active' : ''}}" bindtap="onSendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>
+
+<!-- 悬浮机器人按钮 -->
+<view
+  class="ai-robot-btn {{btnDragging ? 'dragging' : ''}}"
+  style="top: {{btnY}}px;"
+  bindtap="onRobotTap"
+  catchtouchstart="onTouchStart"
+  catchtouchmove="onTouchMove"
+  catchtouchend="onTouchEnd"
+>
+  <image class="ai-robot-img" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+  <view class="ai-robot-glow"></view>
+</view>

@@ -83,6 +83,7 @@
         "pages/account/create/create",
         "pages/customer/list",
         "pages/customer/class/list",
+        "pages/customer/price/list",
         "pages/customer/create/create",
         "pages/supplier/list",
         "pages/supplier/price/list",
@@ -94,6 +95,10 @@
         "pages/company/list",
         "pages/basic-data/index",
         "pages/system/dict/list",
+        "pages/system/region/list",
+        "pages/system/role/list",
+        "pages/system/user/list",
+        "pages/system/permission/list",
         "pages/transfer/list",
         "pages/transfer/detail/detail",
         "pages/transfer/create",
@@ -105,7 +110,8 @@
         "pages/report/purchase",
         "pages/report/inventory",
         "pages/report/finance",
-        "pages/document-config/index"
+        "pages/document-config/index",
+        "pages/salary/config/list"
       ]
     }
   ],
@@ -142,5 +148,8 @@
     ]
   },
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  }
 }

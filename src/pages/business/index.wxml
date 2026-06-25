@@ -188,7 +188,7 @@
             <text class="icon-char">转</text>
           </view>
           <text class="item-name">内部转账</text>
-          <text class="item-count">资金调拨</text>
+          <text class="item-count">发起转账</text>
         </view>
         <view class="module-item" bindtap="onItemTap" data-type="payment_list" wx:if="{{moduleVisibility.payment_list}}">
           <view class="item-icon payment">
@@ -242,3 +242,4 @@
 
   </view>
 </view>
+<ai-assistant />

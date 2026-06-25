@@ -1,0 +1,277 @@
+/* ==================== 悬浮机器人按钮 ==================== */
+.ai-robot-btn {
+  position: fixed;
+  right: 24rpx;
+  z-index: 999;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15), 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+.ai-robot-btn.dragging {
+  transform: scale(1.12);
+  box-shadow: 0 12rpx 40rpx rgba(16, 185, 129, 0.3), 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.ai-robot-img {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+}
+
+.ai-robot-glow {
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(16, 185, 129, 0.3);
+  animation: ai-glow-pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes ai-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ==================== 遮罩层 ==================== */
+.ai-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.ai-mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==================== 对话面板 ==================== */
+.ai-dialog {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68vh;
+  background: #F5F6FA;
+  border-radius: 32rpx 32rpx 0 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ai-dialog.show {
+  transform: translateY(0);
+}
+
+/* ==================== 头部 ==================== */
+.ai-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  border-bottom: 1rpx solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.ai-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.ai-title-icon {
+  font-size: 40rpx;
+}
+
+.ai-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.ai-action-btn {
+  font-size: 28rpx;
+  color: #6B7280;
+  padding: 8rpx 16rpx;
+}
+
+.ai-close-btn {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #9CA3AF;
+}
+
+/* ==================== 消息列表 ==================== */
+.ai-message-list {
+  flex: 1;
+  padding: 24rpx;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.ai-message-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16rpx;
+}
+
+.ai-empty-icon {
+  font-size: 80rpx;
+}
+
+.ai-empty-text {
+  font-size: 28rpx;
+  color: #9CA3AF;
+}
+
+/* ==================== 消息项 ==================== */
+.ai-message-item {
+  margin-bottom: 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-msg-user {
+  align-items: flex-end;
+}
+
+.ai-msg-ai {
+  align-items: flex-start;
+}
+
+/* ==================== 聊天气泡 ==================== */
+.ai-bubble {
+  max-width: 80%;
+  padding: 20rpx 28rpx;
+  border-radius: 24rpx;
+  word-break: break-all;
+}
+
+.ai-msg-user .ai-bubble {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  border-bottom-right-radius: 6rpx;
+}
+
+.ai-msg-ai .ai-bubble {
+  background: #FFFFFF;
+  color: #1F2937;
+  border: 1rpx solid #E5E7EB;
+  border-bottom-left-radius: 6rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.ai-bubble-text {
+  font-size: 30rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.ai-bubble-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
+  padding: 0 8rpx;
+}
+
+/* ==================== 加载动画 ==================== */
+.ai-bubble-loading {
+  padding: 28rpx 40rpx;
+}
+
+.ai-loading-dots {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.ai-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #9CA3AF;
+  animation: ai-dot-bounce 1.4s ease-in-out infinite both;
+}
+
+.ai-dot:nth-child(1) { animation-delay: -0.32s; }
+.ai-dot:nth-child(2) { animation-delay: -0.16s; }
+.ai-dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes ai-dot-bounce {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ==================== 输入栏 ==================== */
+.ai-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.ai-input {
+  flex: 1;
+  height: 72rpx;
+  background: #F3F4F6;
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: #1F2937;
+}
+
+.ai-input::placeholder {
+  color: #9CA3AF;
+}
+
+.ai-send-btn {
+  width: 120rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  background: #E5E7EB;
+  color: #9CA3AF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.ai-send-btn.active {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
