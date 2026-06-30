@@ -3,38 +3,57 @@
 
 <!-- 对话面板 - 底部滑出 -->
 <view class="ai-dialog {{dialogVisible ? 'show' : ''}}">
+  <view class="ai-dialog-handle"></view>
   <!-- 头部 -->
   <view class="ai-dialog-header">
-    <view class="ai-dialog-title">
-      <text class="ai-title-icon">🤖</text>
-      <text>AI 助手</text>
+    <view class="ai-title-area">
+      <view class="ai-title-icon">
+        <image class="ai-title-avatar" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+        <view class="ai-online-dot"></view>
+      </view>
+      <view class="ai-dialog-title">
+        <text class="ai-title-text">AI 助手</text>
+        <text class="ai-title-subtitle">你的企业智能顾问</text>
+      </view>
     </view>
     <view class="ai-dialog-actions">
-      <text class="ai-action-btn" bindtap="onClearHistory">清空</text>
-      <text class="ai-action-btn ai-close-btn" bindtap="onCloseDialog">✕</text>
+      <view class="ai-action-btn ai-clear-btn" bindtap="onClearHistory">清空记录</view>
+      <view class="ai-action-btn ai-close-btn" bindtap="onCloseDialog">✕</view>
     </view>
   </view>
 
   <!-- 消息列表 -->
   <scroll-view class="ai-message-list" scroll-y scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="{{false}}">
     <view class="ai-message-empty" wx:if="{{messages.length === 0}}">
-      <text class="ai-empty-icon">💬</text>
-      <text class="ai-empty-text">有什么可以帮助你的？</text>
+      <view class="ai-empty-icon-wrap">
+        <image class="ai-empty-icon" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
+      <text class="ai-empty-title">你好，我是 AI 助手</text>
+      <text class="ai-empty-text">可以问我业务流程、单据操作和系统使用问题</text>
     </view>
     <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="ai-message-item {{item.role === 'user' ? 'ai-msg-user' : 'ai-msg-ai'}}">
+      <view wx:if="{{item.role === 'ai'}}" class="ai-message-avatar">
+        <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
       <view class="ai-bubble">
         <text class="ai-bubble-text">{{item.content}}</text>
       </view>
-      <text class="ai-bubble-time">{{item.time}}</text>
+      <view class="ai-bubble-meta">
+        <text class="ai-bubble-time">{{item.time}}</text>
+      </view>
     </view>
     <!-- 加载中 -->
     <view class="ai-message-item ai-msg-ai" wx:if="{{loading}}">
+      <view class="ai-message-avatar">
+        <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
       <view class="ai-bubble ai-bubble-loading">
         <view class="ai-loading-dots">
           <view class="ai-dot"></view>
           <view class="ai-dot"></view>
           <view class="ai-dot"></view>
         </view>
+        <text class="ai-loading-text">正在思考</text>
       </view>
     </view>
     <view id="msg-bottom" style="height: 4rpx;"></view>
@@ -45,7 +64,7 @@
     <input
       class="ai-input"
       value="{{inputValue}}"
-      placeholder="输入问题，Enter 发送"
+      placeholder="输入你想了解的问题"
       bindinput="onInputChange"
       bindconfirm="onSendMessage"
       confirm-type="send"
@@ -53,7 +72,7 @@
       maxlength="500"
     />
     <view class="ai-send-btn {{inputValue ? 'active' : ''}}" bindtap="onSendMessage">
-      <text>发送</text>
+      <text class="ai-send-icon">↑</text>
     </view>
   </view>
 </view>
