@@ -50,7 +50,7 @@ Page({
             placeholderText: '请输入分类名称',
             success: (res) => {
                 if (res.confirm && res.content) {
-                    (0, api_1.createCategory)({ name: res.content }).then(() => {
+                    (0, api_1.createCategory)({ categoryName: res.content }).then(() => {
                         wx.showToast({ title: '创建成功', icon: 'success' });
                         this.loadData();
                     }).catch(() => {
@@ -68,7 +68,7 @@ Page({
             content: name,
             success: (res) => {
                 if (res.confirm && res.content) {
-                    (0, api_1.updateCategory)(id, { name: res.content }).then(() => {
+                    (0, api_1.updateCategory)(id, { categoryName: res.content }).then(() => {
                         wx.showToast({ title: '更新成功', icon: 'success' });
                         this.loadData();
                     }).catch(() => {

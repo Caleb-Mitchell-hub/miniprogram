@@ -278,11 +278,163 @@
   white-space: pre-wrap;
 }
 
+/* ==================== Markdown 渲染（rich-text 容器） ==================== */
+
+.ai-bubble-md {
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #1F2937;
+  word-break: break-word;
+}
+
+/* 段落 */
+.ai-bubble-md .ai-md-p {
+  margin: 0 0 12rpx 0;
+}
+.ai-bubble-md .ai-md-p:last-child {
+  margin-bottom: 0;
+}
+
+/* 标题 */
+.ai-bubble-md .ai-md-h1 {
+  font-size: 38rpx;
+  font-weight: 700;
+  margin: 16rpx 0 12rpx 0;
+  line-height: 1.4;
+}
+.ai-bubble-md .ai-md-h2 {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin: 14rpx 0 10rpx 0;
+  line-height: 1.4;
+}
+.ai-bubble-md .ai-md-h3 {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 12rpx 0 8rpx 0;
+  line-height: 1.4;
+}
+
+/* 粗体 / 斜体 / 删除线 */
+.ai-bubble-md strong {
+  font-weight: 700;
+  color: #111827;
+}
+.ai-bubble-md em {
+  font-style: italic;
+}
+.ai-bubble-md del {
+  color: #9CA3AF;
+  text-decoration: line-through;
+}
+
+/* 列表 */
+.ai-bubble-md .ai-md-ul,
+.ai-bubble-md .ai-md-ol {
+  margin: 8rpx 0;
+  padding-left: 36rpx;
+}
+.ai-bubble-md .ai-md-ul li {
+  list-style: disc;
+  margin-bottom: 4rpx;
+}
+.ai-bubble-md .ai-md-ol li {
+  list-style: decimal;
+  margin-bottom: 4rpx;
+}
+.ai-bubble-md li:last-child {
+  margin-bottom: 0;
+}
+
+/* 引用 */
+.ai-bubble-md .ai-md-quote {
+  margin: 8rpx 0;
+  padding: 8rpx 16rpx;
+  border-left: 6rpx solid #10B981;
+  background: #F0FDF4;
+  color: #374151;
+  border-radius: 6rpx;
+}
+
+/* 行内代码 */
+.ai-bubble-md .ai-md-code {
+  display: inline;
+  background: #F3F4F6;
+  color: #DC2626;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+
+/* 代码块 */
+.ai-bubble-md .ai-md-pre {
+  margin: 10rpx 0;
+  padding: 16rpx 20rpx;
+  background: #1F2937;
+  border-radius: 12rpx;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ai-bubble-md .ai-md-pre .ai-md-codeblock {
+  display: block;
+  color: #F9FAFB;
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 26rpx;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 链接 */
+.ai-bubble-md .ai-md-link {
+  color: #10B981;
+  text-decoration: underline;
+}
+
+/* 分隔线 */
+.ai-bubble-md .ai-md-hr {
+  border: none;
+  border-top: 1rpx solid #E5E7EB;
+  margin: 12rpx 0;
+}
+
 .ai-bubble-time {
   font-size: 22rpx;
   color: #9CA3AF;
   margin-top: 8rpx;
   padding: 0 8rpx;
+}
+
+/* 气泡底部：时间 + 复制按钮（同一行） */
+.ai-bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 8rpx;
+  padding: 0 8rpx;
+}
+
+/* 复制按钮 */
+.ai-copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 20rpx;
+  background: rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+.ai-copy-btn:active {
+  background: rgba(0, 0, 0, 0.1);
+  transform: scale(0.96);
+}
+.ai-copy-icon {
+  font-size: 26rpx;
+  line-height: 1;
 }
 
 /* ==================== 加载动画 ==================== */
@@ -358,7 +510,6 @@
   background: linear-gradient(135deg, #10B981, #059669);
   color: #FFFFFF;
 }
-
 /* ==================== AI 助手视觉优化（2026-06） ==================== */
 .ai-robot-btn {
   width: 84rpx;

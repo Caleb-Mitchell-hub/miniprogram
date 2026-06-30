@@ -3,6 +3,7 @@
   "enablePullDownRefresh": true,
   "backgroundTextStyle": "dark",
   "usingComponents": {
-    "type-filter": "/components/type-filter/type-filter"
+    "type-filter": "/components/type-filter/type-filter",
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
   }
 }

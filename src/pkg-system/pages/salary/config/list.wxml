@@ -1,0 +1,72 @@
+<!-- 工资管理页面 -->
+<view class="page-container">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'config' ? 'active' : ''}}" bindtap="onTabChange" data-tab="config">
+      <text>工资配置</text>
+    </view>
+    <view class="tab-item {{activeTab === 'records' ? 'active' : ''}}" bindtap="onTabChange" data-tab="records">
+      <text>工资记录</text>
+    </view>
+  </view>
+
+  <!-- 工资配置列表 -->
+  <view wx:if="{{activeTab === 'config'}}" class="tab-content">
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <text class="search-placeholder">工资配置项</text>
+      </view>
+      <view class="add-btn" bindtap="onAddConfig" wx:if="{{canManage}}">
+        <text>+ 新增</text>
+      </view>
+    </view>
+    <scroll-view scroll-y class="list-scroll">
+      <view class="list-card" wx:for="{{configList}}" wx:key="id">
+        <view class="card-header">
+          <view class="card-info">
+            <text class="card-name">{{item.configName || '--'}}</text>
+          </view>
+        </view>
+        <view class="card-actions" wx:if="{{canManage}}">
+          <view class="action-btn edit" bindtap="onEditConfig" data-id="{{item.id}}">编辑</view>
+          <view class="action-btn delete" bindtap="onDeleteConfig" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+      <view class="empty-state" wx:if="{{configList.length === 0 && !loading}}">
+        <text>暂无工资配置</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 工资记录列表 -->
+  <view wx:if="{{activeTab === 'records'}}" class="tab-content">
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+        <input class="search-input" placeholder="搜索月份/员工" bindconfirm="onSearch" />
+      </view>
+      <view class="add-btn" bindtap="onGenerate" wx:if="{{canManage}}">
+        <text>生成工资</text>
+      </view>
+    </view>
+    <scroll-view scroll-y class="list-scroll" bindscrolltolower="onLoadMore">
+      <view class="list-card" wx:for="{{recordList}}" wx:key="id">
+        <view class="card-header">
+          <view class="card-info">
+            <text class="card-name">{{item.userName || '--'}}</text>
+            <text class="card-desc">{{item.salaryMonth || ''}}  ¥{{item.totalSalary || '0.00'}}</text>
+          </view>
+          <text class="card-status {{item.status === 'PAID' ? 'paid' : 'unpaid'}}">{{item.status === 'PAID' ? '已发放' : '待发放'}}</text>
+        </view>
+        <view class="card-actions" wx:if="{{canManage && item.status !== 'PAID'}}">
+          <view class="action-btn edit" bindtap="onMarkPaid" data-id="{{item.id}}">标记已发放</view>
+        </view>
+      </view>
+      <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+      <view class="no-more" wx:if="{{recordList.length >= total && total > 0}}"><text>没有更多了</text></view>
+      <view class="empty-state" wx:if="{{recordList.length === 0 && !loading}}">
+        <text>暂无工资记录</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

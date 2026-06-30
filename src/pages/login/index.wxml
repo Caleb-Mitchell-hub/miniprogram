@@ -169,14 +169,7 @@
     <!-- 登录按钮 -->
     <button class="btn-login {{loginStatus}}" bindtap="handleLogin" disabled="{{loginStatus === 'loading' || loginStatus === 'success'}}">
       <view class="btn-progress" style="width: {{loginProgress}}%"></view>
-      <view class="btn-character" style="left: {{charPosition}}%">
-        <view class="char-head"></view>
-        <view class="char-body"></view>
-        <view class="char-arm"></view>
-        <view class="char-leg char-leg-left"></view>
-        <view class="char-leg char-leg-right"></view>
-      </view>
-      <text class="btn-login-text">登 录</text>
+<text class="btn-login-text">登 录</text>
     </button>
 
     <!-- 底部协议 -->

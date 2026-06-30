@@ -68,7 +68,7 @@ Page({
             // 费用管理
             payment_list: ['FINANCE_PAYMENT'],
             receipt_list: ['FINANCE_RECEIPT'],
-            expense_transfer: ['FINANCE_TRANSFER'],
+            expense_transfer: ['FINANCE_TRANSFER'],   // 内部转账（列表+创建合并入口）
             // 数据中心
             report: ['REPORT'],
             approval: ['APPROVAL_PENDING'],
@@ -305,9 +305,6 @@ Page({
                 wx.navigateTo({ url: '/pkg-system/pages/expense/list' });
                 break;
             case 'expense_transfer':
-                wx.navigateTo({ url: '/pkg-finance/pages/finance/transfer/create' });
-                break;
-            case 'expense_create':
                 wx.navigateTo({ url: '/pkg-finance/pages/finance/transfer/index' });
                 break;
             case 'payment_list':

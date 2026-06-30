@@ -99,7 +99,13 @@ export function getProductList(params: {
   page?: number;
   pageSize?: number;
   keyword?: string;
+  status?: 0 | 1;
 }) {
+  const data: any = {};
+  if (params.page !== undefined) data.page = params.page;
+  if (params.pageSize !== undefined) data.pageSize = params.pageSize;
+  if (params.keyword) data.keyword = params.keyword;
+  if (params.status !== undefined) data.status = params.status;
   return get<{
     records: Array<{
       id: number;
@@ -115,7 +121,7 @@ export function getProductList(params: {
     total: number;
     page: number;
     pageSize: number;
-  }>('/api/product/list', params);
+  }>('/api/product/list', data);
 }
 
 /**
@@ -131,6 +137,25 @@ export function createProduct(data: {
   status?: number;
 }) {
   return post('/api/product', data);
+}
+
+/**
+ * 获取商品详情
+ */
+export function getProductById(id: number) {
+  return get<{
+    id: number;
+    productCode: string;
+    productName: string;
+    categoryId: number;
+    categoryName: string;
+    brand: string;
+    spec: string;
+    unit: string;
+    status: number;
+    remark: string;
+    imageUrl: string;
+  }>(`/api/product/${id}`);
 }
 
 /**
@@ -160,6 +185,13 @@ export function getProductSkuList(params?: {
  */
 export function updateProduct(id: number, data: any) {
   return put(`/api/product/${id}`, data);
+}
+
+/**
+ * 停用/启用商品（薄封装，PUT 只传 status）
+ */
+export function updateProductStatus(id: number, status: 0 | 1) {
+  return put(`/api/product/${id}`, { status });
 }
 
 /**

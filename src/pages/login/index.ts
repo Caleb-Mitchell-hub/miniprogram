@@ -16,7 +16,6 @@ Page({
         // 登录进度状态
         loginStatus: '', // '' | 'loading' | 'success' | 'error'
         loginProgress: 0,
-        charPosition: 0,
         // 登录方式
         loginTab: 'phone',
         // 租户相关
@@ -180,18 +179,21 @@ Page({
         }
     },
 
-    // 开始登录进度条动画
+    // 开始登录进度条动画（2秒线性，人物从0推到90）
     startLoginProgress() {
-        this.setData({ loginStatus: 'loading', loginProgress: 0, charPosition: 0 });
-        let progress = 0;
+        const totalDuration = 2000; // 总时长2秒
+        const startTime = Date.now();
+        this.loginStartTime = startTime;
+        this.setData({ loginStatus: 'loading', loginProgress: 0 });
+
         const interval = setInterval(() => {
-            progress += Math.random() * 15;
-            if (progress >= 90) {
-                progress = 90;
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(90, (elapsed / totalDuration) * 90);
+            this.setData({ loginProgress: progress });
+            if (elapsed >= totalDuration) {
                 clearInterval(interval);
             }
-            this.setData({ loginProgress: progress, charPosition: progress });
-        }, 200);
+        }, 50);
         this.loginProgressInterval = interval;
     },
 
@@ -206,10 +208,9 @@ Page({
     // 显示登录错误
     showLoginError(message: string) {
         this.stopLoginProgress();
-        // 进度条清零，charPosition 保持让 CSS 动画从当前位置返回
         this.setData({ loginStatus: 'error', loginProgress: 0 });
         setTimeout(() => {
-            this.setData({ loginStatus: '', loginProgress: 0, charPosition: 0 });
+            this.setData({ loginStatus: '', loginProgress: 0 });
         }, 2000);
         wx.showToast({ title: message, icon: 'none' });
     },
@@ -218,8 +219,13 @@ Page({
     handleLoginSuccess = (res: any) => {
         const self = this;
         self.stopLoginProgress();
-        // 进度条拉满
+
+        // 人物冲刺到右侧消失
         self.setData({ loginStatus: 'success', loginProgress: 100 });
+
+        // 确保总登录动画至少2秒
+        const elapsed = self.loginStartTime ? Date.now() - self.loginStartTime : 2000;
+        const remaining = Math.max(600, 2000 - elapsed);
 
         const token = res.token || res.accessToken;
         const userInfo = res.user || res.userInfo;
@@ -252,20 +258,21 @@ Page({
         // 初始化用户角色权限
         app.initUserRole(userInfo);
 
-        wx.showToast({ title: '登录成功', icon: 'success' });
+        // 冲刺动画结束后跳转首页
         setTimeout(() => {
-            wx.switchTab({ url: '/pages/index/index' });
-        }, 1000);
+            app.loadUserPermissions().then(() => {
+                wx.switchTab({ url: '/pages/index/index' });
+            });
+        }, remaining);
     },
 
     // 登录失败处理
     handleLoginError = (err: any) => {
         const self = this;
         self.stopLoginProgress();
-        // 进度条清零，charPosition 保持让 CSS 动画从当前位置返回
         self.setData({ loginStatus: 'error', loginProgress: 0 });
         setTimeout(() => {
-            self.setData({ loginStatus: '', loginProgress: 0, charPosition: 0 });
+            self.setData({ loginStatus: '', loginProgress: 0 });
         }, 2000);
         wx.showToast({ title: err.message || '登录失败', icon: 'none' });
     };

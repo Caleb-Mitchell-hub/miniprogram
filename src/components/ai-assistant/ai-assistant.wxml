@@ -36,10 +36,18 @@
         <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
       </view>
       <view class="ai-bubble">
-        <text class="ai-bubble-text">{{item.content}}</text>
+        <!-- 用户消息：纯文本 -->
+        <text wx:if="{{item.role === 'user'}}" class="ai-bubble-text" selectable="true">{{item.content}}</text>
+        <!-- AI 消息：Markdown → rich-text 渲染 -->
+        <rich-text wx:else class="ai-bubble-md" nodes="{{item.html || item.content}}"></rich-text>
       </view>
       <view class="ai-bubble-meta">
         <text class="ai-bubble-time">{{item.time}}</text>
+        <!-- 复制按钮：仅 AI 消息显示（rich-text 不可选中，用按钮兜底） -->
+        <view wx:if="{{item.role === 'ai' && item.content}}" class="ai-copy-btn" catchtap="onCopyMessage" data-content="{{item.content}}">
+          <text class="ai-copy-icon">⧉</text>
+          <text class="ai-copy-text">复制</text>
+        </view>
       </view>
     </view>
     <!-- 加载中 -->

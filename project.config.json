@@ -2,7 +2,7 @@
   "miniprogramRoot": "src/",
   "projectname": "wms-miniprogram",
   "compileType": "miniprogram",
-  "libVersion": "3.15.1",
+  "libVersion": "3.16.1",
   "setting": {
     "urlCheck": false,
     "es6": true,

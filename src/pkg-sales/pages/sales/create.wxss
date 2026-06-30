@@ -239,6 +239,33 @@
   color: #F5576C;
 }
 
+/* 单价输入框（带 ¥ 前缀） */
+.price-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #F8F9FF;
+  border-radius: 8rpx;
+  padding: 0 12rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.price-input-wrap .price-prefix {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #F5576C;
+  margin-right: 4rpx;
+  flex-shrink: 0;
+}
+
+.price-input-wrap .price-input {
+  background: transparent;
+  padding: 12rpx 0;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
 .row-delete {
   width: 44rpx;
   height: 44rpx;

@@ -14,8 +14,8 @@
     <view class="account-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}">
       <view class="card-header" bindtap="onItemTap" data-id="{{item.id}}">
         <text class="account-name">{{item.accountName}}</text>
-        <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
-          {{item.status === 1 ? '启用' : '停用'}}
+        <view class="status-badge {{item.status === 'ACTIVE' ? 'active' : 'inactive'}}">
+          {{item.status === 'ACTIVE' ? '启用' : '停用'}}
         </view>
       </view>
       <view class="card-body">
@@ -25,7 +25,7 @@
         </view>
         <view class="info-row">
           <text class="info-label">银行账号</text>
-          <text class="info-value">{{item.bankAccount || '-'}}</text>
+          <text class="info-value">{{item.accountNo || '-'}}</text>
         </view>
       </view>
       <view class="card-actions" wx:if="{{canManage}}">

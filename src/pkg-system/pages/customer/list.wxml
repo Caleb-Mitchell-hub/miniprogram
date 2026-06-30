@@ -25,7 +25,7 @@
         </view>
         <view class="info-row">
           <image class="info-icon" src="/assets/icons/phone.png" mode="aspectFit" />
-          <text>{{item.contactMobile}}</text>
+          <text>{{item.contactPhone || '-'}}</text>
         </view>
         <view class="info-row" wx:if="{{item.creditLimit > 0}}">
           <image class="info-icon" src="/assets/icons/money.png" mode="aspectFit" />

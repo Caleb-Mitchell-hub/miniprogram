@@ -148,8 +148,5 @@
     ]
   },
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents",
-  "usingComponents": {
-    "ai-assistant": "/components/ai-assistant/ai-assistant"
-  }
+  "lazyCodeLoading": "requiredComponents"
 }

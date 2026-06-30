@@ -31,7 +31,9 @@ Page({
         const { page, pageSize, keyword } = this.data;
         this.setData({ loading: true });
         try {
-            const result = await (0, api_1.getWarehouseList)({ page, pageSize, keyword: keyword || undefined });
+            const params = { page, pageSize };
+            if (keyword) params.keyword = keyword;
+            const result = await (0, api_1.getWarehouseList)(params);
             this.setData({
                 list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],
                 total: result.total,

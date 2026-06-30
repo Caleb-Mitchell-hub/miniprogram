@@ -217,6 +217,8 @@ Page({
     const systemUnread = messageList.filter(m => m.type === 'system' && !m.read).length;
     const total = approvalUnread + inventoryUnread + (systemUnread > 0 ? 1 : 0);
     this.setData({ totalUnread: total, systemUnread });
+    // 同步底部 tabBar 角标
+    getApp().updateMessageBadge(total);
   },
 
   // 切换tab

@@ -1,10 +1,10 @@
 /* 登录页样式 - 绿色科技风 */
 
 .login-container {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 /* ==================== 左侧品牌区 ==================== */
@@ -571,58 +571,9 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes legWalkLeft {
-  0% { transform: rotate(-15deg); }
-  100% { transform: rotate(15deg); }
-}
-
-@keyframes legWalkRight {
-  0% { transform: rotate(15deg); }
-  100% { transform: rotate(-15deg); }
-}
-
-/* 加载状态动画 */
-.btn-login.loading .char-arm {
-  animation: armPull 0.4s ease-in-out infinite alternate;
-}
-
-.btn-login.loading .char-leg-left {
-  animation: legWalkLeft 0.3s ease-in-out infinite alternate;
-}
-
-.btn-login.loading .char-leg-right {
-  animation: legWalkRight 0.3s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes armPull {
-  0% { transform: rotate(-30deg); }
-  100% { transform: rotate(-10deg); }
-}
-
-/* 成功状态 - 小人庆祝 */
-.btn-login.success .char-arm {
-  animation: armCelebrate 0.3s ease-in-out infinite alternate;
-}
-
-@keyframes armCelebrate {
-  0% { transform: rotate(-45deg); }
-  100% { transform: rotate(-75deg); }
-}
-
-/* 错误状态 - 小人抵住往回推 */
+/* ===== 错误状态 ===== */
 .btn-login.error {
   background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-}
-
-.btn-login.error .btn-character {
-  animation: charPushBack 0.6s ease-out forwards;
-}
-
-@keyframes charPushBack {
-  0% { left: 90%; transform: translateY(-50%) rotate(-5deg); }
-  30% { left: 70%; transform: translateY(-50%) rotate(8deg); }
-  60% { left: 55%; transform: translateY(-50%) rotate(-3deg); }
-  100% { left: 50%; transform: translateY(-50%) rotate(0deg); }
 }
 
 .dropdown-search-box {
@@ -856,6 +807,7 @@
   margin-bottom: 24rpx;
   overflow: hidden;
   transition: all 0.3s;
+  perspective: 200rpx;
 }
 
 .btn-progress {
@@ -865,75 +817,11 @@
   height: 100%;
   background: linear-gradient(90deg, #059669, #34D399);
   border-radius: 50rpx;
-  transition: width 0.3s ease;
+  transition: width 0.15s linear;
   z-index: 0;
 }
 
-.btn-character {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  transition: left 0.3s ease;
-}
-
-.char-head {
-  width: 24rpx;
-  height: 24rpx;
-  background: #FEF3C7;
-  border-radius: 50%;
-  border: 2rpx solid #D97706;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-
-.char-body {
-  width: 20rpx;
-  height: 28rpx;
-  background: linear-gradient(135deg, #3B82F6, #60A5FA);
-  border-radius: 6rpx 6rpx 4rpx 4rpx;
-  position: absolute;
-  top: 22rpx;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-
-.char-arm {
-  width: 28rpx;
-  height: 6rpx;
-  background: #FEF3C7;
-  border-radius: 3rpx;
-  position: absolute;
-  top: 26rpx;
-  left: 4rpx;
-  transform: rotate(-20deg);
-  transform-origin: right center;
-  z-index: 1;
-}
-
-.char-leg {
-  width: 6rpx;
-  height: 20rpx;
-  background: #1E40AF;
-  border-radius: 3rpx;
-  position: absolute;
-  top: 48rpx;
-}
-
-.char-leg-left {
-  left: 8rpx;
-  transform-origin: top center;
-}
-
-.char-leg-right {
-  left: 18rpx;
-  transform-origin: top center;
-}
-
+/* ===== 按钮光泽扫过 ===== */
 .btn-login::before {
   content: '';
   position: absolute;
@@ -943,10 +831,8 @@
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
   transition: left 0.5s;
-}
-
-.btn-login:hover::before {
-  left: 100%;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .btn-login:active {

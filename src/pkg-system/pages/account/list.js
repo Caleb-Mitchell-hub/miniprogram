@@ -31,7 +31,9 @@ Page({
         const { page, pageSize, keyword } = this.data;
         this.setData({ loading: true });
         try {
-            const result = await (0, api_1.getBankAccountList)({ page, pageSize, keyword: keyword || undefined });
+            const params = { page, pageSize };
+            if (keyword) params.keyword = keyword;
+            const result = await (0, api_1.getBankAccountList)(params);
             this.setData({
                 list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],
                 total: result.total,
@@ -73,7 +75,7 @@ Page({
                 if (res.confirm) {
                     try {
                         // 后端没有删除接口，通过设置状态为0来禁用
-                        await (0, api_1.setBankAccountStatus)(id, 0);
+                        await (0, api_1.setBankAccountStatus)(id, 'INACTIVE');
                         wx.showToast({ title: '删除成功', icon: 'success' });
                         this.setData({ page: 1, list: [] });
                         this.loadData();

@@ -42,6 +42,19 @@ Page({
     onShow: function() {
         this.refreshAdminStatus();
         this.loadData();
+        // 同步消息 tab 未读角标（用首页可见的待审批数作为快速同步）
+        this.syncMessageBadge();
+    },
+
+    // 同步消息 tab 角标
+    syncMessageBadge: function() {
+        const self = this;
+        api_1.getPendingApprovals({ page: 1, pageSize: 1 }).then(function(res) {
+            const total = (res && res.total) || 0;
+            getApp().updateMessageBadge(total);
+        }).catch(function() {
+            // 失败时静默处理，不影响首页
+        });
     },
 
     refreshAdminStatus: function() {
@@ -131,28 +144,28 @@ Page({
         });
     },
 
-    // 加载我的订单（后端筛选）
+    // 加载我的订单（后端仅按 bizType 筛选，status / time 前端筛选）
     loadOrders: function() {
         const self = this;
-        const { filterType, filterStatus } = this.data;
-        // 构建API参数
-        const params = { page: 1, pageSize: 20 };
+        const { filterType } = this.data;
+        // 拉全量（pageSize 拉大），后端只支持 bizType
+        const params = { page: 1, pageSize: 1000 };
         if (filterType && filterType !== 'all') params.bizType = filterType;
-        if (filterStatus && filterStatus !== 'all') params.status = filterStatus;
         console.log('=== loadOrders params ===', params);
         return api_1.getMyOrders(params).then(function(res) {
             console.log('=== loadOrders res ===', res);
             if (res && res.records) {
                 const orders = (res.records || []).map(function(item) {
-                    // 格式化金额为千分位，存入amountStr，原amount保持为数字
                     const numAmount = Number(item.amount) || 0;
                     const amountStr = numAmount > 0 ? numAmount.toLocaleString('zh-CN') : '0';
                     return Object.assign({}, item, { amount: numAmount, amountStr: amountStr });
                 });
-                self.setData({ orders: orders, filteredOrders: orders });
+                self.setData({ orders: orders });
+                // 复用 status+time 前端筛选
+                self.updateFilteredOrders();
                 // 更新今日订单数量
                 const today = new Date().toISOString().split('T')[0];
-                const todayCount = (res.records || []).filter(function(o) {
+                const todayCount = orders.filter(function(o) {
                     return o.createdAt && o.createdAt.startsWith(today);
                 }).length;
                 var stats = self.data.stats;
@@ -198,10 +211,38 @@ Page({
         const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
         this.setData({ currentDate: month + '月' + day + '日', weekday: weekdays[now.getDay()] });
     },
+    // 前端筛选 status + time（在已按 bizType 拉取的全量数据上过滤）
     updateFilteredOrders: function() {
-        let filtered = this.data.orders;
-        if (this.data.filterType !== 'all') filtered = filtered.filter(item => item.bizType === this.data.filterType);
-        if (this.data.filterStatus !== 'all') filtered = filtered.filter(item => item.status === this.data.filterStatus);
+        var self = this;
+        var orders = this.data.orders || [];
+        var filterStatus = this.data.filterStatus;
+        var filterTime = this.data.filterTime;
+        // 状态过滤
+        var filtered = orders;
+        if (filterStatus && filterStatus !== 'all') {
+            filtered = filtered.filter(function(item) { return item.status === filterStatus; });
+        }
+        // 时间过滤（按 createdAt 前缀 YYYY-MM-DD 与阈值比较）
+        if (filterTime && filterTime !== 'all') {
+            var now = new Date();
+            var threshold = null;
+            if (filterTime === 'today') {
+                threshold = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            } else if (filterTime === 'week') {
+                threshold = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            } else if (filterTime === 'month') {
+                threshold = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+            } else if (filterTime === '3months') {
+                threshold = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+            }
+            if (threshold) {
+                filtered = filtered.filter(function(item) {
+                    if (!item.createdAt) return false;
+                    var t = new Date(item.createdAt.replace(/-/g, '/'));
+                    return t >= threshold;
+                });
+            }
+        }
         this.setData({ filteredOrders: filtered });
     },
     openDrawer: function() { this.setData({ drawerOpen: true }); },
@@ -238,12 +279,14 @@ Page({
         const type = e.detail.type;
         const labels = {
             'all': '全部类型',
-            'PURCHASE': '采购',
-            'SALES': '销售',
-            'PROCUREMENT_REQUEST': '请购单',
-            'TRANSFER': '调拨',
-            'RECEIPT': '收款',
-            'PAYMENT': '付款'
+            'PURCHASE': '采购订单',
+            'SALES': '销售订单',
+            'STOCK_IN': '入库单',
+            'STOCK_OUT': '出库单',
+            'TRANSFER': '调拨单',
+            'RECEIPT': '收款单',
+            'PAYMENT': '付款单',
+            'EXPENSE': '报销单'
         };
         this.setData({ filterType: type, typeLabel: labels[type] || type, showTypeFilter: false });
         this.loadOrders();
@@ -255,11 +298,11 @@ Page({
         const self = this;
         wx.showActionSheet({ itemList: ['全部状态', '草稿', '已提交', '已审批', '已拒绝', '已取消'],
             success: function(res) {
-                // DRAFT/CONFIRMED/APPROVED/REJECTED/CANCELLED
+                // 后端不支持 status 参数，改为前端筛选
                 const statuses = ['all', 'DRAFT', 'CONFIRMED', 'APPROVED', 'REJECTED', 'CANCELLED'];
                 const labels = ['全部状态', '草稿', '已提交', '已审批', '已拒绝', '已取消'];
                 self.setData({ filterStatus: statuses[res.tapIndex], statusLabel: labels[res.tapIndex] });
-                self.loadOrders();
+                self.updateFilteredOrders();
             }
         });
     },
@@ -270,18 +313,25 @@ Page({
                 const labels = ['全部时间', '今天', '近7天', '近30天', '近3个月'];
                 const times = ['all', 'today', 'week', 'month', '3months'];
                 self.setData({ filterTime: times[res.tapIndex], timeLabel: labels[res.tapIndex] });
-                // TODO: 后端支持时间范围后改为后端筛选
-                // 目前仍使用前端筛选
+                // 后端不支持 time 参数，使用前端筛选
                 self.updateFilteredOrders();
             }
         });
     },
     onOrderTap: function(e) {
         const { id, type } = e.currentTarget.dataset;
-        let url = '/pkg-purchase/pages/purchase/detail';
-        if (type === 'SALES') url = '/pkg-sales/pages/sales/detail';
-        else if (type === 'PROCUREMENT_REQUEST') url = '/pkg-purchase/pages/procurement-request/detail';
-        else if (type === 'TRANSFER') url = '/pkg-system/pages/transfer/list';
+        // 与后端 OrderQueryService 类型对应
+        const detailUrls = {
+            'PURCHASE': '/pkg-purchase/pages/purchase/detail',
+            'SALES': '/pkg-sales/pages/sales/detail',
+            'STOCK_IN': '/pkg-inventory/pages/inventory/stock-in/detail/detail',
+            'STOCK_OUT': '/pkg-inventory/pages/inventory/stock-out/detail/detail',
+            'TRANSFER': '/pkg-system/pages/transfer/detail/detail',
+            'RECEIPT': '/pkg-finance/pages/finance/receipt/detail',
+            'PAYMENT': '/pkg-finance/pages/finance/payment/detail',
+            'EXPENSE': '/pkg-system/pages/expense/detail/detail'
+        };
+        const url = detailUrls[type] || '/pkg-purchase/pages/purchase/detail';
         wx.navigateTo({ url: url + '?id=' + id });
     },
 });

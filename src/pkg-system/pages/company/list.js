@@ -41,7 +41,9 @@ Page({
                     total: result?.length || 0,
                 });
             } else {
-                const result = await (0, api_1.getCompanyList)({ page, pageSize, keyword: keyword || undefined });
+                const params = { page, pageSize };
+                if (keyword) params.keyword = keyword;
+                const result = await (0, api_1.getCompanyList)(params);
                 this.setData({
                     list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],
                     total: result.total,

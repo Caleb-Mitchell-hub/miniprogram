@@ -30,7 +30,9 @@ Page({
     this.setData({ loading: true });
 
     try {
-      const result = await getCustomerList({ page, pageSize, keyword: keyword || undefined });
+      const params: { page: number; pageSize: number; keyword?: string } = { page, pageSize };
+      if (keyword) params.keyword = keyword;
+      const result = await getCustomerList(params);
       this.setData({
         list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],
         total: result.total,

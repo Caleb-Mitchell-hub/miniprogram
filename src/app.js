@@ -152,5 +152,22 @@ App({
     wx.removeStorageSync('token');
     wx.removeStorageSync('userInfo');
     wx.removeStorageSync('tenantId');
+    // 清理消息 tab 角标
+    wx.removeTabBarBadge({ index: 1 });
+  },
+
+  // ==================== TabBar 角标 ====================
+  // 更新"消息" tab 的未读角标
+  // total === 0 时移除角标；>99 显示 99+
+  updateMessageBadge: function(total) {
+    if (typeof total !== 'number' || total <= 0) {
+      wx.removeTabBarBadge({ index: 1 });
+      return;
+    }
+    var text = total > 99 ? '99+' : String(total);
+    wx.setTabBarBadge({
+      index: 1,
+      text: text,
+    });
   },
 });

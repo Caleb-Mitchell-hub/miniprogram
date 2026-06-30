@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "业务中心",
-  "enablePullDownRefresh": false
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  }
 }

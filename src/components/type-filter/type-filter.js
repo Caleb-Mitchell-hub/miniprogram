@@ -22,24 +22,28 @@ Component({
             'all': '全部类型',
             'PURCHASE': '采购',
             'SALES': '销售',
-            'PROCUREMENT_REQUEST': '请购单',
+            'STOCK_IN': '入库单',
+            'STOCK_OUT': '出库单',
             'TRANSFER': '调拨',
             'RECEIPT': '收款',
-            'PAYMENT': '付款'
+            'PAYMENT': '付款',
+            'EXPENSE': '报销'
         }
     },
 
     methods: {
         loadTypes: function() {
-            // 固定类型列表，实际项目中可从接口获取
+            // 与后端 OrderQueryService.getBizTypes 保持一致
             const types = [
                 { key: 'all', name: '全部类型' },
-                { key: 'PURCHASE', name: '采购' },
-                { key: 'SALES', name: '销售' },
-                { key: 'PROCUREMENT_REQUEST', name: '请购单' },
-                { key: 'TRANSFER', name: '调拨' },
-                { key: 'RECEIPT', name: '收款' },
-                { key: 'PAYMENT', name: '付款' }
+                { key: 'PURCHASE', name: '采购订单' },
+                { key: 'SALES', name: '销售订单' },
+                { key: 'STOCK_IN', name: '入库单' },
+                { key: 'STOCK_OUT', name: '出库单' },
+                { key: 'TRANSFER', name: '调拨单' },
+                { key: 'RECEIPT', name: '收款单' },
+                { key: 'PAYMENT', name: '付款单' },
+                { key: 'EXPENSE', name: '报销单' }
             ];
             this.setData({ types: types, currentType: this.properties.currentType });
         },

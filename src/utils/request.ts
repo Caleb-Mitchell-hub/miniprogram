@@ -1,7 +1,11 @@
 /**
  * HTTP 请求封装
  * 基于微信 wx.request Promise 化
+ * 关键：在 wx.request 前用 cleanParams 过滤 undefined / 空字符串 / 空数组，
+ *      避免 wx.request 序列化为字符串 "undefined" 导致后端 TypeMismatchException
  */
+
+import { cleanParams } from './params';
 
 interface RequestOptions {
   url: string;
@@ -34,10 +38,14 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
   const fullUrl = url.startsWith('http') ? url : baseUrl + url;
   
   return new Promise((resolve, reject) => {
+    // 关键：清理 undefined / 空字符串 / 空数组
+    // 例：status=undefined 会让 Spring 报 TypeMismatchException
+    const safeData = cleanParams(data);
+
     wx.request({
       url: fullUrl,
       method,
-      data,
+      data: safeData,
       header,
       timeout: 10000, // 10秒超时
       success: (res) => {

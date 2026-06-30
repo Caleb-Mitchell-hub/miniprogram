@@ -31,7 +31,9 @@ Page({
         this.setData({ loading: true });
         console.log('=== 加载客户列表 ===', { page, pageSize, keyword });
         try {
-            const result = await (0, api_1.getCustomerList)({ page, pageSize, keyword: keyword || undefined });
+            const params = { page, pageSize };
+            if (keyword) params.keyword = keyword;
+            const result = await (0, api_1.getCustomerList)(params);
             console.log('=== 客户列表返回 ===', result);
             this.setData({
                 list: page === 1 ? (result.records || []) : [...this.data.list, ...result.records],

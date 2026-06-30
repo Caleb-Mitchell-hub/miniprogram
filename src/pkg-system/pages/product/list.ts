@@ -1,7 +1,12 @@
 /**
- * 商品列表页
+ * 商品列表页 - Material You 风格
+ * 支持 Tab 过滤 + 长按 ActionSheet + 乐观更新停用/启用
  */
-import { getProductList } from '../../../services/api';
+import {
+  getProductList,
+  updateProductStatus,
+  deleteProduct,
+} from '../../../services/api';
 
 interface ProductItem {
   id: number;
@@ -15,6 +20,19 @@ interface ProductItem {
   imageUrl: string;
 }
 
+interface ActionItem {
+  key: string;
+  type: 'normal' | 'danger';
+  icon: string;
+  label: string;
+}
+
+const TAB_TO_STATUS: Record<string, 0 | 1 | undefined> = {
+  all: undefined,
+  enabled: 1,
+  disabled: 0,
+};
+
 Page({
   data: {
     list: [] as ProductItem[],
@@ -24,6 +42,11 @@ Page({
     keyword: '',
     loading: false,
     refreshing: false,
+    currentTab: 'enabled',
+    actionSheetVisible: false,
+    actionSheetName: '',
+    actionSheetItems: [] as ActionItem[],
+    activeId: null as number | null,
   },
 
   onLoad() {
@@ -39,14 +62,16 @@ Page({
   },
 
   async loadData() {
-    const { page, pageSize, keyword, loading } = this.data;
+    const { page, pageSize, keyword, currentTab, loading } = this.data;
     if (loading) return;
-
     this.setData({ loading: true });
-
     try {
-      const result = await getProductList({ page, pageSize, keyword });
-      
+      const result = await getProductList({
+        page,
+        pageSize,
+        keyword,
+        status: TAB_TO_STATUS[currentTab],
+      });
       const newList = (result.records || []).map((item: any) => ({
         id: item.id,
         productCode: item.productCode,
@@ -58,7 +83,6 @@ Page({
         status: item.status,
         imageUrl: item.imageUrl,
       }));
-
       this.setData({
         list: page === 1 ? newList : [...this.data.list, ...newList],
         total: result.total || 0,
@@ -66,20 +90,17 @@ Page({
     } catch (error) {
       console.error('Failed to load products:', error);
       wx.showToast({ title: '加载失败', icon: 'none' });
-      
-      // 模拟数据
-      this.setData({
-        list: [
-          { id: 1, productCode: 'P001', productName: 'iPhone 15 Pro Max', categoryName: '手机', brand: 'Apple', unit: '台', status: 1, imageUrl: '' },
-          { id: 2, productCode: 'P002', productName: 'Mate 60 Pro', categoryName: '手机', brand: '华为', unit: '台', status: 1, imageUrl: '' },
-          { id: 3, productCode: 'P003', productName: '小米14 Ultra', categoryName: '手机', brand: '小米', unit: '台', status: 1, imageUrl: '' },
-          { id: 4, productCode: 'P004', productName: 'MacBook Pro 16"', categoryName: '电脑', brand: 'Apple', unit: '台', status: 0, imageUrl: '' },
-        ],
-        total: 4,
-      });
+      this.setData({ list: [], total: 0 });
     } finally {
       this.setData({ loading: false });
     }
+  },
+
+  onTabChange(e: any) {
+    const tab = e.currentTarget.dataset.tab;
+    if (tab === this.data.currentTab) return;
+    this.setData({ currentTab: tab, page: 1, list: [] });
+    this.loadData();
   },
 
   onSearchInput(e: any) {
@@ -100,7 +121,6 @@ Page({
   onLoadMore() {
     const { page, total, loading } = this.data;
     if (loading || this.data.list.length >= total) return;
-    
     this.setData({ page: page + 1 });
     this.loadData();
   },
@@ -112,5 +132,91 @@ Page({
   onItemTap(e: any) {
     const { id } = e.currentTarget.dataset;
     wx.navigateTo({ url: `/pkg-system/pages/product/detail?id=${id}` });
+  },
+
+  onItemLongPress(e: any) {
+    const { id, name, status } = e.currentTarget.dataset;
+    wx.vibrateShort({ type: 'medium' });
+    const items: ActionItem[] = [
+      {
+        key: status === 1 ? 'disable' : 'enable',
+        type: 'normal',
+        icon: status === 1 ? '⊘' : '✓',
+        label: status === 1 ? '停用该商品' : '启用该商品',
+      },
+      { key: 'edit', type: 'normal', icon: '✎', label: '编辑' },
+      { key: 'delete', type: 'danger', icon: '⊗', label: '删除' },
+    ];
+    this.setData({
+      actionSheetVisible: true,
+      actionSheetName: name,
+      actionSheetItems: items,
+      activeId: id,
+    });
+  },
+
+  onActionSheetClose() {
+    this.setData({ actionSheetVisible: false, activeId: null });
+  },
+
+  onActionItemTap(e: any) {
+    const { key } = e.currentTarget.dataset;
+    const { activeId } = this.data;
+    this.onActionSheetClose();
+    if (key === 'enable' || key === 'disable') {
+      this.handleToggleStatus(activeId!, key === 'enable' ? 1 : 0);
+    } else if (key === 'edit') {
+      wx.navigateTo({ url: `/pkg-system/pages/product/detail?id=${activeId}` });
+    } else if (key === 'delete') {
+      this.handleDelete(activeId!);
+    }
+  },
+
+  async handleToggleStatus(id: number, newStatus: 0 | 1) {
+    const oldList = this.data.list;
+    const list = oldList.map((it) => (it.id === id ? { ...it, status: newStatus } : it));
+    this.setData({ list });
+    try {
+      await updateProductStatus(id, newStatus);
+      wx.showToast({
+        title: newStatus === 1 ? '已启用' : '已停用',
+        icon: 'success',
+        duration: 1500,
+      });
+      const currentStatus = TAB_TO_STATUS[this.data.currentTab];
+      if (currentStatus !== undefined && currentStatus !== newStatus) {
+        this.setData({ list: this.data.list.filter((it) => it.id !== id) });
+      }
+    } catch (error: any) {
+      console.error('Toggle status failed:', error);
+      wx.showToast({ title: error?.message || '操作失败', icon: 'none' });
+      this.setData({ list: oldList });
+    }
+  },
+
+  handleDelete(id: number) {
+    wx.showModal({
+      title: '确认删除',
+      content: '删除后无法恢复，确认删除该商品？',
+      confirmColor: '#EF4444',
+      success: async (res) => {
+        if (!res.confirm) return;
+        try {
+          await deleteProduct(id);
+          wx.showToast({ title: '已删除', icon: 'success', duration: 1500 });
+          this.setData({
+            list: this.data.list.filter((it) => it.id !== id),
+            total: Math.max(0, this.data.total - 1),
+          });
+        } catch (error: any) {
+          console.error('Delete failed:', error);
+          wx.showToast({
+            title: error?.message || '删除失败',
+            icon: 'none',
+            duration: 2500,
+          });
+        }
+      },
+    });
   },
 });

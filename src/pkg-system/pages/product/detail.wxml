@@ -1,2 +1,172 @@
-<!--pkg-system/pages/product/detail.wxml-->
-<text>pkg-system/pages/product/detail.wxml</text>
+<!-- 商品详情/编辑页 - Material You 风格表单 -->
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <text>‹</text>
+    </view>
+    <view class="nav-title">{{id ? '编辑商品' : '新建商品'}}</view>
+    <view class="nav-action {{canSave ? 'active' : 'disabled'}}" bindtap="onSave">
+      <text>保存</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="form-scroll">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      <view class="form-card">
+        <view class="form-field">
+          <view class="field-label required">商品编码</view>
+          <input
+            class="field-input"
+            type="text"
+            value="{{form.productCode}}"
+            disabled="{{!!id}}"
+            placeholder="请输入商品编码"
+            bindinput="onFieldInput"
+            data-field="productCode"
+            maxlength="50"
+          />
+        </view>
+        <view class="field-divider"></view>
+        <view class="form-field">
+          <view class="field-label required">商品名称</view>
+          <input
+            class="field-input"
+            type="text"
+            value="{{form.productName}}"
+            placeholder="请输入商品名称"
+            bindinput="onFieldInput"
+            data-field="productName"
+            maxlength="50"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类与单位 -->
+    <view class="form-section">
+      <view class="section-title">分类与单位</view>
+      <view class="form-card">
+        <view class="form-field picker-field" bindtap="onPickCategory">
+          <view class="field-label required">商品分类</view>
+          <view class="field-picker-value {{form.categoryName ? '' : 'placeholder'}}">
+            {{form.categoryName || '请选择商品分类'}}
+          </view>
+          <view class="field-arrow">›</view>
+        </view>
+        <view class="field-divider"></view>
+        <view class="form-field picker-field" bindtap="onPickUnit">
+          <view class="field-label required">单位</view>
+          <view class="field-picker-value {{form.unit ? '' : 'placeholder'}}">
+            {{form.unit || '请选择单位'}}
+          </view>
+          <view class="field-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 附加信息 -->
+    <view class="form-section">
+      <view class="section-title">附加信息</view>
+      <view class="form-card">
+        <view class="form-field">
+          <view class="field-label">品牌</view>
+          <input
+            class="field-input"
+            type="text"
+            value="{{form.brand}}"
+            placeholder="如：可口可乐、海尔"
+            bindinput="onFieldInput"
+            data-field="brand"
+            maxlength="30"
+          />
+        </view>
+        <view class="field-divider"></view>
+        <view class="form-field">
+          <view class="field-label">规格</view>
+          <input
+            class="field-input"
+            type="text"
+            value="{{form.spec}}"
+            placeholder="如：500ml/瓶、红色 XL"
+            bindinput="onFieldInput"
+            data-field="spec"
+            maxlength="50"
+          />
+        </view>
+        <view class="field-divider"></view>
+        <view class="form-field textarea-field">
+          <view class="field-label">备注</view>
+          <textarea
+            class="field-textarea"
+            value="{{form.remark}}"
+            placeholder="补充说明..."
+            bindinput="onFieldInput"
+            data-field="remark"
+            maxlength="200"
+            auto-height
+          ></textarea>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-bottom-space"></view>
+  </scroll-view>
+
+  <!-- 底部主按钮 -->
+  <view class="footer">
+    <view class="btn-primary" bindtap="onSave">
+      <text>保存商品</text>
+    </view>
+  </view>
+
+  <!-- 分类选择 Sheet -->
+  <view class="sheet-mask" wx:if="{{categorySheetVisible}}" bindtap="onCloseCategorySheet">
+    <view class="bottom-sheet" catchtap="">
+      <view class="sheet-header">
+        <text class="sheet-title">选择商品分类</text>
+        <view class="sheet-close" bindtap="onCloseCategorySheet">×</view>
+      </view>
+      <scroll-view scroll-y class="sheet-body">
+        <view class="tree-node level-{{item.level}}" wx:for="{{categoryTree}}" wx:key="id">
+          <view
+            class="tree-item {{form.categoryId === item.id ? 'selected' : ''}}"
+            data-id="{{item.id}}"
+            data-name="{{item.label}}"
+            bindtap="onSelectCategory"
+          >
+            <text class="tree-label">{{item.label}}</text>
+            <text class="tree-check" wx:if="{{form.categoryId === item.id}}">✓</text>
+          </view>
+        </view>
+        <view class="sheet-empty" wx:if="{{categoryTree.length === 0}}">
+          <text>暂无分类</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 单位选择 Sheet -->
+  <view class="sheet-mask" wx:if="{{unitSheetVisible}}" bindtap="onCloseUnitSheet">
+    <view class="bottom-sheet small" catchtap="">
+      <view class="sheet-header">
+        <text class="sheet-title">选择单位</text>
+        <view class="sheet-close" bindtap="onCloseUnitSheet">×</view>
+      </view>
+      <scroll-view scroll-y class="sheet-body">
+        <view
+          class="unit-item {{form.unit === item ? 'selected' : ''}}"
+          wx:for="{{unitOptions}}"
+          wx:key="*this"
+          data-unit="{{item}}"
+          bindtap="onSelectUnit"
+        >
+          <text>{{item}}</text>
+          <text class="tree-check" wx:if="{{form.unit === item}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

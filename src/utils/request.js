@@ -10,6 +10,7 @@ exports.get = get;
 exports.post = post;
 exports.put = put;
 exports.del = del;
+var params_1 = require("./params");
 
 // 获取 app 实例（延迟获取，避免模块加载时 app 未初始化）
 function getAppInstance() {
@@ -90,10 +91,14 @@ function request(options) {
     }
 
     return new Promise(function(resolve, reject) {
+        // 关键：清理 undefined / 空字符串 / 空数组，避免 wx.request 序列化为字符串
+        // 例：status=undefined 会导致后端 TypeMismatchException
+        var safeData = (0, params_1.cleanParams)(data);
+
         wx.request({
             url: fullUrl,
             method: method,
-            data: data,
+            data: safeData,
             header: header,
             timeout: 10000,
             success: function(res) {

@@ -106,6 +106,8 @@ exports.deleteReceivable = deleteReceivable;
 exports.getTransferList = getTransferList;
 exports.getTransferDetail = getTransferDetail;
 exports.createTransfer = createTransfer;
+exports.completeTransfer = completeTransfer;
+exports.cancelTransfer = cancelTransfer;
 exports.getStockInList = getStockInList;
 exports.getStockInDetail = getStockInDetail;
 exports.createStockIn = createStockIn;
@@ -190,6 +192,55 @@ exports.approveSalesReturn = approveSalesReturn;
 exports.getReturnableSalesOrders = getReturnableSalesOrders;
 exports.getReturnableSalesItems = getReturnableSalesItems;
 exports.getCustomerDetail = getCustomerDetail;
+// ============ 客户价格模块 ============
+exports.getCustomerPriceList = getCustomerPriceList;
+exports.getCustomerPriceByClass = getCustomerPriceByClass;
+exports.createCustomerPrice = createCustomerPrice;
+exports.batchCreateCustomerPrice = batchCreateCustomerPrice;
+exports.deleteCustomerPrice = deleteCustomerPrice;
+// ============ 区域管理模块 ============
+exports.getRegionList = getRegionList;
+exports.getRegionTree = getRegionTree;
+exports.getRegionChildren = getRegionChildren;
+exports.createRegion = createRegion;
+exports.updateRegion = updateRegion;
+exports.deleteRegion = deleteRegion;
+// ============ 角色管理模块 ============
+exports.getRoleList = getRoleList;
+exports.getRoleDetail = getRoleDetail;
+exports.createRole = createRole;
+exports.updateRole = updateRole;
+exports.deleteRole = deleteRole;
+exports.getRolePermissions = getRolePermissions;
+exports.setRolePermissions = setRolePermissions;
+exports.getRoleOptions = getRoleOptions;
+// ============ 用户管理模块 ============
+exports.getUserList = getUserList;
+exports.getUserDetail = getUserDetail;
+exports.createUser = createUser;
+exports.updateUser = updateUser;
+exports.resetUserPassword = resetUserPassword;
+exports.deleteUser = deleteUser;
+exports.getUserRoles = getUserRoles;
+exports.setUserRoles = setUserRoles;
+exports.bindUserCompany = bindUserCompany;
+// ============ 权限管理模块 ============
+exports.getPermissionList = getPermissionList;
+exports.getPermissionDetail = getPermissionDetail;
+exports.createPermission = createPermission;
+exports.updatePermission = updatePermission;
+exports.deletePermission = deletePermission;
+exports.getRolePermissionList = getRolePermissionList;
+exports.setRolePermissionList = setRolePermissionList;
+// ============ 工资管理模块 ============
+exports.getSalaryConfigList = getSalaryConfigList;
+exports.getSalaryConfigDetail = getSalaryConfigDetail;
+exports.createSalaryConfig = createSalaryConfig;
+exports.updateSalaryConfig = updateSalaryConfig;
+exports.deleteSalaryConfig = deleteSalaryConfig;
+exports.getSalaryRecordList = getSalaryRecordList;
+exports.generateSalaryRecord = generateSalaryRecord;
+exports.markSalaryPaid = markSalaryPaid;
 const request_1 = require("../utils/request");
 // ============ 认证模块 ============
 /**
@@ -536,26 +587,29 @@ function deleteCustomer(id) {
 /**
  * 获取客户分类列表
  */
+/**
+ * 客户分类列表（新版 /api/sales/customer-class）
+ */
 function getCustomerClassList(params) {
-    return (0, request_1.get)('/api/customer/class/list', params);
+    return (0, request_1.get)('/api/sales/customer-class/list', params);
 }
 /**
  * 创建客户分类
  */
 function createCustomerClass(data) {
-    return (0, request_1.post)('/api/customer/class/create', data);
+    return (0, request_1.post)('/api/sales/customer-class', data);
 }
 /**
  * 更新客户分类
  */
 function updateCustomerClass(id, data) {
-    return (0, request_1.put)(`/api/customer/class/${id}`, data);
+    return (0, request_1.put)(`/api/sales/customer-class/${id}`, data);
 }
 /**
  * 删除客户分类
  */
 function deleteCustomerClass(id) {
-    return (0, request_1.del)(`/api/customer/class/${id}`);
+    return (0, request_1.del)(`/api/sales/customer-class/${id}`);
 }
 // ============ 采购订单模块 ============
 /**
@@ -812,6 +866,18 @@ function getTransferDetail(id) {
  */
 function createTransfer(data) {
     return (0, request_1.post)('/api/finance/transfer', data);
+}
+/**
+ * 完结转账单（PENDING → COMPLETED）
+ */
+function completeTransfer(id) {
+    return (0, request_1.post)(`/api/finance/transfer/${id}/complete`);
+}
+/**
+ * 取消转账单（PENDING/COMPLETED → CANCELLED）
+ */
+function cancelTransfer(id) {
+    return (0, request_1.post)(`/api/finance/transfer/${id}/cancel`);
 }
 
 // ============ 入库单模块 ============
@@ -1370,4 +1436,139 @@ function getReturnableSalesOrders(params) {
  */
 function getReturnableSalesItems(salesOrderId) {
     return (0, request_1.get)(`/api/sales/order/${salesOrderId}/returnable-items`);
+}
+// ============ 客户价格模块 ============
+function getCustomerPriceList(params) {
+    return (0, request_1.get)('/api/sales/customer-price/list', params);
+}
+function getCustomerPriceByClass(classId) {
+    return (0, request_1.get)(`/api/sales/customer-price/by-class/${classId}`);
+}
+function createCustomerPrice(data) {
+    return (0, request_1.post)('/api/sales/customer-price', data);
+}
+function batchCreateCustomerPrice(data) {
+    return (0, request_1.post)('/api/sales/customer-price/batch', data);
+}
+function deleteCustomerPrice(id) {
+    return (0, request_1.del)(`/api/sales/customer-price/${id}`);
+}
+// ============ 区域管理模块 ============
+function getRegionList(params) {
+    return (0, request_1.get)('/api/system/region/list', params);
+}
+function getRegionTree() {
+    return (0, request_1.get)('/api/system/region/tree');
+}
+function getRegionChildren(parentId) {
+    return (0, request_1.get)(`/api/system/region/children/${parentId}`);
+}
+function createRegion(data) {
+    return (0, request_1.post)('/api/system/region', data);
+}
+function updateRegion(data) {
+    return (0, request_1.put)('/api/system/region', data);
+}
+function deleteRegion(id) {
+    return (0, request_1.del)(`/api/system/region/${id}`);
+}
+// ============ 角色管理模块 ============
+function getRoleList(params) {
+    return (0, request_1.get)('/api/system/role/list', params);
+}
+function getRoleDetail(id) {
+    return (0, request_1.get)(`/api/system/role/${id}`);
+}
+function createRole(data) {
+    return (0, request_1.post)('/api/system/role', data);
+}
+function updateRole(id, data) {
+    return (0, request_1.put)(`/api/system/role/${id}`, data);
+}
+function deleteRole(id) {
+    return (0, request_1.del)(`/api/system/role/${id}`);
+}
+function getRolePermissions(roleId) {
+    return (0, request_1.get)(`/api/system/role/permissions/${roleId}`);
+}
+function setRolePermissions(roleId, permissionIds) {
+    return (0, request_1.post)(`/api/system/role/permissions/${roleId}`, permissionIds);
+}
+function getRoleOptions() {
+    return (0, request_1.get)('/api/system/role/role-options');
+}
+// ============ 用户管理模块 ============
+function getUserList(params) {
+    return (0, request_1.get)('/api/system/user/list', params);
+}
+function getUserDetail(id) {
+    return (0, request_1.get)(`/api/system/user/${id}`);
+}
+function createUser(data) {
+    return (0, request_1.post)('/api/system/user', data);
+}
+function updateUser(id, data) {
+    return (0, request_1.put)(`/api/system/user/${id}`, data);
+}
+function resetUserPassword(id, password) {
+    return (0, request_1.post)(`/api/system/user/${id}/reset-password`, { password });
+}
+function deleteUser(id) {
+    return (0, request_1.del)(`/api/system/user/${id}`);
+}
+function getUserRoles(userId) {
+    return (0, request_1.get)(`/api/system/user/roles/${userId}`);
+}
+function setUserRoles(userId, roleIds) {
+    return (0, request_1.post)(`/api/system/user/roles?userId=${userId}`, roleIds);
+}
+function bindUserCompany(data) {
+    return (0, request_1.put)('/api/system/user/bind-company', data);
+}
+// ============ 权限管理模块 ============
+function getPermissionList(params) {
+    return (0, request_1.get)('/api/system/permission/list', params);
+}
+function getPermissionDetail(id) {
+    return (0, request_1.get)(`/api/system/permission/${id}`);
+}
+function createPermission(data) {
+    return (0, request_1.post)('/api/system/permission', data);
+}
+function updatePermission(id, data) {
+    return (0, request_1.put)(`/api/system/permission/${id}`, data);
+}
+function deletePermission(id) {
+    return (0, request_1.del)(`/api/system/permission/${id}`);
+}
+function getRolePermissionList(roleId) {
+    return (0, request_1.get)(`/api/system/permission/role-permissions/${roleId}`);
+}
+function setRolePermissionList(roleId, permissionIds) {
+    return (0, request_1.post)(`/api/system/permission/role-permissions/${roleId}`, permissionIds);
+}
+// ============ 工资管理模块 ============
+function getSalaryConfigList(params) {
+    return (0, request_1.get)('/api/salary/config/list', params);
+}
+function getSalaryConfigDetail(id) {
+    return (0, request_1.get)(`/api/salary/config/${id}`);
+}
+function createSalaryConfig(data) {
+    return (0, request_1.post)('/api/salary/config/create', data);
+}
+function updateSalaryConfig(data) {
+    return (0, request_1.put)('/api/salary/config/update', data);
+}
+function deleteSalaryConfig(id) {
+    return (0, request_1.del)(`/api/salary/config/${id}`);
+}
+function getSalaryRecordList(params) {
+    return (0, request_1.get)('/api/salary/record/list', params);
+}
+function generateSalaryRecord(data) {
+    return (0, request_1.post)('/api/salary/record/generate', data);
+}
+function markSalaryPaid(id) {
+    return (0, request_1.post)(`/api/salary/record/${id}/paid`);
 }

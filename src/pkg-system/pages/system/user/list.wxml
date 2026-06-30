@@ -1,0 +1,35 @@
+<!-- 用户管理页面 -->
+<view class="page-container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索用户名/手机号" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="onLoadMore">
+    <view class="list-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header">
+        <view class="card-info">
+          <text class="card-name">{{item.realName || item.username || '--'}}</text>
+          <text class="card-desc" wx:if="{{item.phone}}">{{item.phone}}  {{item.email || ''}}</text>
+        </view>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn reset" bindtap="onResetPwd" data-id="{{item.id}}">重置密码</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无用户数据</text>
+    </view>
+  </scroll-view>
+</view>
