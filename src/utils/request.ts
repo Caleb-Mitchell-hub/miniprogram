@@ -20,12 +20,21 @@ interface RequestSuccess {
   message?: string;
 }
 
-const app = getApp<IAppOption>();
+function getAppInstance(): IAppOption | null {
+  try {
+    return typeof getApp === 'function'
+      ? getApp<IAppOption>({ allowDefault: true } as any)
+      : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 export function request<T = any>(options: RequestOptions): Promise<T> {
   const { url, method = 'GET', data, header = {} } = options;
-  
-  const token = app?.globalData?.token;
+
+  const app = getAppInstance();
+  const token = app?.globalData?.token || wx.getStorageSync('token');
   if (token) {
     header['Authorization'] = `Bearer ${token}`;
   }
@@ -34,7 +43,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
     header['Content-Type'] = 'application/json';
   }
   
-  const baseUrl = app?.globalData?.baseUrl || 'http://172.177.3.43:8090';
+  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8090';
   const fullUrl = url.startsWith('http') ? url : baseUrl + url;
   
   return new Promise((resolve, reject) => {

@@ -14,7 +14,11 @@ var params_1 = require("./params");
 
 // 获取 app 实例（延迟获取，避免模块加载时 app 未初始化）
 function getAppInstance() {
-  return getApp();
+  try {
+    return typeof getApp === 'function' ? getApp({ allowDefault: true }) : null;
+  } catch (e) {
+    return null;
+  }
 }
 
 // 错误码对应的提示信息
@@ -71,7 +75,9 @@ function request(options) {
     var showLoading = options.showLoading !== false; // 默认显示loading
     var loadingText = options.loadingText || '加载中';
 
-    var token = getAppInstance().globalData.token;
+    var appInstance = getAppInstance();
+    var globalData = appInstance && appInstance.globalData ? appInstance.globalData : {};
+    var token = globalData.token || wx.getStorageSync('token');
     if (token) {
         header['Authorization'] = 'Bearer ' + token;
     }
@@ -79,7 +85,7 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = getAppInstance().globalData.baseUrl || 'http://172.177.3.43:8090';
+    var baseUrl = globalData.baseUrl || 'http://10.126.68.69:8090';
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
 
     // 显示loading
@@ -123,10 +129,12 @@ function request(options) {
                     wx.removeStorageSync('token');
                     wx.removeStorageSync('userInfo');
                     wx.removeStorageSync('tenantId');
-                    var appInstance = getAppInstance();
-                    appInstance.globalData.token = '';
-                    appInstance.globalData.userInfo = null;
-                    appInstance.globalData.tenantId = null;
+                    var currentApp = getAppInstance();
+                    if (currentApp && currentApp.globalData) {
+                        currentApp.globalData.token = '';
+                        currentApp.globalData.userInfo = null;
+                        currentApp.globalData.tenantId = null;
+                    }
 
                     showError('登录已过期，请重新登录', 2000);
                     setTimeout(function() {

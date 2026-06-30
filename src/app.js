@@ -10,14 +10,14 @@ App({
     // DEBUG: false - 使用公网地址（真机调试/正式版）
     DEBUG: true,
 
-    // 内网地址（模拟器调试用）
-    INTERNAL_URL: 'http://172.177.3.43:8090',
+    // 内网地址（模拟器 / 同局域网真机调试用）
+    INTERNAL_URL: 'http://10.126.68.69:8090',
 
     // 公网地址（真机调试/正式版 - 需要内网穿透）
     EXTERNAL_URL: 'http://112.74.98.147:8090',
 
     // 当前使用的API地址（根据DEBUG自动选择）
-    baseUrl: 'http://172.177.3.43:8090',
+    baseUrl: 'http://10.126.68.69:8090',
 
     token: '',
     userInfo: null,
