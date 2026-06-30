@@ -1090,9 +1090,22 @@ export function convertToPurchaseOrder(id: number, data: {
  * 上传商品图片
  */
 export function uploadImage(filePath: string, bizType: string = 'PRODUCT', bizId?: number) {
-  const app = getApp<IAppOption>();
-  const token = app?.globalData?.token;
-  
+  let app: IAppOption | null = null;
+  try {
+    app = getApp<IAppOption>({ allowDefault: true } as any);
+  } catch (e) {
+    app = null;
+  }
+  const token = app?.globalData?.token || wx.getStorageSync('token');
+  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8090';
+  const formData: Record<string, string> = {
+    bizType: String(bizType || 'PRODUCT'),
+  };
+  const normalizedBizId = Number(bizId);
+  if (Number.isFinite(normalizedBizId) && normalizedBizId > 0) {
+    formData.bizId = String(normalizedBizId);
+  }
+
   return new Promise<{
     id: number;
     fileName: string;
@@ -1100,10 +1113,10 @@ export function uploadImage(filePath: string, bizType: string = 'PRODUCT', bizId
     fileSize: number;
   }>((resolve, reject) => {
     wx.uploadFile({
-      url: `${app?.globalData?.baseUrl}/api/attachment/upload`,
+      url: `${baseUrl}/api/attachment/upload`,
       filePath,
       name: 'file',
-      formData: { bizType, bizId: bizId?.toString() },
+      formData,
       header: {
         Authorization: `Bearer ${token}`,
       },

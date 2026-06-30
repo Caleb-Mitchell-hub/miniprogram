@@ -1336,14 +1336,26 @@ function getFinanceReport() {
  * 上传商品图片
  */
 function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
-    const app = getApp();
-    const token = app?.globalData?.token;
+    let app = null;
+    try {
+        app = getApp({ allowDefault: true });
+    }
+    catch (e) {
+        app = null;
+    }
+    const token = app?.globalData?.token || wx.getStorageSync('token');
+    const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8090';
+    const formData = { bizType: String(bizType || 'PRODUCT') };
+    const normalizedBizId = Number(bizId);
+    if (Number.isFinite(normalizedBizId) && normalizedBizId > 0) {
+        formData.bizId = String(normalizedBizId);
+    }
     return new Promise((resolve, reject) => {
         wx.uploadFile({
-            url: `${app?.globalData?.baseUrl}/api/attachment/upload`,
+            url: `${baseUrl}/api/attachment/upload`,
             filePath,
             name: 'file',
-            formData: { bizType, bizId: bizId?.toString() },
+            formData,
             header: {
                 Authorization: `Bearer ${token}`,
             },
