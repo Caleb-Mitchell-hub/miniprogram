@@ -12,6 +12,8 @@ interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   data?: any;
   header?: Record<string, string>;
+  timeout?: number;
+  showLoading?: boolean;
 }
 
 interface RequestSuccess {
@@ -31,7 +33,7 @@ function getAppInstance(): IAppOption | null {
 }
 
 export function request<T = any>(options: RequestOptions): Promise<T> {
-  const { url, method = 'GET', data, header = {} } = options;
+  const { url, method = 'GET', data, header = {}, timeout = 10000 } = options;
 
   const app = getAppInstance();
   const token = app?.globalData?.token || wx.getStorageSync('token');
@@ -56,7 +58,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
       method,
       data: safeData,
       header,
-      timeout: 10000, // 10秒超时
+      timeout,
       success: (res) => {
         if (res.statusCode >= 200 && res.statusCode < 300) {
           const result = res.data as RequestSuccess;

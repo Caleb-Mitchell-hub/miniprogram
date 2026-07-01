@@ -125,14 +125,8 @@ function markdownToHtml(md) {
   return out.join('');
 }
 
-const AI_CONFIG = {
-  DIFY_API_KEY: 'app-44BSkcX2GFtLeuYL7CIff2vN',
-  DIFY_BASE_URL: 'http://localhost:8089/v1',
-  DIFY_USER_PREFIX: 'wms_user_',
-  TIMEOUT: 120000,
-  STORAGE_KEY_MESSAGES: 'ai_assistant_messages',
-  MAX_HISTORY_MESSAGES: 50,
-};
+const aiService = require('../../services/ai');
+const { AI_CONFIG } = require('../../config/ai');
 
 Component({
   data: {
@@ -142,8 +136,6 @@ Component({
     inputValue: '',
     // 等待AI回复
     loading: false,
-    // 会话ID（Workflow 工作流无会话能力，保留字段兼容旧代码但不使用）
-    conversationId: '',
     // 对话框显隐
     dialogVisible: false,
     // 按钮X坐标 (px)
@@ -353,27 +345,16 @@ Component({
         scrollToId: 'msg-' + userMsg.id,
       });
 
-      // 调用 Dify API
-      this._callDifyAPI(query);
+      // 调用业务后端 AI 代理接口
+      this._callAiAPI(query);
     },
 
-    // ==================== Dify Workflow API 调用 ====================
+    // ==================== 后端 AI 代理接口调用 ====================
 
-    _callDifyAPI(query) {
+    _callAiAPI(query) {
       const that = this;
-      const app = getApp();
-      const userId = AI_CONFIG.DIFY_USER_PREFIX + (app.globalData?.tenantId || 'anonymous');
 
-      // Workflow 应用：query 作为 inputs 变量
-      // 不传 response_mode（Dify 默认走 streaming），但不用 enableChunked：
-      // 小程序真机调试时 enableChunked 偶发丢数据；让 wx.request 一次收完整个响应体
-      const data = {
-        inputs: { query: query },
-        user: userId,
-        response_mode: 'streaming',
-      };
-
-      // 创建一个占位 AI 消息（流式到达时增量更新该消息内容）
+      // 先创建 AI 占位消息；后端返回后在原位置写入答案
       const aiMsgId = ++that.data._msgId;
       const aiMsg = {
         id: aiMsgId,
@@ -382,169 +363,54 @@ Component({
         time: that._formatTime(),
         _streaming: true,
       };
-      const messagesWithPlaceholder = [...that.data.messages, aiMsg];
       that.setData({
-        messages: messagesWithPlaceholder,
+        messages: [...that.data.messages, aiMsg],
         scrollToId: 'msg-' + aiMsgId,
       });
 
-      const that2 = that; // 给回调里用
-
-      // 标记：是否已成功处理（避免 fail 在 success 之后误删消息）
       let settled = false;
 
-      // 工具：把任意形态的 data 转字符串
-      function chunkToString(chunk) {
-        if (!chunk) return '';
-        if (typeof chunk === 'string') return chunk;
-        if (chunk instanceof ArrayBuffer) {
-          const u8 = new Uint8Array(chunk);
-          let s = '';
-          for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
-          return s;
-        }
-        return String(chunk);
-      }
-
-      // 工具：用最终内容替换占位消息
       function finalizeWith(content) {
         if (settled) return;
         settled = true;
         const finalContent = content || '（AI 未返回内容）';
-        const newMessages = that2.data.messages.map(function (m) {
-          if (m.id === aiMsgId) {
-            // AI 消息：保存原始 Markdown + 解析后的 HTML
-            return {
-              id: m.id,
-              role: 'ai',
-              content: finalContent,
-              html: markdownToHtml(finalContent),
-              time: m.time,
-            };
-          }
-          return m;
+        const newMessages = that.data.messages.map(function (message) {
+          if (message.id !== aiMsgId) return message;
+          return {
+            id: message.id,
+            role: 'ai',
+            content: finalContent,
+            html: markdownToHtml(finalContent),
+            time: message.time,
+          };
         });
-        that2.setData({
+        that.setData({
           messages: newMessages,
           loading: false,
           scrollToId: 'msg-' + aiMsgId,
         });
-        that2._saveHistory();
+        that._saveHistory();
       }
 
-      // 工具：请求失败时移除占位消息
       function failWith(err) {
         if (settled) return;
         settled = true;
-        console.error('[AI助手] Dify API 请求失败:', err);
-        const newMessages = that2.data.messages.filter(function (m) { return m.id !== aiMsgId; });
-        that2.setData({ messages: newMessages, loading: false });
+        console.error('[AI助手] 后端 AI 接口请求失败:', err);
+        const newMessages = that.data.messages.filter(function (message) {
+          return message.id !== aiMsgId;
+        });
+        that.setData({ messages: newMessages, loading: false });
+
+        let message = (err && err.message) || 'AI 服务暂不可用，请稍后重试';
         if (err && err.errMsg && err.errMsg.indexOf('timeout') > -1) {
-          that2._handleError('AI 响应超时，请简化问题后重试');
-        } else {
-          that2._handleError('网络连接失败，请检查网络后重试');
+          message = 'AI 响应超时，请简化问题后重试';
         }
+        that._handleError(message);
       }
 
-      wx.request({
-        url: AI_CONFIG.DIFY_BASE_URL + '/workflows/run',
-        method: 'POST',
-        header: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + AI_CONFIG.DIFY_API_KEY,
-          'Accept': 'text/event-stream',
-        },
-        data: data,
-        timeout: AI_CONFIG.TIMEOUT,
-        // 关键：让响应保持原始字符串
-        responseType: 'text',
-        // 不使用 enableChunked（真机调试偶发丢数据），让 wx.request 一次接收完整响应
-        success(res) {
-          console.log('[AI助手] success 触发, statusCode:', res.statusCode, 'res.data 类型:', typeof res.data, '长度:', (res.data && res.data.length) || 0);
-          const final = chunkToString(res.data);
-          console.log('[AI助手] 完整 SSE 长度:', final.length, '前300字符:', final.slice(0, 300));
-          try {
-            const answer = that2._parseWorkflowSSE(final);
-            console.log('[AI助手] 解析出 answer:', JSON.stringify(answer).slice(0, 200));
-            finalizeWith(answer);
-          } catch (e) {
-            console.error('[AI助手] SSE 解析失败:', e, '原始长度:', final.length);
-            finalizeWith('');
-          }
-        },
-        fail: failWith,
-        // 微信真机调试偶发 success 之后又触发 fail / complete，先屏蔽
-        complete() { /* noop */ },
-      });
-    },
-
-    /**
-     * 解析 Dify Workflow SSE 响应，取 workflow_finished 事件中的最终答案
-     * 响应格式：每行以 "data: " 开头，JSON 事件
-     *   workflow_started / node_started / node_finished / workflow_finished / ...
-     * 最终答案在 workflow_finished.data.outputs 里（具体字段取决于工作流结束节点）
-     */
-    _parseWorkflowSSE(raw) {
-      if (!raw) return '';
-
-      // wx.request 在不同 responseType 下 res.data 类型不同，统一转字符串
-      let text;
-      if (typeof raw === 'string') {
-        text = raw;
-      } else if (raw instanceof ArrayBuffer) {
-        // 配合 responseType: 'arraybuffer' 时
-        text = String.fromCharCode.apply(null, new Uint8Array(raw));
-      } else if (raw && raw.data !== undefined) {
-        // wx.request 返回的对象结构
-        text = typeof raw.data === 'string' ? raw.data : String(raw.data);
-      } else {
-        text = String(raw);
-      }
-      if (!text) return '';
-
-      const lines = text.split(/\r?\n/);
-      let finalOutputs = null;
-      let workflowError = null;
-
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line || line.indexOf('data:') !== 0) continue;
-        const payload = line.slice(5).trim();
-        if (!payload || payload === '[DONE]') continue;
-        try {
-          const evt = JSON.parse(payload);
-          if (evt.event === 'workflow_finished' && evt.data && evt.data.outputs) {
-            finalOutputs = evt.data.outputs;
-          } else if (evt.event === 'workflow_failed') {
-            workflowError = (evt.data && (evt.data.error || evt.data.message)) || '工作流执行失败';
-          }
-        } catch (e) {
-          // 非 JSON 行（心跳等），忽略
-        }
-      }
-
-      if (workflowError) {
-        throw new Error(workflowError);
-      }
-      if (!finalOutputs) return '';
-
-      console.log('[AI助手] outputs keys:', Object.keys(finalOutputs));
-      console.log('[AI助手] outputs:', JSON.stringify(finalOutputs).slice(0, 500));
-
-      // 取到原始文本（answer 可能为 null，用 || 链安全跳过）
-      var result = (typeof finalOutputs === 'string' ? finalOutputs : '')
-        || finalOutputs.answer
-        || finalOutputs.tip
-        || finalOutputs.text
-        || finalOutputs.result
-        || finalOutputs.output
-        || finalOutputs.response;
-
-      if (!result) return '';
-
-      // 移除 <think>...</think> 推理标签（Dify UI 不显示这部分，保持一致）
-      var cleaned = result.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-      return cleaned || result.trim();
+      aiService.sendMessage(query).then(function (result) {
+        finalizeWith(result && result.answer);
+      }).catch(failWith);
     },
 
     _handleError(msg) {

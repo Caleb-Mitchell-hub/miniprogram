@@ -74,6 +74,7 @@ function request(options) {
     var header = options.header || {};
     var showLoading = options.showLoading !== false; // 默认显示loading
     var loadingText = options.loadingText || '加载中';
+    var timeout = options.timeout || 10000;
 
     var appInstance = getAppInstance();
     var globalData = appInstance && appInstance.globalData ? appInstance.globalData : {};
@@ -106,7 +107,7 @@ function request(options) {
             method: method,
             data: safeData,
             header: header,
-            timeout: 10000,
+            timeout: timeout,
             success: function(res) {
                 // 隐藏loading
                 if (showLoading) {

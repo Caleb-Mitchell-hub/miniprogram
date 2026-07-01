@@ -1,17 +1,11 @@
 /**
- * AI 助手配置
- * Dify 工作流 API 对接参数
+ * AI 助手客户端配置
+ * Dify 地址、API Key、工作流参数等敏感配置必须保存在后端
  */
 
 export const AI_CONFIG = {
-  /** Dify 应用 API Key (App Secret) — 需替换为实际值 */
-  DIFY_API_KEY: 'app-44BSkcX2GFtLeuYL7CIff2vN',
-
-  /** Dify API 基础地址 */
-  DIFY_BASE_URL: 'http://localhost:8089/v1',
-
-  /** 用户标识前缀，用于区分不同租户 */
-  DIFY_USER_PREFIX: 'wms_user_',
+  /** 小程序调用的业务后端 AI 代理接口 */
+  API_PATH: '/api/ai/assistant/chat',
 
   /** 请求超时时间(ms)，AI 响应较慢需要更长超时 */
   TIMEOUT: 120000,
