@@ -504,3 +504,52 @@
   background: #111827;
   color: #FFFFFF;
 }
+/* ==================== 消息中心视觉优化（2026-07） ==================== */
+.message-container {
+  background: #F6F8F7;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 32rpx 32rpx 22rpx;
+  border-bottom-color: #E2E8F0;
+  box-shadow: 0 4rpx 16rpx rgba(15,23,42,0.035);
+}
+.mark-read-text { color: #059669; }
+.summary-bar { padding: 20rpx 16rpx 24rpx; border-bottom-color: #E2E8F0; }
+.sum-icon.approval { background: linear-gradient(135deg, #10B981, #059669); }
+.sum-num.approval { color: #059669; }
+.message-list { padding: 24rpx; }
+.tab-bar { box-shadow: none; border: 1rpx solid #E2E8F0; border-radius: 16rpx; }
+.tab-item { flex: 1; margin-right: 10rpx; text-align: center; background: #F1F5F4; }
+.tab-item.active { background: #10B981; color: #FFFFFF; }
+.msg-card { border: 1rpx solid rgba(15,23,42,0.05); box-shadow: 0 6rpx 18rpx rgba(15,23,42,0.04); }
+.msg-card.unread { border-left: 6rpx solid #10B981; }
+.msg-card.read { opacity: .82; }
+.unread-dot { background: #10B981; }
+.system-modal-content { padding-bottom: env(safe-area-inset-bottom); }
+.modal-btn.primary { background: #10B981; }
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 32rpx;
+  text-align: center;
+}
+.error-icon {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+.error-retry { margin-top: 26rpx; padding: 16rpx 38rpx; border-radius: 32rpx; background: #10B981; color: #FFFFFF; font-size: 26rpx; }

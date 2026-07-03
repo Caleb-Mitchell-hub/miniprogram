@@ -4,6 +4,8 @@ const api_1 = require("../../services/api");
 Page({
     data: {
         drawerOpen: false,
+        homeLoading: true,
+        loadError: false,
         userInfo: { realName: '用户', avatar: '' },
         isTenantAdmin: false,
         greetingText: '您好',
@@ -89,12 +91,18 @@ Page({
     // 加载所有数据（统计 + 订单）
     loadData: function() {
         const self = this;
+        this.setData({ homeLoading: true, loadError: false });
         // 先加载订单，再统计
         this.loadOrders().then(function() {
             self.loadStats();
+            self.setData({ homeLoading: false });
         }).catch(function(err) {
             console.error('加载数据失败', err);
+            self.setData({ homeLoading: false, loadError: true });
         });
+    },
+    retryLoadData: function() {
+        this.loadData();
     },
 
     // 加载首页统计数据
@@ -180,6 +188,7 @@ Page({
         }).catch(function(err) {
             console.error('加载订单失败', err);
             self.setData({ orders: [], filteredOrders: [] });
+            throw err;
         });
     },
 

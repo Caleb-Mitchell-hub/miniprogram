@@ -1,12 +1,12 @@
 <view class="business-container">
   <!-- 固定顶部页面头部 -->
-  <view class="page-header" style="position: sticky; top: 0; z-index: 100;">
+  <view class="page-header">
     <text class="page-title">业务中心</text>
     <text class="page-sub">新增 · 查询 · 管理</text>
   </view>
 
   <!-- 固定统计栏 -->
-  <view class="summary-bar" style="position: sticky; top: 88rpx; z-index: 99;">
+  <view class="summary-bar">
     <view class="sum-item">
       <view class="sum-icon blue">
         <view class="icon-line"></view>
@@ -46,6 +46,21 @@
 
   <!-- 内容区 -->
   <view class="content-area">
+    <view class="business-state" wx:if="{{loading}}">
+      <view class="business-spinner"></view>
+      <text class="business-state-title">正在加载业务数据</text>
+    </view>
+    <view class="business-state error" wx:elif="{{loadError}}">
+      <view class="business-state-icon">!</view>
+      <text class="business-state-title">业务数据加载失败</text>
+      <text class="business-state-desc">请检查网络后重新尝试</text>
+      <view class="business-retry" bindtap="retryLoadData">重新加载</view>
+    </view>
+    <view class="business-state empty" wx:elif="{{!hasVisibleModules}}">
+      <view class="business-state-icon lock">权</view>
+      <text class="business-state-title">暂无可用业务模块</text>
+      <text class="business-state-desc">请联系管理员分配相应权限</text>
+    </view>
 
     <!-- 采购管理 - 有采购相关权限才显示整个区块 -->
     <block wx:if="{{moduleVisibility.procurement_request_list || moduleVisibility.purchase_list || moduleVisibility.purchase_payable}}">

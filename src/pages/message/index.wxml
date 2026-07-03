@@ -1,6 +1,6 @@
 <view class="message-container">
   <!-- 固定顶部页面头部 -->
-  <view class="page-header" style="position: sticky; top: 0; z-index: 100;">
+  <view class="page-header">
     <view class="header-left">
       <text class="page-title">消息中心</text>
       <text class="page-sub">查看所有业务消息</text>
@@ -11,7 +11,7 @@
   </view>
 
   <!-- 固定统计栏 -->
-  <view class="summary-bar" style="position: sticky; top: 88rpx; z-index: 99;">
+  <view class="summary-bar">
     <view class="sum-item" bindtap="onApprovalTap">
       <view class="sum-icon approval">
         <text class="icon-char">批</text>
@@ -45,7 +45,7 @@
   <!-- 消息列表 -->
   <view class="message-list">
     <!-- 标签栏（固定） -->
-    <view class="tab-bar" style="position: sticky; top: 200rpx; z-index: 98;">
+    <view class="tab-bar">
       <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}"
             data-tab="all" bindtap="onTabChange">全部</view>
       <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}"
@@ -60,8 +60,16 @@
       <text class="loading-text">加载中...</text>
     </view>
 
+    <!-- 加载失败 -->
+    <view class="error-state" wx:if="{{loadError && !loading}}">
+      <view class="error-icon">!</view>
+      <text class="empty-title">消息加载失败</text>
+      <text class="empty-desc">请检查网络后重新尝试</text>
+      <view class="error-retry" bindtap="retryLoadMessages">重新加载</view>
+    </view>
+
     <!-- 空状态 -->
-    <view class="empty-state" wx:if="{{!loading && messageList.length === 0}}">
+    <view class="empty-state" wx:if="{{!loading && !loadError && messageList.length === 0}}">
       <view class="empty-icon">
         <text class="icon-empty"></text>
       </view>

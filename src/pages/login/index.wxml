@@ -1,3 +1,4 @@
+<scroll-view class="login-page" scroll-y enable-flex>
 <view class="login-container">
   <!-- 左侧品牌区 -->
   <view class="left-brand">
@@ -70,17 +71,18 @@
         <view class="field-label-text">租户</view>
         <view class="search-control" bindtap="openTenantDropdown">
           <view class="search-icon-box">
-            <text class="search-icon-text">C</text>
+            <van-icon name="shop-o" size="22px" color="#10B981" />
           </view>
           <text class="{{selectedTenant ? 'search-text' : 'search-placeholder'}}">
             {{selectedTenant ? selectedTenant.tenantName : '搜索租户名称或编码'}}
           </text>
           <view class="search-arrow"></view>
         </view>
+        <view class="tenant-dropdown-mask" wx:if="{{showTenantDropdown}}" bindtap="closeTenantDropdown"></view>
         <view class="search-dropdown {{showTenantDropdown ? 'show' : ''}}">
           <view class="dropdown-search-box">
             <view class="dropdown-search-icon">
-              <text class="dropdown-search-icon-text">S</text>
+              <van-icon name="search" size="18px" color="#94A3B8" />
             </view>
             <input class="dropdown-search-input" placeholder="搜索租户名称或编码" bindinput="onTenantSearchInput" value="{{tenantKeyword}}" />
           </view>
@@ -101,7 +103,7 @@
         <view class="field-label-text">账号</view>
         <view class="field-control-box">
           <view class="field-icon-box">
-            <text class="field-icon-text">U</text>
+            <van-icon name="user-o" size="22px" color="#10B981" />
           </view>
           <input class="field-input-box" placeholder="请输入账号或手机号" bindinput="onUsernameInput" value="{{username}}" />
         </view>
@@ -112,9 +114,12 @@
         <view class="field-label-text">登录密码</view>
         <view class="field-control-box">
           <view class="field-icon-box">
-            <text class="field-icon-text">P</text>
+            <van-icon name="lock" size="22px" color="#10B981" />
           </view>
-          <input class="field-input-box" type="password" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+          <input class="field-input-box" type="text" password="{{!passwordVisible}}" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+          <view class="password-toggle" bindtap="togglePasswordVisibility">
+            <van-icon name="{{passwordVisible ? 'eye-o' : 'closed-eye'}}" size="20px" color="#94A3B8" />
+          </view>
         </view>
       </view>
 
@@ -122,11 +127,11 @@
       <view class="row-opt">
         <view class="check-group" bindtap="onRememberTap">
           <view class="check-box {{rememberChecked ? 'checked' : ''}}">
-            <text class="check-mark" wx:if="{{rememberChecked}}">V</text>
+            <van-icon wx:if="{{rememberChecked}}" name="success" size="16px" color="#FFFFFF" />
           </view>
-          <text class="check-text">记住账号密码</text>
+          <text class="check-text">记住账号</text>
         </view>
-        <text class="link-text">忘记密码？</text>
+        <text class="link-text" bindtap="onForgotPassword">忘记密码？</text>
       </view>
     </view>
 
@@ -137,7 +142,7 @@
         <view class="field-label-text">手机号</view>
         <view class="field-control-box">
           <view class="field-icon-box">
-            <text class="field-icon-text">M</text>
+            <van-icon name="phone-o" size="22px" color="#10B981" />
           </view>
           <input class="field-input-box" type="number" placeholder="请输入手机号" maxlength="11" bindinput="onPhoneInput" value="{{phone}}" />
         </view>
@@ -148,9 +153,12 @@
         <view class="field-label-text">登录密码</view>
         <view class="field-control-box">
           <view class="field-icon-box">
-            <text class="field-icon-text">P</text>
+            <van-icon name="lock" size="22px" color="#10B981" />
           </view>
-          <input class="field-input-box" type="password" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+          <input class="field-input-box" type="text" password="{{!passwordVisible}}" placeholder="请输入登录密码" bindinput="onPasswordInput" value="{{password}}" />
+          <view class="password-toggle" bindtap="togglePasswordVisibility">
+            <van-icon name="{{passwordVisible ? 'eye-o' : 'closed-eye'}}" size="20px" color="#94A3B8" />
+          </view>
         </view>
       </view>
 
@@ -158,26 +166,28 @@
       <view class="row-opt">
         <view class="check-group" bindtap="onRememberTap">
           <view class="check-box {{rememberChecked ? 'checked' : ''}}">
-            <text class="check-mark" wx:if="{{rememberChecked}}">V</text>
+            <van-icon wx:if="{{rememberChecked}}" name="success" size="16px" color="#FFFFFF" />
           </view>
-          <text class="check-text">记住账号密码</text>
+          <text class="check-text">记住账号</text>
         </view>
-        <text class="link-text">忘记密码？</text>
+        <text class="link-text" bindtap="onForgotPassword">忘记密码？</text>
       </view>
     </view>
 
     <!-- 登录按钮 -->
     <button class="btn-login {{loginStatus}}" bindtap="handleLogin" disabled="{{loginStatus === 'loading' || loginStatus === 'success'}}">
       <view class="btn-progress" style="width: {{loginProgress}}%"></view>
-<text class="btn-login-text">登 录</text>
+<text class="btn-login-text">{{loginStatus === 'loading' ? '登录中…' : (loginStatus === 'success' ? '登录成功' : '登 录')}}</text>
     </button>
 
     <!-- 底部协议 -->
     <view class="footer-row">
       <text class="footer-text">登录即同意</text>
-      <text class="footer-link">《用户服务协议》</text>
+      <text class="footer-link" bindtap="openAgreement">《用户服务协议》</text>
       <text class="footer-text">和</text>
-      <text class="footer-link">《隐私政策》</text>
+      <text class="footer-link" bindtap="openPrivacy">《隐私政策》</text>
     </view>
   </view>
 </view>
+
+</scroll-view>

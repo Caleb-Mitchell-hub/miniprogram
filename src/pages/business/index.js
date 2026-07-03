@@ -38,6 +38,8 @@ Page({
             pendingCount: 0,
         },
         loading: false,
+        loadError: false,
+        hasVisibleModules: false,
 
         // 权限前缀配置：模块key -> 权限码前缀数组（用于模块显隐判断）
         MODULE_PREFIX_MAP: {
@@ -107,6 +109,7 @@ Page({
         this.setData({
             permissions: permissions,
             moduleVisibility: moduleVisibility,
+            hasVisibleModules: Object.keys(moduleVisibility).some(function(key) { return moduleVisibility[key]; }),
         });
     },
 
@@ -186,7 +189,7 @@ Page({
     // 加载所有统计数据
     loadData: function() {
         const self = this;
-        this.setData({ loading: true });
+        this.setData({ loading: true, loadError: false });
         const today = new Date().toISOString().split('T')[0];
         Promise.all([
             // 今日订单：今日新增的所有单据（暂时用采购+销售列表模拟）
@@ -239,11 +242,16 @@ Page({
                     pendingApproval: approvalRes.total || 0,
                 },
                 loading: false,
+                loadError: false,
             });
         }).catch(function(err) {
             console.error('加载业务数据失败', err);
-            self.setData({ loading: false });
+            self.setData({ loading: false, loadError: true });
         });
+    },
+
+    retryLoadData: function() {
+        this.loadData();
     },
 
     onItemTap: function(e) {

@@ -32,6 +32,17 @@
 
   <!-- 内容区域 -->
   <view class="content-area">
+    <view class="home-state-overlay" wx:if="{{homeLoading}}">
+      <view class="state-spinner"></view>
+      <text class="state-title">正在加载工作台</text>
+      <text class="state-desc">请稍候，正在同步业务数据</text>
+    </view>
+    <view class="home-state-overlay error" wx:elif="{{loadError}}">
+      <view class="state-icon">!</view>
+      <text class="state-title">数据加载失败</text>
+      <text class="state-desc">请检查网络后重新加载</text>
+      <view class="state-retry" bindtap="retryLoadData">重新加载</view>
+    </view>
     <!-- 功能卡片（固定） -->
     <view class="stats-section">
       <view class="stats-row">

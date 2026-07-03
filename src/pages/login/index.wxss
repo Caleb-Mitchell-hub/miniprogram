@@ -876,3 +876,110 @@
 .hidden {
   display: none !important;
 }
+/* ==================== 登录页适配与视觉优化（2026-07） ==================== */
+.login-page {
+  height: 100vh;
+  background: #F8FAFC;
+}
+
+.login-container {
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+
+.left-brand {
+  padding: 24rpx 24rpx 20rpx;
+}
+
+.brand-logo-wrap {
+  margin-bottom: 18rpx;
+}
+
+.brand-logo-img {
+  width: 112rpx;
+  height: 112rpx;
+  margin-bottom: 18rpx;
+  border-radius: 32rpx;
+}
+
+.brand-title { font-size: 44rpx; }
+.brand-slogan { margin-bottom: 22rpx; }
+.stats-row { gap: 20rpx; }
+.stat-item { animation: none; }
+
+.light-sweep,
+.ring-deco,
+.dot,
+.form-dot,
+.brand-logo-img,
+.brand-logo-img::before,
+.brand-logo-img::after,
+.brand-logo-text,
+.form-area::before,
+.form-area::after,
+.form-vline-left,
+.form-vline-right {
+  animation: none;
+}
+
+.ring-3,
+.dot-3,
+.dot-4,
+.dot-5,
+.form-dot {
+  display: none;
+}
+
+.form-area {
+  flex: 1;
+  padding: 38rpx 36rpx calc(32rpx + env(safe-area-inset-bottom));
+  overflow: visible;
+}
+
+.form-section { flex: none; }
+.login-tabs { margin-bottom: 28rpx; }
+.field-row,
+.search-wrap { margin-bottom: 20rpx; }
+
+.field-control-box,
+.search-control {
+  height: 92rpx;
+  border-color: #E2E8F0;
+  border-radius: 18rpx;
+}
+
+.field-icon-box,
+.search-icon-box {
+  width: 52rpx;
+  height: 52rpx;
+  background: #ECFDF5;
+  border-color: #D1FAE5;
+}
+
+.password-toggle {
+  width: 64rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.tenant-dropdown-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.search-dropdown { z-index: 100; }
+.btn-login { margin-top: 4rpx; }
+.footer-link { padding: 8rpx 2rpx; }
+
+@media (min-height: 800px) {
+  .left-brand { padding-top: 40rpx; padding-bottom: 32rpx; }
+  .form-area { padding-top: 48rpx; }
+}

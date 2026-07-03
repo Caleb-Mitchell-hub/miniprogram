@@ -28,6 +28,7 @@ Page({
     hasMore: true,
     loading: false,
     refreshing: false,
+    loadError: false,
 
     // 系统通知弹窗
     showSystemModal: false,
@@ -84,7 +85,7 @@ Page({
   // 加载消息列表
   async loadMessageList(reset = false) {
     if (this.data.loading) return;
-    this.setData({ loading: true });
+    this.setData({ loading: true, loadError: false });
 
     try {
       const page = reset ? 1 : this.data.page;
@@ -197,15 +198,45 @@ Page({
         hasMore: messages.length >= this.data.pageSize,
         loading: false,
         refreshing: false,
+        loadError: false,
       });
 
       this.calculateTotalUnread();
     } catch (err) {
       console.error('加载消息失败', err);
-      this.setData({ loading: false, refreshing: false });
+      this.setData({ loading: false, refreshing: false, loadError: true });
     }
   },
 
+  // 统计入口
+  onApprovalTap() {
+    wx.navigateTo({ url: '/pkg-finance/pages/approval/list' });
+  },
+
+  onInventoryTap() {
+    wx.navigateTo({ url: '/pkg-inventory/pages/inventory/index' });
+  },
+
+  onCompleteTap() {
+    if (this.data.currentTab !== 'done') {
+      this.setData({ currentTab: 'done', page: 1, messageList: [], hasMore: true });
+    }
+    this.loadMessageList(true);
+  },
+
+  onSystemTap() {
+    const systemMessage = this.data.messageList.find(item => item.type === 'system');
+    if (systemMessage) {
+      this.setData({ showSystemModal: true, currentSystemMsg: systemMessage });
+      return;
+    }
+    wx.showToast({ title: '暂无系统通知', icon: 'none' });
+  },
+
+  retryLoadMessages() {
+    this.setData({ page: 1, messageList: [], hasMore: true, loadError: false });
+    this.loadAllData();
+  },
   // 加载更多
   async loadMoreMessages() {
     await this.loadMessageList(false);

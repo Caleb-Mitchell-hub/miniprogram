@@ -19,6 +19,7 @@ Page({
         // 账号密码
         username: '',
         password: '',
+        passwordVisible: false,
         // 手机号
         phone: '',
         // 记住密码
@@ -33,7 +34,7 @@ Page({
         if (saved) {
             this.setData({
                 username: saved.username || '',
-                password: saved.password || '',
+                password: '',
                 phone: saved.phone || '',
                 selectedTenant: saved.tenant || null,
                 selectedTenantId: saved.tenant ? saved.tenant.id : null,
@@ -45,7 +46,7 @@ Page({
     // 切换登录方式
     switchLoginTab: function (e) {
         var tab = e.currentTarget.dataset.tab;
-        this.setData({ loginTab: tab });
+        this.setData({ loginTab: tab, showTenantDropdown: false });
     },
     // 打开租户下拉（必须搜索才能选）
     openTenantDropdown: function () {
@@ -108,6 +109,25 @@ Page({
     // 密码输入
     onPasswordInput: function (e) {
         this.setData({ password: e.detail.value });
+    },
+    togglePasswordVisibility: function () {
+        this.setData({ passwordVisible: !this.data.passwordVisible });
+    },
+    closeTenantDropdown: function () {
+        this.setData({ showTenantDropdown: false });
+    },
+    onForgotPassword: function () {
+        wx.showModal({
+            title: '忘记密码',
+            content: '请联系企业管理员重置登录密码。',
+            showCancel: false,
+        });
+    },
+    openAgreement: function () {
+        wx.navigateTo({ url: '/pages/mine/agreement' });
+    },
+    openPrivacy: function () {
+        wx.navigateTo({ url: '/pages/mine/privacy' });
     },
     // 记住密码
     onRememberTap: function () {
@@ -222,7 +242,6 @@ Page({
         if (self.data.rememberChecked) {
             wx.setStorageSync('login_remember', {
                 username: self.data.username,
-                password: self.data.password,
                 phone: self.data.phone,
                 tenant: self.data.selectedTenant,
                 rememberChecked: true,
