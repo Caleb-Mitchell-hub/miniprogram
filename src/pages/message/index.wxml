@@ -2,8 +2,9 @@
   <!-- 固定顶部页面头部 -->
   <view class="page-header">
     <view class="header-left">
+      <text class="page-kicker">Inbox</text>
       <text class="page-title">消息中心</text>
-      <text class="page-sub">查看所有业务消息</text>
+      <text class="page-sub">聚合审批、库存与系统通知</text>
     </view>
     <view class="header-right" bindtap="onMarkAllRead" wx:if="{{messageList.length > 0}}">
       <text class="mark-read-text">全部已读</text>
@@ -12,6 +13,7 @@
 
   <!-- 固定统计栏 -->
   <view class="summary-bar">
+    <view class="summary-bg"></view>
     <view class="sum-item" bindtap="onApprovalTap">
       <view class="sum-icon approval">
         <text class="icon-char">批</text>
@@ -44,6 +46,13 @@
 
   <!-- 消息列表 -->
   <view class="message-list">
+    <view class="list-title-row">
+      <view>
+        <text class="list-title">待办收件箱</text>
+        <text class="list-subtitle">优先处理未读与待处理消息</text>
+      </view>
+      <text class="list-count">{{messageList.length}} 条</text>
+    </view>
     <!-- 标签栏（固定） -->
     <view class="tab-bar">
       <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}"

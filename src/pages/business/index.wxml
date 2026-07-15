@@ -1,12 +1,15 @@
 <view class="business-container">
   <!-- 固定顶部页面头部 -->
   <view class="page-header">
+    <text class="page-kicker">Business Hub</text>
     <text class="page-title">业务中心</text>
-    <text class="page-sub">新增 · 查询 · 管理</text>
+    <text class="page-sub">按权限聚合新增、查询与经营管理入口</text>
+    <view class="header-chip">模块权限实时生效</view>
   </view>
 
   <!-- 固定统计栏 -->
   <view class="summary-bar">
+    <view class="summary-bg"></view>
     <view class="sum-item">
       <view class="sum-icon blue">
         <view class="icon-line"></view>
@@ -26,7 +29,7 @@
     <block wx:if="{{moduleVisibility.inventory || moduleVisibility.inventory_in || moduleVisibility.inventory_out || moduleVisibility.transfer_list || moduleVisibility.product}}">
     <view class="sum-item">
       <view class="sum-icon danger">
-        <view class="sum-icon"><text class="icon-warn">!</text></view>
+        <text class="icon-warn">!</text>
       </view>
       <text class="sum-num danger">{{stats.lowStock}}</text>
       <text class="sum-label">库存预警</text>

@@ -18,6 +18,7 @@
         <view class="online-badge"></view>
       </view>
       <view class="info-section">
+        <view class="workbench-tag">企业工作台</view>
         <view class="name-row">
           <text class="user-name">{{userInfo.name}}</text>
           <view class="weather-tag">
@@ -45,6 +46,13 @@
     </view>
     <!-- 功能卡片（固定） -->
     <view class="stats-section">
+      <view class="stats-heading">
+        <view>
+          <text class="stats-title">经营概览</text>
+          <text class="stats-subtitle">本月核心业务动态</text>
+        </view>
+        <text class="stats-action">实时同步</text>
+      </view>
       <view class="stats-row">
         <view class="stat-card sales" bindtap="onCardTap" data-type="sales">
           <view class="card-accent"></view>
@@ -100,7 +108,10 @@
     <!-- 我的订单（固定表头，只滚动列表） -->
     <view class="orders-section">
       <view class="section-header">
-        <text class="section-title">我的订单</text>
+        <view>
+          <text class="section-title">我的订单</text>
+          <text class="section-subtitle">最近创建与处理的单据</text>
+        </view>
         <text class="section-count">{{filteredOrders.length}}<text class="section-count-label">条</text></text>
       </view>
       <view class="filter-bar">
