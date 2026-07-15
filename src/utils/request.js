@@ -21,6 +21,27 @@ function getAppInstance() {
   }
 }
 
+function debugLog(appInstance) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var globalData = appInstance && appInstance.globalData;
+    var logger = globalData && globalData.log;
+    if (typeof logger === 'function') {
+        logger.apply(globalData, args);
+        return;
+    }
+    if (globalData && globalData.DEBUG) {
+        console.log.apply(console, args);
+    }
+}
+
+function debugWarn(appInstance) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var globalData = appInstance && appInstance.globalData;
+    if (globalData && globalData.DEBUG) {
+        console.warn.apply(console, args);
+    }
+}
+
 // 错误码对应的提示信息
 var ERROR_MESSAGES = {
     400: '请求参数错误',
@@ -47,17 +68,23 @@ function showError(message, duration) {
 
 /**
  * 处理错误响应
+ * 优先级：后端真实 message > HTTP 状态码通用提示
  */
 function handleError(res) {
-    var message = res.message || res.msg || '请求失败';
+    // 1) 优先使用后端返回的真实业务消息（如 "订单不存在"、"库存不足"）
+    var message = res.message || res.msg;
     var code = res.code;
     var statusCode = res.statusCode;
 
-    // 根据错误码显示对应提示
-    if (ERROR_MESSAGES[code]) {
-        message = ERROR_MESSAGES[code];
-    } else if (ERROR_MESSAGES[statusCode]) {
-        message = ERROR_MESSAGES[statusCode];
+    // 2) 后端没给消息时，再用 HTTP 状态码的通用提示兜底
+    if (!message) {
+        if (ERROR_MESSAGES[code]) {
+            message = ERROR_MESSAGES[code];
+        } else if (ERROR_MESSAGES[statusCode]) {
+            message = ERROR_MESSAGES[statusCode];
+        } else {
+            message = '请求失败';
+        }
     }
 
     showError(message);
@@ -86,8 +113,16 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = globalData.baseUrl || 'http://10.126.68.69:8090';
+    var baseUrl = globalData.baseUrl || 'http://10.126.68.69:8093';
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
+    var startTime = Date.now();
+
+    debugLog(appInstance, '[request] start', {
+        method: method,
+        url: fullUrl,
+        timeout: timeout,
+        hasToken: !!token,
+    });
 
     // 显示loading
     if (showLoading) {
@@ -113,6 +148,13 @@ function request(options) {
                 if (showLoading) {
                     wx.hideLoading();
                 }
+
+                debugLog(appInstance, '[request] success', {
+                    method: method,
+                    url: fullUrl,
+                    statusCode: res.statusCode,
+                    elapsed: Date.now() - startTime,
+                });
 
                 var statusCode = res.statusCode;
 
@@ -158,6 +200,13 @@ function request(options) {
                     wx.hideLoading();
                 }
 
+                debugWarn(appInstance, '[request] fail', {
+                    method: method,
+                    url: fullUrl,
+                    timeout: timeout,
+                    elapsed: Date.now() - startTime,
+                    error: err,
+                });
                 console.error('Request failed:', err);
                 showError('网络请求失败，请检查网络连接');
                 reject(err);

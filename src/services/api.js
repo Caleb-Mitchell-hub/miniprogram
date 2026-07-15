@@ -242,24 +242,25 @@ exports.getSalaryRecordList = getSalaryRecordList;
 exports.generateSalaryRecord = generateSalaryRecord;
 exports.markSalaryPaid = markSalaryPaid;
 const request_1 = require("../utils/request");
+const AUTH_REQUEST_TIMEOUT = 30000;
 // ============ 认证模块 ============
 /**
  * 用户登录
  */
 function login(username, password, tenantId) {
-    return (0, request_1.post)('/api/auth/login', { username, password, tenantId });
+    return (0, request_1.post)('/api/auth/login', { username, password, tenantId }, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 /**
  * 手机号登录
  */
 function loginByPhone(phone, password) {
-    return (0, request_1.post)('/api/auth/login', { phone, password });
+    return (0, request_1.post)('/api/auth/login', { phone, password }, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 /**
  * 获取公司列表（供登录页选择）
  */
 function getTenants(keyword) {
-    return (0, request_1.get)('/api/auth/tenants', keyword ? { keyword } : {});
+    return (0, request_1.get)('/api/auth/tenants', keyword ? { keyword } : {}, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 /**
  * 获取当前用户信息
@@ -1344,7 +1345,7 @@ function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
         app = null;
     }
     const token = app?.globalData?.token || wx.getStorageSync('token');
-    const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8090';
+    const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
     const formData = { bizType: String(bizType || 'PRODUCT') };
     const normalizedBizId = Number(bizId);
     if (Number.isFinite(normalizedBizId) && normalizedBizId > 0) {

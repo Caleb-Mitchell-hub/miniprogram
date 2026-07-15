@@ -4,6 +4,7 @@
  */
 
 import { get, post, put, del } from '../utils/request';
+const AUTH_REQUEST_TIMEOUT = 30000;
 
 // ============ 认证模块 ============
 
@@ -20,7 +21,7 @@ export function login(username: string, password: string, tenantId: number) {
       phone: string;
     };
     tenantId: number;
-  }>('/api/auth/login', { username, password, tenantId });
+  }>('/api/auth/login', { username, password, tenantId }, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 
 /**
@@ -36,7 +37,7 @@ export function loginByPhone(phone: string, password: string) {
       phone: string;
     };
     tenantId: number;
-  }>('/api/auth/login', { phone, password });
+  }>('/api/auth/login', { phone, password }, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 
 /**
@@ -48,7 +49,7 @@ export function getTenants(keyword?: string) {
     tenantName: string;
     tenantCode: string;
     status: number;
-  }>>('/api/auth/tenants', keyword ? { keyword } : {});
+  }>>('/api/auth/tenants', keyword ? { keyword } : {}, { timeout: AUTH_REQUEST_TIMEOUT });
 }
 
 /**
@@ -1097,7 +1098,7 @@ export function uploadImage(filePath: string, bizType: string = 'PRODUCT', bizId
     app = null;
   }
   const token = app?.globalData?.token || wx.getStorageSync('token');
-  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8090';
+  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
   const formData: Record<string, string> = {
     bizType: String(bizType || 'PRODUCT'),
   };
