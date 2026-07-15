@@ -179,6 +179,7 @@ exports.getPurchaseReport = getPurchaseReport;
 exports.getSalesReport = getSalesReport;
 exports.getFinanceReport = getFinanceReport;
 exports.uploadImage = uploadImage;
+exports.uploadAiAssistantFile = uploadAiAssistantFile;
 // ============ 销售退货模块 ============
 exports.getSalesReturnList = getSalesReturnList;
 exports.getSalesReturnDetail = getSalesReturnDetail;
@@ -1380,6 +1381,15 @@ function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
 /**
  * 分页查询销售退货单
  */
+/**
+ * Upload a file selected from the AI assistant panel.
+ */
+function uploadAiAssistantFile(filePath, fileName) {
+    return uploadImage(filePath, 'AI_ASSISTANT').then((result) => ({
+        ...result,
+        fileName: result.fileName || fileName || '',
+    }));
+}
 function getSalesReturnList(params) {
     return (0, request_1.get)('/api/sales-return/list', params);
 }

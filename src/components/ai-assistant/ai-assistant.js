@@ -126,6 +126,7 @@ function markdownToHtml(md) {
 }
 
 const aiService = require('../../services/ai');
+const apiService = require('../../services/api');
 const { AI_CONFIG } = require('../../config/ai');
 
 function getAppInstance() {
@@ -163,6 +164,8 @@ Component({
     inputValue: '',
     // 等待AI回复
     loading: false,
+    uploadedFile: null,
+    uploadingFile: false,
     // 对话框显隐
     dialogVisible: false,
     // 按钮X坐标 (px)
@@ -352,6 +355,83 @@ Component({
 
     // ==================== 发送消息 ====================
 
+    onChooseFile() {
+      const that = this;
+      if (this.data.loading || this.data.uploadingFile) return;
+
+      if (typeof wx.chooseMessageFile !== 'function') {
+        wx.showToast({ title: '当前微信版本不支持选择文件', icon: 'none' });
+        return;
+      }
+
+      wx.chooseMessageFile({
+        count: 1,
+        type: 'file',
+        success(res) {
+          const file = res.tempFiles && res.tempFiles[0];
+          if (!file) return;
+          that._uploadSelectedFile(file);
+        },
+        fail(err) {
+          const errMsg = (err && err.errMsg) || '';
+          if (errMsg.indexOf('cancel') === -1) {
+            debugWarn('[AI助手][upload] choose file failed', err);
+            wx.showToast({ title: '选择文件失败', icon: 'none' });
+          }
+        },
+      });
+    },
+
+    onRemoveUploadedFile() {
+      if (this.data.uploadingFile) return;
+      this.setData({ uploadedFile: null });
+    },
+
+    _uploadSelectedFile(file) {
+      const that = this;
+      const filePath = file.path || file.tempFilePath;
+      const fileName = file.name || this._getFileName(filePath);
+      if (!filePath) {
+        wx.showToast({ title: '文件路径无效', icon: 'none' });
+        return;
+      }
+
+      debugLog('[AI助手][upload] start', {
+        fileName: fileName,
+        size: file.size,
+        path: filePath,
+      });
+      this.setData({ uploadingFile: true });
+      wx.showLoading({ title: '上传中', mask: true });
+
+      return apiService.uploadAiAssistantFile(filePath, fileName).then(function (result) {
+        const uploadedFile = {
+          id: result.id,
+          fileName: result.fileName || fileName,
+          fileUrl: result.fileUrl,
+          fileSize: result.fileSize || file.size || 0,
+          fileSizeText: that._formatFileSize(result.fileSize || file.size || 0),
+          fileType: result.fileType || '',
+          mimeType: result.mimeType || '',
+        };
+        debugLog('[AI助手][upload] success', uploadedFile);
+        that.setData({
+          uploadedFile: uploadedFile,
+          uploadingFile: false,
+        });
+        wx.hideLoading();
+        wx.showToast({ title: '上传成功', icon: 'success' });
+      }).catch(function (err) {
+        debugWarn('[AI助手][upload] failed', err);
+        that.setData({ uploadingFile: false });
+        wx.hideLoading();
+        wx.showToast({
+          title: (err && err.message) || '上传失败',
+          icon: 'none',
+        });
+      });
+    },
+
     onSendMessage() {
       const query = this.data.inputValue.trim();
       if (!query || this.data.loading) return;
@@ -532,6 +612,8 @@ Component({
             that.setData({
               messages: [],
               inputValue: '',
+              uploadedFile: null,
+              uploadingFile: false,
               _msgId: 0,
             });
             wx.removeStorageSync(AI_CONFIG.STORAGE_KEY_MESSAGES);
@@ -596,6 +678,20 @@ Component({
     },
 
     // ==================== 工具方法 ====================
+
+    _getFileName(filePath) {
+      if (!filePath) return '未命名文件';
+      const normalizedPath = String(filePath).replace(/\\/g, '/');
+      return normalizedPath.split('/').pop() || '未命名文件';
+    },
+
+    _formatFileSize(size) {
+      const bytes = Number(size);
+      if (!Number.isFinite(bytes) || bytes <= 0) return '';
+      if (bytes < 1024) return bytes + 'B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + 'KB';
+      return (bytes / 1024 / 1024).toFixed(1) + 'MB';
+    },
 
     _formatTime() {
       const now = new Date();

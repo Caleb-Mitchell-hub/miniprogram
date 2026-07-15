@@ -1139,6 +1139,16 @@ export function uploadImage(filePath: string, bizType: string = 'PRODUCT', bizId
 /**
  * 获取商品分类树
  */
+/**
+ * Upload a file selected from the AI assistant panel.
+ */
+export function uploadAiAssistantFile(filePath: string, fileName?: string) {
+  return uploadImage(filePath, 'AI_ASSISTANT').then((result) => ({
+    ...result,
+    fileName: result.fileName || fileName || '',
+  }));
+}
+
 export function getCategoryTree() {
   return get<Array<{
     id: number;

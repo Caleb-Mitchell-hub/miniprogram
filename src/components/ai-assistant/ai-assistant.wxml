@@ -68,7 +68,18 @@
   </scroll-view>
 
   <!-- 输入区 -->
+  <view class="ai-upload-card" wx:if="{{uploadedFile || uploadingFile}}">
+    <view class="ai-upload-file-icon">📎</view>
+    <view class="ai-upload-file-info">
+      <text class="ai-upload-file-name">{{uploadingFile ? '文件上传中...' : uploadedFile.fileName}}</text>
+      <text class="ai-upload-file-meta" wx:if="{{uploadedFile && uploadedFile.fileSizeText}}">{{uploadedFile.fileSizeText}}</text>
+    </view>
+    <view class="ai-upload-remove" wx:if="{{uploadedFile && !uploadingFile}}" catchtap="onRemoveUploadedFile">×</view>
+  </view>
   <view class="ai-input-bar">
+    <view class="ai-upload-btn {{uploadingFile || loading ? 'disabled' : ''}}" bindtap="onChooseFile">
+      <text class="ai-upload-btn-icon">+</text>
+    </view>
     <input
       class="ai-input"
       value="{{inputValue}}"

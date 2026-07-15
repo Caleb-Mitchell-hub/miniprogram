@@ -17,12 +17,27 @@ const aiService = {
   },
 };
 
+const apiService = {
+  uploadAiAssistantFile(filePath, fileName) {
+    assert.strictEqual(filePath, '/tmp/report.pdf');
+    assert.strictEqual(fileName, 'report.pdf');
+    return Promise.resolve({
+      id: 12,
+      fileName: 'report.pdf',
+      fileUrl: '/api/attachment/download/12',
+      fileSize: 2048,
+      fileType: '.pdf',
+    });
+  },
+};
+
 vm.runInNewContext(componentSource, {
   Component(config) {
     definition = config;
   },
   require(request) {
     if (request === '../../services/ai') return aiService;
+    if (request === '../../services/api') return apiService;
     if (request === '../../config/ai') {
       return { AI_CONFIG: { STORAGE_KEY_MESSAGES: 'test', MAX_HISTORY_MESSAGES: 50 } };
     }
@@ -35,6 +50,8 @@ vm.runInNewContext(componentSource, {
     getStorageSync() { return null; },
     setStorageSync() {},
     removeStorageSync() {},
+    showLoading() {},
+    hideLoading() {},
   },
 });
 
@@ -63,4 +80,26 @@ assert.strictEqual(instance.data.messages[0]._streaming, undefined);
 assert.strictEqual(instance.data.loading, false);
 assert.strictEqual(saveCount, 1);
 
-console.log('ai-assistant streaming test passed');
+const uploadInstance = {
+  data: { uploadedFile: null, uploadingFile: false },
+  setData(update) {
+    Object.assign(this.data, update);
+  },
+  _getFileName: definition.methods._getFileName,
+  _formatFileSize: definition.methods._formatFileSize,
+};
+
+definition.methods._uploadSelectedFile.call(uploadInstance, {
+  path: '/tmp/report.pdf',
+  name: 'report.pdf',
+  size: 2048,
+}).then(() => {
+  assert.strictEqual(uploadInstance.data.uploadingFile, false);
+  assert.strictEqual(uploadInstance.data.uploadedFile.id, 12);
+  assert.strictEqual(uploadInstance.data.uploadedFile.fileName, 'report.pdf');
+  assert.strictEqual(uploadInstance.data.uploadedFile.fileSizeText, '2.0KB');
+  console.log('ai-assistant tests passed');
+}).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
