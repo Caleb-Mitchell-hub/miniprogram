@@ -1,4 +1,42 @@
-<view class="page-container">
+<view class="page-container sales-ledger-page">
+  <view class="hero-section">
+    <view class="hero-bg hero-bg-one"></view>
+    <view class="hero-bg hero-bg-two"></view>
+    <view class="hero-head">
+      <view>
+        <text class="hero-title">销售订单</text>
+        <text class="hero-subtitle">销售单据查询与执行跟踪</text>
+      </view>
+      <view class="hero-badge">
+        <text class="hero-badge-dot"></text>
+        <text>单据台账</text>
+      </view>
+    </view>
+    <view class="kpi-grid">
+      <view class="kpi-card primary">
+        <text class="kpi-label">总单据</text>
+        <view class="kpi-value-row">
+          <text class="kpi-value">{{total}}</text>
+          <text class="kpi-unit">单</text>
+        </view>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">当前状态</text>
+        <text class="kpi-text">{{statusLabel}}</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">当前仓库</text>
+        <text class="kpi-text">{{warehouseLabel}}</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-label">本页展示</text>
+        <view class="kpi-value-row">
+          <text class="kpi-value">{{orderList.length}}</text>
+          <text class="kpi-unit">条</text>
+        </view>
+      </view>
+    </view>
+  </view>
   <!-- 搜索区域 -->
   <view class="search-section">
     <view class="search-row">
@@ -59,6 +97,13 @@
 
   <!-- 订单列表 -->
   <scroll-view scroll-y class="order-list">
+    <view class="list-summary">
+      <view>
+        <text class="summary-title">销售单据明细</text>
+        <text class="summary-desc">共 {{total}} 单 · 当前筛选 {{statusLabel}}</text>
+      </view>
+      <view class="summary-chip">实时</view>
+    </view>
     <view class="list-content">
       <view class="order-card {{item.status}}" wx:for="{{orderList}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}" data-status="{{item.status}}">
         <view class="card-header">
@@ -105,5 +150,6 @@
   <!-- 新增按钮 -->
   <view class="add-btn" bindtap="onAdd">
     <text class="add-icon">+</text>
+    <text class="add-text">新增销售订单</text>
   </view>
 </view>
