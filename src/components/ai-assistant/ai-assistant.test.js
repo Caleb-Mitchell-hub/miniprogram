@@ -1,0 +1,66 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const componentPath = path.join(__dirname, 'ai-assistant.js');
+const componentSource = fs.readFileSync(componentPath, 'utf8');
+let definition;
+let saveCount = 0;
+
+const aiService = {
+  sendMessageStream(query, handlers) {
+    assert.strictEqual(query, 'test query');
+    handlers.onChunk('第一段');
+    handlers.onChunk('第二段');
+    handlers.onComplete();
+  },
+};
+
+vm.runInNewContext(componentSource, {
+  Component(config) {
+    definition = config;
+  },
+  require(request) {
+    if (request === '../../services/ai') return aiService;
+    if (request === '../../config/ai') {
+      return { AI_CONFIG: { STORAGE_KEY_MESSAGES: 'test', MAX_HISTORY_MESSAGES: 50 } };
+    }
+    throw new Error('Unexpected module: ' + request);
+  },
+  console,
+  setTimeout,
+  wx: {
+    showToast() {},
+    getStorageSync() { return null; },
+    setStorageSync() {},
+    removeStorageSync() {},
+  },
+});
+
+const instance = {
+  data: { messages: [], _msgId: 0, loading: true, scrollToId: '' },
+  setData(update) {
+    Object.assign(this.data, update);
+  },
+  _formatTime() {
+    return '12:00';
+  },
+  _saveHistory() {
+    saveCount += 1;
+  },
+  _handleError(message) {
+    throw new Error('Unexpected stream failure: ' + message);
+  },
+};
+
+definition.methods._callAiAPI.call(instance, 'test query');
+
+assert.strictEqual(instance.data.messages.length, 1);
+assert.strictEqual(instance.data.messages[0].content, '第一段第二段');
+assert.ok(instance.data.messages[0].html.includes('第一段第二段'));
+assert.strictEqual(instance.data.messages[0]._streaming, undefined);
+assert.strictEqual(instance.data.loading, false);
+assert.strictEqual(saveCount, 1);
+
+console.log('ai-assistant streaming test passed');

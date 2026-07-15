@@ -369,10 +369,33 @@ Component({
       });
 
       let settled = false;
+      let streamedContent = '';
+
+      function updateStreamingMessage(chunk) {
+        if (settled || chunk === undefined || chunk === null) return;
+
+        streamedContent += String(chunk);
+        const newMessages = that.data.messages.map(function (message) {
+          if (message.id !== aiMsgId) return message;
+          return {
+            id: message.id,
+            role: 'ai',
+            content: streamedContent,
+            html: markdownToHtml(streamedContent),
+            time: message.time,
+            _streaming: true,
+          };
+        });
+        that.setData({
+          messages: newMessages,
+          scrollToId: 'msg-bottom',
+        });
+      }
 
       function finalizeWith(content) {
         if (settled) return;
         settled = true;
+        content = content || streamedContent;
         const finalContent = content || '（AI 未返回内容）';
         const newMessages = that.data.messages.map(function (message) {
           if (message.id !== aiMsgId) return message;
@@ -408,9 +431,29 @@ Component({
         that._handleError(message);
       }
 
-      aiService.sendMessage(query).then(function (result) {
-        finalizeWith(result && result.answer);
-      }).catch(failWith);
+      const handlers = {
+        onChunk: updateStreamingMessage,
+        onComplete: finalizeWith,
+        onError: failWith,
+      };
+
+      try {
+        if (typeof aiService.sendMessageStream === 'function') {
+          const streamRequest = aiService.sendMessageStream(query, handlers);
+          // Some stream implementations also return a Promise for transport errors.
+          if (streamRequest && typeof streamRequest.catch === 'function') {
+            streamRequest.catch(failWith);
+          }
+          return;
+        }
+
+        // Keep the previous request path available while the stream service rolls out.
+        aiService.sendMessage(query).then(function (result) {
+          finalizeWith(result && result.answer);
+        }).catch(failWith);
+      } catch (err) {
+        failWith(err);
+      }
     },
 
     _handleError(msg) {
