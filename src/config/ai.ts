@@ -5,7 +5,9 @@
 
 export const AI_CONFIG = {
   /** 小程序调用的业务后端 AI 代理接口 */
-  API_PATH: '/api/ai/assistant/chat',
+  API_PATH: '/api/ai/chat/workflow/stream',
+
+  CLIENT_TYPE: 'MINI',
 
   /** 请求超时时间(ms)，AI 响应较慢需要更长超时 */
   TIMEOUT: 120000,
