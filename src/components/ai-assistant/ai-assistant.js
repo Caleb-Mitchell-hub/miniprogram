@@ -128,6 +128,33 @@ function markdownToHtml(md) {
 const aiService = require('../../services/ai');
 const { AI_CONFIG } = require('../../config/ai');
 
+function getAppInstance() {
+  try {
+    return typeof getApp === 'function' ? getApp({ allowDefault: true }) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function debugLog() {
+  const app = getAppInstance();
+  const logger = app && app.globalData && app.globalData.log;
+  if (typeof logger === 'function') {
+    logger.apply(app.globalData, arguments);
+    return;
+  }
+  if (app && app.globalData && app.globalData.DEBUG) {
+    console.log.apply(console, arguments);
+  }
+}
+
+function debugWarn() {
+  const app = getAppInstance();
+  if (app && app.globalData && app.globalData.DEBUG) {
+    console.warn.apply(console, arguments);
+  }
+}
+
 Component({
   data: {
     // 消息列表
@@ -353,6 +380,7 @@ Component({
 
     _callAiAPI(query) {
       const that = this;
+      debugLog('[AI助手][component] send query', { query: query });
 
       // 先创建 AI 占位消息；后端返回后在原位置写入答案
       const aiMsgId = ++that.data._msgId;
@@ -375,6 +403,11 @@ Component({
         if (settled || chunk === undefined || chunk === null) return;
 
         streamedContent += String(chunk);
+        debugLog('[AI助手][component] receive chunk', {
+          aiMsgId: aiMsgId,
+          chunk: String(chunk),
+          streamedLength: streamedContent.length,
+        });
         const newMessages = that.data.messages.map(function (message) {
           if (message.id !== aiMsgId) return message;
           return {
@@ -395,7 +428,19 @@ Component({
       function finalizeWith(content) {
         if (settled) return;
         settled = true;
+        debugLog('[AI助手][component] finalize response', {
+          aiMsgId: aiMsgId,
+          content: content,
+          streamedContent: streamedContent,
+        });
         content = content || streamedContent;
+        if (!content && !streamedContent) {
+          debugWarn('[AI助手][component] completed without content', {
+            aiMsgId: aiMsgId,
+            incomingContent: content,
+            streamedContent: streamedContent,
+          });
+        }
         const finalContent = content || '（AI 未返回内容）';
         const newMessages = that.data.messages.map(function (message) {
           if (message.id !== aiMsgId) return message;
@@ -439,6 +484,7 @@ Component({
 
       try {
         if (typeof aiService.sendMessageStream === 'function') {
+          debugLog('[AI助手][component] use stream transport');
           const streamRequest = aiService.sendMessageStream(query, handlers);
           // Some stream implementations also return a Promise for transport errors.
           if (streamRequest && typeof streamRequest.catch === 'function') {
@@ -448,6 +494,7 @@ Component({
         }
 
         // Keep the previous request path available while the stream service rolls out.
+        debugWarn('[AI助手][component] fallback to legacy transport');
         aiService.sendMessage(query).then(function (result) {
           finalizeWith(result && result.answer);
         }).catch(failWith);

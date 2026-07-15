@@ -15,6 +15,31 @@ function getAppInstance() {
   }
 }
 
+function debugLog(app) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  const logger = app && app.globalData && app.globalData.log;
+  if (typeof logger === 'function') {
+    logger.apply(app.globalData, args);
+    return;
+  }
+  if (app && app.globalData && app.globalData.DEBUG) {
+    console.log.apply(console, args);
+  }
+}
+
+function debugWarn(app) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  if (app && app.globalData && app.globalData.DEBUG) {
+    console.warn.apply(console, args);
+  }
+}
+
+function previewChunk(text, maxLength) {
+  const value = String(text || '');
+  const limit = typeof maxLength === 'number' ? maxLength : 300;
+  return value.length > limit ? value.slice(0, limit) + '...(truncated)' : value;
+}
+
 function createChunkDecoder() {
   const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8') : null;
 
@@ -70,6 +95,13 @@ function streamMessage(query, options) {
 
   const baseUrl = (app && app.globalData && app.globalData.baseUrl) || 'http://10.126.68.69:8093';
   const url = ai_1.AI_CONFIG.API_PATH.startsWith('http') ? ai_1.AI_CONFIG.API_PATH : baseUrl + ai_1.AI_CONFIG.API_PATH;
+  debugLog(app, '[AI助手][stream] request start', {
+    url: url,
+    data: data,
+    hasToken: !!token,
+    clientType: ai_1.AI_CONFIG.CLIENT_TYPE,
+    timeout: ai_1.AI_CONFIG.TIMEOUT,
+  });
   const task = wx.request({
     url: url,
     method: 'POST',
@@ -79,6 +111,11 @@ function streamMessage(query, options) {
     enableChunked: true,
     success: function (response) {
       if (reportedError) return;
+      debugLog(app, '[AI助手][stream] request success', {
+        statusCode: response.statusCode,
+        answerLength: answer.length,
+        hasAnswer: !!answer,
+      });
       if (response.statusCode >= 200 && response.statusCode < 300) {
         if (options.onComplete) options.onComplete({ answer: answer }, response);
         return;
@@ -86,18 +123,34 @@ function streamMessage(query, options) {
 
       reportedError = true;
       const payload = response.data;
+      debugWarn(app, '[AI助手][stream] non-2xx response', {
+        statusCode: response.statusCode,
+        payload: payload,
+      });
       if (options.onError) options.onError(new Error((payload && (payload.detail || payload.message)) || 'AI request failed (' + response.statusCode + ')'));
     },
     fail: function (error) {
+      debugWarn(app, '[AI助手][stream] request failed', error);
       if (!reportedError && options.onError) options.onError(error);
     },
   });
 
   task.onChunkReceived(function (chunk) {
     try {
-      parser.push(decodeChunk(chunk.data)).forEach(function (event) {
+      const rawChunk = decodeChunk(chunk.data);
+      debugLog(app, '[AI助手][stream] raw chunk', previewChunk(rawChunk));
+      parser.push(rawChunk).forEach(function (event) {
         if (options.onEvent) options.onEvent(event);
+        debugLog(app, '[AI助手][stream] parsed event', {
+          event: event.event,
+          data: event.data,
+        });
         const text = extractText(event.data);
+        debugLog(app, '[AI助手][stream] extracted text', {
+          event: event.event,
+          text: text,
+          hasText: !!text,
+        });
         if (text) {
           answer += text;
           if (options.onDelta) options.onDelta(text, event);
@@ -106,6 +159,7 @@ function streamMessage(query, options) {
     } catch (error) {
       if (!reportedError) {
         reportedError = true;
+        debugWarn(app, '[AI助手][stream] chunk parse failed', error);
         if (options.onError) options.onError(error instanceof Error ? error : new Error(String(error)));
       }
     }
