@@ -2,9 +2,8 @@
 
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sendMessage = sendMessage;
+exports.sendMessageStream = sendMessageStream;
 exports.streamMessage = streamMessage;
-
-const request_1 = require("../utils/request");
 const ai_1 = require("../config/ai");
 const sse_1 = require("../utils/sse");
 
@@ -33,6 +32,9 @@ function createChunkDecoder() {
 }
 
 function extractText(data) {
+  if (Array.isArray(data)) {
+    return data.map(function (item) { return extractText(item); }).join('');
+  }
   if (!data || typeof data !== 'object') return '';
   const candidates = [
     data.answer,
@@ -76,6 +78,7 @@ function streamMessage(query, options) {
     timeout: ai_1.AI_CONFIG.TIMEOUT,
     enableChunked: true,
     success: function (response) {
+      if (reportedError) return;
       if (response.statusCode >= 200 && response.statusCode < 300) {
         if (options.onComplete) options.onComplete({ answer: answer }, response);
         return;
@@ -115,19 +118,34 @@ function streamMessage(query, options) {
  * 通过业务后端调用 AI 助手。
  * 小程序不接触 Dify 地址和 API Key。
  */
-function sendMessage(query) {
-  return (0, request_1.request)({
-    url: ai_1.AI_CONFIG.API_PATH,
-    method: 'POST',
-    data: { query: query },
-    timeout: ai_1.AI_CONFIG.TIMEOUT,
-    showLoading: false,
-  }).then(function (data) {
-    if (typeof data === 'string') {
-      return { answer: data };
-    }
-    return {
-      answer: data && data.answer ? String(data.answer) : '',
-    };
+function sendMessageStream(query, handlers) {
+  handlers = handlers || {};
+  return streamMessage(query, {
+    userId: handlers.userId,
+    conversationId: handlers.conversationId,
+    onDelta: function (text, event) {
+      if (handlers.onChunk) handlers.onChunk(text, event);
+    },
+    onEvent: handlers.onEvent,
+    onComplete: function (result, response) {
+      if (handlers.onComplete) handlers.onComplete(result.answer, result, response);
+    },
+    onError: handlers.onError,
+  });
+}
+
+function sendMessage(query, options) {
+  options = options || {};
+  return new Promise(function (resolve, reject) {
+    sendMessageStream(query, {
+      userId: options.userId,
+      conversationId: options.conversationId,
+      onComplete: function (answer) {
+        resolve({ answer: answer });
+      },
+      onError: function (error) {
+        reject(error);
+      },
+    });
   });
 }

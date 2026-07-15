@@ -1,5 +1,4 @@
 import { AI_CONFIG } from '../config/ai';
-import { request } from '../utils/request';
 import { SseEvent, SseParser } from '../utils/sse';
 
 export interface AiChatResponse {
@@ -12,6 +11,19 @@ export interface StreamMessageOptions {
   onDelta?: (text: string, event: SseEvent) => void;
   onEvent?: (event: SseEvent) => void;
   onComplete?: (result: AiChatResponse, response: WechatMiniprogram.RequestSuccessCallbackResult) => void;
+  onError?: (error: Error | WechatMiniprogram.GeneralCallbackResult) => void;
+}
+
+export interface SendMessageStreamHandlers {
+  userId?: string;
+  conversationId?: string;
+  onChunk?: (text: string, event?: SseEvent) => void;
+  onEvent?: (event: SseEvent) => void;
+  onComplete?: (
+    answer: string,
+    result?: AiChatResponse,
+    response?: WechatMiniprogram.RequestSuccessCallbackResult,
+  ) => void;
   onError?: (error: Error | WechatMiniprogram.GeneralCallbackResult) => void;
 }
 
@@ -43,6 +55,9 @@ function createChunkDecoder(): (data: ArrayBuffer) => string {
 }
 
 function extractText(data: unknown): string {
+  if (Array.isArray(data)) {
+    return data.map((item) => extractText(item)).join('');
+  }
   if (!data || typeof data !== 'object') return '';
   const payload = data as any;
   const candidates = [
@@ -87,6 +102,7 @@ export function streamMessage(query: string, options: StreamMessageOptions = {})
     timeout: AI_CONFIG.TIMEOUT,
     enableChunked: true,
     success: (response) => {
+      if (reportedError) return;
       if (response.statusCode >= 200 && response.statusCode < 300) {
         options.onComplete?.({ answer }, response);
         return;
@@ -126,19 +142,30 @@ export function streamMessage(query: string, options: StreamMessageOptions = {})
  * 通过业务后端调用 AI 助手。
  * Dify 地址和 API Key 仅由后端保存。
  */
-export function sendMessage(query: string): Promise<AiChatResponse> {
-  return request<AiChatResponse | string>({
-    url: AI_CONFIG.API_PATH,
-    method: 'POST',
-    data: { query },
-    timeout: AI_CONFIG.TIMEOUT,
-    showLoading: false,
-  }).then((data) => {
-    if (typeof data === 'string') {
-      return { answer: data };
-    }
-    return {
-      answer: data?.answer ? String(data.answer) : '',
-    };
+export function sendMessageStream(
+  query: string,
+  handlers: SendMessageStreamHandlers = {},
+): WechatMiniprogram.RequestTask {
+  return streamMessage(query, {
+    userId: handlers.userId,
+    conversationId: handlers.conversationId,
+    onDelta: (text, event) => handlers.onChunk?.(text, event),
+    onEvent: handlers.onEvent,
+    onComplete: (result, response) => handlers.onComplete?.(result.answer, result, response),
+    onError: handlers.onError,
+  });
+}
+
+export function sendMessage(
+  query: string,
+  options: Pick<StreamMessageOptions, 'userId' | 'conversationId'> = {},
+): Promise<AiChatResponse> {
+  return new Promise<AiChatResponse>((resolve, reject) => {
+    sendMessageStream(query, {
+      userId: options.userId,
+      conversationId: options.conversationId,
+      onComplete: (answer) => resolve({ answer }),
+      onError: (error) => reject(error),
+    });
   });
 }

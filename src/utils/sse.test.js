@@ -1,5 +1,5 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
+const assert = require('assert');
+/*
 
 const { SseParser } = require('./sse');
 
@@ -16,7 +16,50 @@ test('reassembles SSE records split across chunks', () => {
     },
   ]);
 });
+*/
 
+const { SseParser } = require('./sse');
+
+function testSplitChunks() {
+  const parser = new SseParser();
+
+  assert.deepStrictEqual(
+    parser.push('event: workflow_finished\ndata: {"data":{"outputs":{"ans'),
+    [],
+  );
+
+  assert.deepStrictEqual(
+    parser.push('wer":"inventory ok"}}}\n\n'),
+    [
+      {
+        event: 'workflow_finished',
+        data: { data: { outputs: { answer: 'inventory ok' } } },
+        raw: '{"data":{"outputs":{"answer":"inventory ok"}}}',
+      },
+    ],
+  );
+}
+
+function testMultiLineData() {
+  const parser = new SseParser();
+
+  assert.deepStrictEqual(
+    parser.push('event: message\ndata: {"answer":"first"}\ndata: {"answer":"second"}\n\n'),
+    [
+      {
+        event: 'message',
+        data: [{ answer: 'first' }, { answer: 'second' }],
+        raw: '{"answer":"first"}\n{"answer":"second"}',
+      },
+    ],
+  );
+}
+
+testSplitChunks();
+testMultiLineData();
+console.log('sse parser tests passed');
+
+/*
 test('extracts an event when SSE data spans multiple lines', () => {
   const parser = new SseParser();
 
@@ -28,3 +71,4 @@ test('extracts an event when SSE data spans multiple lines', () => {
     },
   ]);
 });
+*/
