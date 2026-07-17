@@ -222,7 +222,7 @@ function get(url, data, options) {
     if (typeof data === 'object' && !options) {
         options = { data: data };
     }
-    return request(Object.assign({ url: url, method: 'GET' }, options || {}));
+    return request(Object.assign({ url: url, method: 'GET', data: data }, options || {}));
 }
 
 /**
@@ -232,7 +232,7 @@ function post(url, data, options) {
     if (typeof data === 'object' && !options) {
         options = { data: data };
     }
-    return request(Object.assign({ url: url, method: 'POST' }, options || {}));
+    return request(Object.assign({ url: url, method: 'POST', data: data }, options || {}));
 }
 
 /**
@@ -242,7 +242,7 @@ function put(url, data, options) {
     if (typeof data === 'object' && !options) {
         options = { data: data };
     }
-    return request(Object.assign({ url: url, method: 'PUT' }, options || {}));
+    return request(Object.assign({ url: url, method: 'PUT', data: data }, options || {}));
 }
 
 /**
@@ -252,5 +252,5 @@ function del(url, data, options) {
     if (typeof data === 'object' && !options) {
         options = { data: data };
     }
-    return request(Object.assign({ url: url, method: 'DELETE' }, options || {}));
+    return request(Object.assign({ url: url, method: 'DELETE', data: data }, options || {}));
 }
