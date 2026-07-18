@@ -4,18 +4,15 @@
   <view class="left-brand">
     <!-- 装饰层 -->
     <view class="grid-bg"></view>
-    <view class="light-sweep"></view>
-    <view class="slant-lines"></view>
-    <view class="top-line"></view>
-    <view class="bottom-line"></view>
-    <view class="ring-deco ring-1"></view>
-    <view class="ring-deco ring-2"></view>
-    <view class="ring-deco ring-3"></view>
-    <view class="dot dot-1"></view>
-    <view class="dot dot-2"></view>
-    <view class="dot dot-3"></view>
-    <view class="dot dot-4"></view>
-    <view class="dot dot-5"></view>
+    <view class="brand-curve curve-1"></view>
+    <view class="brand-curve curve-2"></view>
+    <view class="brand-bars">
+      <view class="brand-bar bar-1"></view>
+      <view class="brand-bar bar-2"></view>
+      <view class="brand-bar bar-3"></view>
+      <view class="brand-bar bar-4"></view>
+      <view class="brand-bar bar-5"></view>
+    </view>
 
     <!-- Logo区域 -->
     <view class="brand-logo-wrap">
@@ -25,35 +22,53 @@
       <text class="brand-title">知枢</text>
     </view>
     <view class="brand-slogan">
-      <text>让管理更高效</text>
-      <text>让生意更简单</text>
+      <view class="slogan-line">
+        <view class="slogan-rule"></view>
+        <text>让管理更高效</text>
+        <view class="slogan-rule"></view>
+      </view>
+      <view class="slogan-line">
+        <view class="slogan-rule"></view>
+        <text>让生意更简单</text>
+        <view class="slogan-rule"></view>
+      </view>
     </view>
 
     <!-- 统计数据 -->
     <view class="stats-row">
       <view class="stat-item">
-        <text class="stat-num">500+</text>
-        <text class="stat-label">企业用户</text>
+        <view class="stat-icon">
+          <van-icon name="friends-o" size="28px" color="#047857" />
+        </view>
+        <view class="stat-copy">
+          <text class="stat-num">500+</text>
+          <text class="stat-label">企业用户</text>
+        </view>
       </view>
       <view class="stat-item">
-        <text class="stat-num">99.9%</text>
-        <text class="stat-label">服务可用性</text>
+        <view class="stat-icon">
+          <van-icon name="passed" size="28px" color="#047857" />
+        </view>
+        <view class="stat-copy">
+          <text class="stat-num">99.9%</text>
+          <text class="stat-label">服务可用性</text>
+        </view>
       </view>
       <view class="stat-item">
-        <text class="stat-num">7x24</text>
-        <text class="stat-label">技术支持</text>
+        <view class="stat-icon">
+          <van-icon name="service-o" size="28px" color="#047857" />
+        </view>
+        <view class="stat-copy">
+          <text class="stat-num">7x24</text>
+          <text class="stat-label">技术支持</text>
+        </view>
       </view>
     </view>
   </view>
 
   <!-- 右侧表单区 -->
   <view class="form-area">
-    <!-- 表单装饰 -->
-    <view class="form-vline-left"></view>
-    <view class="form-vline-right"></view>
-    <view class="form-dot form-dot-1"></view>
-    <view class="form-dot form-dot-2"></view>
-    <view class="form-dot form-dot-3"></view>
+    <view class="form-card">
 
     <!-- 标题 -->
     <view class="form-area-title">欢迎回来</view>
@@ -186,6 +201,7 @@
       <text class="footer-link" bindtap="openAgreement">《用户服务协议》</text>
       <text class="footer-text">和</text>
       <text class="footer-link" bindtap="openPrivacy">《隐私政策》</text>
+    </view>
     </view>
   </view>
 </view>
