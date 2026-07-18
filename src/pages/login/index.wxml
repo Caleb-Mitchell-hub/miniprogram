@@ -1,4 +1,4 @@
-<scroll-view class="login-page" scroll-y enable-flex>
+<view class="login-page">
 <view class="login-container">
   <!-- 左侧品牌区 -->
   <view class="left-brand">
@@ -206,4 +206,4 @@
   </view>
 </view>
 
-</scroll-view>
+</view>
