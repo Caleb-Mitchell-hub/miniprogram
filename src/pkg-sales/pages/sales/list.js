@@ -31,6 +31,7 @@ Page({
         selectedWarehouseId: null,
         // 订单列表
         orderList: [],
+        showFilterPopup: false,
     },
 
     onLoad: function() {
@@ -164,6 +165,14 @@ Page({
         });
     },
 
+    openFilterPopup: function() {
+        this.setData({ showFilterPopup: true });
+    },
+
+    closeFilterPopup: function() {
+        this.setData({ showFilterPopup: false });
+    },
+
     onOrderNoInput: function(e) {
         this.setData({ orderNo: e.detail.value });
     },
@@ -216,7 +225,7 @@ Page({
     },
 
     onSearch: function() {
-        this.setData({ page: 1, orderList: [] });
+        this.setData({ page: 1, orderList: [], showFilterPopup: false });
         this.loadOrders();
     },
 
