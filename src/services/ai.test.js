@@ -105,9 +105,58 @@ async function testSendMessage() {
   assert.deepStrictEqual(result, { answer: 'inventory ok' });
 }
 
+async function testStreamDiagnostics() {
+  const logs = [];
+  global.getApp = () => ({
+    globalData: {
+      baseUrl: 'https://example.test',
+      token: '',
+      log() {
+        logs.push(Array.prototype.slice.call(arguments));
+      },
+    },
+  });
+  global.wx = createWxMock([
+    'data: {"event":"node_finished","workflow_run_id":"run-1","task_id":"task-1","data":{"node_type":"llm","title":"query优化","status":"succeeded","outputs":{"text":"ok"}}}\n\n',
+    'data: {"event":"workflow_finished","workflow_run_id":"run-1","task_id":"task-1","data":{"status":"failed","outputs":{},"error":"got invalid js"}}\n\n',
+  ]);
+
+  const { sendMessageStream } = loadModule();
+
+  await new Promise((resolve, reject) => {
+    sendMessageStream('diagnostic query', {
+      onComplete() {
+        try {
+          const labels = logs.map((entry) => entry[0]);
+          assert.ok(labels.includes('[AI assistant][stream] request start'));
+          assert.ok(labels.includes('[AI assistant][stream] event summary'));
+          assert.ok(labels.includes('[AI assistant][stream] request finish'));
+
+          const eventSummary = logs.find((entry) => entry[0] === '[AI assistant][stream] event summary' && entry[1].difyEvent === 'workflow_finished');
+          assert.ok(eventSummary, 'workflow_finished summary should be logged');
+          assert.strictEqual(eventSummary[1].requestId.startsWith('ai-'), true);
+          assert.strictEqual(eventSummary[1].workflowRunId, 'run-1');
+          assert.strictEqual(eventSummary[1].workflowStatus, 'failed');
+          assert.strictEqual(eventSummary[1].error, 'got invalid js');
+
+          const finishLog = logs.find((entry) => entry[0] === '[AI assistant][stream] request finish');
+          assert.ok(finishLog, 'request finish should be logged');
+          assert.strictEqual(finishLog[1].lastDifyEvent, 'workflow_finished');
+          assert.strictEqual(finishLog[1].lastWorkflowStatus, 'failed');
+          resolve();
+        } catch (error) {
+          reject(error);
+        }
+      },
+      onError: reject,
+    });
+  });
+}
+
 Promise.resolve()
   .then(testSendMessageStream)
   .then(testSendMessage)
+  .then(testStreamDiagnostics)
   .then(() => {
     console.log('ai service tests passed');
   })

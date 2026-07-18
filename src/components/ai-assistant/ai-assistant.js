@@ -460,7 +460,12 @@ Component({
 
     _callAiAPI(query) {
       const that = this;
-      debugLog('[AI助手][component] send query', { query: query });
+      const componentRequestId = 'component-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      let transportRequestId = '';
+      debugLog('[AI assistant][component] send query', {
+        componentRequestId: componentRequestId,
+        query: query,
+      });
 
       // 先创建 AI 占位消息；后端返回后在原位置写入答案
       const aiMsgId = ++that.data._msgId;
@@ -475,6 +480,11 @@ Component({
         messages: [...that.data.messages, aiMsg],
         scrollToId: 'msg-' + aiMsgId,
       });
+      debugLog('[AI assistant][component] placeholder created', {
+        componentRequestId: componentRequestId,
+        aiMsgId: aiMsgId,
+        currentMessageCount: that.data.messages.length,
+      });
 
       let settled = false;
       let streamedContent = '';
@@ -483,7 +493,9 @@ Component({
         if (settled || chunk === undefined || chunk === null) return;
 
         streamedContent += String(chunk);
-        debugLog('[AI助手][component] receive chunk', {
+        debugLog('[AI assistant][component] receive chunk', {
+          componentRequestId: componentRequestId,
+          transportRequestId: transportRequestId,
           aiMsgId: aiMsgId,
           chunk: String(chunk),
           streamedLength: streamedContent.length,
@@ -508,14 +520,18 @@ Component({
       function finalizeWith(content) {
         if (settled) return;
         settled = true;
-        debugLog('[AI助手][component] finalize response', {
+        debugLog('[AI assistant][component] finalize response', {
+          componentRequestId: componentRequestId,
+          transportRequestId: transportRequestId,
           aiMsgId: aiMsgId,
           content: content,
           streamedContent: streamedContent,
         });
         content = content || streamedContent;
         if (!content && !streamedContent) {
-          debugWarn('[AI助手][component] completed without content', {
+          debugWarn('[AI assistant][component] completed without content', {
+            componentRequestId: componentRequestId,
+            transportRequestId: transportRequestId,
             aiMsgId: aiMsgId,
             incomingContent: content,
             streamedContent: streamedContent,
@@ -543,7 +559,12 @@ Component({
       function failWith(err) {
         if (settled) return;
         settled = true;
-        console.error('[AI助手] 后端 AI 接口请求失败:', err);
+        console.error('[AI assistant][component] backend AI request failed:', {
+          componentRequestId: componentRequestId,
+          transportRequestId: transportRequestId,
+          aiMsgId: aiMsgId,
+          error: err,
+        });
         const newMessages = that.data.messages.filter(function (message) {
           return message.id !== aiMsgId;
         });
@@ -564,8 +585,18 @@ Component({
 
       try {
         if (typeof aiService.sendMessageStream === 'function') {
-          debugLog('[AI助手][component] use stream transport');
+          debugLog('[AI assistant][component] use stream transport', {
+            componentRequestId: componentRequestId,
+            aiMsgId: aiMsgId,
+          });
           const streamRequest = aiService.sendMessageStream(query, handlers);
+          transportRequestId = streamRequest && streamRequest.__aiRequestId ? streamRequest.__aiRequestId : '';
+          debugLog('[AI assistant][component] stream transport started', {
+            componentRequestId: componentRequestId,
+            transportRequestId: transportRequestId,
+            aiMsgId: aiMsgId,
+            hasCatch: !!(streamRequest && typeof streamRequest.catch === 'function'),
+          });
           // Some stream implementations also return a Promise for transport errors.
           if (streamRequest && typeof streamRequest.catch === 'function') {
             streamRequest.catch(failWith);
@@ -574,7 +605,10 @@ Component({
         }
 
         // Keep the previous request path available while the stream service rolls out.
-        debugWarn('[AI助手][component] fallback to legacy transport');
+        debugWarn('[AI assistant][component] fallback to legacy transport', {
+          componentRequestId: componentRequestId,
+          aiMsgId: aiMsgId,
+        });
         aiService.sendMessage(query).then(function (result) {
           finalizeWith(result && result.answer);
         }).catch(failWith);

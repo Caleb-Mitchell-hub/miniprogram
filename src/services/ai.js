@@ -40,6 +40,22 @@ function previewChunk(text, maxLength) {
   return value.length > limit ? value.slice(0, limit) + '...(truncated)' : value;
 }
 
+function previewJson(value, maxLength) {
+  try {
+    return previewChunk(JSON.stringify(value), typeof maxLength === 'number' ? maxLength : 1200);
+  } catch (error) {
+    return previewChunk(String(value), typeof maxLength === 'number' ? maxLength : 1200);
+  }
+}
+
+function createRequestId() {
+  return 'ai-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+function isRecord(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
 function createChunkDecoder() {
   const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8') : null;
 
@@ -56,22 +72,60 @@ function createChunkDecoder() {
   };
 }
 
-function extractText(data) {
+function getOutputKeys(value) {
+  return isRecord(value) ? Object.keys(value) : [];
+}
+
+function summarizeDifyEvent(event) {
+  const payload = isRecord(event.data) ? event.data : {};
+  const data = isRecord(payload.data) ? payload.data : {};
+  const outputs = isRecord(data.outputs) ? data.outputs : (isRecord(payload.outputs) ? payload.outputs : {});
+  return {
+    sseEvent: event.event,
+    difyEvent: payload.event || event.event,
+    workflowRunId: payload.workflow_run_id || data.workflow_run_id || '',
+    taskId: payload.task_id || data.task_id || '',
+    nodeId: data.node_id || '',
+    nodeType: data.node_type || '',
+    nodeTitle: data.title || '',
+    workflowStatus: data.status || payload.status || '',
+    outputKeys: getOutputKeys(outputs),
+    error: data.error || payload.error || '',
+    rawDataPreview: previewJson(event.data, 1600),
+  };
+}
+
+function extractTextWithDiagnostics(data) {
   if (Array.isArray(data)) {
-    return data.map(function (item) { return extractText(item); }).join('');
+    const nested = data.map(function (item) { return extractTextWithDiagnostics(item); });
+    const text = nested.map(function (item) { return item.text; }).join('');
+    const matched = nested.find(function (item) { return item.matchedPath; });
+    return {
+      text: text,
+      matchedPath: (matched && matched.matchedPath) || '',
+      triedPaths: nested.reduce(function (all, item) { return all.concat(item.triedPaths); }, []),
+    };
   }
-  if (!data || typeof data !== 'object') return '';
+  if (!isRecord(data)) return { text: '', matchedPath: '', triedPaths: [] };
   const candidates = [
-    data.answer,
-    data.text,
-    data.delta,
-    data.data && data.data.answer,
-    data.data && data.data.text,
-    data.data && data.data.outputs && data.data.outputs.answer,
-    data.outputs && data.outputs.answer,
+    { path: 'answer', value: data.answer },
+    { path: 'text', value: data.text },
+    { path: 'delta', value: data.delta },
+    { path: 'data.answer', value: data.data && data.data.answer },
+    { path: 'data.text', value: data.data && data.data.text },
+    { path: 'data.outputs.answer', value: data.data && data.data.outputs && data.data.outputs.answer },
+    { path: 'outputs.answer', value: data.outputs && data.outputs.answer },
   ];
-  const value = candidates.find(function (candidate) { return typeof candidate === 'string'; });
-  return typeof value === 'string' ? value : '';
+  const match = candidates.find(function (candidate) { return typeof candidate.value === 'string'; });
+  return {
+    text: match && typeof match.value === 'string' ? match.value : '',
+    matchedPath: (match && match.path) || '',
+    triedPaths: candidates.map(function (candidate) { return candidate.path; }),
+  };
+}
+
+function extractText(data) {
+  return extractTextWithDiagnostics(data).text;
 }
 
 function streamMessage(query, options) {
@@ -82,6 +136,13 @@ function streamMessage(query, options) {
   const decodeChunk = createChunkDecoder();
   let answer = '';
   let reportedError = false;
+  let chunkCount = 0;
+  let eventCount = 0;
+  let lastDifyEvent = '';
+  let lastWorkflowStatus = '';
+  let lastWorkflowError = '';
+  const startedAt = Date.now();
+  const requestId = createRequestId();
   const header = {
     'Content-Type': 'application/json',
     Accept: 'text/event-stream',
@@ -95,9 +156,10 @@ function streamMessage(query, options) {
 
   const baseUrl = (app && app.globalData && app.globalData.baseUrl) || 'http://10.126.68.69:8093';
   const url = ai_1.AI_CONFIG.API_PATH.startsWith('http') ? ai_1.AI_CONFIG.API_PATH : baseUrl + ai_1.AI_CONFIG.API_PATH;
-  debugLog(app, '[AI助手][stream] request start', {
+  debugLog(app, '[AI assistant][stream] request start', {
+    requestId: requestId,
     url: url,
-    data: data,
+    payload: data,
     hasToken: !!token,
     clientType: ai_1.AI_CONFIG.CLIENT_TYPE,
     timeout: ai_1.AI_CONFIG.TIMEOUT,
@@ -111,8 +173,15 @@ function streamMessage(query, options) {
     enableChunked: true,
     success: function (response) {
       if (reportedError) return;
-      debugLog(app, '[AI助手][stream] request success', {
+      debugLog(app, '[AI assistant][stream] request finish', {
+        requestId: requestId,
         statusCode: response.statusCode,
+        elapsed: Date.now() - startedAt,
+        chunkCount: chunkCount,
+        eventCount: eventCount,
+        lastDifyEvent: lastDifyEvent,
+        lastWorkflowStatus: lastWorkflowStatus,
+        lastWorkflowError: lastWorkflowError,
         answerLength: answer.length,
         hasAnswer: !!answer,
       });
@@ -123,34 +192,62 @@ function streamMessage(query, options) {
 
       reportedError = true;
       const payload = response.data;
-      debugWarn(app, '[AI助手][stream] non-2xx response', {
+      debugWarn(app, '[AI assistant][stream] non-2xx response', {
+        requestId: requestId,
         statusCode: response.statusCode,
         payload: payload,
       });
       if (options.onError) options.onError(new Error((payload && (payload.detail || payload.message)) || 'AI request failed (' + response.statusCode + ')'));
     },
     fail: function (error) {
-      debugWarn(app, '[AI助手][stream] request failed', error);
+      debugWarn(app, '[AI assistant][stream] request failed', {
+        requestId: requestId,
+        elapsed: Date.now() - startedAt,
+        chunkCount: chunkCount,
+        eventCount: eventCount,
+        error: error,
+      });
       if (!reportedError && options.onError) options.onError(error);
     },
   });
+  task.__aiRequestId = requestId;
 
   task.onChunkReceived(function (chunk) {
     try {
+      chunkCount += 1;
       const rawChunk = decodeChunk(chunk.data);
-      debugLog(app, '[AI助手][stream] raw chunk', previewChunk(rawChunk));
-      parser.push(rawChunk).forEach(function (event) {
+      const events = parser.push(rawChunk);
+      debugLog(app, '[AI assistant][stream] raw chunk', {
+        requestId: requestId,
+        chunkIndex: chunkCount,
+        rawLength: rawChunk.length,
+        rawPreview: previewChunk(rawChunk, 1000),
+        parsedEventCount: events.length,
+      });
+      events.forEach(function (event) {
+        eventCount += 1;
         if (options.onEvent) options.onEvent(event);
-        debugLog(app, '[AI助手][stream] parsed event', {
-          event: event.event,
-          data: event.data,
+        const eventSummary = summarizeDifyEvent(event);
+        lastDifyEvent = String(eventSummary.difyEvent || '');
+        lastWorkflowStatus = String(eventSummary.workflowStatus || lastWorkflowStatus || '');
+        lastWorkflowError = String(eventSummary.error || lastWorkflowError || '');
+        debugLog(app, '[AI assistant][stream] event summary', Object.assign({
+          requestId: requestId,
+          eventIndex: eventCount,
+        }, eventSummary));
+        const extraction = extractTextWithDiagnostics(event.data);
+        debugLog(app, '[AI assistant][stream] text extraction', {
+          requestId: requestId,
+          eventIndex: eventCount,
+          sseEvent: event.event,
+          difyEvent: eventSummary.difyEvent,
+          triedPaths: extraction.triedPaths,
+          matchedPath: extraction.matchedPath,
+          textLength: extraction.text.length,
+          textPreview: previewChunk(extraction.text, 500),
+          accumulatedAnswerLength: answer.length + extraction.text.length,
         });
-        const text = extractText(event.data);
-        debugLog(app, '[AI助手][stream] extracted text', {
-          event: event.event,
-          text: text,
-          hasText: !!text,
-        });
+        const text = extraction.text;
         if (text) {
           answer += text;
           if (options.onDelta) options.onDelta(text, event);
@@ -159,7 +256,12 @@ function streamMessage(query, options) {
     } catch (error) {
       if (!reportedError) {
         reportedError = true;
-        debugWarn(app, '[AI助手][stream] chunk parse failed', error);
+        debugWarn(app, '[AI assistant][stream] chunk parse failed', {
+          requestId: requestId,
+          chunkCount: chunkCount,
+          eventCount: eventCount,
+          error: error,
+        });
         if (options.onError) options.onError(error instanceof Error ? error : new Error(String(error)));
       }
     }
