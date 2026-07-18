@@ -1598,11 +1598,11 @@
 }
 
 .form-card {
-  height: 100%;
+  height: auto;
   min-height: 0;
   box-sizing: border-box;
   padding: 26rpx 30rpx 22rpx;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .form-area-title {
@@ -1732,6 +1732,7 @@
   }
 
   .form-card {
+    height: auto;
     padding: 20rpx 26rpx 18rpx;
   }
 
