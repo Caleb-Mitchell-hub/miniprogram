@@ -14,6 +14,8 @@ export const AI_CONFIG = {
 
   /** 本地存储键名 */
   STORAGE_KEY_MESSAGES: 'ai_assistant_messages',
+  STORAGE_KEY_SESSIONS: 'ai_assistant_sessions',
+  STORAGE_KEY_CURRENT_SESSION: 'ai_assistant_current_session_id',
 
   /** 最大历史消息数 */
   MAX_HISTORY_MESSAGES: 50,

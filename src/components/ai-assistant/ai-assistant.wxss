@@ -660,6 +660,35 @@
   font-size: 23rpx;
 }
 
+.ai-session-btn {
+  height: 56rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.18);
+  border-radius: 28rpx;
+  background: #F6FFFB;
+  color: #087B5F;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.ai-session-btn.active {
+  background: #ECFDF5;
+  border-color: rgba(16, 185, 129, 0.38);
+  box-shadow: 0 6rpx 18rpx rgba(16, 185, 129, 0.12);
+}
+
+.ai-new-session-btn {
+  width: 56rpx;
+  height: 56rpx;
+  padding: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #172033;
+  font-size: 36rpx;
+  font-weight: 300;
+  box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.08);
+}
+
 .ai-close-btn {
   width: 52rpx;
   height: 52rpx;
@@ -674,6 +703,136 @@
 .ai-action-btn:active {
   opacity: 0.68;
   transform: scale(0.96);
+}
+
+.ai-session-popover {
+  position: absolute;
+  top: 128rpx;
+  right: 22rpx;
+  z-index: 5;
+  width: 330rpx;
+  max-height: 520rpx;
+  padding: 22rpx;
+  border: 1rpx solid rgba(148, 163, 184, 0.16);
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18rpx 48rpx rgba(15, 23, 42, 0.16);
+  box-sizing: border-box;
+}
+
+.ai-session-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.ai-session-popover-title {
+  color: #172033;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.ai-session-popover-count {
+  color: #9AA5B5;
+  font-size: 21rpx;
+}
+
+.ai-session-create-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #18BE8F 0%, #078E69 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(16, 185, 129, 0.2);
+  gap: 10rpx;
+}
+
+.ai-session-create-card:active {
+  transform: scale(0.98);
+  opacity: 0.86;
+}
+
+.ai-session-create-icon {
+  margin-top: -2rpx;
+  font-size: 34rpx;
+  font-weight: 300;
+}
+
+.ai-session-create-text {
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.ai-session-list {
+  max-height: 360rpx;
+}
+
+.ai-session-item {
+  display: flex;
+  align-items: center;
+  min-height: 72rpx;
+  padding: 12rpx 10rpx;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+  gap: 12rpx;
+}
+
+.ai-session-item.active {
+  background: #ECFDF5;
+}
+
+.ai-session-item:active {
+  background: #F1F5F9;
+}
+
+.ai-session-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 16rpx;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.ai-session-item.active .ai-session-item-icon {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.ai-session-item-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3rpx;
+}
+
+.ai-session-item-title {
+  color: #253247;
+  font-size: 25rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-session-item-subtitle {
+  color: #98A3B3;
+  font-size: 20rpx;
+}
+
+.ai-session-item-time {
+  color: #98A3B3;
+  font-size: 20rpx;
+  flex-shrink: 0;
 }
 
 .ai-message-list {

@@ -165,6 +165,113 @@ const aiService = require('../../services/ai');
 const apiService = require('../../services/api');
 const { AI_CONFIG } = require('../../config/ai');
 
+const SESSION_LIMIT = 20;
+
+function getSessionStorageKey() {
+  return AI_CONFIG.STORAGE_KEY_SESSIONS || 'ai_assistant_sessions';
+}
+
+function getCurrentSessionStorageKey() {
+  return AI_CONFIG.STORAGE_KEY_CURRENT_SESSION || 'ai_assistant_current_session_id';
+}
+
+function createSessionId() {
+  return 'session-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+function formatClockTime(date) {
+  var source = date || new Date();
+  var h = source.getHours().toString().padStart(2, '0');
+  var m = source.getMinutes().toString().padStart(2, '0');
+  return h + ':' + m;
+}
+
+function normalizeStoredMessages(messages) {
+  return (Array.isArray(messages) ? messages : [])
+    .slice(-AI_CONFIG.MAX_HISTORY_MESSAGES)
+    .map(function (message) {
+      var copy = Object.assign({}, message);
+      if (copy.role === 'ai' && copy.content) {
+        var view = buildAssistantMessageView(copy.content, copy);
+        copy.content = view.content || copy.content;
+        copy.html = view.html || copy.html || markdownToHtml(copy.content);
+        copy.reasoning = copy.reasoning || view.reasoning;
+        copy.reasoningHtml = copy.reasoningHtml || view.reasoningHtml;
+        copy.reasoningExpanded = copy.reasoningExpanded === true;
+      }
+      return copy;
+    });
+}
+
+function getMaxMessageId(messages) {
+  var maxId = 0;
+  normalizeStoredMessages(messages).forEach(function (message) {
+    if (message.id > maxId) maxId = message.id;
+  });
+  return maxId;
+}
+
+function buildSessionTitle(messages) {
+  var list = Array.isArray(messages) ? messages : [];
+  var firstUser = list.find(function (message) {
+    return message.role === 'user' && message.content;
+  });
+  var rawTitle = firstUser && firstUser.content ? String(firstUser.content).trim() : '';
+  if (!rawTitle) return '新会话';
+  return rawTitle.length > 14 ? rawTitle.slice(0, 14) + '...' : rawTitle;
+}
+
+function buildSessionRecord(session, messages) {
+  var normalizedMessages = normalizeStoredMessages(messages);
+  var lastMessage = normalizedMessages[normalizedMessages.length - 1];
+  var updatedTime = lastMessage && lastMessage.time ? lastMessage.time : formatClockTime();
+  return {
+    id: (session && session.id) || createSessionId(),
+    title: buildSessionTitle(normalizedMessages),
+    updatedAt: Date.now(),
+    updatedTime: updatedTime,
+    messageCount: normalizedMessages.length,
+    messages: normalizedMessages,
+  };
+}
+
+function normalizeSession(session, index) {
+  var messages = normalizeStoredMessages(session && session.messages);
+  return {
+    id: (session && session.id) || createSessionId(),
+    title: (session && session.title) || buildSessionTitle(messages),
+    updatedAt: Number(session && session.updatedAt) || Date.now() - index,
+    updatedTime: (session && session.updatedTime) || (messages.length ? messages[messages.length - 1].time : formatClockTime()),
+    messageCount: messages.length,
+    messages: messages,
+  };
+}
+
+function createEmptySession() {
+  return buildSessionRecord({ id: createSessionId() }, []);
+}
+
+function upsertCurrentSession(sessions, currentSessionId, messages) {
+  var currentId = currentSessionId || createSessionId();
+  var found = false;
+  var source = Array.isArray(sessions) ? sessions : [];
+  var nextSessions = source.map(function (session, index) {
+    var normalized = normalizeSession(session, index);
+    if (normalized.id !== currentId) return normalized;
+    found = true;
+    return buildSessionRecord(normalized, messages);
+  });
+
+  if (!found) {
+    nextSessions.unshift(buildSessionRecord({ id: currentId }, messages));
+  }
+
+  return {
+    currentSessionId: currentId,
+    sessions: nextSessions.slice(0, SESSION_LIMIT),
+  };
+}
+
 function getAppInstance() {
   try {
     return typeof getApp === 'function' ? getApp({ allowDefault: true }) : null;
@@ -196,6 +303,9 @@ Component({
   data: {
     // 消息列表
     messages: [],
+    sessions: [],
+    currentSessionId: '',
+    sessionPanelVisible: false,
     // 输入框内容
     inputValue: '',
     // 等待AI回复
@@ -377,7 +487,7 @@ Component({
     // ==================== 对话框 ====================
 
     onCloseDialog() {
-      this.setData({ dialogVisible: false });
+      this.setData({ dialogVisible: false, sessionPanelVisible: false });
       // 对话框收起后折叠按钮
       setTimeout(() => {
         this._collapseButton();
@@ -434,6 +544,68 @@ Component({
         };
       });
       this.setData({ messages: messages });
+      this._saveHistory();
+    },
+
+    onToggleSessionPanel() {
+      this.setData({ sessionPanelVisible: !this.data.sessionPanelVisible });
+    },
+
+    onCreateSession() {
+      if (this.data.loading) {
+        wx.showToast({ title: 'AI回复中，请稍后新建会话', icon: 'none' });
+        return;
+      }
+
+      const snapshot = upsertCurrentSession(this.data.sessions, this.data.currentSessionId, this.data.messages);
+      const newSession = createEmptySession();
+      const sessions = [newSession].concat(snapshot.sessions.filter(function (session) {
+        return session.id !== newSession.id;
+      })).slice(0, SESSION_LIMIT);
+
+      this.setData({
+        sessions: sessions,
+        currentSessionId: newSession.id,
+        messages: [],
+        inputValue: '',
+        sessionPanelVisible: false,
+        hasStreamingContent: false,
+        uploadedFile: null,
+        uploadingFile: false,
+        _msgId: 0,
+        scrollToId: '',
+      });
+      this._saveHistory();
+    },
+
+    onSelectSession(e) {
+      if (this.data.loading) {
+        wx.showToast({ title: 'AI回复中，请稍后切换会话', icon: 'none' });
+        return;
+      }
+
+      const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+      if (!id) return;
+
+      const snapshot = upsertCurrentSession(this.data.sessions, this.data.currentSessionId, this.data.messages);
+      const target = snapshot.sessions.find(function (session) {
+        return session.id === id;
+      });
+      if (!target) return;
+
+      const messages = normalizeStoredMessages(target.messages);
+      this.setData({
+        sessions: snapshot.sessions,
+        currentSessionId: id,
+        messages: messages,
+        inputValue: '',
+        sessionPanelVisible: false,
+        hasStreamingContent: false,
+        uploadedFile: null,
+        uploadingFile: false,
+        _msgId: getMaxMessageId(messages),
+        scrollToId: messages.length ? 'msg-' + messages[messages.length - 1].id : '',
+      });
       this._saveHistory();
     },
 
@@ -502,6 +674,7 @@ Component({
         hasStreamingContent: false,
         scrollToId: 'msg-' + userMsg.id,
       });
+      this._saveHistory();
 
       // 调用业务后端 AI 代理接口
       this._callAiAPI(query);
@@ -707,8 +880,12 @@ Component({
         content: '确认清空所有对话记录？',
         success(res) {
           if (res.confirm) {
+            const emptySession = createEmptySession();
             that.setData({
               messages: [],
+              sessions: [emptySession],
+              currentSessionId: emptySession.id,
+              sessionPanelVisible: false,
               inputValue: '',
               hasStreamingContent: false,
               uploadedFile: null,
@@ -716,6 +893,8 @@ Component({
               _msgId: 0,
             });
             wx.removeStorageSync(AI_CONFIG.STORAGE_KEY_MESSAGES);
+            wx.removeStorageSync(getSessionStorageKey());
+            wx.removeStorageSync(getCurrentSessionStorageKey());
           }
         },
       });
@@ -749,24 +928,41 @@ Component({
 
     loadHistory() {
       try {
+        const savedSessions = wx.getStorageSync(getSessionStorageKey());
+        const savedCurrentSessionId = wx.getStorageSync(getCurrentSessionStorageKey());
         const saved = wx.getStorageSync(AI_CONFIG.STORAGE_KEY_MESSAGES);
-        if (saved && Array.isArray(saved)) {
-          // 补全 AI 消息的 html 字段（兼容旧版本存储）
-          const messages = saved.slice(-AI_CONFIG.MAX_HISTORY_MESSAGES).map(function (m) {
-            if (m.role === 'ai' && m.content) {
-              var view = buildAssistantMessageView(m.content, m);
-              m.content = view.content || m.content;
-              m.html = view.html || m.html || markdownToHtml(m.content);
-              m.reasoning = m.reasoning || view.reasoning;
-              m.reasoningHtml = m.reasoningHtml || view.reasoningHtml;
-              m.reasoningExpanded = m.reasoningExpanded === true;
-            }
-            return m;
-          });
-          let maxId = 0;
-          messages.forEach(function (m) { if (m.id > maxId) maxId = m.id; });
-          this.setData({ messages: messages, _msgId: maxId });
+        let sessions = [];
+        let currentSessionId = '';
+
+        if (savedSessions && Array.isArray(savedSessions) && savedSessions.length) {
+          sessions = savedSessions.map(normalizeSession).slice(0, SESSION_LIMIT);
+          currentSessionId = savedCurrentSessionId || sessions[0].id;
+        } else if (saved && Array.isArray(saved) && saved.length) {
+          const messages = normalizeStoredMessages(saved);
+          const legacySession = buildSessionRecord({ id: createSessionId() }, messages);
+          sessions = [legacySession];
+          currentSessionId = legacySession.id;
+        } else {
+          const emptySession = createEmptySession();
+          sessions = [emptySession];
+          currentSessionId = emptySession.id;
         }
+
+        let currentSession = sessions.find(function (session) {
+          return session.id === currentSessionId;
+        });
+        if (!currentSession) {
+          currentSession = sessions[0];
+          currentSessionId = currentSession.id;
+        }
+
+        const messages = normalizeStoredMessages(currentSession.messages);
+        this.setData({
+          sessions: sessions,
+          currentSessionId: currentSessionId,
+          messages: messages,
+          _msgId: getMaxMessageId(messages),
+        });
       } catch (e) {
         console.error('[AI助手] 加载历史失败:', e);
       }
@@ -774,8 +970,15 @@ Component({
 
     _saveHistory() {
       try {
-        const messages = this.data.messages.slice(-AI_CONFIG.MAX_HISTORY_MESSAGES);
+        const snapshot = upsertCurrentSession(this.data.sessions, this.data.currentSessionId, this.data.messages);
+        const messages = normalizeStoredMessages(this.data.messages);
+        this.setData({
+          sessions: snapshot.sessions,
+          currentSessionId: snapshot.currentSessionId,
+        });
         wx.setStorageSync(AI_CONFIG.STORAGE_KEY_MESSAGES, messages);
+        wx.setStorageSync(getSessionStorageKey(), snapshot.sessions);
+        wx.setStorageSync(getCurrentSessionStorageKey(), snapshot.currentSessionId);
       } catch (e) {
         console.error('[AI助手] 保存历史失败:', e);
       }

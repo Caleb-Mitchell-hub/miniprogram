@@ -12,5 +12,7 @@ exports.AI_CONFIG = {
   CLIENT_TYPE: 'MINI',
   TIMEOUT: 120000,
   STORAGE_KEY_MESSAGES: 'ai_assistant_messages',
+  STORAGE_KEY_SESSIONS: 'ai_assistant_sessions',
+  STORAGE_KEY_CURRENT_SESSION: 'ai_assistant_current_session_id',
   MAX_HISTORY_MESSAGES: 50,
 };

@@ -17,9 +17,37 @@
       </view>
     </view>
     <view class="ai-dialog-actions">
-      <view class="ai-action-btn ai-clear-btn" bindtap="onClearHistory">清空记录</view>
+      <view class="ai-action-btn ai-session-btn {{sessionPanelVisible ? 'active' : ''}}" bindtap="onToggleSessionPanel">会话</view>
+      <view class="ai-action-btn ai-new-session-btn" bindtap="onCreateSession">+</view>
       <view class="ai-action-btn ai-close-btn" bindtap="onCloseDialog">✕</view>
     </view>
+  </view>
+
+  <view class="ai-session-popover" wx:if="{{sessionPanelVisible}}">
+    <view class="ai-session-popover-head">
+      <text class="ai-session-popover-title">会话记录</text>
+      <text class="ai-session-popover-count">{{sessions.length}} 个会话</text>
+    </view>
+    <view class="ai-session-create-card" bindtap="onCreateSession">
+      <text class="ai-session-create-icon">+</text>
+      <text class="ai-session-create-text">新建会话</text>
+    </view>
+    <scroll-view class="ai-session-list" scroll-y show-scrollbar="{{false}}">
+      <view
+        wx:for="{{sessions}}"
+        wx:key="id"
+        class="ai-session-item {{item.id === currentSessionId ? 'active' : ''}}"
+        bindtap="onSelectSession"
+        data-id="{{item.id}}"
+      >
+        <view class="ai-session-item-icon">☰</view>
+        <view class="ai-session-item-main">
+          <text class="ai-session-item-title">{{item.title}}</text>
+          <text class="ai-session-item-subtitle">{{item.messageCount}} 条消息</text>
+        </view>
+        <text class="ai-session-item-time">{{item.updatedTime}}</text>
+      </view>
+    </scroll-view>
   </view>
 
   <!-- 消息列表 -->
