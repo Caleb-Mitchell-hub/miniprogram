@@ -1219,3 +1219,36 @@
   background: linear-gradient(135deg, #10B981, #059669);
   box-shadow: 0 16rpx 34rpx rgba(16, 185, 129, 0.3);
 }
+
+/* 滚动锁定：只有订单列表允许纵向滑动 */
+page {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sales-ledger-page {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sales-ledger-page .hero-section,
+.sales-ledger-page .query-shell,
+.sales-ledger-page .filter-popup-panel {
+  flex-shrink: 0;
+}
+
+.sales-ledger-page .order-list {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sales-ledger-page .list-content {
+  padding-bottom: 118rpx;
+}
