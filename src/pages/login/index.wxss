@@ -1769,3 +1769,188 @@
     margin-bottom: 12rpx;
   }
 }
+
+/* ==================== 登录页融合铺满（2026-07-18） ==================== */
+.login-container {
+  background:
+    linear-gradient(180deg, rgba(245, 254, 250, 0.98) 0%, rgba(236, 253, 245, 0.9) 38%, rgba(248, 250, 252, 0.96) 64%, #F8FAFC 100%);
+}
+
+.left-brand {
+  flex: 0 0 38%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48rpx 34rpx 24rpx;
+  background:
+    linear-gradient(156deg, rgba(255,255,255,0.82) 0%, rgba(236,253,245,0.68) 56%, rgba(187,247,208,0.46) 100%);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+
+.left-brand::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -52rpx;
+  height: 120rpx;
+  background: linear-gradient(180deg, rgba(236,253,245,0.72), rgba(248,250,252,0));
+  pointer-events: none;
+}
+
+.brand-logo-wrap,
+.brand-slogan,
+.stats-row {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-logo-img {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 12rpx;
+  border-radius: 22rpx;
+}
+
+.brand-logo-text {
+  font-size: 42rpx;
+}
+
+.brand-title {
+  font-size: 38rpx;
+}
+
+.brand-slogan {
+  margin-bottom: 20rpx;
+  font-size: 23rpx;
+}
+
+.stats-row {
+  margin-bottom: 0;
+}
+
+.stat-item {
+  min-height: 70rpx;
+  background: rgba(255, 255, 255, 0.54);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10rpx 26rpx rgba(5, 150, 105, 0.08);
+}
+
+.form-area {
+  flex: 1;
+  display: flex;
+  padding: 2rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: transparent;
+}
+
+.form-card {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 2rpx 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.form-area-title {
+  flex: 0 0 auto;
+  margin-bottom: 16rpx;
+}
+
+.login-tabs {
+  flex: 0 0 auto;
+  margin-bottom: 16rpx;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.form-section.hidden {
+  display: none !important;
+}
+
+.field-row,
+.search-wrap {
+  flex: 0 0 auto;
+}
+
+.field-control-box,
+.search-control {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.row-opt {
+  flex: 0 0 auto;
+}
+
+.btn-login {
+  flex: 0 0 auto;
+  margin-top: 2rpx;
+}
+
+.footer-row {
+  flex: 0 0 auto;
+  min-height: 54rpx;
+  align-items: center;
+  padding-bottom: 2rpx;
+}
+
+@media (max-height: 760px) {
+  .left-brand {
+    flex-basis: 35%;
+    padding-top: 18rpx;
+    padding-bottom: 14rpx;
+  }
+
+  .brand-logo-img {
+    width: 78rpx;
+    height: 78rpx;
+    margin-bottom: 8rpx;
+  }
+
+  .brand-title {
+    margin-bottom: 4rpx;
+    font-size: 32rpx;
+  }
+
+  .brand-slogan {
+    gap: 2rpx;
+    margin-bottom: 12rpx;
+    font-size: 20rpx;
+  }
+
+  .stat-item {
+    min-height: 54rpx;
+  }
+
+  .form-area {
+    padding-top: 0;
+  }
+
+  .form-card {
+    padding-top: 12rpx;
+  }
+
+  .form-area-title {
+    margin-bottom: 10rpx;
+  }
+
+  .login-tabs {
+    margin-bottom: 10rpx;
+  }
+
+  .form-section {
+    justify-content: center;
+  }
+}
