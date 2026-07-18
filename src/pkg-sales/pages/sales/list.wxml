@@ -7,13 +7,34 @@
         <text class="hero-title">销售订单</text>
         <text class="hero-subtitle">销售单据查询与执行跟踪</text>
       </view>
-      <view class="hero-badge filter-trigger" bindtap="openFilterPopup">
+      <view class="hero-badge">
         <text class="hero-badge-dot"></text>
-        <text>筛选</text>
+        <text>销售台账</text>
       </view>
     </view>
   </view>
   <!-- 搜索区域 -->
+  <view class="query-shell">
+    <view class="quick-search-row">
+      <view class="quick-search-box">
+        <text class="quick-search-icon">⌕</text>
+        <input class="quick-search-input" placeholder="搜索单号 / 客户名称" bindinput="onOrderNoInput" value="{{orderNo}}" />
+      </view>
+      <view class="filter-toggle" bindtap="openFilterPopup">
+        <text class="filter-toggle-icon">▽</text>
+        <text>筛选</text>
+        <text class="filter-count">3</text>
+      </view>
+    </view>
+    <view class="filter-chip-row">
+      <text class="filter-chip">{{statusLabel}}</text>
+      <text class="filter-chip">{{dateLabel}}</text>
+      <text class="filter-chip">{{customerLabel}}</text>
+      <text class="filter-chip">{{warehouseLabel}}</text>
+      <text class="filter-collapse-text">{{showFilterPopup ? '已展开筛选条件' : '已收起筛选条件'}}</text>
+    </view>
+  </view>
+
   <view class="filter-popup-mask" wx:if="{{showFilterPopup}}" bindtap="closeFilterPopup"></view>
   <view class="filter-popup-panel" wx:if="{{showFilterPopup}}">
     <view class="filter-popup-header">

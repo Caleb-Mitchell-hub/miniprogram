@@ -151,7 +151,7 @@ Page({
     },
 
     openFilterPopup() {
-        this.setData({ showFilterPopup: true });
+        this.setData({ showFilterPopup: !this.data.showFilterPopup });
     },
 
     closeFilterPopup() {
