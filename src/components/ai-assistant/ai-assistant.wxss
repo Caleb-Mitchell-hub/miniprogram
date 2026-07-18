@@ -783,6 +783,43 @@
   color: #283548;
 }
 
+.ai-reasoning-panel {
+  margin-bottom: 14rpx;
+  border: 1rpx solid rgba(148, 163, 184, 0.22);
+  border-radius: 14rpx;
+  background: #F8FAFC;
+  overflow: hidden;
+}
+
+.ai-reasoning-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52rpx;
+  padding: 0 16rpx;
+  color: #64748B;
+  font-size: 23rpx;
+  line-height: 1;
+}
+
+.ai-reasoning-title {
+  font-size: 23rpx;
+  color: #64748B;
+}
+
+.ai-reasoning-arrow {
+  color: #94A3B8;
+  font-size: 24rpx;
+}
+
+.ai-reasoning-content {
+  display: block;
+  padding: 0 16rpx 14rpx;
+  color: #64748B;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
 .ai-bubble-md .ai-md-h1 {
   font-size: 34rpx;
 }

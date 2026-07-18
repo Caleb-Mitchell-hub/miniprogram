@@ -7,12 +7,12 @@ const componentPath = path.join(__dirname, 'ai-assistant.js');
 const componentSource = fs.readFileSync(componentPath, 'utf8');
 let definition;
 let saveCount = 0;
+let streamChunks = ['first ', 'second'];
 
 const aiService = {
   sendMessageStream(query, handlers) {
     assert.strictEqual(query, 'test query');
-    handlers.onChunk('第一段');
-    handlers.onChunk('第二段');
+    streamChunks.forEach((chunk) => handlers.onChunk(chunk));
     handlers.onComplete();
   },
 };
@@ -56,7 +56,7 @@ vm.runInNewContext(componentSource, {
 });
 
 const instance = {
-  data: { messages: [], _msgId: 0, loading: true, scrollToId: '' },
+  data: { messages: [], _msgId: 0, loading: true, hasStreamingContent: false, scrollToId: '' },
   setData(update) {
     Object.assign(this.data, update);
   },
@@ -74,10 +74,44 @@ const instance = {
 definition.methods._callAiAPI.call(instance, 'test query');
 
 assert.strictEqual(instance.data.messages.length, 1);
-assert.strictEqual(instance.data.messages[0].content, '第一段第二段');
-assert.ok(instance.data.messages[0].html.includes('第一段第二段'));
+assert.strictEqual(instance.data.messages[0].content, 'first second');
+assert.ok(instance.data.messages[0].html.includes('first second'));
 assert.strictEqual(instance.data.messages[0]._streaming, undefined);
 assert.strictEqual(instance.data.loading, false);
+assert.strictEqual(instance.data.hasStreamingContent, true);
+assert.strictEqual(saveCount, 1);
+
+streamChunks = [
+  '<think>User greeted the assistant. Reply briefly.</think>',
+  'Hello, how can I help?',
+];
+saveCount = 0;
+const thinkInstance = {
+  data: { messages: [], _msgId: 0, loading: true, hasStreamingContent: false, scrollToId: '' },
+  setData(update) {
+    Object.assign(this.data, update);
+  },
+  _formatTime() {
+    return '12:01';
+  },
+  _saveHistory() {
+    saveCount += 1;
+  },
+  _handleError(message) {
+    throw new Error('Unexpected stream failure: ' + message);
+  },
+};
+
+definition.methods._callAiAPI.call(thinkInstance, 'test query');
+
+assert.strictEqual(thinkInstance.data.messages.length, 1);
+assert.strictEqual(thinkInstance.data.messages[0].content, 'Hello, how can I help?');
+assert.strictEqual(thinkInstance.data.messages[0].content.includes('<think>'), false);
+assert.strictEqual(thinkInstance.data.messages[0].reasoning, 'User greeted the assistant. Reply briefly.');
+assert.ok(thinkInstance.data.messages[0].html.includes('Hello, how can I help?'));
+assert.strictEqual(thinkInstance.data.messages[0].reasoningExpanded, false);
+assert.strictEqual(thinkInstance.data.loading, false);
+assert.strictEqual(thinkInstance.data.hasStreamingContent, true);
 assert.strictEqual(saveCount, 1);
 
 const uploadInstance = {

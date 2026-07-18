@@ -31,7 +31,7 @@
       <text class="ai-empty-title">你好，我是 AI 助手</text>
       <text class="ai-empty-text">可以问我业务流程、单据操作和系统使用问题</text>
     </view>
-    <view wx:for="{{messages}}" wx:key="id" wx:if="{{item.content}}" id="msg-{{item.id}}" class="ai-message-item {{item.role === 'user' ? 'ai-msg-user' : 'ai-msg-ai'}}">
+    <view wx:for="{{messages}}" wx:key="id" wx:if="{{item.content || item.reasoning}}" id="msg-{{item.id}}" class="ai-message-item {{item.role === 'user' ? 'ai-msg-user' : 'ai-msg-ai'}}">
       <view wx:if="{{item.role === 'ai'}}" class="ai-message-avatar">
         <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
       </view>
@@ -39,7 +39,16 @@
         <!-- 用户消息：纯文本 -->
         <text wx:if="{{item.role === 'user'}}" class="ai-bubble-text" selectable="true">{{item.content}}</text>
         <!-- AI 消息：Markdown → rich-text 渲染 -->
-        <rich-text wx:else class="ai-bubble-md" nodes="{{item.html || item.content}}"></rich-text>
+        <block wx:else>
+          <view wx:if="{{item.reasoning}}" class="ai-reasoning-panel">
+            <view class="ai-reasoning-toggle" catchtap="onToggleReasoning" data-id="{{item.id}}">
+              <text class="ai-reasoning-title">{{item.reasoningExpanded ? '收起思考过程' : '查看思考过程'}}</text>
+              <text class="ai-reasoning-arrow">{{item.reasoningExpanded ? '⌃' : '⌄'}}</text>
+            </view>
+            <rich-text wx:if="{{item.reasoningExpanded}}" class="ai-reasoning-content" nodes="{{item.reasoningHtml || item.reasoning}}"></rich-text>
+          </view>
+          <rich-text wx:if="{{item.content}}" class="ai-bubble-md" nodes="{{item.html || item.content}}"></rich-text>
+        </block>
       </view>
       <view class="ai-bubble-meta">
         <text class="ai-bubble-time">{{item.time}}</text>
@@ -51,7 +60,7 @@
       </view>
     </view>
     <!-- 加载中 -->
-    <view class="ai-message-item ai-msg-ai" wx:if="{{loading}}">
+    <view class="ai-message-item ai-msg-ai" wx:if="{{loading && !hasStreamingContent}}">
       <view class="ai-message-avatar">
         <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
       </view>

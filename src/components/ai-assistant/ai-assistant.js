@@ -125,6 +125,42 @@ function markdownToHtml(md) {
   return out.join('');
 }
 
+function parseAssistantContent(content) {
+  var source = String(content || '');
+  var reasoning = [];
+  var answer = '';
+  var cursor = 0;
+  var pattern = /<think>([\s\S]*?)(<\/think>|$)/ig;
+  var match;
+
+  while ((match = pattern.exec(source)) !== null) {
+    answer += source.slice(cursor, match.index);
+    if (match[1]) reasoning.push(match[1].trim());
+    cursor = match.index + match[0].length;
+    if (!match[2]) {
+      cursor = source.length;
+      break;
+    }
+  }
+  answer += source.slice(cursor);
+
+  return {
+    answer: answer.replace(/<\/?think>/ig, '').trim(),
+    reasoning: reasoning.filter(Boolean).join('\n\n'),
+  };
+}
+
+function buildAssistantMessageView(rawContent, previousMessage) {
+  var parsed = parseAssistantContent(rawContent);
+  return {
+    content: parsed.answer,
+    html: markdownToHtml(parsed.answer),
+    reasoning: parsed.reasoning,
+    reasoningHtml: markdownToHtml(parsed.reasoning),
+    reasoningExpanded: previousMessage ? previousMessage.reasoningExpanded === true : false,
+  };
+}
+
 const aiService = require('../../services/ai');
 const apiService = require('../../services/api');
 const { AI_CONFIG } = require('../../config/ai');
@@ -164,6 +200,7 @@ Component({
     inputValue: '',
     // 等待AI回复
     loading: false,
+    hasStreamingContent: false,
     uploadedFile: null,
     uploadingFile: false,
     // 对话框显隐
@@ -387,6 +424,19 @@ Component({
       this.setData({ uploadedFile: null });
     },
 
+    onToggleReasoning(e) {
+      const id = Number(e.currentTarget.dataset.id);
+      const messages = this.data.messages.map(function (message) {
+        if (message.id !== id) return message;
+        return {
+          ...message,
+          reasoningExpanded: message.reasoningExpanded !== true,
+        };
+      });
+      this.setData({ messages: messages });
+      this._saveHistory();
+    },
+
     _uploadSelectedFile(file) {
       const that = this;
       const filePath = file.path || file.tempFilePath;
@@ -449,6 +499,7 @@ Component({
         messages,
         inputValue: '',
         loading: true,
+        hasStreamingContent: false,
         scrollToId: 'msg-' + userMsg.id,
       });
 
@@ -500,19 +551,26 @@ Component({
           chunk: String(chunk),
           streamedLength: streamedContent.length,
         });
+        var hasDisplayContent = false;
         const newMessages = that.data.messages.map(function (message) {
           if (message.id !== aiMsgId) return message;
+          var view = buildAssistantMessageView(streamedContent, message);
+          hasDisplayContent = !!(view.content || view.reasoning);
           return {
             id: message.id,
             role: 'ai',
-            content: streamedContent,
-            html: markdownToHtml(streamedContent),
+            content: view.content,
+            html: view.html,
+            reasoning: view.reasoning,
+            reasoningHtml: view.reasoningHtml,
+            reasoningExpanded: view.reasoningExpanded,
             time: message.time,
             _streaming: true,
           };
         });
         that.setData({
           messages: newMessages,
+          hasStreamingContent: hasDisplayContent,
           scrollToId: 'msg-bottom',
         });
       }
@@ -537,20 +595,26 @@ Component({
             streamedContent: streamedContent,
           });
         }
-        const finalContent = content || '（AI 未返回内容）';
+        const finalView = buildAssistantMessageView(content, null);
+        const finalContent = finalView.content || '（AI 未返回内容）';
         const newMessages = that.data.messages.map(function (message) {
           if (message.id !== aiMsgId) return message;
+          var view = finalView.reasoning ? finalView : buildAssistantMessageView(finalContent, message);
           return {
             id: message.id,
             role: 'ai',
-            content: finalContent,
-            html: markdownToHtml(finalContent),
+            content: view.content || finalContent,
+            html: view.html || markdownToHtml(finalContent),
+            reasoning: view.reasoning,
+            reasoningHtml: view.reasoningHtml,
+            reasoningExpanded: message.reasoningExpanded === true,
             time: message.time,
           };
         });
         that.setData({
           messages: newMessages,
           loading: false,
+          hasStreamingContent: !!(finalContent || finalView.reasoning),
           scrollToId: 'msg-' + aiMsgId,
         });
         that._saveHistory();
@@ -568,7 +632,7 @@ Component({
         const newMessages = that.data.messages.filter(function (message) {
           return message.id !== aiMsgId;
         });
-        that.setData({ messages: newMessages, loading: false });
+        that.setData({ messages: newMessages, loading: false, hasStreamingContent: false });
 
         let message = (err && err.message) || 'AI 服务暂不可用，请稍后重试';
         if (err && err.errMsg && err.errMsg.indexOf('timeout') > -1) {
@@ -646,6 +710,7 @@ Component({
             that.setData({
               messages: [],
               inputValue: '',
+              hasStreamingContent: false,
               uploadedFile: null,
               uploadingFile: false,
               _msgId: 0,
@@ -688,8 +753,13 @@ Component({
         if (saved && Array.isArray(saved)) {
           // 补全 AI 消息的 html 字段（兼容旧版本存储）
           const messages = saved.slice(-AI_CONFIG.MAX_HISTORY_MESSAGES).map(function (m) {
-            if (m.role === 'ai' && m.content && !m.html) {
-              m.html = markdownToHtml(m.content);
+            if (m.role === 'ai' && m.content) {
+              var view = buildAssistantMessageView(m.content, m);
+              m.content = view.content || m.content;
+              m.html = view.html || m.html || markdownToHtml(m.content);
+              m.reasoning = m.reasoning || view.reasoning;
+              m.reasoningHtml = m.reasoningHtml || view.reasoningHtml;
+              m.reasoningExpanded = m.reasoningExpanded === true;
             }
             return m;
           });
