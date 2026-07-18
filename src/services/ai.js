@@ -128,6 +128,27 @@ function extractText(data) {
   return extractTextWithDiagnostics(data).text;
 }
 
+function isWorkflowFinishedEvent(eventName) {
+  return String(eventName || '') === 'workflow_finished';
+}
+
+function mergeExtractedText(answer, text, difyEvent) {
+  if (!text) {
+    return { answer: answer, delta: '' };
+  }
+
+  if (isWorkflowFinishedEvent(difyEvent) && answer) {
+    if (text.indexOf(answer) === 0) {
+      return { answer: text, delta: '' };
+    }
+    if (answer.indexOf(text) === 0) {
+      return { answer: answer, delta: '' };
+    }
+  }
+
+  return { answer: answer + text, delta: text };
+}
+
 function streamMessage(query, options) {
   options = options || {};
   const app = getAppInstance();
@@ -247,10 +268,10 @@ function streamMessage(query, options) {
           textPreview: previewChunk(extraction.text, 500),
           accumulatedAnswerLength: answer.length + extraction.text.length,
         });
-        const text = extraction.text;
-        if (text) {
-          answer += text;
-          if (options.onDelta) options.onDelta(text, event);
+        const merge = mergeExtractedText(answer, extraction.text, eventSummary.difyEvent);
+        answer = merge.answer;
+        if (merge.delta) {
+          if (options.onDelta) options.onDelta(merge.delta, event);
         }
       });
     } catch (error) {

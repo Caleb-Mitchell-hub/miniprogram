@@ -105,6 +105,37 @@ async function testSendMessage() {
   assert.deepStrictEqual(result, { answer: 'inventory ok' });
 }
 
+async function testWorkflowFinishedDoesNotDuplicateStreamedText() {
+  global.getApp = () => ({ globalData: { baseUrl: 'https://example.test', token: '' } });
+  global.wx = createWxMock([
+    'data: {"event":"text_chunk","data":{"text":"hello "}}\n\n',
+    'data: {"event":"text_chunk","data":{"text":"world"}}\n\n',
+    'data: {"event":"workflow_finished","data":{"outputs":{"answer":"hello world"}}}\n\n',
+  ]);
+
+  const { sendMessageStream } = loadModule();
+  const deltas = [];
+
+  await new Promise((resolve, reject) => {
+    sendMessageStream('test query', {
+      onChunk(text) {
+        deltas.push(text);
+      },
+      onComplete(answer, result) {
+        try {
+          assert.deepStrictEqual(deltas, ['hello ', 'world']);
+          assert.strictEqual(answer, 'hello world');
+          assert.deepStrictEqual(result, { answer: 'hello world' });
+          resolve();
+        } catch (error) {
+          reject(error);
+        }
+      },
+      onError: reject,
+    });
+  });
+}
+
 async function testStreamDiagnostics() {
   const logs = [];
   global.getApp = () => ({
@@ -156,6 +187,7 @@ async function testStreamDiagnostics() {
 Promise.resolve()
   .then(testSendMessageStream)
   .then(testSendMessage)
+  .then(testWorkflowFinishedDoesNotDuplicateStreamedText)
   .then(testStreamDiagnostics)
   .then(() => {
     console.log('ai service tests passed');

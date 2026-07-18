@@ -149,6 +149,31 @@ function extractText(data: unknown): string {
   return extractTextWithDiagnostics(data).text;
 }
 
+function isWorkflowFinishedEvent(eventName: unknown): boolean {
+  return String(eventName || '') === 'workflow_finished';
+}
+
+function mergeExtractedText(
+  answer: string,
+  text: string,
+  difyEvent: unknown,
+): { answer: string; delta: string } {
+  if (!text) {
+    return { answer, delta: '' };
+  }
+
+  if (isWorkflowFinishedEvent(difyEvent) && answer) {
+    if (text.indexOf(answer) === 0) {
+      return { answer: text, delta: '' };
+    }
+    if (answer.indexOf(text) === 0) {
+      return { answer, delta: '' };
+    }
+  }
+
+  return { answer: answer + text, delta: text };
+}
+
 export function streamMessage(query: string, options: StreamMessageOptions = {}): WechatMiniprogram.RequestTask {
   const app = getAppInstance();
   const token = app?.globalData?.token || wx.getStorageSync('token');
@@ -270,10 +295,10 @@ export function streamMessage(query: string, options: StreamMessageOptions = {})
           textPreview: previewChunk(extraction.text, 500),
           accumulatedAnswerLength: answer.length + extraction.text.length,
         });
-        const text = extraction.text;
-        if (text) {
-          answer += text;
-          options.onDelta?.(text, event);
+        const merge = mergeExtractedText(answer, extraction.text, eventSummary.difyEvent);
+        answer = merge.answer;
+        if (merge.delta) {
+          options.onDelta?.(merge.delta, event);
         }
       });
     } catch (error) {
