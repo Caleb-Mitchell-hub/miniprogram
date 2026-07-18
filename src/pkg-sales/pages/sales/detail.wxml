@@ -1,5 +1,24 @@
 <!-- 销售订单详情页 -->
-<view class="page-container">
+<view class="page-container sales-detail-page">
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon">
+      <text>单</text>
+    </view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.orderNo}}</text>
+      <text class="detail-hero-customer">{{order.customerName}}</text>
+      <view class="detail-hero-tags">
+        <text>销售订单</text>
+        <text>{{order.warehouseName || '-'}}</text>
+        <text>{{order.creatorName || '-'}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">订单金额</text>
+      <text class="detail-amount">¥{{order.totalAmount}}</text>
+    </view>
+  </view>
   <!-- 单据信息 -->
   <view class="section">
     <view class="section-title">单据信息</view>

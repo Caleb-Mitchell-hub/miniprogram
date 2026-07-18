@@ -1,4 +1,31 @@
-<view class="page-container">
+<view class="page-container sales-create-page">
+  <view class="sales-form-hero">
+    <view class="hero-icon-card">
+      <text class="hero-icon-text">单</text>
+    </view>
+    <view class="hero-copy">
+      <text class="hero-title">新增销售订单</text>
+      <text class="hero-subtitle">填写客户、出库与商品明细</text>
+    </view>
+    <view class="hero-status-pill">草稿</view>
+  </view>
+
+  <view class="form-step-bar">
+    <view class="step-item active">
+      <text class="step-dot">1</text>
+      <text class="step-text">基础信息</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <text class="step-dot">2</text>
+      <text class="step-text">商品明细</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <text class="step-dot">3</text>
+      <text class="step-text">收款附件</text>
+    </view>
+  </view>
   <!-- 表单区域 -->
   <scroll-view scroll-y class="form-scroll">
     <view class="form-section">

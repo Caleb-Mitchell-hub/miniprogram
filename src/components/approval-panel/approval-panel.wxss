@@ -323,6 +323,131 @@
   visibility: visible;
 }
 
+/* Evergreen 审批流样式统一 */
+.approval-panel-wrapper .toggle-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: -6rpx 0 20rpx rgba(16, 185, 129, 0.24);
+}
+
+.approval-panel-wrapper .side-panel {
+  width: 640rpx;
+  right: -640rpx;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.12) 0, transparent 260rpx),
+    #F6F8F7;
+  box-shadow: -14rpx 0 44rpx rgba(15, 23, 42, 0.16);
+}
+
+.approval-panel-wrapper .panel-content {
+  padding: 28rpx;
+}
+
+.approval-panel-wrapper .panel-header {
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
+  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.approval-panel-wrapper .panel-title {
+  color: #0F172A;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.approval-panel-wrapper .current-node,
+.approval-panel-wrapper .process-diagram,
+.approval-panel-wrapper .process-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.approval-panel-wrapper .current-node {
+  padding: 24rpx;
+}
+
+.approval-panel-wrapper .node-status-box.approved {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.approval-panel-wrapper .node-status-box.pending {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-panel-wrapper .node-task-name {
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.approval-panel-wrapper .node-assignee,
+.approval-panel-wrapper .item-assignee,
+.approval-panel-wrapper .item-time,
+.approval-panel-wrapper .item-comment {
+  color: #64748B;
+}
+
+.approval-panel-wrapper .reminder-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.22);
+}
+
+.approval-panel-wrapper .process-diagram {
+  padding: 18rpx;
+  background: #FFFFFF;
+}
+
+.approval-panel-wrapper .process-list {
+  padding: 26rpx 20rpx 4rpx;
+}
+
+.approval-panel-wrapper .process-item.current {
+  border: 1rpx solid #FDBA74;
+  background: linear-gradient(135deg, rgba(255, 247, 237, 0.96), rgba(255, 255, 255, 0.96));
+}
+
+.approval-panel-wrapper .indicator-dot.SUBMIT,
+.approval-panel-wrapper .indicator-dot.APPROVE,
+.approval-panel-wrapper .indicator-dot.FINISH {
+  background: #10B981;
+  box-shadow: 0 0 0 6rpx rgba(16, 185, 129, 0.12);
+}
+
+.approval-panel-wrapper .indicator-dot.PENDING {
+  background: #F97316;
+  box-shadow: 0 0 0 6rpx rgba(249, 115, 22, 0.14);
+}
+
+.approval-panel-wrapper .indicator-line {
+  background: #D1FAE5;
+}
+
+.approval-panel-wrapper .item-node-name {
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.approval-panel-wrapper .item-status-tag.SUBMIT,
+.approval-panel-wrapper .item-status-tag.APPROVE,
+.approval-panel-wrapper .item-status-tag.FINISH {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.approval-panel-wrapper .item-status-tag.PENDING {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-panel-wrapper .mask.show {
+  background: rgba(15, 23, 42, 0.42);
+}
+
 /* 审批历史时间轴 - 兼容旧样式 */
 .approval-timeline {
   display: none;
