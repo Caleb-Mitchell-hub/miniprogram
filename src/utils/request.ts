@@ -3,9 +3,12 @@
  * 基于微信 wx.request Promise 化
  * 关键：在 wx.request 前用 cleanParams 过滤 undefined / 空字符串 / 空数组，
  *      避免 wx.request 序列化为字符串 "undefined" 导致后端 TypeMismatchException
+ *
+ * 端口/地址配置统一来自 src/config/env，App 未挂载时也能兜底。
  */
 
 import { cleanParams } from './params';
+import { BASE_URL } from '../config/env';
 
 interface RequestOptions {
   url: string;
@@ -62,7 +65,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
     header['Content-Type'] = 'application/json';
   }
   
-  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
+  const baseUrl = app?.globalData?.baseUrl || BASE_URL;
   const fullUrl = url.startsWith('http') ? url : baseUrl + url;
   const startTime = Date.now();
 

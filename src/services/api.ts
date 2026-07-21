@@ -4,6 +4,7 @@
  */
 
 import { get, post, put, del } from '../utils/request';
+import { BASE_URL } from '../config/env';
 const AUTH_REQUEST_TIMEOUT = 30000;
 
 // ============ 认证模块 ============
@@ -1098,7 +1099,7 @@ export function uploadImage(filePath: string, bizType: string = 'PRODUCT', bizId
     app = null;
   }
   const token = app?.globalData?.token || wx.getStorageSync('token');
-  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
+  const baseUrl = app?.globalData?.baseUrl || BASE_URL;
   const formData: Record<string, string> = {
     bizType: String(bizType || 'PRODUCT'),
   };

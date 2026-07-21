@@ -5,6 +5,7 @@ exports.sendMessage = sendMessage;
 exports.sendMessageStream = sendMessageStream;
 exports.streamMessage = streamMessage;
 const ai_1 = require("../config/ai");
+const env_1 = require("../config/env");
 const sse_1 = require("../utils/sse");
 
 function getAppInstance() {
@@ -175,7 +176,7 @@ function streamMessage(query, options) {
   if (options.userId) data.user_id = options.userId;
   if (options.conversationId) data.conversation_id = options.conversationId;
 
-  const baseUrl = (app && app.globalData && app.globalData.baseUrl) || 'http://10.126.68.69:8093';
+  const baseUrl = (app && app.globalData && app.globalData.baseUrl) || env_1.BASE_URL;
   const url = ai_1.AI_CONFIG.API_PATH.startsWith('http') ? ai_1.AI_CONFIG.API_PATH : baseUrl + ai_1.AI_CONFIG.API_PATH;
   debugLog(app, '[AI assistant][stream] request start', {
     requestId: requestId,

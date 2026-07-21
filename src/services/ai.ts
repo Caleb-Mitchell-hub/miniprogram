@@ -1,4 +1,5 @@
 import { AI_CONFIG } from '../config/ai';
+import { BASE_URL } from '../config/env';
 import { SseEvent, SseParser } from '../utils/sse';
 
 export interface AiChatResponse {
@@ -199,7 +200,7 @@ export function streamMessage(query: string, options: StreamMessageOptions = {})
   if (options.userId) data.user_id = options.userId;
   if (options.conversationId) data.conversation_id = options.conversationId;
 
-  const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
+  const baseUrl = app?.globalData?.baseUrl || BASE_URL;
   const url = AI_CONFIG.API_PATH.startsWith('http') ? AI_CONFIG.API_PATH : baseUrl + AI_CONFIG.API_PATH;
 
   debugLog(app, '[AI assistant][stream] request start', {

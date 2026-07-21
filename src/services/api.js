@@ -243,6 +243,7 @@ exports.getSalaryRecordList = getSalaryRecordList;
 exports.generateSalaryRecord = generateSalaryRecord;
 exports.markSalaryPaid = markSalaryPaid;
 const request_1 = require("../utils/request");
+const env_1 = require("../config/env");
 const AUTH_REQUEST_TIMEOUT = 30000;
 // ============ 认证模块 ============
 /**
@@ -1346,7 +1347,7 @@ function uploadImage(filePath, bizType = 'PRODUCT', bizId) {
         app = null;
     }
     const token = app?.globalData?.token || wx.getStorageSync('token');
-    const baseUrl = app?.globalData?.baseUrl || 'http://10.126.68.69:8093';
+    const baseUrl = app?.globalData?.baseUrl || env_1.BASE_URL;
     const formData = { bizType: String(bizType || 'PRODUCT') };
     const normalizedBizId = Number(bizId);
     if (Number.isFinite(normalizedBizId) && normalizedBizId > 0) {

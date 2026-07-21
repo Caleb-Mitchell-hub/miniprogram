@@ -11,6 +11,7 @@ exports.post = post;
 exports.put = put;
 exports.del = del;
 var params_1 = require("./params");
+var env_1 = require("../config/env");
 
 // 获取 app 实例（延迟获取，避免模块加载时 app 未初始化）
 function getAppInstance() {
@@ -113,7 +114,7 @@ function request(options) {
         header['Content-Type'] = 'application/json';
     }
 
-    var baseUrl = globalData.baseUrl || 'http://10.126.68.69:8093';
+    var baseUrl = globalData.baseUrl || env_1.BASE_URL;
     var fullUrl = url.startsWith('http') ? url : baseUrl + url;
     var startTime = Date.now();
 

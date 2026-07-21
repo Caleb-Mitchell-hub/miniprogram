@@ -1,23 +1,20 @@
 /**
  * app.ts
  * 应用入口
+ *
+ * 所有环境配置（端口、URL、DEBUG 开关）统一从 config/env 读取，
+ * 不再在多个文件中重复硬编码（参见 docs/DEBUG_2026-07-03_端口修正与销售列表Bug.md）
  */
+
+import { ENV_CONFIG } from './config/env';
 
 App<IAppOption>({
   globalData: {
-    // ==================== 环境配置 ====================
-    // DEBUG: true  - 使用内网地址（模拟器调试）
-    // DEBUG: false - 使用公网地址（真机调试/正式版）
-    DEBUG: true,
-
-    // 内网地址（模拟器 / 同局域网真机调试用）
-    INTERNAL_URL: 'http://172.177.3.43:8093',
-
-    // 公网地址（真机调试/正式版 - 需要内网穿透）
-    EXTERNAL_URL: 'http://112.74.98.147:8090',
-
-    // 当前使用的API地址（根据DEBUG自动选择）
-    baseUrl: 'http://172.177.3.43:8093',
+    // ==================== 环境配置（来源：src/config/env.ts） ====================
+    DEBUG: ENV_CONFIG.DEBUG,
+    INTERNAL_URL: ENV_CONFIG.INTERNAL_URL,
+    EXTERNAL_URL: ENV_CONFIG.EXTERNAL_URL,
+    baseUrl: ENV_CONFIG.baseUrl,
 
     token: '',
     userInfo: null,
@@ -29,11 +26,10 @@ App<IAppOption>({
   },
 
   onLaunch() {
-    // 根据DEBUG模式设置API地址
-    const baseUrl = this.globalData.DEBUG
+    // 根据DEBUG模式刷新API地址（来源：src/config/env）
+    this.globalData.baseUrl = this.globalData.DEBUG
       ? this.globalData.INTERNAL_URL
       : this.globalData.EXTERNAL_URL;
-    this.globalData.baseUrl = baseUrl;
 
     const token = wx.getStorageSync('token');
     const userInfo = wx.getStorageSync('userInfo');
