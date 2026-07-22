@@ -488,3 +488,6 @@
 }
 
 .sales-return-create-page .goods-option.selected {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
