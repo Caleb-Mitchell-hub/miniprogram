@@ -1,52 +1,89 @@
 <view class="page-container transfer-list-page">
-  <!-- 搜索区域 -->
-  <view class="search-section">
-    <view class="search-row">
-      <view class="search-item">
-        <text class="search-label">单据状态</text>
-        <picker class="search-picker" bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusList}}">
-          <view class="picker-value">
-            <text>{{statusLabel}}</text>
-            <text class="arrow">▼</text>
-          </view>
-        </picker>
+  <view class="hero-section">
+    <view class="hero-head">
+      <view>
+        <text class="hero-title">调拨单</text>
+        <text class="hero-subtitle">仓库调拨查询与执行跟踪</text>
       </view>
-      <view class="search-item">
-        <text class="search-label">单据编码</text>
-        <input class="search-input" placeholder="请输入单据编码" bindinput="onOrderNoInput" value="{{orderNo}}" />
+      <view class="hero-badge">
+        <text class="hero-badge-dot"></text>
+        <text>调拨台账</text>
       </view>
     </view>
-    <view class="search-row">
-      <view class="search-item">
-        <text class="search-label">制单时间</text>
-        <picker class="search-picker" mode="date" bindchange="onDateChange">
-          <view class="picker-value">
-            <text>{{dateLabel}}</text>
-            <text class="arrow">▼</text>
-          </view>
-        </picker>
+  </view>
+  <view class="query-shell">
+    <view class="quick-search-row">
+      <view class="quick-search-box">
+        <text class="quick-search-icon">⌕</text>
+        <input class="quick-search-input" placeholder="搜索单号 / 仓库" bindinput="onOrderNoInput" value="{{orderNo}}" />
       </view>
-      <view class="search-item">
-        <text class="search-label">调出仓库</text>
-        <input class="search-input" placeholder="请输入仓库名称" bindinput="onWarehouseInput" value="{{warehouseName}}" />
+      <view class="filter-toggle" bindtap="openFilterPopup">
+        <text class="filter-toggle-icon">▽</text>
+        <text>筛选</text>
       </view>
     </view>
-    <view class="search-row">
-      <view class="search-item full">
-        <text class="search-label">金额范围</text>
-        <view class="amount-range">
-          <input class="search-input small" placeholder="最小金额" bindinput="onAmountMinInput" value="{{amountMin}}" />
-          <text class="range-separator">-</text>
-          <input class="search-input small" placeholder="最大金额" bindinput="onAmountMaxInput" value="{{amountMax}}" />
+    <view class="filter-chip-row">
+      <text class="filter-chip">{{statusLabel}}</text>
+      <text class="filter-chip">{{dateLabel}}</text>
+      <text class="filter-collapse-text">{{showFilterPopup ? '已展开筛选条件' : '已收起筛选条件'}}</text>
+    </view>
+  </view>
+  <view class="filter-popup-mask" wx:if="{{showFilterPopup}}" bindtap="closeFilterPopup"></view>
+  <view class="filter-popup-panel" wx:if="{{showFilterPopup}}">
+    <view class="filter-popup-header">
+      <text class="filter-popup-title">筛选调拨单</text>
+      <view class="filter-popup-close" bindtap="closeFilterPopup">×</view>
+    </view>
+    <view class="filter-popup-body">
+      <view class="search-section">
+        <view class="search-row">
+          <view class="search-item">
+            <text class="search-label">单据状态</text>
+            <picker class="search-picker" bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusList}}">
+              <view class="picker-value">
+                <text>{{statusLabel}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <view class="search-item">
+            <text class="search-label">单据编码</text>
+            <input class="search-input" placeholder="请输入单据编码" bindinput="onOrderNoInput" value="{{orderNo}}" />
+          </view>
         </view>
-      </view>
-    </view>
-    <view class="search-actions">
-      <view class="search-btn reset" bindtap="onReset">
-        <text>重置</text>
-      </view>
-      <view class="search-btn query" bindtap="onSearch">
-        <text>查询</text>
+        <view class="search-row">
+          <view class="search-item">
+            <text class="search-label">制单时间</text>
+            <picker class="search-picker" mode="date" bindchange="onDateChange">
+              <view class="picker-value">
+                <text>{{dateLabel}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <view class="search-item">
+            <text class="search-label">调出仓库</text>
+            <input class="search-input" placeholder="请输入仓库名称" bindinput="onWarehouseInput" value="{{warehouseName}}" />
+          </view>
+        </view>
+        <view class="search-row">
+          <view class="search-item full">
+            <text class="search-label">金额范围</text>
+            <view class="amount-range">
+              <input class="search-input small" placeholder="最小金额" bindinput="onAmountMinInput" value="{{amountMin}}" />
+              <text class="range-separator">-</text>
+              <input class="search-input small" placeholder="最大金额" bindinput="onAmountMaxInput" value="{{amountMax}}" />
+            </view>
+          </view>
+        </view>
+        <view class="search-actions">
+          <view class="search-btn reset" bindtap="onReset">
+            <text>重置</text>
+          </view>
+          <view class="search-btn query" bindtap="onSearch">
+            <text>查询</text>
+          </view>
+        </view>
       </view>
     </view>
   </view>
