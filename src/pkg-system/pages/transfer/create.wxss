@@ -259,3 +259,270 @@
   justify-content: center;
   height: 50px;
 }
+
+/* 调拨单新增页：Evergreen 企业风统一 */
+.transfer-create-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
+  box-sizing: border-box;
+}
+
+.transfer-create-page .purchase-form-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.transfer-create-page .purchase-form-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  pointer-events: none;
+}
+
+.transfer-create-page .hero-icon-card {
+  position: relative;
+  z-index: 1;
+  width: 82rpx;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.transfer-create-page .hero-icon-text {
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.transfer-create-page .hero-title {
+  display: block;
+  color: #0F172A;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .hero-subtitle {
+  display: block;
+  margin-top: 6rpx;
+  color: #64748B;
+  font-size: 23rpx;
+}
+
+.transfer-create-page .hero-status-pill {
+  position: relative;
+  z-index: 1;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .form-step-bar {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 44rpx 8rpx;
+}
+
+.transfer-create-page .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #94A3B8;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.transfer-create-page .step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  line-height: 46rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.transfer-create-page .step-item.active {
+  color: #059669;
+}
+
+.transfer-create-page .step-item.active .step-dot {
+  border-color: #10B981;
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 18rpx rgba(16, 185, 129, 0.22);
+}
+
+.transfer-create-page .step-line {
+  flex: 1;
+  height: 2rpx;
+  margin: 0 18rpx 34rpx;
+  background: #DDE5E1;
+}
+
+.transfer-create-page .form {
+  padding: 14rpx 24rpx;
+}
+
+.transfer-create-page .form-item {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.transfer-create-page .form-label {
+  color: #64748B;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.transfer-create-page .form-value {
+  color: #0F172A;
+  font-weight: 700;
+  font-size: 28rpx;
+}
+
+.transfer-create-page .form-value.placeholder {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.transfer-create-page .arrow-icon {
+  color: #94A3B8;
+}
+
+.transfer-create-page .form-textarea {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.transfer-create-page .form-section {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.transfer-create-page .section-title {
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .add-product-btn {
+  color: #10B981;
+  font-weight: 600;
+  font-size: 26rpx;
+}
+
+.transfer-create-page .product-name {
+  color: #0F172A;
+  font-weight: 700;
+  font-size: 28rpx;
+}
+
+.transfer-create-page .product-code {
+  color: #94A3B8;
+  font-size: 24rpx;
+}
+
+.transfer-create-page .qty-label {
+  color: #94A3B8;
+  font-size: 24rpx;
+}
+
+.transfer-create-page .qty-input {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 14rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.transfer-create-page .remove-icon {
+  color: #EF4444;
+}
+
+.transfer-create-page .empty-products {
+  color: #94A3B8;
+}
+
+.transfer-create-page .bottom-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.transfer-create-page .info-label {
+  color: #94A3B8;
+  font-size: 24rpx;
+}
+
+.transfer-create-page .info-value {
+  color: #059669;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.transfer-create-page .btn {
+  border-radius: 999rpx;
+  font-weight: 700;
+}
+
+.transfer-create-page .btn-cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.transfer-create-page .btn-save {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.transfer-create-page .btn-submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}

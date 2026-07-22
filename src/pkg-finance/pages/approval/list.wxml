@@ -1,4 +1,4 @@
-<view class="approval-page">
+<view class="approval-page approval-list-page">
   <view class="page-header">
     <view>
       <text class="page-title">审批中心</text>

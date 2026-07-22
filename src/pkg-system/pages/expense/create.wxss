@@ -417,3 +417,341 @@
   background: linear-gradient(135deg, #667EEA, #764BA2);
   color: #FFFFFF;
 }
+
+/* 费用单新增页：Evergreen 企业风统一 */
+.expense-create-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
+  box-sizing: border-box;
+}
+
+.expense-create-page .purchase-form-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.expense-create-page .purchase-form-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  pointer-events: none;
+}
+
+.expense-create-page .hero-icon-card {
+  position: relative;
+  z-index: 1;
+  width: 82rpx;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.expense-create-page .hero-icon-text {
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.expense-create-page .hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-create-page .hero-title {
+  display: block;
+  color: #0F172A;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.expense-create-page .hero-subtitle {
+  display: block;
+  margin-top: 6rpx;
+  color: #64748B;
+  font-size: 23rpx;
+}
+
+.expense-create-page .hero-status-pill {
+  position: relative;
+  z-index: 1;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.expense-create-page .form-step-bar {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 44rpx 8rpx;
+}
+
+.expense-create-page .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #94A3B8;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.expense-create-page .step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  line-height: 46rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.expense-create-page .step-item.active {
+  color: #059669;
+}
+
+.expense-create-page .step-item.active .step-dot {
+  border-color: #10B981;
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 18rpx rgba(16, 185, 129, 0.22);
+}
+
+.expense-create-page .step-line {
+  flex: 1;
+  height: 2rpx;
+  margin: 0 18rpx 34rpx;
+  background: #DDE5E1;
+}
+
+.expense-create-page .form-section {
+  padding: 14rpx 24rpx;
+}
+
+.expense-create-page .form-group {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+  margin-bottom: 20rpx;
+}
+
+.expense-create-page .form-title {
+  position: relative;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  padding-bottom: 14rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.expense-create-page .form-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
+}
+
+.expense-create-page .form-label {
+  color: #64748B;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.expense-create-page .form-value {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.expense-create-page .form-value.gray {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.expense-create-page .form-picker {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #F8FAFC;
+}
+
+.expense-create-page .picker-value {
+  color: #1E293B;
+  font-size: 26rpx;
+}
+
+.expense-create-page .picker-value .placeholder {
+  color: #94A3B8;
+}
+
+.expense-create-page .picker-value .arrow {
+  color: #94A3B8;
+}
+
+.expense-create-page .form-textarea {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 26rpx;
+  padding: 18rpx 20rpx;
+  line-height: 1.6;
+  min-height: 120rpx;
+}
+
+.expense-create-page .form-input {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 14rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.expense-create-page .table-header {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.expense-create-page .table-cell {
+  font-weight: 700;
+}
+
+.expense-create-page .table-cell.amount-header,
+.expense-create-page .table-cell.subject-header,
+.expense-create-page .table-cell.object-header,
+.expense-create-page .table-cell.action-header {
+  color: #FFFFFF;
+}
+
+.expense-create-page .table-input {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 10rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.expense-create-page .add-row-btn {
+  border: 1rpx dashed #A7F3D0;
+  background: #ECFDF5;
+  border-radius: 14rpx;
+}
+
+.expense-create-page .add-row-btn .add-icon,
+.expense-create-page .add-row-btn .add-text {
+  color: #059669;
+  font-weight: 600;
+}
+
+.expense-create-page .expense-table {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+}
+
+.expense-create-page .expense-summary {
+  border: 1rpx solid rgba(16, 185, 129, 0.18);
+  border-radius: 20rpx;
+  background:
+    radial-gradient(circle at 84% 50%, rgba(16, 185, 129, 0.22), transparent 180rpx),
+    linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
+  padding: 28rpx 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.expense-create-page .summary-label {
+  color: #047857;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.expense-create-page .summary-value {
+  color: #F97316;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.expense-create-page .summary-count {
+  background: #ECFDF5;
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+}
+
+.expense-create-page .count-text {
+  color: #047857;
+  font-weight: 700;
+  font-size: 24rpx;
+}
+
+.expense-create-page .bottom-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.expense-create-page .btn {
+  border-radius: 999rpx;
+  font-weight: 700;
+}
+
+.expense-create-page .btn-cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.expense-create-page .btn-save {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.expense-create-page .btn-submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.expense-create-page .upload-add {
+  border: 2rpx dashed #A7F3D0;
+  background: #ECFDF5;
+}
+
+.expense-create-page .upload-add .add-icon {
+  color: #059669;
+}
+
+.expense-create-page .upload-hint {
+  color: #94A3B8;
+}

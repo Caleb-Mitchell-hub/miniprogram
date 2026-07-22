@@ -642,3 +642,126 @@ page {
   font-size: 24rpx;
   color: var(--text-secondary);
 }
+
+/* 审批中心列表：Evergreen 企业风统一 */
+.approval-list-page {
+  --primary: #10B981;
+  --primary-soft: #ECFDF5;
+  --success: #059669;
+  --warning: #F97316;
+  --warning-soft: #FFF7ED;
+}
+
+.approval-list-page .summary-card.accent {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.approval-list-page .segment-item.active {
+  background: #10B981;
+}
+
+.approval-list-page .segment-badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.approval-list-page .segment-item.active .segment-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.approval-list-page .filter-trigger.active {
+  background: #ECFDF5;
+}
+
+.approval-list-page .filter-trigger.active .filter-trigger-label {
+  color: #059669;
+}
+
+.approval-list-page .filter-chip.active {
+  background: #10B981;
+}
+
+.approval-list-page .dropdown-btn.confirm {
+  background: #10B981;
+}
+
+.approval-list-page .dropdown-reset {
+  color: #10B981;
+}
+
+.approval-list-page .checkbox-box.checked {
+  background: #10B981;
+  border-color: #10B981;
+}
+
+.approval-list-page .biz-PURCHASE,
+.approval-list-page .biz-PURCHASE_REQUISITION {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-list-page .biz-SALES,
+.approval-list-page .biz-SALES_RETURN {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.approval-list-page .biz-STOCK_IN,
+.approval-list-page .biz-STOCK_OUT,
+.approval-list-page .biz-TRANSFER {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.approval-list-page .biz-PAYMENT,
+.approval-list-page .biz-RECEIPT,
+.approval-list-page .biz-EXPENSE {
+  background: #F3F4F6;
+  color: #475569;
+}
+
+.approval-list-page .meta-value.highlight {
+  color: #059669;
+}
+
+.approval-list-page .record-action.primary {
+  background: #10B981;
+}
+
+.approval-list-page .loading-line {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.approval-list-page .loading-line::after {
+  background: #10B981;
+}
+
+.approval-list-page .empty-seal {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.approval-list-page .approval-card.approved {
+  border-left-color: #10B981;
+}
+
+.approval-list-page .status-badge.pending {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-list-page .status-badge.approved {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.approval-list-page .status-badge.rejected {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.approval-list-page .biz-pill {
+  background: #F3F4F6;
+  color: #475569;
+}

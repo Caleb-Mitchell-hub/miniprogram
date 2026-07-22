@@ -1,4 +1,21 @@
-<view class="page-container">
+<view class="page-container transfer-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon"><text>调</text></view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.transferNo || order.orderNo || order.billNo}}</text>
+      <text class="detail-hero-customer">{{order.fromWarehouseName || ''}} → {{order.toWarehouseName || ''}}</text>
+      <view class="detail-hero-tags">
+        <text>调拨单</text>
+        <text>{{order.createdAt || ''}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">总数量</text>
+      <text class="detail-amount">{{order.totalQuantity || 0}} 件</text>
+    </view>
+  </view>
   <!-- 顶部状态栏 -->
   <view class="status-bar status-{{order.status}}">
     <view class="status-info">
