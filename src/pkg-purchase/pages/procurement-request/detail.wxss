@@ -325,14 +325,13 @@
   font-size: 24rpx;
 }
 
-/* 采购申请详情页：Evergreen 企业风统一 */
+/* 销售订单详情页：Evergreen 企业风统一 */
 .procurement-request-detail-page {
   min-height: 100vh;
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
     linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
   padding-bottom: 138rpx;
-  box-sizing: border-box;
 }
 
 .procurement-request-detail-page .detail-hero-card {
@@ -418,27 +417,11 @@
   font-weight: 800;
 }
 
+.procurement-request-detail-page .detail-status.CONFIRMED,
 .procurement-request-detail-page .detail-status.SUBMITTED,
-.procurement-request-detail-page .detail-status.PENDING,
-.procurement-request-detail-page .detail-status.CONFIRMED {
+.procurement-request-detail-page .detail-status.PENDING {
   background: #FFF7ED;
   color: #F97316;
-}
-
-.procurement-request-detail-page .detail-status.APPROVED {
-  background: #ECFDF5;
-  color: #059669;
-}
-
-.procurement-request-detail-page .detail-status.REJECTED,
-.procurement-request-detail-page .detail-status.CANCELLED {
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
-.procurement-request-detail-page .detail-status.CONVERTED {
-  background: #EEF2FF;
-  color: #6366F1;
 }
 
 .procurement-request-detail-page .detail-amount-label {
@@ -480,58 +463,56 @@
   background: #10B981;
 }
 
-.procurement-request-detail-page .section-subtitle {
-  color: #64748B;
-}
-
 .procurement-request-detail-page .info-card,
-.procurement-request-detail-page .goods-list {
+.procurement-request-detail-page .goods-list,
+.procurement-request-detail-page .attachment-list,
+.procurement-request-detail-page .approval-list {
   border: 1rpx solid rgba(15, 23, 42, 0.06);
   border-radius: 28rpx;
   background: #FFFFFF;
   box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-  margin-top: 0;
 }
 
 .procurement-request-detail-page .info-row {
   border-bottom-color: #E2E8F0;
 }
 
-.procurement-request-detail-page .info-label {
+.procurement-request-detail-page .info-label,
+.procurement-request-detail-page .goods-label,
+.procurement-request-detail-page .section-subtitle {
   color: #64748B;
-  font-size: 24rpx;
 }
 
-.procurement-request-detail-page .info-value {
+.procurement-request-detail-page .info-value,
+.procurement-request-detail-page .goods-name,
+.procurement-request-detail-page .approver-name {
   color: #0F172A;
   font-weight: 700;
 }
 
-.procurement-request-detail-page .info-value.link {
-  color: #059669;
-  font-weight: 700;
-}
-
-.procurement-request-detail-page .goods-name {
-  color: #0F172A;
-  font-weight: 700;
-}
-
-.procurement-request-detail-page .goods-sku {
-  color: #94A3B8;
-}
-
-.procurement-request-detail-page .goods-label {
-  color: #94A3B8;
-}
-
-.procurement-request-detail-page .goods-value {
-  color: #475569;
-}
-
+.procurement-request-detail-page .info-value.account,
 .procurement-request-detail-page .goods-value.amount {
   color: #F97316;
-  font-weight: 800;
+}
+
+.procurement-request-detail-page .attachment-icon,
+.procurement-request-detail-page .approval-avatar {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.procurement-request-detail-page .add-attachment {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+}
+
+.procurement-request-detail-page .add-attachment .add-icon,
+.procurement-request-detail-page .add-attachment .add-text {
+  color: #047857;
+}
+
+.procurement-request-detail-page .approval-status.APPROVED {
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .procurement-request-detail-page .action-bar {
@@ -544,32 +525,11 @@
   border-radius: 999rpx;
 }
 
-.procurement-request-detail-page .action-btn.delete {
-  border: 1rpx solid #FECACA;
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
-.procurement-request-detail-page .action-btn.edit {
-  border: 1rpx solid #A7F3D0;
-  background: #ECFDF5;
-  color: #047857;
-}
-
-.procurement-request-detail-page .action-btn.submit {
+.procurement-request-detail-page .action-btn.submit,
+.procurement-request-detail-page .action-btn.return {
   background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
 
+.procurement-request-detail-page .action-btn.edit,
 .procurement-request-detail-page .action-btn.withdraw {
-  border: 1rpx solid #E2E8F0;
-  background: #FFFFFF;
-  color: #475569;
-}
-
-.procurement-request-detail-page .action-btn.convert {
-  background: linear-gradient(135deg, #6366F1, #4F46E5);
-  color: #FFFFFF;
-  box-shadow: 0 12rpx 26rpx rgba(99, 102, 241, 0.24);
-}

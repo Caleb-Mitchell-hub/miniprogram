@@ -294,18 +294,19 @@
   font-weight: 600;
 }
 
-/* 采购申请新增页：Evergreen 企业风统一 */
+/* 销售订单新增页：Evergreen 企业风统一 */
 .procurement-request-create-page {
+  height: 100vh;
   min-height: 100vh;
+  overflow: hidden;
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
     linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
-  padding-bottom: 138rpx;
-  box-sizing: border-box;
 }
 
 .procurement-request-create-page .purchase-form-hero {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 22rpx;
@@ -384,9 +385,10 @@
 }
 
 .procurement-request-create-page .form-step-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  margin: 20rpx 44rpx 8rpx;
+  margin: 20rpx 44rpx 12rpx;
 }
 
 .procurement-request-create-page .step-item {
@@ -428,20 +430,37 @@
   background: #DDE5E1;
 }
 
-.procurement-request-create-page .section {
-  padding: 14rpx 24rpx;
+.procurement-request-create-page .form-scroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 0;
 }
 
-.procurement-request-create-page .section-title {
+.procurement-request-create-page .form-section {
+  padding: 12rpx 24rpx 132rpx;
+}
+
+.procurement-request-create-page .form-group {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.procurement-request-create-page .form-title {
   position: relative;
-  margin-bottom: 16rpx;
-  padding-left: 20rpx;
+  margin-bottom: 22rpx;
+  padding: 0 0 0 20rpx;
+  border-bottom: none;
   color: #0F172A;
   font-size: 31rpx;
   font-weight: 800;
 }
 
-.procurement-request-create-page .section-title::before {
+.procurement-request-create-page .form-title::before {
   content: '';
   position: absolute;
   left: 0;
@@ -452,127 +471,83 @@
   background: #10B981;
 }
 
-.procurement-request-create-page .section-subtitle {
-  color: #64748B;
-}
-
-.procurement-request-create-page .info-card,
-.procurement-request-create-page .goods-list,
-.procurement-request-create-page .remark-card {
-  border: 1rpx solid rgba(15, 23, 42, 0.06);
-  border-radius: 28rpx;
-  background: #FFFFFF;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-}
-
-.procurement-request-create-page .info-row {
-  border-bottom-color: #E2E8F0;
-}
-
-.procurement-request-create-page .info-label {
+.procurement-request-create-page .form-label {
   color: #64748B;
   font-size: 24rpx;
 }
 
-.procurement-request-create-page .info-value {
-  color: #0F172A;
+.procurement-request-create-page .form-value {
+  color: #1E293B;
   font-weight: 700;
 }
 
-.procurement-request-create-page .info-value .arrow,
-.procurement-request-create-page .picker-value .arrow {
-  color: #94A3B8;
-}
-
-.procurement-request-create-page .picker-value .placeholder {
-  color: #94A3B8;
-}
-
-.procurement-request-create-page .goods-name {
-  color: #0F172A;
-  font-weight: 700;
-}
-
-.procurement-request-create-page .goods-sku {
-  color: #94A3B8;
-}
-
-.procurement-request-create-page .goods-remove {
-  color: #EF4444;
-}
-
-.procurement-request-create-page .field-label {
-  color: #94A3B8;
-}
-
-.procurement-request-create-page .field-input {
-  border: 1rpx solid #E2E8F0;
-  border-radius: 14rpx;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-size: 28rpx;
-  font-weight: 700;
-}
-
-.procurement-request-create-page .field-unit {
-  color: #64748B;
-}
-
-.procurement-request-create-page .field-value {
-  color: #10B981;
-  font-weight: 800;
-}
-
-.procurement-request-create-page .add-goods-btn {
-  color: #10B981;
-  font-weight: 600;
-}
-
-.procurement-request-create-page .remark-input {
+.procurement-request-create-page .form-picker,
+.procurement-request-create-page .form-input,
+.procurement-request-create-page .form-textarea,
+.procurement-request-create-page .table-input {
   border: 1rpx solid #E2E8F0;
   border-radius: 18rpx;
   background: #F8FAFC;
   color: #0F172A;
-  font-size: 26rpx;
-  padding: 18rpx 20rpx;
-  line-height: 1.6;
-  width: 100%;
-  box-sizing: border-box;
 }
 
-.procurement-request-create-page .remark-count {
-  color: #94A3B8;
+.procurement-request-create-page .goods-table {
+  border: 1rpx solid #DDE5E1;
+  border-radius: 20rpx;
+  background: #FFFFFF;
 }
 
-.procurement-request-create-page .action-bar {
-  border-top: 1rpx solid #E2E8F0;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+.procurement-request-create-page .table-header {
+  background: linear-gradient(180deg, #ECFDF5, #F8FAFC);
 }
 
-.procurement-request-create-page .action-btn {
-  border-radius: 999rpx;
+.procurement-request-create-page .table-cell {
+  color: #1E293B;
 }
 
-.procurement-request-create-page .action-btn.save {
+.procurement-request-create-page .price-prefix,
+.procurement-request-create-page .summary-value,
+.procurement-request-create-page .goods-option-price {
+  color: #F97316;
+}
+
+.procurement-request-create-page .add-row-btn,
+.procurement-request-create-page .scan-add-btn {
   border: 1rpx solid #A7F3D0;
   background: #ECFDF5;
   color: #047857;
 }
 
-.procurement-request-create-page .action-btn.submit {
+.procurement-request-create-page .bottom-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.procurement-request-create-page .btn {
+  border-radius: 999rpx;
+}
+
+.procurement-request-create-page .btn-cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.procurement-request-create-page .btn-save {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.procurement-request-create-page .btn-submit {
   background: linear-gradient(135deg, #10B981, #059669);
   color: #FFFFFF;
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
 
-.procurement-request-create-page .info-input {
-  border: 1rpx solid #E2E8F0;
-  border-radius: 14rpx;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-size: 26rpx;
-  padding: 10rpx 18rpx;
-  flex: 1;
-  text-align: right;
+.procurement-request-create-page .picker-body {
+  background: #FFFFFF;
 }
+
+.procurement-request-create-page .goods-option.selected {

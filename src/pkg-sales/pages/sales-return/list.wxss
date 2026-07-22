@@ -303,326 +303,493 @@
   line-height: 1;
 }
 
-/* 销售退货列表：Evergreen 企业风统一 */
+/* 首页 Evergreen 主题修正 + 列表优先布局 */
 .sales-return-list-page {
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
-    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
-  padding-bottom: 156rpx;
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+  padding-bottom: 128rpx;
+}
+
+.sales-return-list-page .hero-section {
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx 22rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 82% 36%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  color: #0F172A;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+}
+
+.sales-return-list-page .hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  pointer-events: none;
+}
+
+.sales-return-list-page .hero-bg-one,
+.sales-return-list-page .hero-bg-two {
+  display: none;
+}
+
+.sales-return-list-page .hero-head {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+
+.sales-return-list-page .hero-title {
+  font-size: 42rpx;
+  color: #0F172A;
+  letter-spacing: -0.5rpx;
+}
+
+.sales-return-list-page .hero-subtitle {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #64748B;
+}
+
+.sales-return-list-page .hero-badge {
+  border-color: #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+  box-shadow: 0 4rpx 14rpx rgba(5, 150, 105, 0.08);
+}
+
+.sales-return-list-page .hero-badge-dot {
+  background: #10B981;
+  box-shadow: 0 0 16rpx rgba(16, 185, 129, 0.45);
+}
+
+.sales-return-list-page .kpi-grid {
+  display: none;
+}
+
+.query-shell {
+  margin: 18rpx 24rpx 14rpx;
+}
+
+.quick-search-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.quick-search-box {
+  flex: 1;
+  height: 78rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 22rpx;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.035);
+  box-sizing: border-box;
+}
+
+.quick-search-icon {
+  margin-right: 12rpx;
+  color: #94A3B8;
+  font-size: 34rpx;
+}
+
+.quick-search-input {
+  flex: 1;
+  height: 78rpx;
+  padding: 0;
+  background: transparent;
+  color: #0F172A;
+  font-size: 27rpx;
+}
+
+.filter-toggle {
+  flex-shrink: 0;
+  height: 78rpx;
+  min-width: 164rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  font-size: 27rpx;
+  font-weight: 800;
+  box-shadow: 0 14rpx 30rpx rgba(16, 185, 129, 0.24);
+}
+
+.filter-toggle-icon {
+  font-size: 22rpx;
+  transform: rotate(90deg);
+}
+
+.filter-count {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #059669;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.filter-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
   overflow: hidden;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  max-width: 150rpx;
+  padding: 10rpx 18rpx;
+  border: 1rpx solid #D1FAE5;
+  border-radius: 999rpx;
+  background: rgba(236, 253, 245, 0.82);
+  color: #047857;
+  font-size: 23rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-collapse-text {
+  margin-left: auto;
+  color: #94A3B8;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.sales-return-list-page .filter-popup-mask {
+  display: none;
+}
+
+.sales-return-list-page .filter-popup-panel {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  top: auto;
+  z-index: 4;
+  width: auto;
+  max-height: none;
+  margin: 0 24rpx 16rpx;
+  padding: 0;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.07);
+  transform: none;
+}
+
+.sales-return-list-page .filter-popup-header {
+  display: none;
+}
+
+.sales-return-list-page .filter-popup-body {
+  padding: 0;
+}
+
+.sales-return-list-page .search-section {
+  position: relative;
+  width: auto;
+  margin: 0;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+.sales-return-list-page .search-picker,
+.sales-return-list-page .search-input {
+  border-color: #E2E8F0;
+  background: #F8FAFC;
+}
+
+.sales-return-list-page .search-btn.query {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.22);
+}
+
+.sales-return-list-page .order-list {
+  height: calc(100vh - 358rpx);
+  padding: 0 24rpx;
+}
+
+.sales-return-list-page .list-summary {
+  margin-bottom: 12rpx;
+  padding: 14rpx 4rpx 0;
+}
+
+.sales-return-list-page .summary-title {
+  font-size: 30rpx;
+  color: #0F172A;
+}
+
+.sales-return-list-page .summary-desc {
+  color: #64748B;
+}
+
+.sales-return-list-page .summary-chip {
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .sales-return-list-page .order-card {
-  position: relative;
-  margin-bottom: 18rpx;
-  padding: 24rpx 24rpx 22rpx 30rpx;
-  border: 1rpx solid rgba(15, 23, 42, 0.06);
-  border-radius: 28rpx;
-  background: #FFFFFF;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.05);
-  overflow: hidden;
+  margin-bottom: 14rpx;
+  padding: 22rpx 22rpx 18rpx 28rpx;
+  border-color: rgba(15, 23, 42, 0.06);
+  border-radius: 22rpx;
+  box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.045);
 }
 
 .sales-return-list-page .order-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 8rpx;
   background: linear-gradient(180deg, #10B981, #059669);
 }
 
 .sales-return-list-page .order-card.DRAFT::before,
 .sales-return-list-page .order-card.CONFIRMED::before,
+.sales-return-list-page .order-card.SUBMITTED::before,
 .sales-return-list-page .order-card.PENDING::before {
   background: linear-gradient(180deg, #F97316, #FB923C);
-}
-
-.sales-return-list-page .order-card.APPROVED::before {
-  background: linear-gradient(180deg, #10B981, #059669);
-}
-
-.sales-return-list-page .order-card.REJECTED::before,
-.sales-return-list-page .order-card.CANCELLED::before {
-  background: linear-gradient(180deg, #EF4444, #DC2626);
 }
 
 .sales-return-list-page .card-header {
   margin-bottom: 16rpx;
   padding-bottom: 14rpx;
-  border-bottom: 1rpx dashed #E2E8F0;
 }
 
 .sales-return-list-page .order-no {
-  position: relative;
   padding-left: 112rpx;
   font-size: 30rpx;
-  font-weight: 800;
-  color: #0F172A;
-  letter-spacing: 0.5rpx;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .sales-return-list-page .order-no::before {
-  content: '销售退货';
-  position: absolute;
-  left: 0;
-  top: -4rpx;
-  padding: 6rpx 12rpx;
-  border-radius: 10rpx;
+  content: '销售订单';
   background: #ECFDF5;
   color: #047857;
-  font-size: 22rpx;
-  font-weight: 700;
 }
 
 .sales-return-list-page .status-tag {
-  flex-shrink: 0;
-  padding: 8rpx 18rpx;
-  border-radius: 999rpx;
   background: #ECFDF5;
   color: #047857;
-  font-size: 23rpx;
-  font-weight: 800;
 }
 
 .sales-return-list-page .status-tag.DRAFT,
 .sales-return-list-page .status-tag.CONFIRMED,
+.sales-return-list-page .status-tag.SUBMITTED,
 .sales-return-list-page .status-tag.PENDING {
   background: #FFF7ED;
   color: #F97316;
 }
 
-.sales-return-list-page .status-tag.APPROVED {
-  background: #ECFDF5;
-  color: #059669;
-}
-
-.sales-return-list-page .status-tag.REJECTED,
-.sales-return-list-page .status-tag.CANCELLED {
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
 .sales-return-list-page .card-body {
-  align-items: stretch;
-  gap: 20rpx;
-}
-
-.sales-return-list-page .info-left {
-  flex: 1;
-  padding-right: 12rpx;
-  overflow: hidden;
+  gap: 14rpx;
 }
 
 .sales-return-list-page .info-row {
-  margin-bottom: 14rpx;
+  margin-bottom: 10rpx;
 }
 
 .sales-return-list-page .info-label {
-  min-width: 132rpx;
-  font-size: 22rpx;
-  color: #94A3B8;
-}
-
-.sales-return-list-page .info-value {
-  font-size: 27rpx;
-  font-weight: 700;
-  color: #334155;
-}
-
-.sales-return-list-page .info-right {
-  margin-left: 0;
+  min-width: 120rpx;
 }
 
 .sales-return-list-page .amount-box {
-  min-width: 190rpx;
-  padding: 18rpx 16rpx;
-  border: 1rpx solid #FED7AA;
-  border-radius: 20rpx;
+  min-width: 182rpx;
+  padding: 14rpx 14rpx;
+  border-color: #FED7AA;
   background: linear-gradient(145deg, #FFF7ED, #FFFFFF);
 }
 
-.sales-return-list-page .amount-label {
-  font-size: 20rpx;
-  color: #94A3B8;
-}
-
 .sales-return-list-page .amount-value {
-  margin-top: 8rpx;
-  font-size: 34rpx;
-  line-height: 1.08;
-  font-weight: 900;
+  font-size: 32rpx;
   color: #F97316;
 }
 
-.sales-return-list-page .search-section {
+.sales-return-list-page .add-btn {
+  left: 180rpx;
+  right: 180rpx;
+  height: 76rpx;
+  bottom: calc(18rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 16rpx 34rpx rgba(16, 185, 129, 0.3);
+  font-size: 28rpx;
+}
+
+/* 销售订单列表：筛选弹框与贴底新增按钮 */
+.sales-return-list-page {
+  padding-bottom: 0;
+}
+
+.sales-return-list-page .hero-section {
+  padding: 44rpx 28rpx 52rpx;
+}
+
+.sales-return-list-page .filter-trigger {
+  min-width: 128rpx;
+  justify-content: center;
+}
+
+.sales-return-list-page .filter-popup-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.sales-return-list-page .filter-popup-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  overflow: hidden;
+  border-radius: 32rpx 32rpx 0 0;
+  background: #FFFFFF;
+  box-shadow: 0 -24rpx 56rpx rgba(15, 23, 42, 0.18);
+}
+
+.sales-return-list-page .filter-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 10rpx;
+}
+
+.sales-return-list-page .filter-popup-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.sales-return-list-page .filter-popup-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.sales-return-list-page .filter-popup-body {
+  padding: 0 24rpx 24rpx;
+}
+
+.sales-return-list-page .filter-popup-panel .search-section {
   position: relative;
   top: auto;
   left: auto;
   right: auto;
-  z-index: 3;
-  width: auto;
-  margin: 18rpx 24rpx 16rpx;
-  padding: 22rpx;
-  border: 1rpx solid rgba(15, 23, 42, 0.06);
-  border-radius: 24rpx;
+  z-index: auto;
+  width: 100%;
+  margin: 0;
+  padding: 12rpx 0 0;
+  border-radius: 0;
   background: #FFFFFF;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-}
-
-.sales-return-list-page .search-row {
-  gap: 14rpx;
-  margin-bottom: 14rpx;
-}
-
-.sales-return-list-page .search-label {
-  margin-bottom: 8rpx;
-  font-size: 22rpx;
-  color: #94A3B8;
-}
-
-.sales-return-list-page .search-picker,
-.sales-return-list-page .search-input {
-  min-height: 78rpx;
-  padding: 0 18rpx;
-  border: 1rpx solid #E2E8F0;
-  border-radius: 18rpx;
-  background: #F8FAFC;
-  box-sizing: border-box;
-}
-
-.sales-return-list-page .search-input {
-  height: 78rpx;
-  font-size: 26rpx;
-  color: #0F172A;
-}
-
-.sales-return-list-page .picker-value {
-  height: 78rpx;
-  font-size: 26rpx;
-  color: #1E293B;
-}
-
-.sales-return-list-page .picker-value text:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sales-return-list-page .search-actions {
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.sales-return-list-page .search-btn {
-  height: 76rpx;
-  border-radius: 20rpx;
-  font-size: 28rpx;
-}
-
-.sales-return-list-page .search-btn.reset {
-  border: 1rpx solid #E2E8F0;
-  background: #FFFFFF;
-  color: #475569;
-}
-
-.sales-return-list-page .search-btn.query {
-  background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
-  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+  box-shadow: none;
 }
 
 .sales-return-list-page .order-list {
-  width: 100%;
-  padding: 0 24rpx;
-  padding-top: 16rpx;
-  height: calc(100vh - 360rpx);
-  box-sizing: border-box;
+  height: calc(100vh - 208rpx);
+  padding-top: 20rpx;
 }
 
 .sales-return-list-page .list-content {
-  padding-bottom: 130rpx;
-  width: 100%;
-}
-
-.sales-return-list-page .empty-state {
-  margin: 34rpx 0;
-  padding: 72rpx 36rpx;
-  border: 1rpx dashed #CBD5E1;
-  border-radius: 28rpx;
-  background: rgba(255, 255, 255, 0.84);
-}
-
-.sales-return-list-page .empty-icon {
-  width: 120rpx;
-  height: 120rpx;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.12));
-  border-radius: 30rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24rpx;
-}
-
-.sales-return-list-page .empty-icon .icon-char {
-  font-size: 48rpx;
-  color: #059669;
-  font-weight: 600;
-}
-
-.sales-return-list-page .empty-title {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #0F172A;
-  margin-bottom: 8rpx;
-}
-
-.sales-return-list-page .empty-desc {
-  font-size: 26rpx;
-  color: #94A3B8;
+  padding-bottom: 128rpx;
 }
 
 .sales-return-list-page .add-btn {
-  left: 28rpx;
-  right: 28rpx;
-  bottom: calc(24rpx + env(safe-area-inset-bottom));
-  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: auto;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12rpx;
+  height: 96rpx;
+  border-radius: 0;
+  box-shadow: 0 -10rpx 28rpx rgba(37, 99, 235, 0.22);
+}
+
+/* 最终覆盖：筛选页面内展开，列表优先 */
+.sales-return-list-page {
+  padding-bottom: 128rpx;
+}
+
+.sales-return-list-page .hero-section {
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx 22rpx;
+}
+
+.sales-return-list-page .filter-popup-mask {
+  display: none;
+}
+
+.sales-return-list-page .filter-popup-panel {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  z-index: 4;
+  width: auto;
+  margin: 0 24rpx 16rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.07);
+}
+
+.sales-return-list-page .filter-popup-header {
+  display: none;
+}
+
+.sales-return-list-page .filter-popup-body {
+  padding: 0;
+}
+
+.sales-return-list-page .filter-popup-panel .search-section {
+  padding: 22rpx;
+  border-radius: 24rpx;
+}
+
+.sales-return-list-page .order-list {
+  height: calc(100vh - 358rpx);
+  padding-top: 0;
+}
+
+.sales-return-list-page .list-content {
+  padding-bottom: 110rpx;
+}
+
+.sales-return-list-page .add-btn {
+  left: 180rpx;
+  right: 180rpx;
+  bottom: calc(18rpx + env(safe-area-inset-bottom));
+  width: auto;
+  height: 76rpx;
   border-radius: 999rpx;
   background: linear-gradient(135deg, #10B981, #059669);
-  font-size: 30rpx;
-  font-weight: 800;
-  box-shadow: 0 18rpx 38rpx rgba(16, 185, 129, 0.32);
+  box-shadow: 0 16rpx 34rpx rgba(16, 185, 129, 0.3);
 }
 
-.sales-return-list-page .add-icon {
-  width: 42rpx;
-  height: 42rpx;
-  border: 2rpx solid rgba(255, 255, 255, 0.82);
-  border-radius: 50%;
-  font-size: 30rpx;
-  line-height: 38rpx;
-  text-align: center;
-  font-weight: 400;
-}
-
-.sales-return-list-page .add-text {
-  display: inline;
-  color: #FFFFFF;
-}
-
-/* 滚动锁定 */
+/* 滚动锁定：只有订单列表允许纵向滑动 */
 page {
   height: 100vh;
   overflow: hidden;
@@ -637,7 +804,9 @@ page {
   box-sizing: border-box;
 }
 
-.sales-return-list-page .search-section {
+.sales-return-list-page .hero-section,
+.sales-return-list-page .query-shell,
+.sales-return-list-page .filter-popup-panel {
   flex-shrink: 0;
 }
 
@@ -648,3 +817,5 @@ page {
   overflow: hidden;
   box-sizing: border-box;
 }
+
+.sales-return-list-page .list-content {

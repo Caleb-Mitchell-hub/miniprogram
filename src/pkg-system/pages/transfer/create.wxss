@@ -260,18 +260,19 @@
   height: 50px;
 }
 
-/* 调拨单新增页：Evergreen 企业风统一 */
+/* 销售订单新增页：Evergreen 企业风统一 */
 .transfer-create-page {
+  height: 100vh;
   min-height: 100vh;
+  overflow: hidden;
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
     linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
-  padding-bottom: 138rpx;
-  box-sizing: border-box;
 }
 
 .transfer-create-page .purchase-form-hero {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 22rpx;
@@ -350,9 +351,10 @@
 }
 
 .transfer-create-page .form-step-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  margin: 20rpx 44rpx 8rpx;
+  margin: 20rpx 44rpx 12rpx;
 }
 
 .transfer-create-page .step-item {
@@ -394,97 +396,92 @@
   background: #DDE5E1;
 }
 
-.transfer-create-page .form {
-  padding: 14rpx 24rpx;
-}
-
-.transfer-create-page .form-item {
-  border: 1rpx solid rgba(15, 23, 42, 0.06);
-  border-radius: 28rpx;
-  background: #FFFFFF;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-  padding: 28rpx;
-  margin-bottom: 20rpx;
-}
-
-.transfer-create-page .form-label {
-  color: #64748B;
-  font-size: 24rpx;
-  font-weight: 600;
-}
-
-.transfer-create-page .form-value {
-  color: #0F172A;
-  font-weight: 700;
-  font-size: 28rpx;
-}
-
-.transfer-create-page .form-value.placeholder {
-  color: #94A3B8;
-  font-weight: 400;
-}
-
-.transfer-create-page .arrow-icon {
-  color: #94A3B8;
-}
-
-.transfer-create-page .form-textarea {
-  color: #0F172A;
-  font-weight: 600;
+.transfer-create-page .form-scroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 0;
 }
 
 .transfer-create-page .form-section {
+  padding: 12rpx 24rpx 132rpx;
+}
+
+.transfer-create-page .form-group {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
   border: 1rpx solid rgba(15, 23, 42, 0.06);
   border-radius: 28rpx;
   background: #FFFFFF;
   box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-  padding: 28rpx;
-  margin-bottom: 20rpx;
 }
 
-.transfer-create-page .section-title {
+.transfer-create-page .form-title {
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 0 0 0 20rpx;
+  border-bottom: none;
   color: #0F172A;
   font-size: 31rpx;
   font-weight: 800;
 }
 
-.transfer-create-page .add-product-btn {
-  color: #10B981;
-  font-weight: 600;
-  font-size: 26rpx;
+.transfer-create-page .form-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
 }
 
-.transfer-create-page .product-name {
-  color: #0F172A;
+.transfer-create-page .form-label {
+  color: #64748B;
+  font-size: 24rpx;
+}
+
+.transfer-create-page .form-value {
+  color: #1E293B;
   font-weight: 700;
-  font-size: 28rpx;
 }
 
-.transfer-create-page .product-code {
-  color: #94A3B8;
-  font-size: 24rpx;
-}
-
-.transfer-create-page .qty-label {
-  color: #94A3B8;
-  font-size: 24rpx;
-}
-
-.transfer-create-page .qty-input {
+.transfer-create-page .form-picker,
+.transfer-create-page .form-input,
+.transfer-create-page .form-textarea,
+.transfer-create-page .table-input {
   border: 1rpx solid #E2E8F0;
-  border-radius: 14rpx;
+  border-radius: 18rpx;
   background: #F8FAFC;
   color: #0F172A;
-  font-size: 28rpx;
-  font-weight: 700;
 }
 
-.transfer-create-page .remove-icon {
-  color: #EF4444;
+.transfer-create-page .goods-table {
+  border: 1rpx solid #DDE5E1;
+  border-radius: 20rpx;
+  background: #FFFFFF;
 }
 
-.transfer-create-page .empty-products {
-  color: #94A3B8;
+.transfer-create-page .table-header {
+  background: linear-gradient(180deg, #ECFDF5, #F8FAFC);
+}
+
+.transfer-create-page .table-cell {
+  color: #1E293B;
+}
+
+.transfer-create-page .price-prefix,
+.transfer-create-page .summary-value,
+.transfer-create-page .goods-option-price {
+  color: #F97316;
+}
+
+.transfer-create-page .add-row-btn,
+.transfer-create-page .scan-add-btn {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .transfer-create-page .bottom-bar {
@@ -493,20 +490,8 @@
   box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
 }
 
-.transfer-create-page .info-label {
-  color: #94A3B8;
-  font-size: 24rpx;
-}
-
-.transfer-create-page .info-value {
-  color: #059669;
-  font-size: 34rpx;
-  font-weight: 900;
-}
-
 .transfer-create-page .btn {
   border-radius: 999rpx;
-  font-weight: 700;
 }
 
 .transfer-create-page .btn-cancel {
@@ -527,8 +512,8 @@
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
 
-/* transfer-create-page：Evergreen 绿竖线 */
-.transfer-create-page .form-title::before {
-  content: ''; position: absolute; left: 0; top: 6rpx;
-  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
+.transfer-create-page .picker-body {
+  background: #FFFFFF;
 }
+
+.transfer-create-page .goods-option.selected {

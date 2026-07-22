@@ -183,178 +183,211 @@
   color: #fff;
 }
 
-/* ======================== Evergreen 企业风覆盖 ======================== */
+/* 销售订单详情页：Evergreen 企业风统一 */
 .stock-out-detail-page {
   min-height: 100vh;
-  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
-              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
-  display: flex; flex-direction: column; box-sizing: border-box;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
 }
+
 .stock-out-detail-page .detail-hero-card {
-  background: linear-gradient(135deg, #10B981, #059669);
-  padding: 32rpx 32rpx;
   display: flex;
   align-items: center;
-  gap: 24rpx;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 8rpx;
+  padding: 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 32rpx;
+  background:
+    radial-gradient(circle at 86% 32%, rgba(16, 185, 129, 0.14), transparent 180rpx),
+    #FFFFFF;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
 }
+
 .stock-out-detail-page .detail-hero-icon {
-  width: 80rpx;
-  height: 80rpx;
-  background: rgba(255,255,255,0.2);
-  border-radius: 20rpx;
+  flex-shrink: 0;
+  width: 88rpx;
+  height: 88rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-.stock-out-detail-page .detail-hero-icon text {
-  font-size: 36rpx;
-  font-weight: 700;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
   color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
 }
+
 .stock-out-detail-page .detail-hero-main {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6rpx;
+  min-width: 0;
 }
+
 .stock-out-detail-page .detail-hero-no {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #FFFFFF;
+  display: block;
+  color: #0F172A;
+  font-size: 36rpx;
+  font-weight: 900;
 }
+
 .stock-out-detail-page .detail-hero-customer {
-  font-size: 24rpx;
-  color: rgba(255,255,255,0.8);
+  display: block;
+  margin-top: 8rpx;
+  color: #475569;
+  font-size: 25rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+
 .stock-out-detail-page .detail-hero-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 10rpx;
+  margin-top: 14rpx;
 }
+
 .stock-out-detail-page .detail-hero-tags text {
-  font-size: 20rpx;
-  background: rgba(255,255,255,0.15);
-  color: rgba(255,255,255,0.9);
-  padding: 4rpx 14rpx;
-  border-radius: 20rpx;
-}
-.stock-out-detail-page .detail-hero-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6rpx;
-  flex-shrink: 0;
-}
-.stock-out-detail-page .detail-status {
+  padding: 6rpx 14rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
   font-size: 22rpx;
-  padding: 4rpx 18rpx;
-  border-radius: 20rpx;
-  background: rgba(255,255,255,0.2);
-  color: #FFFFFF;
+  font-weight: 700;
 }
-.stock-out-detail-page .detail-amount-label {
-  font-size: 20rpx;
-  color: rgba(255,255,255,0.7);
+
+.stock-out-detail-page .detail-hero-side {
+  flex-shrink: 0;
+  text-align: right;
 }
-.stock-out-detail-page .detail-amount {
-  font-size: 36rpx;
+
+.stock-out-detail-page .detail-status {
+  display: inline-block;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 23rpx;
   font-weight: 800;
-  color: #FFFFFF;
 }
+
+.stock-out-detail-page .detail-status.CONFIRMED,
+.stock-out-detail-page .detail-status.SUBMITTED,
+.stock-out-detail-page .detail-status.PENDING {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.stock-out-detail-page .detail-amount-label {
+  display: block;
+  margin-top: 20rpx;
+  color: #94A3B8;
+  font-size: 21rpx;
+}
+
+.stock-out-detail-page .detail-amount {
+  display: block;
+  margin-top: 6rpx;
+  color: #F97316;
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
 .stock-out-detail-page .section {
-  background: #FFFFFF;
-  margin: 20rpx 24rpx;
-  border-radius: 16rpx;
-  padding: 28rpx;
-  border: 1rpx solid #E2E8F0;
+  padding: 14rpx 24rpx;
 }
+
 .stock-out-detail-page .section-title {
-  color: #0F172A;
-  font-size: 28rpx;
-  font-weight: 600;
-  margin-bottom: 20rpx;
-  padding-left: 20rpx;
   position: relative;
+  margin-bottom: 16rpx;
+  padding-left: 20rpx;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
 }
+
 .stock-out-detail-page .section-title::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 4rpx;
-  bottom: 4rpx;
-  width: 6rpx;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
   background: #10B981;
-  border-radius: 3rpx;
 }
-.stock-out-detail-page .section-subtitle {
-  color: #94A3B8;
-  font-size: 24rpx;
+
+.stock-out-detail-page .info-card,
+.stock-out-detail-page .goods-list,
+.stock-out-detail-page .attachment-list,
+.stock-out-detail-page .approval-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
 }
-.stock-out-detail-page .info-card {
-  background: #F8FAFC;
-  border-radius: 12rpx;
-  padding: 20rpx;
-}
+
 .stock-out-detail-page .info-row {
-  padding: 14rpx 0;
-  border-bottom: 1rpx solid #E2E8F0;
+  border-bottom-color: #E2E8F0;
 }
-.stock-out-detail-page .info-label {
-  color: #64748B;
-  font-size: 26rpx;
-}
-.stock-out-detail-page .info-value {
-  color: #0F172A;
-  font-size: 26rpx;
-}
-.stock-out-detail-page .goods-item {
-  background: #F8FAFC;
-  border-radius: 12rpx;
-  padding: 20rpx;
-  margin-bottom: 16rpx;
-  border: 1rpx solid #E2E8F0;
-}
-.stock-out-detail-page .goods-name {
-  color: #0F172A;
-}
-.stock-out-detail-page .goods-sku {
+
+.stock-out-detail-page .info-label,
+.stock-out-detail-page .goods-label,
+.stock-out-detail-page .section-subtitle {
   color: #64748B;
 }
-.stock-out-detail-page .goods-label {
-  color: #94A3B8;
+
+.stock-out-detail-page .info-value,
+.stock-out-detail-page .goods-name,
+.stock-out-detail-page .approver-name {
+  color: #0F172A;
+  font-weight: 700;
 }
-.stock-out-detail-page .goods-value {
-  color: #475569;
-}
+
+.stock-out-detail-page .info-value.account,
 .stock-out-detail-page .goods-value.amount {
   color: #F97316;
 }
-.stock-out-detail-page .action-bar {
-  background: #FFFFFF;
-  border-top: 1rpx solid #E2E8F0;
-  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.03);
-}
-.stock-out-detail-page .action-btn {
-  border-radius: 40rpx;
-  font-weight: 600;
-}
-.stock-out-detail-page .action-btn.delete {
-  background: #FEF2F2;
-  color: #EF4444;
-  border: 1rpx solid #FECACA;
-}
-.stock-out-detail-page .action-btn.edit {
-  background: #F1F5F9;
-  color: #475569;
-  border: 1rpx solid #E2E8F0;
-}
-.stock-out-detail-page .action-btn.submit {
+
+.stock-out-detail-page .attachment-icon,
+.stock-out-detail-page .approval-avatar {
   background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
-  border: none;
 }
+
+.stock-out-detail-page .add-attachment {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+}
+
+.stock-out-detail-page .add-attachment .add-icon,
+.stock-out-detail-page .add-attachment .add-text {
+  color: #047857;
+}
+
+.stock-out-detail-page .approval-status.APPROVED {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.stock-out-detail-page .action-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.stock-out-detail-page .action-btn {
+  border-radius: 999rpx;
+}
+
+.stock-out-detail-page .action-btn.submit,
+.stock-out-detail-page .action-btn.return {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.stock-out-detail-page .action-btn.edit,
 .stock-out-detail-page .action-btn.withdraw {
-  background: #F1F5F9;
-  color: #475569;
-  border: 1rpx solid #E2E8F0;
-}

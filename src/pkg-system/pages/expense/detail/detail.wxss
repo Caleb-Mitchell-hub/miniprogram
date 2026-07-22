@@ -178,14 +178,13 @@
   color: #fff;
 }
 
-/* 费用单详情页：Evergreen 企业风统一 */
+/* 销售订单详情页：Evergreen 企业风统一 */
 .expense-detail-page {
   min-height: 100vh;
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
     linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
   padding-bottom: 138rpx;
-  box-sizing: border-box;
 }
 
 .expense-detail-page .detail-hero-card {
@@ -271,23 +270,11 @@
   font-weight: 800;
 }
 
+.expense-detail-page .detail-status.CONFIRMED,
 .expense-detail-page .detail-status.SUBMITTED,
-.expense-detail-page .detail-status.PENDING,
-.expense-detail-page .detail-status.CONFIRMED {
+.expense-detail-page .detail-status.PENDING {
   background: #FFF7ED;
   color: #F97316;
-}
-
-.expense-detail-page .detail-status.APPROVED,
-.expense-detail-page .detail-status.PAID {
-  background: #ECFDF5;
-  color: #059669;
-}
-
-.expense-detail-page .detail-status.REJECTED,
-.expense-detail-page .detail-status.CANCELLED {
-  background: #FEF2F2;
-  color: #DC2626;
 }
 
 .expense-detail-page .detail-amount-label {
@@ -307,9 +294,6 @@
 
 .expense-detail-page .section {
   padding: 14rpx 24rpx;
-  background: transparent;
-  margin: 0;
-  border-radius: 0;
 }
 
 .expense-detail-page .section-title {
@@ -332,65 +316,56 @@
   background: #10B981;
 }
 
-.expense-detail-page .section-subtitle {
-  color: #64748B;
-}
-
 .expense-detail-page .info-card,
-.expense-detail-page .expense-list {
+.expense-detail-page .goods-list,
+.expense-detail-page .attachment-list,
+.expense-detail-page .approval-list {
   border: 1rpx solid rgba(15, 23, 42, 0.06);
   border-radius: 28rpx;
   background: #FFFFFF;
   box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-  margin-top: 0;
 }
 
 .expense-detail-page .info-row {
   border-bottom-color: #E2E8F0;
 }
 
-.expense-detail-page .info-label {
+.expense-detail-page .info-label,
+.expense-detail-page .goods-label,
+.expense-detail-page .section-subtitle {
   color: #64748B;
-  font-size: 24rpx;
 }
 
-.expense-detail-page .info-value {
+.expense-detail-page .info-value,
+.expense-detail-page .goods-name,
+.expense-detail-page .approver-name {
   color: #0F172A;
   font-weight: 700;
 }
 
-.expense-detail-page .expense-item {
-  border-bottom: 1rpx solid #E2E8F0;
-  background: transparent;
-  border-radius: 0;
-  margin-bottom: 0;
-  padding: 20rpx 24rpx;
-}
-
-.expense-detail-page .expense-item:last-child {
-  border-bottom: none;
-}
-
-.expense-detail-page .expense-type {
-  color: #0F172A;
-  font-size: 28rpx;
-  font-weight: 700;
-}
-
-.expense-detail-page .expense-amount {
+.expense-detail-page .info-value.account,
+.expense-detail-page .goods-value.amount {
   color: #F97316;
-  font-size: 32rpx;
-  font-weight: 900;
 }
 
-.expense-detail-page .expense-date {
-  color: #94A3B8;
-  font-size: 23rpx;
+.expense-detail-page .attachment-icon,
+.expense-detail-page .approval-avatar {
+  background: linear-gradient(135deg, #10B981, #059669);
 }
 
-.expense-detail-page .expense-desc {
-  color: #64748B;
-  font-size: 23rpx;
+.expense-detail-page .add-attachment {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+}
+
+.expense-detail-page .add-attachment .add-icon,
+.expense-detail-page .add-attachment .add-text {
+  color: #047857;
+}
+
+.expense-detail-page .approval-status.APPROVED {
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .expense-detail-page .action-bar {
@@ -401,29 +376,13 @@
 
 .expense-detail-page .action-btn {
   border-radius: 999rpx;
-  font-weight: 700;
 }
 
-.expense-detail-page .action-btn.delete {
-  border: 1rpx solid #FECACA;
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
-.expense-detail-page .action-btn.edit {
-  border: 1rpx solid #A7F3D0;
-  background: #ECFDF5;
-  color: #047857;
-}
-
-.expense-detail-page .action-btn.submit {
+.expense-detail-page .action-btn.submit,
+.expense-detail-page .action-btn.return {
   background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
 
+.expense-detail-page .action-btn.edit,
 .expense-detail-page .action-btn.withdraw {
-  border: 1rpx solid #E2E8F0;
-  background: #FFFFFF;
-  color: #475569;
-}

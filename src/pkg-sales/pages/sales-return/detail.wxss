@@ -174,14 +174,13 @@
   color: #666666;
 }
 
-/* 销售退货详情页：Evergreen 企业风统一 */
+/* 销售订单详情页：Evergreen 企业风统一 */
 .sales-return-detail-page {
   min-height: 100vh;
   background:
     radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
     linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
   padding-bottom: 138rpx;
-  box-sizing: border-box;
 }
 
 .sales-return-detail-page .detail-hero-card {
@@ -268,21 +267,10 @@
 }
 
 .sales-return-detail-page .detail-status.CONFIRMED,
-.sales-return-detail-page .detail-status.PENDING,
-.sales-return-detail-page .detail-status.SUBMITTED {
+.sales-return-detail-page .detail-status.SUBMITTED,
+.sales-return-detail-page .detail-status.PENDING {
   background: #FFF7ED;
   color: #F97316;
-}
-
-.sales-return-detail-page .detail-status.APPROVED {
-  background: #ECFDF5;
-  color: #059669;
-}
-
-.sales-return-detail-page .detail-status.REJECTED,
-.sales-return-detail-page .detail-status.CANCELLED {
-  background: #FEF2F2;
-  color: #DC2626;
 }
 
 .sales-return-detail-page .detail-amount-label {
@@ -324,57 +312,56 @@
   background: #10B981;
 }
 
-.sales-return-detail-page .section-subtitle {
-  color: #64748B;
-}
-
 .sales-return-detail-page .info-card,
-.sales-return-detail-page .goods-list {
+.sales-return-detail-page .goods-list,
+.sales-return-detail-page .attachment-list,
+.sales-return-detail-page .approval-list {
   border: 1rpx solid rgba(15, 23, 42, 0.06);
   border-radius: 28rpx;
   background: #FFFFFF;
   box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
-  margin-top: 0;
 }
 
 .sales-return-detail-page .info-row {
   border-bottom-color: #E2E8F0;
 }
 
-.sales-return-detail-page .info-label {
+.sales-return-detail-page .info-label,
+.sales-return-detail-page .goods-label,
+.sales-return-detail-page .section-subtitle {
   color: #64748B;
-  font-size: 24rpx;
 }
 
-.sales-return-detail-page .info-value {
+.sales-return-detail-page .info-value,
+.sales-return-detail-page .goods-name,
+.sales-return-detail-page .approver-name {
   color: #0F172A;
   font-weight: 700;
 }
 
-.sales-return-detail-page .info-value.reject {
-  color: #EF4444;
-}
-
-.sales-return-detail-page .goods-name {
-  color: #0F172A;
-  font-weight: 700;
-}
-
-.sales-return-detail-page .goods-sku {
-  color: #94A3B8;
-}
-
-.sales-return-detail-page .goods-label {
-  color: #94A3B8;
-}
-
-.sales-return-detail-page .goods-value {
-  color: #475569;
-}
-
+.sales-return-detail-page .info-value.account,
 .sales-return-detail-page .goods-value.amount {
   color: #F97316;
-  font-weight: 800;
+}
+
+.sales-return-detail-page .attachment-icon,
+.sales-return-detail-page .approval-avatar {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.sales-return-detail-page .add-attachment {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+}
+
+.sales-return-detail-page .add-attachment .add-icon,
+.sales-return-detail-page .add-attachment .add-text {
+  color: #047857;
+}
+
+.sales-return-detail-page .approval-status.APPROVED {
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .sales-return-detail-page .action-bar {
@@ -387,26 +374,11 @@
   border-radius: 999rpx;
 }
 
-.sales-return-detail-page .action-btn.delete {
-  border: 1rpx solid #FECACA;
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
-.sales-return-detail-page .action-btn.edit {
-  border: 1rpx solid #A7F3D0;
-  background: #ECFDF5;
-  color: #047857;
-}
-
-.sales-return-detail-page .action-btn.submit {
+.sales-return-detail-page .action-btn.submit,
+.sales-return-detail-page .action-btn.return {
   background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
 
-.sales-return-detail-page .action-btn.cancel {
-  border: 1rpx solid #E2E8F0;
-  background: #FFFFFF;
-  color: #475569;
-}
+.sales-return-detail-page .action-btn.edit,
+.sales-return-detail-page .action-btn.withdraw {
