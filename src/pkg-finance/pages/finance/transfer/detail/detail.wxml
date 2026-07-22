@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container finance-transfer-detail-page">
   <!-- 顶部状态条：单号 + 状态 + 大金额 -->
   <view class="header-card {{order.status || ''}}">
     <view class="header-top">

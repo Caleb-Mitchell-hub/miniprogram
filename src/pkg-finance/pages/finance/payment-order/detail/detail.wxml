@@ -1,8 +1,22 @@
-<view class="page-container">
-  <!-- 顶部状态栏 -->
-  <view class="status-bar status-{{order.status}}">
-    <view class="status-info">
-      <text class="status-text">{{order.statusName}}</text>
+<view class="page-container finance-payment-order-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon">
+      <text>付</text>
+    </view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.paymentNo || '付款单'}}</text>
+      <text class="detail-hero-customer">{{order.supplierName}}</text>
+      <view class="detail-hero-tags">
+        <text>付款单</text>
+        <text wx:if="{{order.accountName}}">{{order.accountName}}</text>
+        <text wx:if="{{order.payableNo}}">{{order.payableNo}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">付款金额</text>
+      <text class="detail-amount">¥{{order.paymentAmount}}</text>
     </view>
   </view>
 

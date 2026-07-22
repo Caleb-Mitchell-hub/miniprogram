@@ -1,4 +1,21 @@
-<view class="page-container">
+<view class="page-container sales-return-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon"><text>退</text></view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.returnNo || order.orderNo || order.billNo}}</text>
+      <text class="detail-hero-customer">{{order.customerName || '-'}}</text>
+      <view class="detail-hero-tags">
+        <text>销售退货</text>
+        <text>{{order.warehouseName || order.createTime}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">退款金额</text>
+      <text class="detail-amount">¥{{order.totalAmount || order.amount || 0}}</text>
+    </view>
+  </view>
   <!-- 单据信息 -->
   <view class="section">
     <view class="section-title">单据信息</view>

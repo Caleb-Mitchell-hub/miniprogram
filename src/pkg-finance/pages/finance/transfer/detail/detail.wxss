@@ -329,3 +329,39 @@
   color: #FFFFFF;
   box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.3);
 }
+
+/* 资金调拨详情：Evergreen 企业风统一 */
+.finance-transfer-detail-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
+}
+
+/* 顶部单据摘要（沿用 header-card） */
+.finance-transfer-detail-page .header-card { background: linear-gradient(135deg, #10B981, #059669); }
+.finance-transfer-detail-page .header-card.COMPLETED { background: linear-gradient(135deg, #059669, #047857); }
+.finance-transfer-detail-page .header-card.CANCELLED { background: linear-gradient(135deg, #94A3B8, #64748B); }
+.finance-transfer-detail-page .header-card.FAILED { background: linear-gradient(135deg, #EF4444, #DC2626); }
+
+.finance-transfer-detail-page .section { border-radius: 28rpx; padding: 24rpx 28rpx; box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045); }
+.finance-transfer-detail-page .section-title { position: relative; padding-left: 20rpx; color: #0F172A; font-size: 31rpx; font-weight: 800; }
+.finance-transfer-detail-page .section-title::before { content: ''; position: absolute; left: 0; top: 6rpx; width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981; margin-right: 0; }
+
+.finance-transfer-detail-page .flow-card { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 1rpx solid #A7F3D0; }
+.finance-transfer-detail-page .flow-arrow { color: #10B981; }
+
+.finance-transfer-detail-page .info-card { border: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 20rpx; background: #F8FAFC; }
+.finance-transfer-detail-page .info-row { border-bottom: 1rpx solid #E2E8F0; }
+.finance-transfer-detail-page .info-row:last-child { border-bottom: none; }
+.finance-transfer-detail-page .info-label { color: #64748B; }
+.finance-transfer-detail-page .info-value { color: #0F172A; font-weight: 700; }
+
+.finance-transfer-detail-page .timeline-dot.PENDING { background: #F59E0B; box-shadow: 0 0 0 2rpx #F59E0B; }
+.finance-transfer-detail-page .timeline-dot.COMPLETED { background: #10B981; box-shadow: 0 0 0 2rpx #10B981; }
+
+.finance-transfer-detail-page .action-bar { border-top: 1rpx solid #E2E8F0; background: rgba(255, 255, 255, 0.96); box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06); }
+.finance-transfer-detail-page .action-btn { border-radius: 999rpx; }
+.finance-transfer-detail-page .action-btn.cancel { border: 1rpx solid #A7F3D0; background: #ECFDF5; color: #047857; }
+.finance-transfer-detail-page .action-btn.complete { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24); }

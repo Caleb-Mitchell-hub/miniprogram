@@ -1,4 +1,12 @@
-<view class="page-container">
+<view class="page-container finance-payable-list-page">
+  <view class="hero-section">
+    <view class="hero-main">
+      <text class="page-title">应付账款</text>
+      <text class="hero-subtitle">应付账款查询与对账跟踪</text>
+    </view>
+    <view class="hero-badge">应付台账</view>
+  </view>
+
   <view class="stats-section">
     <view class="stats-card total">
       <view class="stats-info">

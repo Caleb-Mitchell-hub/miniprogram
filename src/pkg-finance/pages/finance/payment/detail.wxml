@@ -1,4 +1,25 @@
-<view class="page-container">
+<view class="page-container finance-payment-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon">
+      <text>付</text>
+    </view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{formData.payableBillNo || '新建付款单'}}</text>
+      <text class="detail-hero-customer">{{formData.supplierName || '付款单'}}</text>
+      <view class="detail-hero-tags">
+        <text>付款单</text>
+        <text wx:if="{{formData.accountName}}">{{formData.accountName}}</text>
+        <text wx:if="{{formData.paymentDate}}">{{formData.paymentDate}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{status}}">{{statusName || status || '待付款'}}</view>
+      <text class="detail-amount-label">付款金额</text>
+      <text class="detail-amount">¥{{formData.paymentAmount || '0'}}</text>
+    </view>
+  </view>
+
   <!-- 基本信息卡片 -->
   <view class="info-card">
     <view class="card-header">

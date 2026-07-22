@@ -1,11 +1,15 @@
-<view class="page-container">
-  <!-- 页面标题 -->
-  <view class="page-header">
-    <text class="page-title">付款单</text>
-    <view class="header-account">
-      <text class="account-label">账户余额</text>
-      <text class="account-value">¥{{stats.accountBalance || '0'}}</text>
+<view class="page-container finance-payment-list-page">
+  <!-- 页面业务卡 -->
+  <view class="hero-section">
+    <view class="hero-main">
+      <text class="page-title">付款单</text>
+      <text class="hero-subtitle">付款记录查询与审批跟踪</text>
+      <view class="header-account">
+        <text class="account-label">账户余额</text>
+        <text class="account-value">¥{{stats.accountBalance || '0'}}</text>
+      </view>
     </view>
+    <view class="hero-badge">付款台账</view>
   </view>
 
   <!-- 统计卡片 -->
@@ -110,6 +114,7 @@
 
   <!-- 新增按钮 -->
   <view class="add-btn" bindtap="onAdd">
-    <view class="add-icon">+</view>
+    <text class="add-icon">+</text>
+    <text class="add-text">新增付款单</text>
   </view>
 </view>

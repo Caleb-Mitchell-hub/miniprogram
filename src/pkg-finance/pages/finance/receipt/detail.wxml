@@ -1,4 +1,25 @@
-<view class="page-container">
+<view class="page-container finance-receipt-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon">
+      <text>收</text>
+    </view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{formData.receivableBillNo || '新建收款单'}}</text>
+      <text class="detail-hero-customer">{{formData.customerName || '收款单'}}</text>
+      <view class="detail-hero-tags">
+        <text>收款单</text>
+        <text wx:if="{{formData.accountName}}">{{formData.accountName}}</text>
+        <text wx:if="{{formData.receiptDate}}">{{formData.receiptDate}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{status}}">{{statusName || status || '待收款'}}</view>
+      <text class="detail-amount-label">收款金额</text>
+      <text class="detail-amount">¥{{formData.receiptAmount || '0'}}</text>
+    </view>
+  </view>
+
   <!-- 基本信息卡片 -->
   <view class="info-card">
     <view class="card-header">

@@ -173,3 +173,240 @@
   background: #F3F4F6;
   color: #666666;
 }
+
+/* 销售退货详情页：Evergreen 企业风统一 */
+.sales-return-detail-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
+  box-sizing: border-box;
+}
+
+.sales-return-detail-page .detail-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 8rpx;
+  padding: 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 32rpx;
+  background:
+    radial-gradient(circle at 86% 32%, rgba(16, 185, 129, 0.14), transparent 180rpx),
+    #FFFFFF;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+}
+
+.sales-return-detail-page .detail-hero-icon {
+  flex-shrink: 0;
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.sales-return-detail-page .detail-hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sales-return-detail-page .detail-hero-no {
+  display: block;
+  color: #0F172A;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.sales-return-detail-page .detail-hero-customer {
+  display: block;
+  margin-top: 8rpx;
+  color: #475569;
+  font-size: 25rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sales-return-detail-page .detail-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.sales-return-detail-page .detail-hero-tags text {
+  padding: 6rpx 14rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.sales-return-detail-page .detail-hero-side {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.sales-return-detail-page .detail-status {
+  display: inline-block;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.sales-return-detail-page .detail-status.CONFIRMED,
+.sales-return-detail-page .detail-status.PENDING,
+.sales-return-detail-page .detail-status.SUBMITTED {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.sales-return-detail-page .detail-status.APPROVED {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.sales-return-detail-page .detail-status.REJECTED,
+.sales-return-detail-page .detail-status.CANCELLED {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.sales-return-detail-page .detail-amount-label {
+  display: block;
+  margin-top: 20rpx;
+  color: #94A3B8;
+  font-size: 21rpx;
+}
+
+.sales-return-detail-page .detail-amount {
+  display: block;
+  margin-top: 6rpx;
+  color: #F97316;
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
+.sales-return-detail-page .section {
+  padding: 14rpx 24rpx;
+}
+
+.sales-return-detail-page .section-title {
+  position: relative;
+  margin-bottom: 16rpx;
+  padding-left: 20rpx;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.sales-return-detail-page .section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
+}
+
+.sales-return-detail-page .section-subtitle {
+  color: #64748B;
+}
+
+.sales-return-detail-page .info-card,
+.sales-return-detail-page .goods-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+  margin-top: 0;
+}
+
+.sales-return-detail-page .info-row {
+  border-bottom-color: #E2E8F0;
+}
+
+.sales-return-detail-page .info-label {
+  color: #64748B;
+  font-size: 24rpx;
+}
+
+.sales-return-detail-page .info-value {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.sales-return-detail-page .info-value.reject {
+  color: #EF4444;
+}
+
+.sales-return-detail-page .goods-name {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.sales-return-detail-page .goods-sku {
+  color: #94A3B8;
+}
+
+.sales-return-detail-page .goods-label {
+  color: #94A3B8;
+}
+
+.sales-return-detail-page .goods-value {
+  color: #475569;
+}
+
+.sales-return-detail-page .goods-value.amount {
+  color: #F97316;
+  font-weight: 800;
+}
+
+.sales-return-detail-page .action-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.sales-return-detail-page .action-btn {
+  border-radius: 999rpx;
+}
+
+.sales-return-detail-page .action-btn.delete {
+  border: 1rpx solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.sales-return-detail-page .action-btn.edit {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.sales-return-detail-page .action-btn.submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.sales-return-detail-page .action-btn.cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}

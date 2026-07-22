@@ -351,3 +351,84 @@
   background: #FFFFFF;
   border-radius: 2rpx;
 }
+
+/* 应收账款：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; }
+
+.finance-receivable-list-page {
+  height: 100vh; min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 128rpx;
+  display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+}
+
+.finance-receivable-list-page .page-header,
+.finance-receivable-list-page .hero-section {
+  flex-shrink: 0;
+  margin: 18rpx 24rpx 0; padding: 24rpx 28rpx 22rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background: radial-gradient(circle at 82% 36%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+              linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  color: #0F172A;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+}
+.finance-receivable-list-page .hero-section { display: flex; justify-content: space-between; align-items: flex-start; }
+.finance-receivable-list-page .hero-subtitle { display: block; margin-top: 8rpx; font-size: 24rpx; color: #64748B; }
+.finance-receivable-list-page .hero-badge { flex-shrink: 0; padding: 8rpx 20rpx; border-radius: 999rpx; background: #ECFDF5; border: 1rpx solid #A7F3D0; color: #047857; font-size: 22rpx; font-weight: 800; }
+
+.finance-receivable-list-page .page-title { font-size: 42rpx; font-weight: 800; color: #0F172A; letter-spacing: -0.5rpx; }
+
+.finance-receivable-list-page .stats-section { display: flex; gap: 14rpx; margin: 16rpx 24rpx; padding: 0; background: transparent; border-bottom: none; flex-shrink: 0; }
+.finance-receivable-list-page .stats-card { flex: 1; padding: 18rpx; border-radius: 22rpx; background: #FFFFFF; border: 1rpx solid rgba(15, 23, 42, 0.06); box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.045); text-align: center; }
+.finance-receivable-list-page .stats-value { display: block; font-size: 30rpx; font-weight: 900; color: #F97316; margin-bottom: 0; }
+.finance-receivable-list-page .stats-value.warning { color: #F59E0B; }
+.finance-receivable-list-page .stats-label { display: block; margin-top: 6rpx; font-size: 22rpx; color: #64748B; }
+
+.finance-receivable-list-page .filter-section,
+.finance-receivable-list-page .search-section { flex-shrink: 0; margin: 0 24rpx 14rpx; padding: 22rpx; border-radius: 24rpx; background: #FFFFFF; box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.07); position: relative; }
+.finance-receivable-list-page .search-bar { display: flex; align-items: center; height: 78rpx; padding: 0 22rpx; border: 1rpx solid #E2E8F0; border-radius: 20rpx; background: #FFFFFF; margin-bottom: 0; }
+.finance-receivable-list-page .search-input { flex: 1; height: 78rpx; font-size: 27rpx; color: #0F172A; background: transparent; }
+.finance-receivable-list-page .filter-row { display: flex; gap: 10rpx; margin-top: 14rpx; flex-wrap: wrap; }
+.finance-receivable-list-page .filter-btn { padding: 10rpx 22rpx; border: 1rpx solid #E2E8F0; border-radius: 999rpx; background: #FFFFFF; color: #475569; font-size: 23rpx; font-weight: 700; }
+.finance-receivable-list-page .filter-btn text { font-size: 23rpx; color: #475569; font-weight: 700; }
+.finance-receivable-list-page .filter-btn.active { background: linear-gradient(135deg, #10B981, #059669); border-color: transparent; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.22); }
+.finance-receivable-list-page .filter-btn.active text { color: #FFFFFF; }
+
+.finance-receivable-list-page .list-section { flex: 1; min-height: 0; padding: 0 24rpx 110rpx; overflow: hidden; }
+.finance-receivable-list-page .list-card { position: relative; margin-bottom: 14rpx; padding: 22rpx 22rpx 18rpx 28rpx; border: 1rpx solid rgba(15, 23, 42, 0.06); border-left: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 22rpx; background: #FFFFFF; box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.045); overflow: hidden; }
+.finance-receivable-list-page .list-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8rpx; background: linear-gradient(180deg, #10B981, #059669); }
+.finance-receivable-list-page .list-card.pending::before { background: linear-gradient(180deg, #F97316, #FB923C); }
+.finance-receivable-list-page .list-card.partial::before { background: linear-gradient(180deg, #F59E0B, #FB923C); }
+.finance-receivable-list-page .list-card.received::before { background: linear-gradient(180deg, #10B981, #059669); }
+
+.finance-receivable-list-page .card-header { margin-bottom: 16rpx; padding-bottom: 14rpx; border-bottom: 1rpx dashed #E2E8F0; }
+.finance-receivable-list-page .customer-info { display: flex; align-items: center; gap: 14rpx; margin-bottom: 6rpx; min-width: 0; }
+.finance-receivable-list-page .customer-name { font-size: 30rpx; font-weight: 800; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finance-receivable-list-page .status-tag { flex-shrink: 0; padding: 8rpx 18rpx; border-radius: 999rpx; background: #ECFDF5; color: #047857; font-size: 23rpx; font-weight: 800; }
+.finance-receivable-list-page .status-tag text { color: inherit; }
+.finance-receivable-list-page .status-tag.pending { background: #FEF3C7; color: #B45309; }
+.finance-receivable-list-page .status-tag.partial { background: #FEF3C7; color: #B45309; }
+.finance-receivable-list-page .status-tag.received { background: #ECFDF5; color: #047857; }
+.finance-receivable-list-page .bill-no { font-size: 24rpx; color: #64748B; }
+
+.finance-receivable-list-page .card-body { margin-bottom: 14rpx; }
+.finance-receivable-list-page .amount-row { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 0; margin-bottom: 0; }
+.finance-receivable-list-page .amount-label { font-size: 24rpx; color: #64748B; }
+.finance-receivable-list-page .amount-value { font-size: 30rpx; font-weight: 900; color: #F97316; }
+.finance-receivable-list-page .amount-value.received { color: #10B981; }
+.finance-receivable-list-page .progress-bar { height: 8rpx; background: #ECFDF5; border-radius: 999rpx; overflow: hidden; margin-top: 8rpx; }
+.finance-receivable-list-page .progress-fill { height: 100%; background: linear-gradient(90deg, #10B981, #059669); border-radius: 999rpx; transition: width 0.3s ease; }
+
+.finance-receivable-list-page .card-footer { display: flex; gap: 24rpx; margin-top: 14rpx; padding-top: 14rpx; border-top: 1rpx dashed #E2E8F0; }
+.finance-receivable-list-page .info-item { flex: 1; }
+.finance-receivable-list-page .info-item .info-label { display: block; margin-bottom: 4rpx; font-size: 22rpx; color: #94A3B8; }
+.finance-receivable-list-page .info-item .info-value { display: block; font-size: 24rpx; color: #1E293B; font-weight: 600; }
+.finance-receivable-list-page .info-value.danger { color: #EF4444; font-weight: 700; }
+
+.finance-receivable-list-page .empty-state { margin: 34rpx 0; padding: 72rpx 36rpx; border: 1rpx dashed #CBD5E1; border-radius: 28rpx; background: rgba(255, 255, 255, 0.84); display: flex; flex-direction: column; align-items: center; }
+.finance-receivable-list-page .empty-icon { width: 120rpx; height: 120rpx; border-radius: 30rpx; background: linear-gradient(135deg, #ECFDF5, #FFFFFF); display: flex; align-items: center; justify-content: center; margin-bottom: 24rpx; box-shadow: 0 8rpx 24rpx rgba(16, 185, 129, 0.14); }
+.finance-receivable-list-page .empty-box { width: 48rpx; height: 48rpx; border: 4rpx solid #10B981; border-radius: 8rpx; }
+.finance-receivable-list-page .empty-title { font-size: 32rpx; font-weight: 700; color: #0F172A; margin-bottom: 8rpx; }
+.finance-receivable-list-page .empty-desc { font-size: 26rpx; color: #64748B; }

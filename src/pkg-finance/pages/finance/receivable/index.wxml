@@ -1,4 +1,13 @@
-<view class="page-container">
+<view class="page-container finance-receivable-list-page">
+  <!-- 页面业务卡 -->
+  <view class="hero-section">
+    <view class="hero-main">
+      <text class="page-title">应收账款</text>
+      <text class="hero-subtitle">应收账款查询与对账跟踪</text>
+    </view>
+    <view class="hero-badge">应收台账</view>
+  </view>
+
   <!-- 统计卡片 -->
   <view class="stats-section">
     <view class="stats-card total">

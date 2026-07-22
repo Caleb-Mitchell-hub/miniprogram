@@ -1,17 +1,28 @@
-<view class="page-container">
+<view class="page-container finance-payable-detail-page">
   <view class="page-header">
     <text class="page-title">应付单详情</text>
   </view>
 
   <scroll-view class="content-section" scroll-y>
-    <view class="info-card">
-      <view class="card-header">
-        <view class="supplier-name">{{detail.supplierName}}</view>
-        <view class="status-tag {{detail.statusClass}}">
-          <text>{{detail.statusText}}</text>
+    <!-- 顶部单据摘要卡 -->
+    <view class="detail-hero-card">
+      <view class="detail-hero-icon">
+        <text>付</text>
+      </view>
+      <view class="detail-hero-main">
+        <text class="detail-hero-no">{{detail.billNo || '应付账款'}}</text>
+        <text class="detail-hero-customer">{{detail.supplierName}}</text>
+        <view class="detail-hero-tags">
+          <text>应付账款</text>
+          <text wx:if="{{detail.dueDate}}">到期 {{detail.dueDate}}</text>
+          <text wx:if="{{detail.orderNo}}">{{detail.orderNo}}</text>
         </view>
       </view>
-      <view class="bill-no">单号：{{detail.billNo}}</view>
+      <view class="detail-hero-side">
+        <view class="detail-status {{detail.statusClass}}">{{detail.statusText || detail.status}}</view>
+        <text class="detail-amount-label">应付金额</text>
+        <text class="detail-amount">¥{{detail.totalAmount}}</text>
+      </view>
     </view>
 
     <view class="amount-card">
