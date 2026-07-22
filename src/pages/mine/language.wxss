@@ -7,3 +7,18 @@
 .lang-name { font-size: 32rpx; color: #1A1A1A; }
 .check-icon { width: 36rpx; height: 36rpx; border-radius: 50%; background: linear-gradient(135deg, #3B82F6, #60A5FA); position: relative; flex-shrink: 0; }
 .check-icon::before { content: ''; position: absolute; width: 10rpx; height: 6rpx; border-left: 3rpx solid #FFFFFF; border-bottom: 3rpx solid #FFFFFF; transform: rotate(-45deg); top: 50%; left: 50%; margin-top: -5rpx; margin-left: -5rpx; }
+
+/* ==================== Evergreen 企业风 - 语言设置页 ==================== */
+.language-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.language-page .content-section { padding: 28rpx 24rpx; }
+.language-page .lang-list {
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15,23,42,0.06);
+}
+.language-page .lang-item { padding: 34rpx 30rpx; border-bottom-color: rgba(226,232,240,0.78); }
+.language-page .lang-item.active { background: #ECFDF5; }
+.language-page .lang-name { color: #0F172A; font-weight: 600; }
+.language-page .check-icon { background: linear-gradient(135deg, #10B981, #047857); }

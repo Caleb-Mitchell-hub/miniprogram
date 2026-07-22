@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container settings-page">
   <scroll-view class="content-section" scroll-y>
     <view class="profile-card" bindtap="onEditProfile">
       <view class="profile-avatar">

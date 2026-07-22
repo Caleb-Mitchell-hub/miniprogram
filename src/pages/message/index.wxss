@@ -802,3 +802,17 @@
   border-color: #D1FAE5;
   border-top-color: #10B981;
 }
+
+/* ==================== Evergreen 企业风 - 消息中心（作用域） ==================== */
+.message-page .page-header { margin: 18rpx 24rpx 0; border-radius: 34rpx 34rpx 26rpx 26rpx; }
+.message-page .summary-bar { margin: 18rpx 24rpx 0; border-radius: 28rpx; }
+.message-page .tab-bar { border-radius: 999rpx; }
+.message-page .tab-item.active { background: #0F9F6E; }
+.message-page .msg-card { border-radius: 26rpx; }
+.message-page .msg-card.unread { background: linear-gradient(90deg, rgba(236,253,245,0.92) 0, #FFFFFF 34%); }
+.message-page .msg-icon { border-radius: 24rpx; }
+.message-page .list-count { background: #ECFDF5; color: #047857; }
+.message-page .header-right { border-radius: 999rpx; background: #ECFDF5; border: 1rpx solid #BBF7D0; }
+.message-page .modal-btn.primary { background: #10B981; }
+.message-page .empty-icon { background: #ECFDF5; }
+.message-page .loading-spinner { border-color: #D1FAE5; border-top-color: #10B981; }

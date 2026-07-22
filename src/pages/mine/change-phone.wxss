@@ -12,3 +12,25 @@
 .code-btn.sent { background: #E8E8E8; color: #999; }
 .submit-btn { background: linear-gradient(135deg, #3B82F6, #60A5FA); border-radius: 24rpx; padding: 34rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 8rpx 32rpx rgba(59,130,246,0.3); }
 .submit-btn text { font-size: 34rpx; font-weight: 700; color: #FFFFFF; }
+
+/* ==================== Evergreen 企业风 - 更换手机页 ==================== */
+.change-phone-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.change-phone-page .content-section { padding: 28rpx 24rpx; }
+.change-phone-page .form-card {
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15,23,42,0.06);
+}
+.change-phone-page .form-item { padding: 32rpx 26rpx; border-bottom-color: rgba(226,232,240,0.78); }
+.change-phone-page .form-label { color: #475569; font-weight: 700; font-size: 26rpx; }
+.change-phone-page .form-input { color: #0F172A; font-size: 30rpx; }
+.change-phone-page .form-input:disabled { color: #94A3B8; }
+.change-phone-page .code-btn { background: linear-gradient(135deg, #10B981, #047857); border-radius: 999rpx; }
+.change-phone-page .code-btn.sent { background: #E2E8F0; color: #94A3B8; }
+.change-phone-page .submit-btn {
+  background: linear-gradient(135deg, #10B981, #047857);
+  border-radius: 999rpx;
+  box-shadow: 0 16rpx 40rpx rgba(5,150,105,0.25);
+}

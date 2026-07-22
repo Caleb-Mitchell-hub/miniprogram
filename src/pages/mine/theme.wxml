@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container mine-theme-page">
   <view class="content-section">
     <view class="theme-list">
       <view class="theme-item {{currentTheme === 'system' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="system">

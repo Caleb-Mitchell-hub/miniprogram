@@ -1954,3 +1954,28 @@
     justify-content: center;
   }
 }
+
+/* ==================== Evergreen 企业风 - 登录页（作用域增强） ==================== */
+.login-page .left-brand { min-height: 660rpx; }
+.login-page .form-card { border: 1rpx solid rgba(226,232,240,0.9); border-radius: 8rpx; }
+.login-page .form-area-title { font-size: 42rpx; color: #0F172A; }
+.login-page .form-area-title::after { background: linear-gradient(90deg, #059669, #34D399); }
+.login-page .login-tabs { border: 1rpx solid #D9E2EA; border-radius: 8rpx; }
+.login-page .tab-item.active { color: #047857; box-shadow: inset 0 -4rpx 0 #059669; }
+.login-page .field-control-box,
+.login-page .search-control { border: 1rpx solid #D9E2EA; border-radius: 8rpx; }
+.login-page .field-control-box:focus-within,
+.login-page .search-control:active { border-color: #10B981; box-shadow: 0 0 0 6rpx rgba(16,185,129,0.09); }
+.login-page .field-icon-box,
+.login-page .search-icon-box { background: #ECFDF5; border-radius: 8rpx; border: none; }
+.login-page .check-box.checked { background: #059669; border-color: #059669; }
+.login-page .check-text { color: #475569; }
+.login-page .link-text { color: #059669; }
+.login-page .btn-login { background: linear-gradient(135deg, #12B76A 0%, #059669 48%, #047857 100%); border-radius: 8rpx; }
+.login-page .btn-login.error { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+.login-page .footer-link { color: #047857; }
+.login-page .stat-num { color: #047857; }
+.login-page .stat-label { color: #334155; }
+.login-page .search-dropdown { border: 1rpx solid #D9E2EA; border-radius: 8rpx; }
+.login-page .dropdown-item:active { background: #ECFDF5; }
+.login-page .dropdown-item::before { background: #059669; }

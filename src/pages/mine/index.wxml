@@ -1,4 +1,4 @@
-<view class="mine-container">
+<view class="mine-container mine-page">
   <!-- 顶部固定用户卡片 -->
   <view class="fixed-header">
     <view class="user-header-card">

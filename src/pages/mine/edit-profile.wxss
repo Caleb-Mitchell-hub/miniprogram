@@ -22,3 +22,37 @@
 .verify-btn { background: linear-gradient(135deg, #3B82F6, #60A5FA); color: #FFFFFF; padding: 14rpx 24rpx; border-radius: 12rpx; font-size: 26rpx; font-weight: 600; flex-shrink: 0; }
 .save-btn { background: linear-gradient(135deg, #3B82F6, #60A5FA); border-radius: 24rpx; padding: 34rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 8rpx 32rpx rgba(59,130,246,0.3); margin-top: 24rpx; }
 .save-btn text { font-size: 34rpx; font-weight: 700; color: #FFFFFF; }
+
+/* ==================== Evergreen 企业风 - 编辑资料页 ==================== */
+.edit-profile-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.edit-profile-page .content-section { padding: 28rpx 24rpx; }
+.edit-profile-page .avatar-section {
+  background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(236,253,245,0.8));
+  border: 1rpx solid rgba(16,185,129,0.12);
+  border-radius: 30rpx;
+  box-shadow: 0 14rpx 38rpx rgba(15,23,42,0.06);
+}
+.edit-profile-page .avatar-wrapper { border-color: #A7F3D0; box-shadow: 0 8rpx 24rpx rgba(5,150,105,0.18); }
+.edit-profile-page .avatar-placeholder { background: linear-gradient(135deg, #10B981, #059669); }
+.edit-profile-page .avatar-hint text { color: #047857; font-weight: 600; }
+.edit-profile-page .form-card {
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15,23,42,0.06);
+}
+.edit-profile-page .form-item { padding: 30rpx 26rpx; border-bottom-color: rgba(226,232,240,0.78); }
+.edit-profile-page .form-label { color: #475569; font-weight: 700; font-size: 26rpx; }
+.edit-profile-page .form-input { color: #0F172A; font-size: 30rpx; }
+.edit-profile-page .form-input:disabled { color: #94A3B8; }
+.edit-profile-page .form-hint { color: #94A3B8; }
+.edit-profile-page .picker-row text { color: #0F172A; }
+.edit-profile-page .picker-row text.placeholder { color: #94A3B8; }
+.edit-profile-page .picker-arrow { border-top-color: #94A3B8; }
+.edit-profile-page .verify-btn { background: linear-gradient(135deg, #10B981, #047857); border-radius: 999rpx; }
+.edit-profile-page .save-btn {
+  background: linear-gradient(135deg, #10B981, #047857);
+  border-radius: 999rpx;
+  box-shadow: 0 16rpx 40rpx rgba(5,150,105,0.25);
+}

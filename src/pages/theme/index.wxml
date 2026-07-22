@@ -1,5 +1,5 @@
 <!-- 主题预览页 -->
-<view class="theme-preview">
+<view class="theme-preview theme-page">
   <!-- 顶部标题 -->
   <view class="header">
     <view class="header-content">

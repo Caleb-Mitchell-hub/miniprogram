@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container home-page">
   <!-- 固定顶部个人卡片 -->
   <view class="profile-card" bindtap="openDrawer">
     <view class="card-bg"></view>

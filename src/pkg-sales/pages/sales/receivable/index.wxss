@@ -338,3 +338,66 @@
   color: #FFFFFF;
   line-height: 1;
 }
+
+/* ==================== Evergreen 企业风 - 销售应收列表 ==================== */
+.sales-receivable-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.sales-receivable-page .search-section {
+  background: rgba(255,255,255,0.94);
+  border-bottom: 1rpx solid rgba(226,232,240,0.78);
+  box-shadow: 0 8rpx 28rpx rgba(15,23,42,0.045);
+  padding: 22rpx 24rpx;
+}
+.sales-receivable-page .search-label { color: #475569; font-weight: 600; }
+.sales-receivable-page .search-picker {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+}
+.sales-receivable-page .picker-value { color: #0F172A; }
+.sales-receivable-page .picker-value .arrow { color: #94A3B8; }
+.sales-receivable-page .search-input {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+  color: #0F172A;
+}
+.sales-receivable-page .amount-range input { width: auto; }
+.sales-receivable-page .range-separator { color: #94A3B8; }
+.sales-receivable-page .search-btn.reset { background: rgba(241,245,244,0.8); color: #64748B; border-radius: 999rpx; }
+.sales-receivable-page .search-btn.query { background: linear-gradient(135deg, #10B981, #047857); border-radius: 999rpx; box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.20); }
+.sales-receivable-page .order-card {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.sales-receivable-page .order-no { color: #0F172A; font-weight: 800; }
+.sales-receivable-page .card-header { border-bottom-color: rgba(226,232,240,0.78); }
+.sales-receivable-page .status-tag { border-radius: 999rpx; padding: 6rpx 16rpx; }
+.sales-receivable-page .status-tag.SUBMITTED { background: rgba(16,185,129,0.1); color: #047857; }
+.sales-receivable-page .status-tag.PENDING { background: #FEF3C7; color: #D97706; }
+.sales-receivable-page .status-tag.APPROVED { background: #ECFDF5; color: #047857; }
+.sales-receivable-page .status-tag.REJECTED { background: #FEE2E2; color: #DC2626; }
+.sales-receivable-page .info-label { color: #94A3B8; }
+.sales-receivable-page .info-value { color: #475569; }
+.sales-receivable-page .info-value.warning { color: #F59E0B; }
+.sales-receivable-page .amount-box {
+  background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(249,115,22,0.04));
+  border-radius: 16rpx;
+  padding: 14rpx 20rpx;
+}
+.sales-receivable-page .amount-label { color: #94A3B8; }
+.sales-receivable-page .amount-value { color: #F97316; }
+.sales-receivable-page .empty-icon {
+  background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06));
+  border-radius: 24rpx;
+}
+.sales-receivable-page .empty-icon .icon-char { color: #059669; }
+.sales-receivable-page .empty-title { color: #0F172A; font-weight: 700; }
+.sales-receivable-page .empty-desc { color: #94A3B8; }
+.sales-receivable-page .add-btn {
+  background: linear-gradient(135deg, #10B981, #047857);
+  box-shadow: 0 12rpx 36rpx rgba(5,150,105,0.32);
+}
+.sales-receivable-page .attachment-badge { background: #ECFDF5; color: #047857; padding: 4rpx 12rpx; border-radius: 999rpx; font-size: 22rpx; font-weight: 600; display: inline-block; }

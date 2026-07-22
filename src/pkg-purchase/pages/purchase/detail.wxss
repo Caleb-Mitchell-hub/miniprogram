@@ -395,3 +395,77 @@
   color: #6B7280;
   border: 2rpx solid #E5E7EB;
 }
+
+/* ==================== Evergreen 企业风 - 采购订单详情 ==================== */
+.purchase-detail-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.purchase-detail-page .section-title { color: #0F172A; font-weight: 800; }
+.purchase-detail-page .info-card {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-detail-page .info-row { border-bottom-color: rgba(226,232,240,0.78); }
+.purchase-detail-page .info-label { color: #94A3B8; }
+.purchase-detail-page .info-value { color: #0F172A; font-weight: 600; }
+.purchase-detail-page .info-value.account { color: #059669; }
+.purchase-detail-page .goods-list {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-detail-page .goods-item { border-bottom-color: rgba(226,232,240,0.78); }
+.purchase-detail-page .goods-name { color: #0F172A; font-weight: 700; }
+.purchase-detail-page .goods-sku { color: #94A3B8; }
+.purchase-detail-page .goods-label { color: #94A3B8; }
+.purchase-detail-page .goods-value { color: #475569; }
+.purchase-detail-page .goods-value.amount { color: #F97316; font-weight: 800; }
+.purchase-detail-page .attachment-list {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-detail-page .attachment-item { border-bottom-color: rgba(226,232,240,0.78); }
+.purchase-detail-page .attachment-icon { background: rgba(236,253,245,0.8); }
+.purchase-detail-page .attachment-name { color: #0F172A; font-weight: 600; }
+.purchase-detail-page .attachment-size { color: #94A3B8; }
+.purchase-detail-page .empty-text { color: #CBD5E1; }
+.purchase-detail-page .approval-list {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-detail-page .approval-avatar { background: linear-gradient(135deg, #10B981, #047857); }
+.purchase-detail-page .approver-name { color: #0F172A; font-weight: 700; }
+.purchase-detail-page .approval-status { border-radius: 999rpx; padding: 6rpx 16rpx; }
+.purchase-detail-page .approval-status.APPROVED { background: #ECFDF5; color: #047857; }
+.purchase-detail-page .approval-status.REJECTED { background: #FEE2E2; color: #DC2626; }
+.purchase-detail-page .approval-time { color: #94A3B8; }
+.purchase-detail-page .approval-comment { color: #475569; }
+.purchase-detail-page .status-bar.DRAFT { background: linear-gradient(135deg, #64748B, #94A3B8); }
+.purchase-detail-page .status-bar.CONFIRMED { background: linear-gradient(135deg, #10B981, #047857); }
+.purchase-detail-page .status-bar.PENDING { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.purchase-detail-page .status-bar.APPROVED { background: linear-gradient(135deg, #10B981, #047857); }
+.purchase-detail-page .status-bar.REJECTED { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.purchase-detail-page .status-bar.CANCELLED { background: linear-gradient(135deg, #94A3B8, #64748B); }
+.purchase-detail-page .section-subtitle { color: #64748B; }
+.purchase-detail-page .add-attachment { background: rgba(236,253,245,0.8); border-radius: 999rpx; }
+.purchase-detail-page .add-icon,
+.purchase-detail-page .add-text { color: #059669; }
+.purchase-detail-page .action-btn {
+  border-radius: 999rpx;
+  font-weight: 700;
+}
+.purchase-detail-page .action-btn.submit {
+  background: linear-gradient(135deg, #10B981, #047857);
+  box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.22);
+}
+.purchase-detail-page .action-btn.approve {
+  background: linear-gradient(135deg, #10B981, #047857);
+  box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.22);
+}
+.purchase-detail-page .action-btn.delete { background: rgba(239,68,68,0.1); border-radius: 999rpx; }
+.purchase-detail-page .action-btn.edit { background: rgba(241,245,244,0.8); color: #64748B; border-radius: 999rpx; }
+.purchase-detail-page .action-btn.reject { background: rgba(239,68,68,0.1); border-radius: 999rpx; }
+.purchase-detail-page .action-btn.withdraw { background: rgba(241,245,244,0.8); border-radius: 999rpx; }

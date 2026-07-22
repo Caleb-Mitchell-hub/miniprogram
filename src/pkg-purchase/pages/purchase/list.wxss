@@ -344,3 +344,64 @@
   color: #FFFFFF;
   line-height: 1;
 }
+
+/* ==================== Evergreen 企业风 - 采购订单列表 ==================== */
+.purchase-list-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.purchase-list-page .search-section {
+  background: rgba(255,255,255,0.94);
+  border-bottom: 1rpx solid rgba(226,232,240,0.78);
+  box-shadow: 0 8rpx 28rpx rgba(15,23,42,0.045);
+  padding: 22rpx 24rpx;
+}
+.purchase-list-page .search-label { color: #475569; font-weight: 600; }
+.purchase-list-page .search-picker {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+}
+.purchase-list-page .picker-value { color: #0F172A; }
+.purchase-list-page .picker-value .arrow { color: #94A3B8; }
+.purchase-list-page .search-input {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+  color: #0F172A;
+}
+.purchase-list-page .search-btn.reset { background: rgba(241,245,244,0.8); color: #64748B; border-radius: 999rpx; }
+.purchase-list-page .search-btn.query { background: linear-gradient(135deg, #10B981, #047857); border-radius: 999rpx; box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.20); }
+.purchase-list-page .order-card {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-list-page .order-no { color: #0F172A; font-weight: 800; }
+.purchase-list-page .card-header { border-bottom-color: rgba(226,232,240,0.78); }
+.purchase-list-page .status-tag { border-radius: 999rpx; padding: 6rpx 16rpx; }
+.purchase-list-page .status-tag.SUBMITTED { background: rgba(16,185,129,0.1); color: #047857; }
+.purchase-list-page .status-tag.PENDING { background: #FEF3C7; color: #D97706; }
+.purchase-list-page .status-tag.APPROVED { background: #ECFDF5; color: #047857; }
+.purchase-list-page .status-tag.REJECTED { background: #FEE2E2; color: #DC2626; }
+.purchase-list-page .info-label { color: #94A3B8; }
+.purchase-list-page .info-value { color: #475569; }
+.purchase-list-page .amount-box {
+  background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(249,115,22,0.04));
+  border-radius: 16rpx;
+  padding: 14rpx 20rpx;
+}
+.purchase-list-page .amount-label { color: #94A3B8; }
+.purchase-list-page .amount-value { color: #F97316; }
+.purchase-list-page .empty-icon {
+  background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06));
+  border-radius: 24rpx;
+}
+.purchase-list-page .empty-icon .icon-char { color: #059669; }
+.purchase-list-page .empty-title { color: #0F172A; font-weight: 700; }
+.purchase-list-page .empty-desc { color: #94A3B8; }
+.purchase-list-page .add-btn {
+  background: linear-gradient(135deg, #10B981, #047857);
+  box-shadow: 0 12rpx 36rpx rgba(5,150,105,0.32);
+}
+.purchase-list-page .action-btn.edit { background: rgba(16,185,129,0.12); color: #047857; border-radius: 999rpx; }
+.purchase-list-page .action-btn.delete { background: rgba(239,68,68,0.1); border-radius: 999rpx; }

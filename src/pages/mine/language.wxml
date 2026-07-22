@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container language-page">
   <view class="content-section">
     <view class="lang-list">
       <view class="lang-item {{currentLang === 'zh_CN' ? 'active' : ''}}" bindtap="onSelectLang" data-lang="zh_CN">

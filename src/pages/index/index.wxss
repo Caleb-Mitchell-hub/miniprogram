@@ -584,3 +584,14 @@
 .orders-section {
   margin-top: 4rpx;
 }
+
+/* ==================== Evergreen 企业风 - 首页（作用域） ==================== */
+.home-page .profile-card { margin: 18rpx 24rpx 0; border-radius: 34rpx; }
+.home-page .card-content { padding: 24rpx 28rpx; padding-top: calc(24rpx + env(safe-area-inset-top)); }
+.home-page .workbench-tag { display: inline-block; margin-bottom: 8rpx; padding: 4rpx 14rpx; border-radius: 999rpx; background: rgba(5,150,105,0.10); color: #047857; font-size: 20rpx; font-weight: 700; }
+.home-page .stats-heading { margin: 2rpx 6rpx 18rpx; }
+.home-page .stats-action { padding: 8rpx 16rpx; border-radius: 999rpx; background: #ECFDF5; color: #047857; }
+.home-page .stat-card { min-height: 150rpx; padding: 22rpx; border-radius: 28rpx; }
+.home-page .order-card { border-radius: 24rpx; }
+.home-page .filter-dropdown { border-radius: 999rpx; }
+.home-page .empty-icon { background: #ECFDF5; }

@@ -643,3 +643,56 @@
   font-weight: 700;
   color: #F5576C;
 }
+
+/* ==================== Evergreen 企业风 - 采购订单新建 ==================== */
+.purchase-create-page .page-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.purchase-create-page .form-group {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
+}
+.purchase-create-page .form-title { color: #0F172A; font-weight: 800; border-bottom-color: rgba(226,232,240,0.78); }
+.purchase-create-page .form-label { color: #475569; font-weight: 600; }
+.purchase-create-page .form-value { color: #0F172A; }
+.purchase-create-page .form-value.gray { color: #64748B; }
+.purchase-create-page .form-picker {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+}
+.purchase-create-page .picker-value { color: #0F172A; }
+.purchase-create-page .picker-value .placeholder { color: #94A3B8; }
+.purchase-create-page .picker-value .arrow { color: #94A3B8; }
+.purchase-create-page .form-textarea {
+  background: rgba(248,250,252,0.82);
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 14rpx;
+  color: #0F172A;
+}
+.purchase-create-page .table-header { background: linear-gradient(135deg, #10B981, #047857); }
+.purchase-create-page .cell-display { border: 1rpx solid rgba(226,232,240,0.6); border-radius: 8rpx; color: #0F172A; }
+.purchase-create-page .cell-display.placeholder { background: rgba(248,250,252,0.8); color: #94A3B8; }
+.purchase-create-page .table-input { background: rgba(248,250,252,0.8); border: 1rpx solid rgba(226,232,240,0.6); border-radius: 8rpx; color: #0F172A; }
+.purchase-create-page .row-delete { background: rgba(239,68,68,0.1); }
+.purchase-create-page .add-row-btn { border-color: #A7F3D0; background: rgba(236,253,245,0.6); }
+.purchase-create-page .add-row-btn .add-icon,
+.purchase-create-page .add-row-btn .add-text { color: #059669; }
+.purchase-create-page .goods-summary { background: rgba(236,253,245,0.6); border-radius: 18rpx; }
+.purchase-create-page .summary-label { color: #64748B; }
+.purchase-create-page .summary-value { color: #F97316; }
+.purchase-create-page .count-text { color: #047857; }
+.purchase-create-page .bottom-bar { background: rgba(255,255,255,0.94); box-shadow: 0 -8rpx 28rpx rgba(15,23,42,0.06); }
+.purchase-create-page .btn { border-radius: 999rpx; }
+.purchase-create-page .btn-cancel { background: rgba(241,245,244,0.8); color: #64748B; }
+.purchase-create-page .btn-save { background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 10rpx 28rpx rgba(245,158,11,0.22); }
+.purchase-create-page .btn-submit { background: linear-gradient(135deg, #10B981, #047857); box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.22); }
+.purchase-create-page .goods-option { background: rgba(248,250,252,0.8); border-radius: 16rpx; }
+.purchase-create-page .goods-option-name { color: #0F172A; }
+.purchase-create-page .goods-option-price { color: #F97316; }
+.purchase-create-page .goods-option.selected { background: rgba(236,253,245,0.8); border-color: #A7F3D0; }
+.purchase-create-page .upload-add { border-color: #A7F3D0; background: rgba(236,253,245,0.4); }
+.purchase-create-page .upload-add .add-icon { color: #059669; }
+.purchase-create-page .upload-hint { color: #94A3B8; }
+.purchase-create-page .picker-header text:last-child { color: #059669; }

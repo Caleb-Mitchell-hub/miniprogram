@@ -1,4 +1,4 @@
-<view class="message-container">
+<view class="message-container message-page">
   <!-- 固定顶部页面头部 -->
   <view class="page-header">
     <view class="header-left">

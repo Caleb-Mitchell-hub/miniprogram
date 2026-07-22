@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container edit-profile-page">
   <scroll-view class="content-section" scroll-y>
     <view class="avatar-section">
       <view class="avatar-wrapper">

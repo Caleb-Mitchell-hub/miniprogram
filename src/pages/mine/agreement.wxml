@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container agreement-page">
   <scroll-view class="content-section" scroll-y>
     <view class="doc-card">
       <text class="doc-title">知枢用户服务协议</text>

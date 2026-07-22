@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container purchase-detail-page">
   <!-- 单据信息 -->
   <view class="section">
     <view class="section-title">单据信息</view>

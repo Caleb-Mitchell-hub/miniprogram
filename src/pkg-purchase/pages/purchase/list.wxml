@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container purchase-list-page">
   <!-- 固定搜索区域 -->
   <view class="search-section">
     <view class="search-row">

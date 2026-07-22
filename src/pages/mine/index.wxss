@@ -337,3 +337,37 @@
   font-size: 24rpx;
   color: #999999;
 }
+
+/* ==================== Evergreen 企业风 - 个人主页 ==================== */
+.mine-page .mine-container {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.mine-page .fixed-header { background: linear-gradient(135deg, #10B981 0%, #047857 60%, #065F46 100%); }
+.mine-page .user-header-card { border-radius: 24rpx 24rpx 0 0; }
+.mine-page .avatar-placeholder { background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.15)); }
+.mine-page .avatar-ring { border-color: rgba(255,255,255,0.3); }
+.mine-page .user-name { color: #0F172A; }
+.mine-page .user-role { background: #ECFDF5; color: #047857; }
+.mine-page .account-summary { background: #ECFDF5; border-radius: 18rpx; }
+.mine-page .account-num { color: #047857; }
+.mine-page .account-label { color: #64748B; }
+.mine-page .drawer-panel { box-shadow: 8rpx 0 40rpx rgba(15,23,42,0.12); }
+.mine-page .drawer-header { background: linear-gradient(135deg, #10B981 0%, #047857 60%, #065F46 100%); }
+.mine-page .menu-section { padding: 0 24rpx; margin-bottom: 20rpx; }
+.mine-page .menu-item {
+  border: 1rpx solid rgba(15,23,42,0.05);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15,23,42,0.045);
+}
+.mine-page .menu-icon.primary { background: linear-gradient(135deg, #10B981, #047857); }
+.mine-page .menu-icon.success { background: linear-gradient(135deg, #10B981, #047857); }
+.mine-page .menu-icon.warning { background: linear-gradient(135deg, #F97316, #EA580C); }
+.mine-page .menu-icon.purple { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.mine-page .menu-icon.gray { background: linear-gradient(135deg, #94A3B8, #64748B); }
+.mine-page .menu-label { color: #0F172A; font-weight: 700; }
+.mine-page .menu-desc { color: #94A3B8; }
+.mine-page .drawer-menu-item { background: #F8FAFC; border-radius: 20rpx; }
+.mine-page .drawer-menu-item .menu-icon { background: linear-gradient(135deg, #10B981, #047857); }
+.mine-page .logout-btn { background: rgba(254,242,242,0.7); border: 1rpx solid rgba(239,68,68,0.15); border-radius: 20rpx; }
+.mine-page .drawer-footer { border-top-color: rgba(226,232,240,0.78); }
+.mine-page .arrow { color: #CBD5E1; }

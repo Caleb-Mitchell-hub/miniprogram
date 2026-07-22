@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container currency-page">
   <view class="content-section">
     <view class="currency-list">
       <view class="currency-item {{currentCurrency === 'CNY' ? 'active' : ''}}" bindtap="onSelectCurrency" data-currency="CNY">
