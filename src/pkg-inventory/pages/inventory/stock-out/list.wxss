@@ -320,3 +320,38 @@
   color: #FFFFFF;
   line-height: 1;
 }
+
+/* 出库单列表：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; }
+.stock-out-list-page {
+  height: 100vh; min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+}
+.stock-out-list-page .search-section {
+  flex-shrink: 0; margin: 18rpx 24rpx 14rpx; padding: 22rpx;
+  border-radius: 24rpx; background: #FFFFFF;
+  box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.07);
+}
+.stock-out-list-page .search-row { gap: 14rpx; margin-bottom: 14rpx; }
+.stock-out-list-page .search-label { font-size: 22rpx; color: #94A3B8; }
+.stock-out-list-page .search-picker, .stock-out-list-page .search-input { min-height: 78rpx; padding: 0 18rpx; border: 1rpx solid #E2E8F0; border-radius: 18rpx; background: #F8FAFC; }
+.stock-out-list-page .order-list { flex: 1; min-height: 0; padding: 0 24rpx 110rpx; overflow: hidden; }
+.stock-out-list-page .order-card { position: relative; margin-bottom: 14rpx; padding: 22rpx 22rpx 18rpx 28rpx; border: 1rpx solid rgba(15,23,42,0.06); border-radius: 22rpx; background: #FFFFFF; box-shadow: 0 6rpx 18rpx rgba(15,23,42,0.045); }
+.stock-out-list-page .order-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8rpx; background: linear-gradient(180deg, #10B981, #059669); }
+.stock-out-list-page .order-card.PENDING::before { background: linear-gradient(180deg, #F97316, #FB923C); }
+.stock-out-list-page .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; padding-bottom: 14rpx; border-bottom: 1rpx dashed #E2E8F0; }
+.stock-out-list-page .order-no { font-size: 30rpx; font-weight: 800; color: #0F172A; }
+.stock-out-list-page .status-tag { padding: 8rpx 18rpx; border-radius: 999rpx; background: #ECFDF5; color: #047857; font-size: 23rpx; font-weight: 800; }
+.stock-out-list-page .status-tag.PENDING { background: #FFF7ED; color: #F97316; }
+.stock-out-list-page .order-no::before { content: '出库单'; position: absolute; left: 0; top: -4rpx; padding: 6rpx 12rpx; border-radius: 10rpx; background: #ECFDF5; color: #047857; font-size: 22rpx; font-weight: 700; }
+.stock-out-list-page .order-no { position: relative; padding-left: 112rpx; }
+.stock-out-list-page .card-body { display: flex; gap: 14rpx; }
+.stock-out-list-page .info-row { display: flex; align-items: center; margin-bottom: 10rpx; }
+.stock-out-list-page .info-label { font-size: 22rpx; color: #94A3B8; min-width: 120rpx; }
+.stock-out-list-page .info-value { font-size: 27rpx; font-weight: 700; color: #334155; }
+.stock-out-list-page .amount-value { color: #F97316; font-size: 32rpx; font-weight: 900; }
+.stock-out-list-page .add-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(18rpx + env(safe-area-inset-bottom)); z-index: 20; height: 88rpx; display: flex; align-items: center; justify-content: center; gap: 12rpx; border-radius: 999rpx; background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; font-size: 30rpx; font-weight: 800; box-shadow: 0 18rpx 38rpx rgba(16, 185, 129, 0.34); }
+.stock-out-list-page .add-icon { width: 42rpx; height: 42rpx; border: 2rpx solid rgba(255,255,255,0.82); border-radius: 50%; font-size: 30rpx; line-height: 38rpx; text-align: center; }
+.stock-out-list-page .add-text { color: #FFFFFF; }
