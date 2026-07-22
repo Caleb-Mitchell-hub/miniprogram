@@ -644,91 +644,303 @@
   color: #F5576C;
 }
 
-/* ==================== Evergreen 企业风 - 采购订单新建 ==================== */
-.purchase-create-page .page-container {
-  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
-}
-.purchase-create-page .form-group {
-  border: 1rpx solid rgba(15,23,42,0.05);
-  border-radius: 24rpx;
-  box-shadow: 0 10rpx 30rpx rgba(15,23,42,0.055);
-}
-.purchase-create-page .form-title { color: #0F172A; font-weight: 800; border-bottom-color: rgba(226,232,240,0.78); }
-.purchase-create-page .form-label { color: #475569; font-weight: 600; }
-.purchase-create-page .form-value { color: #0F172A; }
-.purchase-create-page .form-value.gray { color: #64748B; }
-.purchase-create-page .form-picker {
-  background: rgba(248,250,252,0.82);
-  border: 1rpx solid rgba(15,23,42,0.05);
-  border-radius: 14rpx;
-}
-.purchase-create-page .picker-value { color: #0F172A; }
-.purchase-create-page .picker-value .placeholder { color: #94A3B8; }
-.purchase-create-page .picker-value .arrow { color: #94A3B8; }
-.purchase-create-page .form-textarea {
-  background: rgba(248,250,252,0.82);
-  border: 1rpx solid rgba(15,23,42,0.05);
-  border-radius: 14rpx;
-  color: #0F172A;
-}
-.purchase-create-page .table-header { background: linear-gradient(135deg, #10B981, #047857); }
-.purchase-create-page .cell-display { border: 1rpx solid rgba(226,232,240,0.6); border-radius: 8rpx; color: #0F172A; }
-.purchase-create-page .cell-display.placeholder { background: rgba(248,250,252,0.8); color: #94A3B8; }
-.purchase-create-page .table-input { background: rgba(248,250,252,0.8); border: 1rpx solid rgba(226,232,240,0.6); border-radius: 8rpx; color: #0F172A; }
-.purchase-create-page .row-delete { background: rgba(239,68,68,0.1); }
-.purchase-create-page .add-row-btn { border-color: #A7F3D0; background: rgba(236,253,245,0.6); }
-.purchase-create-page .add-row-btn .add-icon,
-.purchase-create-page .add-row-btn .add-text { color: #059669; }
-.purchase-create-page .goods-summary { background: rgba(236,253,245,0.6); border-radius: 18rpx; }
-.purchase-create-page .summary-label { color: #64748B; }
-.purchase-create-page .summary-value { color: #F97316; }
-.purchase-create-page .count-text { color: #047857; }
-.purchase-create-page .bottom-bar { background: rgba(255,255,255,0.94); box-shadow: 0 -8rpx 28rpx rgba(15,23,42,0.06); }
-.purchase-create-page .btn { border-radius: 999rpx; }
-.purchase-create-page .btn-cancel { background: rgba(241,245,244,0.8); color: #64748B; }
-.purchase-create-page .btn-save { background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 10rpx 28rpx rgba(245,158,11,0.22); }
-.purchase-create-page .btn-submit { background: linear-gradient(135deg, #10B981, #047857); box-shadow: 0 10rpx 28rpx rgba(5,150,105,0.22); }
-.purchase-create-page .goods-option { background: rgba(248,250,252,0.8); border-radius: 16rpx; }
-.purchase-create-page .goods-option-name { color: #0F172A; }
-.purchase-create-page .goods-option-price { color: #F97316; }
-.purchase-create-page .goods-option.selected { background: rgba(236,253,245,0.8); border-color: #A7F3D0; }
-.purchase-create-page .upload-add { border-color: #A7F3D0; background: rgba(236,253,245,0.4); }
-.purchase-create-page .upload-add .add-icon { color: #059669; }
-.purchase-create-page .upload-hint { color: #94A3B8; }
-.purchase-create-page .picker-header text:last-child { color: #059669; }
-
-/* purchase-create-page：Evergreen 企业风统一 */
-page { height: 100vh; overflow: hidden; }
+/* ==================== Evergreen 企业风 - 采购订单新建（与销售订单完全一致） ==================== */
 .purchase-create-page {
+  height: 100vh;
   min-height: 100vh;
-  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
-              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
-  display: flex; flex-direction: column; box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
 }
-.purchase-create-page .section-title, .purchase-create-page .form-title {
-  position: relative; margin-bottom: 16rpx; padding-left: 20rpx;
-  color: #0F172A; font-size: 31rpx; font-weight: 800;
+
+.purchase-create-page .purchase-form-hero {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+  overflow: hidden;
 }
-.purchase-create-page .section-title::before, .purchase-create-page .form-title::before {
-  content: ''; position: absolute; left: 0; top: 6rpx;
-  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
+
+.purchase-create-page .purchase-form-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  pointer-events: none;
 }
-.purchase-create-page .info-card, .purchase-create-page .goods-list, .purchase-create-page .attachment-list, .purchase-create-page .approval-list {
-  border: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 28rpx; background: #FFFFFF;
+
+.purchase-create-page .hero-icon-card {
+  position: relative;
+  z-index: 1;
+  width: 82rpx;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.purchase-create-page .hero-icon-text {
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.purchase-create-page .hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.purchase-create-page .hero-title {
+  display: block;
+  color: #0F172A;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.purchase-create-page .hero-subtitle {
+  display: block;
+  margin-top: 6rpx;
+  color: #64748B;
+  font-size: 23rpx;
+}
+
+.purchase-create-page .hero-status-pill {
+  position: relative;
+  z-index: 1;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.purchase-create-page .form-step-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin: 20rpx 44rpx 12rpx;
+}
+
+.purchase-create-page .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #94A3B8;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.purchase-create-page .step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  line-height: 46rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.purchase-create-page .step-item.active {
+  color: #059669;
+}
+
+.purchase-create-page .step-item.active .step-dot {
+  border-color: #10B981;
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 18rpx rgba(16, 185, 129, 0.22);
+}
+
+.purchase-create-page .step-line {
+  flex: 1;
+  height: 2rpx;
+  margin: 0 18rpx 34rpx;
+  background: #DDE5E1;
+}
+
+.purchase-create-page .form-scroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 0;
+}
+
+.purchase-create-page .form-section {
+  padding: 12rpx 24rpx 132rpx;
+}
+
+.purchase-create-page .form-group {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
   box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
 }
-.purchase-create-page .info-row { border-bottom: 1rpx solid #E2E8F0; }
-.purchase-create-page .info-label { color: #64748B; }
-.purchase-create-page .info-value { color: #0F172A; font-weight: 700; }
-.purchase-create-page .info-value.amount, .purchase-create-page .info-value.account { color: #F97316; }
-.purchase-create-page .action-btn.submit, .purchase-create-page .action-btn.approve {
-  background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+
+.purchase-create-page .form-title {
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 0 0 0 20rpx;
+  border-bottom: none;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.purchase-create-page .form-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
+}
+
+.purchase-create-page .form-label {
+  color: #64748B;
+  font-size: 24rpx;
+}
+
+.purchase-create-page .form-value {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.purchase-create-page .form-picker,
+.purchase-create-page .form-input,
+.purchase-create-page .form-textarea,
+.purchase-create-page .table-input {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.purchase-create-page .goods-table {
+  border: 1rpx solid #DDE5E1;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.purchase-create-page .table-header {
+  background: linear-gradient(180deg, #ECFDF5, #F8FAFC);
+}
+
+.purchase-create-page .table-cell {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.purchase-create-page .price-prefix,
+.purchase-create-page .summary-value,
+.purchase-create-page .price-text,
+.purchase-create-page .goods-option-price {
+  color: #F97316;
+}
+
+.purchase-create-page .add-row-btn,
+.purchase-create-page .scan-add-btn {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.purchase-create-page .add-row-btn .add-icon,
+.purchase-create-page .add-row-btn .add-text {
+  color: #047857;
+}
+
+.purchase-create-page .goods-summary {
+  background: linear-gradient(135deg, #ECFDF5, #FFFFFF);
+  border: 1rpx solid #A7F3D0;
+  border-radius: 16rpx;
+}
+
+.purchase-create-page .summary-label {
+  color: #64748B;
+}
+
+.purchase-create-page .count-text {
+  color: #047857;
+}
+
+.purchase-create-page .bottom-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.purchase-create-page .btn {
   border-radius: 999rpx;
 }
-.purchase-create-page .action-btn.delete, .purchase-create-page .action-btn.reject { background: #FEE2E2; color: #EF4444; border-radius: 999rpx; }
-.purchase-create-page .action-btn.edit, .purchase-create-page .action-btn.withdraw {
-  border: 1rpx solid #A7F3D0; background: #ECFDF5; color: #047857; border-radius: 999rpx;
+
+.purchase-create-page .btn-cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
 }
-.purchase-create-page .detail-status.CONFIRMED, .purchase-create-page .detail-status.PENDING { background: #FFF7ED; color: #F97316; }
-.purchase-create-page .detail-status.APPROVED { background: #ECFDF5; color: #047857; }
+
+.purchase-create-page .btn-save {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.purchase-create-page .btn-submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.purchase-create-page .picker-body {
+  background: #FFFFFF;
+}
+
+.purchase-create-page .goods-option.selected {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+
+.purchase-create-page .upload-add {
+  border-color: #A7F3D0;
+  background: rgba(236, 253, 245, 0.4);
+}
+
+.purchase-create-page .upload-add .add-icon {
+  color: #059669;
+}
+
+.purchase-create-page .upload-hint {
+  color: #94A3B8;
+}
+
+.purchase-create-page .picker-header text:last-child {
+  color: #059669;
+}
