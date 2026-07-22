@@ -86,6 +86,13 @@
 
   <!-- 订单列表（可滚动） -->
   <scroll-view scroll-y class="order-list">
+    <view class="list-summary">
+      <view>
+        <text class="summary-title">出库单据明细</text>
+        <text class="summary-desc">共 {{total}} 单</text>
+      </view>
+      <view class="summary-chip">实时</view>
+    </view>
     <view class="list-content">
       <view class="order-card {{item.status}}" wx:for="{{orderList}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}" data-status="{{item.status}}">
         <view class="card-header">
