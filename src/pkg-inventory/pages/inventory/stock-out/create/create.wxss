@@ -609,7 +609,10 @@
 
 /* ======================== Evergreen 企业风覆盖 ======================== */
 .stock-out-create-page {
-  background: #F8FAFC;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
 }
 .stock-out-create-page .purchase-form-hero {
   background: linear-gradient(135deg, #10B981, #059669);
@@ -886,4 +889,9 @@
 }
 .stock-out-create-page .goods-option-price {
   color: #F97316;
+}
+
+.stock-out-create-page .section-title::before {
+  content: ''; position: absolute; left: 0; top: 6rpx;
+  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
 }

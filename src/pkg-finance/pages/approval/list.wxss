@@ -645,6 +645,10 @@ page {
 
 /* 审批中心列表：Evergreen 企业风统一 */
 .approval-list-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
   --primary: #10B981;
   --primary-soft: #ECFDF5;
   --success: #059669;
@@ -764,4 +768,10 @@ page {
 .approval-list-page .biz-pill {
   background: #F3F4F6;
   color: #475569;
+}
+
+.approval-list-page .section-title::before,
+.approval-list-page .form-title::before {
+  content: ''; position: absolute; left: 0; top: 6rpx;
+  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
 }

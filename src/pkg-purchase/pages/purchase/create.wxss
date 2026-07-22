@@ -696,3 +696,39 @@
 .purchase-create-page .upload-add .add-icon { color: #059669; }
 .purchase-create-page .upload-hint { color: #94A3B8; }
 .purchase-create-page .picker-header text:last-child { color: #059669; }
+
+/* purchase-create-page：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; }
+.purchase-create-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
+}
+.purchase-create-page .section-title, .purchase-create-page .form-title {
+  position: relative; margin-bottom: 16rpx; padding-left: 20rpx;
+  color: #0F172A; font-size: 31rpx; font-weight: 800;
+}
+.purchase-create-page .section-title::before, .purchase-create-page .form-title::before {
+  content: ''; position: absolute; left: 0; top: 6rpx;
+  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
+}
+.purchase-create-page .info-card, .purchase-create-page .goods-list, .purchase-create-page .attachment-list, .purchase-create-page .approval-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 28rpx; background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+.purchase-create-page .info-row { border-bottom: 1rpx solid #E2E8F0; }
+.purchase-create-page .info-label { color: #64748B; }
+.purchase-create-page .info-value { color: #0F172A; font-weight: 700; }
+.purchase-create-page .info-value.amount, .purchase-create-page .info-value.account { color: #F97316; }
+.purchase-create-page .action-btn.submit, .purchase-create-page .action-btn.approve {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+  border-radius: 999rpx;
+}
+.purchase-create-page .action-btn.delete, .purchase-create-page .action-btn.reject { background: #FEE2E2; color: #EF4444; border-radius: 999rpx; }
+.purchase-create-page .action-btn.edit, .purchase-create-page .action-btn.withdraw {
+  border: 1rpx solid #A7F3D0; background: #ECFDF5; color: #047857; border-radius: 999rpx;
+}
+.purchase-create-page .detail-status.CONFIRMED, .purchase-create-page .detail-status.PENDING { background: #FFF7ED; color: #F97316; }
+.purchase-create-page .detail-status.APPROVED { background: #ECFDF5; color: #047857; }

@@ -526,3 +526,9 @@
   color: #FFFFFF;
   box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
 }
+
+/* transfer-create-page：Evergreen 绿竖线 */
+.transfer-create-page .form-title::before {
+  content: ''; position: absolute; left: 0; top: 6rpx;
+  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
+}

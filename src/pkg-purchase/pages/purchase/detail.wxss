@@ -469,3 +469,39 @@
 .purchase-detail-page .action-btn.edit { background: rgba(241,245,244,0.8); color: #64748B; border-radius: 999rpx; }
 .purchase-detail-page .action-btn.reject { background: rgba(239,68,68,0.1); border-radius: 999rpx; }
 .purchase-detail-page .action-btn.withdraw { background: rgba(241,245,244,0.8); border-radius: 999rpx; }
+
+/* purchase-detail-page：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; }
+.purchase-detail-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
+}
+.purchase-detail-page .section-title, .purchase-detail-page .form-title {
+  position: relative; margin-bottom: 16rpx; padding-left: 20rpx;
+  color: #0F172A; font-size: 31rpx; font-weight: 800;
+}
+.purchase-detail-page .section-title::before, .purchase-detail-page .form-title::before {
+  content: ''; position: absolute; left: 0; top: 6rpx;
+  width: 8rpx; height: 32rpx; border-radius: 999rpx; background: #10B981;
+}
+.purchase-detail-page .info-card, .purchase-detail-page .goods-list, .purchase-detail-page .attachment-list, .purchase-detail-page .approval-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 28rpx; background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+.purchase-detail-page .info-row { border-bottom: 1rpx solid #E2E8F0; }
+.purchase-detail-page .info-label { color: #64748B; }
+.purchase-detail-page .info-value { color: #0F172A; font-weight: 700; }
+.purchase-detail-page .info-value.amount, .purchase-detail-page .info-value.account { color: #F97316; }
+.purchase-detail-page .action-btn.submit, .purchase-detail-page .action-btn.approve {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+  border-radius: 999rpx;
+}
+.purchase-detail-page .action-btn.delete, .purchase-detail-page .action-btn.reject { background: #FEE2E2; color: #EF4444; border-radius: 999rpx; }
+.purchase-detail-page .action-btn.edit, .purchase-detail-page .action-btn.withdraw {
+  border: 1rpx solid #A7F3D0; background: #ECFDF5; color: #047857; border-radius: 999rpx;
+}
+.purchase-detail-page .detail-status.CONFIRMED, .purchase-detail-page .detail-status.PENDING { background: #FFF7ED; color: #F97316; }
+.purchase-detail-page .detail-status.APPROVED { background: #ECFDF5; color: #047857; }
