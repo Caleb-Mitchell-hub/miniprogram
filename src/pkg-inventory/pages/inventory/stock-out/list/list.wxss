@@ -188,3 +188,152 @@
   color: #fff;
   font-weight: 300;
 }
+
+/* ======================== Evergreen 企业风覆盖 ======================== */
+.stock-out-list-page {
+  background: #F8FAFC;
+}
+.stock-out-list-page .search-section {
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E2E8F0;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+.stock-out-list-page .search-label {
+  color: #64748B;
+}
+.stock-out-list-page .search-picker {
+  background: #F8FAFC;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+.stock-out-list-page .picker-value {
+  color: #0F172A;
+}
+.stock-out-list-page .picker-value .arrow {
+  color: #94A3B8;
+}
+.stock-out-list-page .search-input {
+  background: #F8FAFC;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 12rpx;
+  color: #0F172A;
+  padding: 16rpx 20rpx;
+  box-sizing: border-box;
+  width: 100%;
+}
+.stock-out-list-page .search-btn.reset {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1rpx solid #E2E8F0;
+}
+.stock-out-list-page .search-btn.query {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+.stock-out-list-page .order-list {
+  padding-top: 520rpx;
+}
+.stock-out-list-page .order-card {
+  background: #FFFFFF;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+  margin-bottom: 20rpx;
+}
+.stock-out-list-page .card-header {
+  border-bottom: 1rpx solid #E2E8F0;
+}
+.stock-out-list-page .order-no {
+  color: #0F172A;
+  font-weight: 600;
+}
+.stock-out-list-page .status-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.stock-out-list-page .status-tag.DRAFT {
+  background: #F1F5F9;
+  color: #64748B;
+}
+.stock-out-list-page .status-tag.CONFIRMED {
+  background: #ECFDF5;
+  color: #059669;
+}
+.stock-out-list-page .status-tag.APPROVED {
+  background: #ECFDF5;
+  color: #059669;
+}
+.stock-out-list-page .status-tag.REJECTED {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+.stock-out-list-page .info-label {
+  color: #64748B;
+}
+.stock-out-list-page .info-value {
+  color: #475569;
+}
+.stock-out-list-page .amount-box {
+  background: #FFF7ED;
+  border-radius: 12rpx;
+  padding: 12rpx 20rpx;
+}
+.stock-out-list-page .amount-label {
+  color: #94A3B8;
+}
+.stock-out-list-page .amount-value {
+  color: #F97316;
+  font-weight: 700;
+}
+.stock-out-list-page .empty-icon {
+  background: #F1F5F9;
+}
+.stock-out-list-page .empty-icon .icon-char {
+  color: #10B981;
+}
+.stock-out-list-page .empty-title {
+  color: #0F172A;
+}
+.stock-out-list-page .empty-desc {
+  color: #64748B;
+}
+.stock-out-list-page .add-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 6rpx 24rpx rgba(16, 185, 129, 0.35);
+  border-radius: 48rpx;
+  width: auto;
+  height: 88rpx;
+  padding: 0 36rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  right: 32rpx;
+  bottom: 48rpx;
+}
+.stock-out-list-page .add-btn .add-icon {
+  font-size: 40rpx;
+  font-weight: 400;
+  line-height: 1;
+}
+.stock-out-list-page .add-btn .add-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+.stock-out-list-page .order-footer {
+  border-color: #E2E8F0;
+}
+.stock-out-list-page .order-total {
+  color: #F97316;
+}

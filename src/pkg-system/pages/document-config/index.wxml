@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container document-config-page">
   <!-- 单据类型选择器 -->
   <view class="doc-type-section">
     <view class="section-title">单据类型</view>

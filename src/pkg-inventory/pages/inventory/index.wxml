@@ -1,4 +1,4 @@
-<view class="inventory-page">
+<view class="page-container inventory-index-page">
   <!-- 权限加载中 -->
   <view class="loading-state" wx:if="{{permissionLoading}}">
     <view class="loading-spinner"></view>

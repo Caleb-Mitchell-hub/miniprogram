@@ -306,3 +306,102 @@
   font-weight: 700;
   color: #FFFFFF;
 }
+
+/* ======================== Evergreen 企业风覆盖 ======================== */
+.scan-in-page {
+  background: #F8FAFC;
+}
+.scan-in-page .scan-card {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.3);
+}
+.scan-in-page .section-title {
+  color: #0F172A;
+}
+.scan-in-page .section-count {
+  color: #64748B;
+}
+.scan-in-page .warehouse-item {
+  border: 2rpx solid #E2E8F0;
+}
+.scan-in-page .warehouse-item.active {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+.scan-in-page .warehouse-item.active .warehouse-name {
+  color: #059669;
+}
+.scan-in-page .warehouse-name {
+  color: #475569;
+}
+.scan-in-page .item-card {
+  border: 1rpx solid #E2E8F0;
+}
+.scan-in-page .item-name {
+  color: #0F172A;
+}
+.scan-in-page .item-sku {
+  color: #64748B;
+}
+.scan-in-page .item-badge {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+.scan-in-page .stock-label {
+  color: #94A3B8;
+}
+.scan-in-page .stock-value {
+  color: #0F172A;
+}
+.scan-in-page .qty-control {
+  background: #F1F5F9;
+}
+.scan-in-page .qty-btn {
+  color: #10B981;
+}
+.scan-in-page .qty-btn.minus {
+  background: #ECFDF5;
+  color: #10B981;
+}
+.scan-in-page .qty-btn.plus {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+.scan-in-page .qty-input {
+  color: #0F172A;
+  background: transparent;
+}
+.scan-in-page .delete-btn {
+  background: #FEF2F2;
+}
+.scan-in-page .delete-btn text {
+  color: #EF4444;
+}
+.scan-in-page .action-bar {
+  border-top: 1rpx solid #E2E8F0;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+.scan-in-page .total-label {
+  color: #64748B;
+}
+.scan-in-page .total-amount {
+  color: #F97316;
+}
+.scan-in-page .action-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 6rpx 20rpx rgba(16, 185, 129, 0.35);
+}
+.scan-in-page .empty-icon {
+  background: #F1F5F9;
+}
+.scan-in-page .empty-icon .icon-text {
+  color: #10B981;
+}
+.scan-in-page .empty-title {
+  color: #0F172A;
+}
+.scan-in-page .empty-desc {
+  color: #64748B;
+}
+.scan-in-page .item-action {
+  border-color: #E2E8F0;
+}

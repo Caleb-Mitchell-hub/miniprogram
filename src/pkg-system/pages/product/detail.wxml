@@ -1,5 +1,5 @@
 <!-- 商品详情/编辑页 - Material You 风格表单 -->
-<view class="page-container">
+<view class="page-container product-detail-page">
   <!-- 顶部导航栏 -->
   <view class="nav-bar">
     <view class="nav-back" bindtap="onBack">

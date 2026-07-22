@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container report-center-page">
   <scroll-view class="content-section" scroll-y enable-flex>
     <view class="header-card">
       <text class="header-title">报表中心</text>

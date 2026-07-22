@@ -1,5 +1,5 @@
 <!-- 新增/编辑客户页面 -->
-<view class="page-container">
+<view class="page-container customer-create-page">
   <view class="form-section">
     <view class="section-title">基本信息</view>
     <view class="form-card">

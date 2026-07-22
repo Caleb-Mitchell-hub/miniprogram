@@ -1,5 +1,5 @@
 <!-- 商品列表页 - Material You 风格 -->
-<view class="page-container">
+<view class="page-container product-list-page">
   <!-- 搜索栏 -->
   <view class="search-bar">
     <view class="search-input-wrap">

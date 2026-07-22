@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container scan-in-page">
   <!-- 扫码区域 -->
   <view class="scan-section">
     <view class="scan-card">

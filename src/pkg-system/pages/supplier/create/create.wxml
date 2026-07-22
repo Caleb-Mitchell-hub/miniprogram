@@ -1,5 +1,5 @@
 <!-- 新增/编辑供应商页面 -->
-<view class="page-container">
+<view class="page-container supplier-create-page">
   <view class="form-section">
     <view class="section-title">基本信息</view>
     <view class="form-card">

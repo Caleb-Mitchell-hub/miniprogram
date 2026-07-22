@@ -40,3 +40,49 @@
 .stat-title { font-size: 24rpx; color: #999; }
 .stat-value { font-size: 36rpx; font-weight: 700; color: #1A1A1A; display: block; }
 .stat-value.warning { color: #F59E0B; }
+
+/* 报表中心：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; overflow-x: hidden; }
+
+.report-center-page {
+  height: 100vh; min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
+}
+
+.report-center-page .content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+
+/* 头部卡片 */
+.report-center-page .header-card { background: linear-gradient(135deg, #10B981 0%, #34D399 100%); border-radius: 24rpx; padding: 48rpx 32rpx; margin-bottom: 32rpx; }
+.report-center-page .header-title { font-size: 48rpx; font-weight: 700; color: #FFFFFF; display: block; margin-bottom: 8rpx; }
+.report-center-page .header-sub { font-size: 28rpx; color: rgba(255,255,255,0.85); }
+
+/* 报表列表 */
+.report-center-page .report-list { background: rgba(255,255,255,0.9); backdrop-filter: blur(10rpx); border-radius: 24rpx; overflow: hidden; margin-bottom: 32rpx; border: 1rpx solid rgba(255,255,255,0.8); }
+.report-center-page .report-item { display: flex; align-items: center; justify-content: space-between; padding: 36rpx 28rpx; border-bottom: 1rpx solid #E2E8F0; }
+.report-center-page .report-item:last-child { border-bottom: none; }
+.report-center-page .report-item:active { background: #F8FAFC; }
+.report-center-page .item-left { display: flex; align-items: center; flex: 1; }
+.report-center-page .item-icon { width: 96rpx; height: 96rpx; border-radius: 24rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; flex-shrink: 0; }
+.report-center-page .sales .item-icon { background: rgba(16,185,129,0.12); }
+.report-center-page .purchase .item-icon { background: rgba(16,185,129,0.12); }
+.report-center-page .inventory .item-icon { background: rgba(249,115,22,0.12); }
+.report-center-page .finance .item-icon { background: rgba(139,92,246,0.12); }
+.report-center-page .item-title { font-size: 32rpx; font-weight: 700; color: #0F172A; display: block; margin-bottom: 8rpx; }
+.report-center-page .item-desc { font-size: 24rpx; color: #94A3B8; }
+
+/* 统计卡片 */
+.report-center-page .stats-section { }
+.report-center-page .section-title { font-size: 28rpx; font-weight: 700; color: #0F172A; margin-bottom: 20rpx; }
+.report-center-page .stats-row { display: flex; gap: 20rpx; margin-bottom: 20rpx; }
+.report-center-page .stat-card { flex: 1; background: rgba(255,255,255,0.9); backdrop-filter: blur(10rpx); border-radius: 20rpx; padding: 28rpx; border: 1rpx solid rgba(255,255,255,0.8); }
+.report-center-page .stat-card.income { border-left: 6rpx solid #10B981; }
+.report-center-page .stat-card.expense { border-left: 6rpx solid #10B981; }
+.report-center-page .stat-card.receivable { border-left: 6rpx solid #F97316; }
+.report-center-page .stat-card.payable { border-left: 6rpx solid #8B5CF6; }
+.report-center-page .stat-header { display: flex; align-items: center; margin-bottom: 12rpx; }
+.report-center-page .stat-icon { font-size: 28rpx; font-weight: 700; color: #64748B; margin-right: 8rpx; }
+.report-center-page .stat-title { font-size: 24rpx; color: #94A3B8; }
+.report-center-page .stat-value { font-size: 36rpx; font-weight: 700; color: #0F172A; display: block; }
+.report-center-page .stat-value.warning { color: #F97316; }

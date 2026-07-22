@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container report-inventory-page">
   <scroll-view class="content-section" scroll-y enable-flex>
     <view class="summary-card">
       <view class="summary-item">

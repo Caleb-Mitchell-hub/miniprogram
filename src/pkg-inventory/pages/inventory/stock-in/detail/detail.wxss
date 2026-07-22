@@ -182,3 +182,176 @@
   background: linear-gradient(135deg, #10B981, #059669);
   color: #fff;
 }
+
+/* ======================== Evergreen 企业风覆盖 ======================== */
+.stock-in-detail-page {
+  background: #F8FAFC;
+}
+.stock-in-detail-page .detail-hero-card {
+  background: linear-gradient(135deg, #10B981, #059669);
+  padding: 32rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+.stock-in-detail-page .detail-hero-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stock-in-detail-page .detail-hero-icon text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.stock-in-detail-page .detail-hero-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.stock-in-detail-page .detail-hero-no {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.stock-in-detail-page .detail-hero-customer {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.8);
+}
+.stock-in-detail-page .detail-hero-tags {
+  display: flex;
+  gap: 10rpx;
+}
+.stock-in-detail-page .detail-hero-tags text {
+  font-size: 20rpx;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+.stock-in-detail-page .detail-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6rpx;
+  flex-shrink: 0;
+}
+.stock-in-detail-page .detail-status {
+  font-size: 22rpx;
+  padding: 4rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(255,255,255,0.2);
+  color: #FFFFFF;
+}
+.stock-in-detail-page .detail-amount-label {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.7);
+}
+.stock-in-detail-page .detail-amount {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.stock-in-detail-page .section {
+  background: #FFFFFF;
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  border: 1rpx solid #E2E8F0;
+}
+.stock-in-detail-page .section-title {
+  color: #0F172A;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+.stock-in-detail-page .section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  bottom: 4rpx;
+  width: 6rpx;
+  background: #10B981;
+  border-radius: 3rpx;
+}
+.stock-in-detail-page .section-subtitle {
+  color: #94A3B8;
+  font-size: 24rpx;
+}
+.stock-in-detail-page .info-card {
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+.stock-in-detail-page .info-row {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+.stock-in-detail-page .info-label {
+  color: #64748B;
+  font-size: 26rpx;
+}
+.stock-in-detail-page .info-value {
+  color: #0F172A;
+  font-size: 26rpx;
+}
+.stock-in-detail-page .goods-item {
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #E2E8F0;
+}
+.stock-in-detail-page .goods-name {
+  color: #0F172A;
+}
+.stock-in-detail-page .goods-sku {
+  color: #64748B;
+}
+.stock-in-detail-page .goods-label {
+  color: #94A3B8;
+}
+.stock-in-detail-page .goods-value {
+  color: #475569;
+}
+.stock-in-detail-page .goods-value.amount {
+  color: #F97316;
+}
+.stock-in-detail-page .action-bar {
+  background: #FFFFFF;
+  border-top: 1rpx solid #E2E8F0;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.03);
+}
+.stock-in-detail-page .action-btn {
+  border-radius: 40rpx;
+  font-weight: 600;
+}
+.stock-in-detail-page .action-btn.delete {
+  background: #FEF2F2;
+  color: #EF4444;
+  border: 1rpx solid #FECACA;
+}
+.stock-in-detail-page .action-btn.edit {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1rpx solid #E2E8F0;
+}
+.stock-in-detail-page .action-btn.submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  border: none;
+}
+.stock-in-detail-page .action-btn.withdraw {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1rpx solid #E2E8F0;
+}

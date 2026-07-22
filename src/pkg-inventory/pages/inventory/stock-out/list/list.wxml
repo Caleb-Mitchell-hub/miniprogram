@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container stock-out-list-page">
   <!-- 固定搜索区域 -->
   <view class="search-section">
     <view class="search-row">
@@ -94,5 +94,6 @@
   <!-- 新增按钮 -->
   <view class="add-btn" bindtap="onAdd">
     <text class="add-icon">+</text>
+    <text class="add-text">新增出库单</text>
   </view>
 </view>

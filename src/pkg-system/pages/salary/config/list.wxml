@@ -1,5 +1,5 @@
 <!-- 工资管理页面 -->
-<view class="page-container">
+<view class="page-container salary-config-list-page">
   <!-- Tab 切换 -->
   <view class="tab-bar">
     <view class="tab-item {{activeTab === 'config' ? 'active' : ''}}" bindtap="onTabChange" data-tab="config">

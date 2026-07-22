@@ -1,5 +1,5 @@
 <!-- 用户管理页面 -->
-<view class="page-container">
+<view class="page-container user-list-page">
   <view class="search-bar">
     <view class="search-input-wrapper">
       <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />

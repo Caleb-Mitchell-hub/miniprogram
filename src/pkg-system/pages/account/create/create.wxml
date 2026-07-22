@@ -1,5 +1,5 @@
 <!-- 新增/编辑账户页面 -->
-<view class="page-container">
+<view class="page-container account-create-page">
   <view class="form-section">
     <view class="section-title">账户信息</view>
     <view class="form-card">

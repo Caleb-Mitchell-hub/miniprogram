@@ -1,4 +1,22 @@
-<view class="page-container">
+<view class="page-container stock-out-detail-page">
+  <!-- 出库单顶部摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon"><text>出</text></view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.outNo}}</text>
+      <text class="detail-hero-customer">{{order.customerName || '-'}}</text>
+      <view class="detail-hero-tags">
+        <text>出库单</text>
+        <text>{{order.outTypeName || '-'}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">出库金额</text>
+      <text class="detail-amount">¥{{order.totalAmount || 0}}</text>
+    </view>
+  </view>
+
   <!-- 单据信息 -->
   <view class="section">
     <view class="section-title">单据信息</view>

@@ -306,3 +306,126 @@
   font-weight: 700;
   color: #FFFFFF;
 }
+
+/* ======================== Evergreen 企业风覆盖 ======================== */
+.scan-out-page {
+  background: #F8FAFC;
+}
+.scan-out-page .scan-card {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.3);
+}
+.scan-out-page .section-title {
+  color: #0F172A;
+}
+.scan-out-page .section-count {
+  color: #64748B;
+}
+.scan-out-page .warehouse-item {
+  border: 2rpx solid #E2E8F0;
+}
+.scan-out-page .warehouse-item.active {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+.scan-out-page .warehouse-item.active .warehouse-name {
+  color: #059669;
+}
+.scan-out-page .warehouse-name {
+  color: #475569;
+}
+.scan-out-page .form-item {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  border: 1rpx solid #E2E8F0;
+  margin: 0 24rpx 16rpx;
+}
+.scan-out-page .form-label {
+  color: #64748B;
+  font-size: 26rpx;
+}
+.scan-out-page .form-value .placeholder {
+  color: #94A3B8;
+}
+.scan-out-page .form-value text:not(.placeholder) {
+  color: #0F172A;
+}
+.scan-out-page .arrow {
+  color: #94A3B8;
+}
+.scan-out-page .item-card {
+  border: 1rpx solid #E2E8F0;
+}
+.scan-out-page .item-name {
+  color: #0F172A;
+}
+.scan-out-page .item-sku {
+  color: #64748B;
+}
+.scan-out-page .item-badge.warning {
+  background: #FFF7ED;
+  color: #EA580C;
+}
+.scan-out-page .stock-label {
+  color: #94A3B8;
+}
+.scan-out-page .stock-value {
+  color: #0F172A;
+}
+.scan-out-page .qty-control {
+  background: #F1F5F9;
+}
+.scan-out-page .qty-btn {
+  color: #10B981;
+}
+.scan-out-page .qty-btn.minus {
+  background: #ECFDF5;
+  color: #10B981;
+}
+.scan-out-page .qty-btn.plus {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+.scan-out-page .qty-input {
+  color: #0F172A;
+  background: transparent;
+}
+.scan-out-page .delete-btn {
+  background: #FEF2F2;
+}
+.scan-out-page .delete-btn text {
+  color: #EF4444;
+}
+.scan-out-page .action-bar {
+  border-top: 1rpx solid #E2E8F0;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+.scan-out-page .total-label {
+  color: #64748B;
+}
+.scan-out-page .total-amount {
+  color: #F97316;
+}
+.scan-out-page .action-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 6rpx 20rpx rgba(16, 185, 129, 0.35);
+}
+.scan-out-page .empty-icon {
+  background: #F1F5F9;
+}
+.scan-out-page .empty-icon .icon-text {
+  color: #10B981;
+}
+.scan-out-page .empty-title {
+  color: #0F172A;
+}
+.scan-out-page .empty-desc {
+  color: #64748B;
+}
+.scan-out-page .item-action {
+  border-color: #E2E8F0;
+}
+.scan-out-page .customer-section {
+  padding: 0;
+}

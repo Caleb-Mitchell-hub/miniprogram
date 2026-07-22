@@ -741,3 +741,116 @@ page {
     transform: translateY(0);
   }
 }
+
+/* ======================== Evergreen 企业风覆盖 ======================== */
+.inventory-index-page {
+  background: #F8FAFC;
+}
+.inventory-index-page .filter-header {
+  background: #10B981;
+}
+.inventory-index-page .search-box {
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.12);
+}
+.inventory-index-page .reset-btn {
+  background: rgba(255,255,255,0.2);
+}
+.inventory-index-page .quick-item {
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.15);
+}
+.inventory-index-page .quick-item.active {
+  background: rgba(255,255,255,0.95);
+}
+.inventory-index-page .quick-item.active .quick-text,
+.inventory-index-page .quick-item.active .quick-arrow {
+  color: #059669;
+}
+.inventory-index-page .adv-input {
+  color: #0F172A;
+  background: rgba(255,255,255,0.9);
+  border-color: #E2E8F0;
+}
+.inventory-index-page .adv-input.filled {
+  border-color: #10B981;
+  color: #059669;
+}
+.inventory-index-page .section-title {
+  color: #0F172A;
+}
+.inventory-index-page .product-name {
+  color: #0F172A;
+}
+.inventory-index-page .product-sku,
+.inventory-index-page .product-sep,
+.inventory-index-page .product-warehouse {
+  color: #64748B;
+}
+.inventory-index-page .data-value {
+  color: #0F172A;
+}
+.inventory-index-page .detail-label {
+  color: #94A3B8;
+}
+.inventory-index-page .detail-value {
+  color: #475569;
+}
+.inventory-index-page .price-value.highlight {
+  color: #F97316;
+}
+.inventory-index-page .card-footer {
+  background: #F8FAFC;
+}
+.inventory-index-page .inventory-card {
+  border: 1rpx solid #E2E8F0;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+}
+.inventory-index-page .empty-reset-btn {
+  background: #10B981;
+}
+.inventory-index-page .loading-spinner {
+  border-color: #E2E8F0;
+  border-top-color: #10B981;
+}
+.inventory-index-page .status-badge.normal {
+  background: #ECFDF5;
+  color: #059669;
+}
+.inventory-index-page .status-badge.warning {
+  background: #FFF7ED;
+  color: #EA580C;
+}
+.inventory-index-page .status-badge.out_of_stock {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+.inventory-index-page .inventory-card.normal::before { background: #10B981; }
+.inventory-index-page .inventory-card.warning::before { background: #F97316; }
+.inventory-index-page .inventory-card.out_of_stock::before { background: #EF4444; }
+.inventory-index-page .data-value.warning { color: #F97316; }
+.inventory-index-page .data-value.danger { color: #EF4444; }
+.inventory-index-page .data-value.muted { color: #94A3B8; }
+.inventory-index-page .data-label { color: #94A3B8; }
+.inventory-index-page .section-count {
+  color: #64748B;
+  background: #F1F5F9;
+}
+.inventory-index-page .price-label { color: #94A3B8; }
+.inventory-index-page .price-value { color: #0F172A; }
+.inventory-index-page .product-meta .product-sep { color: #E2E8F0; }
+.inventory-index-page .product-detail { border-color: #E2E8F0; }
+.inventory-index-page .data-grid { border-color: #E2E8F0; }
+.inventory-index-page .card-footer { border-color: #E2E8F0; }
+.inventory-index-page .empty-icon {
+  background: #F1F5F9;
+}
+.inventory-index-page .empty-title { color: #0F172A; }
+.inventory-index-page .empty-desc { color: #64748B; }
+.inventory-index-page .picker-header { border-color: #E2E8F0; }
+.inventory-index-page .picker-title { color: #0F172A; }
+.inventory-index-page .picker-cancel { color: #94A3B8; }
+.inventory-index-page .wh-name { color: #0F172A; }
+.inventory-index-page .wh-item.selected .wh-name { color: #059669; }
+.inventory-index-page .wh-check { color: #10B981; }
+.inventory-index-page .wh-addr { color: #94A3B8; }
+.inventory-index-page .wh-item { border-color: #F1F5F9; }

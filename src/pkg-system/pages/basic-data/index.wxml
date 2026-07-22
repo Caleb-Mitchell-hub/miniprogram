@@ -1,5 +1,5 @@
 <!-- 基础数据维护主页面 -->
-<view class="page-container">
+<view class="page-container basic-data-page">
   <view class="section-title">商品管理</view>
   <view class="menu-list">
     <view class="menu-item" bindtap="onItemTap" data-type="product">
