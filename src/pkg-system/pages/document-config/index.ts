@@ -5,6 +5,8 @@ import {
   getDocumentFieldConfigList,
   batchSaveDocumentFieldConfig,
   initDocumentFieldConfig,
+  createDocumentFieldConfig,
+  deleteDocumentFieldConfig,
   DocumentFieldConfig,
   DocumentType,
 } from '../../services/api';
@@ -54,11 +56,33 @@ Page({
 
     // 修改追踪
     modifiedFields: {} as Record<number, Partial<DocumentFieldConfig>>,
+
+    // 新增字段弹窗
+    showCreateModal: false,
+    fieldTypeOptions: [
+      { value: 'TEXT', label: '文本' },
+      { value: 'TEXTAREA', label: '多行文本' },
+      { value: 'NUMBER', label: '数字' },
+      { value: 'DATE', label: '日期' },
+      { value: 'DATETIME', label: '日期时间' },
+      { value: 'SELECT', label: '下拉选择' },
+    ] as { value: string; label: string }[],
+    newField: {
+      fieldKey: '',
+      fieldName: '',
+      fieldType: 'TEXT',
+      defaultValue: '',
+      isVisible: 1,
+      isRequired: 0,
+    },
   },
 
   onLoad() {},
 
   onShow() {},
+
+  // 空操作：阻止弹窗内容点击穿透关闭
+  noop() {},
 
   // 点击单据类型选择器
   onDocTypeTap() {
@@ -216,5 +240,124 @@ Page({
       console.error('保存失败:', error);
       wx.showToast({ title: error.message || '保存失败', icon: 'none' });
     }
+  },
+
+  // ==================== 新增字段 ====================
+
+  // 打开新增字段弹窗
+  onAddField() {
+    this.setData({
+      showCreateModal: true,
+      newField: {
+        fieldKey: '',
+        fieldName: '',
+        fieldType: 'TEXT',
+        defaultValue: '',
+        isVisible: 1,
+        isRequired: 0,
+      },
+    });
+  },
+
+  // 关闭新增字段弹窗
+  onCreateModalClose() {
+    this.setData({ showCreateModal: false });
+  },
+
+  // 新增弹窗输入框变化
+  onNewFieldInput(e: any) {
+    const field = e.currentTarget.dataset.field;
+    this.setData({ [`newField.${field}`]: e.detail.value });
+  },
+
+  // 新增弹窗 Switch 变化
+  onNewFieldSwitch(e: any) {
+    const field = e.currentTarget.dataset.field;
+    this.setData({ [`newField.${field}`]: e.detail.value ? 1 : 0 });
+  },
+
+  // 新增弹窗字段类型变化
+  onNewFieldTypeChange(e: any) {
+    const index = e.detail.value;
+    const fieldType = this.data.fieldTypeOptions[index];
+    if (fieldType) {
+      this.setData({ 'newField.fieldType': fieldType.value });
+    }
+  },
+
+  // 确认新增字段
+  async onCreateField() {
+    const { selectedDocType, newField } = this.data;
+    if (!selectedDocType) {
+      wx.showToast({ title: '请先选择单据类型', icon: 'none' });
+      return;
+    }
+
+    const fieldKey = (newField.fieldKey || '').trim();
+    const fieldName = (newField.fieldName || '').trim();
+    if (!fieldKey) {
+      wx.showToast({ title: '字段标识不能为空', icon: 'none' });
+      return;
+    }
+    if (!fieldName) {
+      wx.showToast({ title: '显示名称不能为空', icon: 'none' });
+      return;
+    }
+    // 字段标识查重
+    const duplicated = (this.data.fieldList as DocumentFieldConfig[]).some(
+      (item) => item.fieldKey === fieldKey,
+    );
+    if (duplicated) {
+      wx.showToast({ title: '字段标识已存在', icon: 'none' });
+      return;
+    }
+
+    try {
+      wx.showLoading({ title: '新增中...' });
+      await createDocumentFieldConfig({
+        documentType: selectedDocType.value,
+        fieldKey,
+        fieldName,
+        fieldType: newField.fieldType,
+        defaultValue: newField.defaultValue || '',
+        isVisible: newField.isVisible,
+        isRequired: newField.isRequired,
+        enabled: 1,
+        sortOrder: (this.data.fieldList as DocumentFieldConfig[]).length + 1,
+      });
+      wx.hideLoading();
+      wx.showToast({ title: '新增成功', icon: 'success' });
+      this.setData({ showCreateModal: false });
+      this.loadFieldConfig();
+    } catch (error as any) {
+      wx.hideLoading();
+      console.error('新增失败:', error);
+      wx.showToast({ title: error.message || '新增失败', icon: 'none' });
+    }
+  },
+
+  // ==================== 删除字段 ====================
+
+  // 删除字段
+  onDeleteField(e: any) {
+    const { id, fieldName } = e.currentTarget.dataset;
+    wx.showModal({
+      title: '删除字段',
+      content: `确定删除字段"${fieldName || ''}"？该操作不可恢复。`,
+      success: async (res) => {
+        if (!res.confirm) return;
+        try {
+          wx.showLoading({ title: '删除中...' });
+          await deleteDocumentFieldConfig(id);
+          wx.hideLoading();
+          wx.showToast({ title: '删除成功', icon: 'success' });
+          this.loadFieldConfig();
+        } catch (error as any) {
+          wx.hideLoading();
+          console.error('删除失败:', error);
+          wx.showToast({ title: error.message || '删除失败', icon: 'none' });
+        }
+      },
+    });
   },
 });

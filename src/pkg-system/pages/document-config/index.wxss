@@ -325,3 +325,150 @@ page { height: 100vh; overflow: hidden; overflow-x: hidden; }
 /* Native Picker */
 .document-config-page .picker-header text:last-child { color: #10B981; }
 
+/* 操作按钮区：新增按钮 */
+.document-config-page .add-btn {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1rpx solid #A7F3D0;
+}
+
+/* 删除按钮 */
+.document-config-page .item-delete {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+/* 新增字段弹窗 */
+.document-config-page .create-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000;
+}
+
+.document-config-page .create-mask {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.document-config-page .create-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+
+.document-config-page .create-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.document-config-page .create-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 26rpx;
+}
+
+.document-config-page .create-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.document-config-page .create-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.document-config-page .create-row:last-child {
+  border-bottom: none;
+}
+
+.document-config-page .create-label {
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #475569;
+}
+
+.document-config-page .create-input {
+  flex: 1;
+  margin-left: 24rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: #0F172A;
+}
+
+.document-config-page .create-picker {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  color: #0F172A;
+}
+
+.document-config-page .create-arrow {
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.document-config-page .create-footer {
+  flex-shrink: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #E2E8F0;
+}
+
+.document-config-page .create-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.document-config-page .cancel-btn {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.document-config-page .confirm-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
