@@ -1,0 +1,64 @@
+<view class="page-container edit-profile-page">
+  <scroll-view class="content-section" scroll-y>
+    <view class="avatar-section">
+      <view class="avatar-wrapper">
+        <image class="avatar-img" src="{{form.avatar}}" mode="aspectFill" wx:if="{{form.avatar}}" />
+        <view class="avatar-placeholder" wx:else><text class="avatar-text">{{form.avatarText}}</text></view>
+      </view>
+      <view class="avatar-hint"><text>点击更换头像</text></view>
+    </view>
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">真实姓名</text>
+        <input class="form-input" placeholder="请输入真实姓名" bindinput="onNameInput" value="{{form.realName}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">用户名</text>
+        <input class="form-input" placeholder="请输入用户名" value="{{form.username}}" disabled />
+        <text class="form-hint">用户名不可修改</text>
+      </view>
+      <view class="form-item">
+        <text class="form-label">性别</text>
+        <picker bindchange="onGenderChange" value="{{genderIndex}}" range="{{genders}}">
+          <view class="picker-row">
+            <text class="{{form.gender ? '' : 'placeholder'}}">{{form.gender || '请选择性别'}}</text>
+            <view class="picker-arrow"></view>
+          </view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">生日</text>
+        <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+          <view class="picker-row">
+            <text class="{{form.birthday ? '' : 'placeholder'}}">{{form.birthday || '请选择生日'}}</text>
+            <view class="picker-arrow"></view>
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">手机号码</text>
+        <view class="input-with-btn">
+          <input class="form-input" placeholder="请输入手机号码" type="number" bindinput="onPhoneInput" value="{{form.phone}}" />
+          <view class="verify-btn" bindtap="onVerifyPhone">验证</view>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">邮箱</text>
+        <input class="form-input" placeholder="请输入邮箱" type="email" bindinput="onEmailInput" value="{{form.email}}" />
+      </view>
+    </view>
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">所属部门</text>
+        <input class="form-input" placeholder="请输入所属部门" bindinput="onDeptInput" value="{{form.department}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">职位</text>
+        <input class="form-input" placeholder="请输入职位" bindinput="onPositionInput" value="{{form.position}}" />
+      </view>
+    </view>
+    <view class="save-btn" bindtap="onSave"><text>保存</text></view>
+  </scroll-view>
+</view>

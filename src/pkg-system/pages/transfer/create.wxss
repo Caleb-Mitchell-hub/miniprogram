@@ -1,0 +1,523 @@
+/* 调拨单创建页面样式 */
+.transfer-create-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 160rpx;
+}
+
+/* 表单 */
+.form {
+  padding: 32rpx;
+}
+
+.form-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.form-value {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #1F2937;
+}
+
+.form-value.placeholder {
+  color: #9CA3AF;
+}
+
+.arrow-icon {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  margin-left: 12rpx;
+}
+
+.form-textarea {
+  flex: 1;
+  margin-left: 24rpx;
+  font-size: 30rpx;
+  color: #1F2937;
+  text-align: right;
+}
+
+/* 商品区块 */
+.form-section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.add-product-btn {
+  display: flex;
+  align-items: center;
+  color: #667EEA;
+  font-size: 28rpx;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 商品列表 */
+.product-list {
+  border-top: 1rpx solid #F3F4F6;
+  padding-top: 24rpx;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  display: block;
+  font-size: 28rpx;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+
+.product-code {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.product-quantity {
+  display: flex;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.qty-label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin-right: 12rpx;
+}
+
+.qty-input {
+  width: 120rpx;
+  height: 64rpx;
+  background: #F9FAFB;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.remove-icon {
+  font-size: 40rpx;
+  color: #EF4444;
+}
+
+.empty-products {
+  text-align: center;
+  padding: 48rpx 0;
+  color: #9CA3AF;
+  font-size: 28rpx;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  background: #FFFFFF;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin: 0 4rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #667EEA;
+  margin: 0 4rpx;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: #F3F4F6;
+  color: #666666;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #F59E0B, #F59E0B);
+  color: #FFFFFF;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+}
+
+/* 选择器 */
+.native-picker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.picker-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.picker-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 60vh;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #E5E7EB;
+  font-size: 30rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+}
+
+/* 销售订单新增页：Evergreen 企业风统一 */
+.transfer-create-page {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+}
+
+.transfer-create-page .purchase-form-hero {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.transfer-create-page .purchase-form-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  pointer-events: none;
+}
+
+.transfer-create-page .hero-icon-card {
+  position: relative;
+  z-index: 1;
+  width: 82rpx;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.transfer-create-page .hero-icon-text {
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.transfer-create-page .hero-title {
+  display: block;
+  color: #0F172A;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .hero-subtitle {
+  display: block;
+  margin-top: 6rpx;
+  color: #64748B;
+  font-size: 23rpx;
+}
+
+.transfer-create-page .hero-status-pill {
+  position: relative;
+  z-index: 1;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .form-step-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin: 20rpx 44rpx 12rpx;
+}
+
+.transfer-create-page .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #94A3B8;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.transfer-create-page .step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  line-height: 46rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.transfer-create-page .step-item.active {
+  color: #059669;
+}
+
+.transfer-create-page .step-item.active .step-dot {
+  border-color: #10B981;
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 18rpx rgba(16, 185, 129, 0.22);
+}
+
+.transfer-create-page .step-line {
+  flex: 1;
+  height: 2rpx;
+  margin: 0 18rpx 34rpx;
+  background: #DDE5E1;
+}
+
+.transfer-create-page .form-scroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 0;
+}
+
+.transfer-create-page .form-section {
+  padding: 12rpx 24rpx 132rpx;
+}
+
+.transfer-create-page .form-group {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.transfer-create-page .form-title {
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 0 0 0 20rpx;
+  border-bottom: none;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.transfer-create-page .form-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
+}
+
+.transfer-create-page .form-label {
+  color: #64748B;
+  font-size: 24rpx;
+}
+
+.transfer-create-page .form-value {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.transfer-create-page .form-picker,
+.transfer-create-page .form-input,
+.transfer-create-page .form-textarea,
+.transfer-create-page .table-input {
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.transfer-create-page .goods-table {
+  border: 1rpx solid #DDE5E1;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+}
+
+.transfer-create-page .table-header {
+  background: linear-gradient(180deg, #ECFDF5, #F8FAFC);
+}
+
+.transfer-create-page .table-cell {
+  color: #1E293B;
+}
+
+.transfer-create-page .price-prefix,
+.transfer-create-page .summary-value,
+.transfer-create-page .goods-option-price {
+  color: #F97316;
+}
+
+.transfer-create-page .add-row-btn,
+.transfer-create-page .scan-add-btn {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.transfer-create-page .bottom-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.transfer-create-page .btn {
+  border-radius: 999rpx;
+}
+
+.transfer-create-page .btn-cancel {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.transfer-create-page .btn-save {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.transfer-create-page .btn-submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.transfer-create-page .picker-body {
+  background: #FFFFFF;
+}
+
+.transfer-create-page .goods-option.selected {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+

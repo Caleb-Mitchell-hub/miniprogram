@@ -1,0 +1,88 @@
+<view class="approval-panel-wrapper">
+  <!-- 胶囊按钮 - 默认收起状态 -->
+  <view class="toggle-btn"
+        wx:if="{{showToggle && !showPanel}}"
+        bindtap="onTogglePanel">
+    <text class="btn-text">审</text>
+  </view>
+
+  <!-- 侧边面板 -->
+  <view class="side-panel {{showPanel ? 'open' : ''}}">
+    <view class="panel-content">
+      <view class="panel-header">
+        <text class="panel-title">审批流程</text>
+      </view>
+
+      <!-- 当前审批节点（待审批时显示） -->
+      <view class="current-node" wx:if="{{currentTask && !finished}}">
+        <view class="node-status-box pending">
+          <text class="node-status-text">待审批</text>
+        </view>
+        <view class="node-info">
+          <text class="node-task-name">{{currentTask.taskName}}</text>
+          <text class="node-assignee">审批人：{{currentTask.assigneeName}}</text>
+        </view>
+        <!-- 发送提醒按钮 - 仅待审批状态显示 -->
+        <view class="reminder-btn" bindtap="onSendReminder" wx:if="{{status === 'SUBMITTED' || status === 'CONFIRMED'}}">
+          <text class="reminder-icon">🔔</text>
+          <text class="reminder-text">发送提醒</text>
+        </view>
+      </view>
+
+      <!-- 已完成状态 -->
+      <view class="current-node completed" wx:if="{{finished}}">
+        <view class="node-status-box approved">
+          <text class="node-status-text">已完成</text>
+        </view>
+        <view class="node-info">
+          <text class="node-task-name">审批流程已结束</text>
+          <text class="node-assignee">最终结果：{{resultText}}</text>
+        </view>
+      </view>
+
+      <!-- 流程图 -->
+      <view class="process-diagram" wx:if="{{diagramUrl}}">
+        <image src="{{diagramUrl}}" mode="aspectFit" class="diagram-img" />
+      </view>
+
+      <!-- 审批流程列表（按时间顺序，从提交到完成） -->
+      <view class="process-list">
+        <view class="process-item {{item.status}} {{item.isCurrent ? 'current' : ''}}"
+              wx:for="{{processNodes}}" wx:key="index">
+          <!-- 状态指示器 -->
+          <view class="item-indicator">
+            <view class="indicator-dot {{item.status}}"></view>
+            <view class="indicator-line" wx:if="{{index < processNodes.length - 1}}"></view>
+          </view>
+          <!-- 内容 -->
+          <view class="item-content">
+            <view class="item-header">
+              <text class="item-node-name">{{item.nodeName}}</text>
+              <view class="item-status-tag {{item.status}}">
+                <text>{{item.statusText}}</text>
+              </view>
+            </view>
+            <view class="item-meta" wx:if="{{item.assigneeName}}">
+              <text class="item-assignee">{{item.assigneeName}}</text>
+            </view>
+            <view class="item-time" wx:if="{{item.endTime}}">
+              <text>{{item.endTime}}</text>
+            </view>
+            <view class="item-time pending" wx:if="{{item.isCurrent && !item.endTime}}">
+              <text>等待中</text>
+            </view>
+            <text class="item-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+          </view>
+        </view>
+
+        <!-- 空状态 - 无审批记录 -->
+        <view class="empty-state" wx:if="{{!processNodes || processNodes.length === 0}}">
+          <text class="empty-text">暂无审批记录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 遮罩层 -->
+  <view class="mask {{showPanel ? 'show' : ''}}" bindtap="onClosePanel"></view>
+</view>

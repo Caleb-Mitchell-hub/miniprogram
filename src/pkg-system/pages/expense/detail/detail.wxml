@@ -1,0 +1,103 @@
+<view class="page-container expense-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon"><text>费</text></view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.reimbursementNo || order.orderNo || order.billNo}}</text>
+      <text class="detail-hero-customer">{{order.applicantName || order.creatorName || '-'}}</text>
+      <view class="detail-hero-tags">
+        <text>费用单</text>
+        <text>{{order.createdAt || ''}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">总金额</text>
+      <text class="detail-amount">¥{{order.totalAmount || order.amount || 0}}</text>
+    </view>
+  </view>
+  <!-- 单据信息 -->
+  <view class="section">
+    <view class="section-title">单据信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">报销单号</text>
+        <text class="info-value">{{order.reimbursementNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">报销类型</text>
+        <text class="info-value">{{order.expenseTypeName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">申请人</text>
+        <text class="info-value">{{order.applicantName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">申请部门</text>
+        <text class="info-value">{{order.departmentName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">申请时间</text>
+        <text class="info-value">{{order.createdAt}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.remark}}">
+        <text class="info-label">事由</text>
+        <text class="info-value">{{order.remark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报销明细 -->
+  <view class="section">
+    <view class="section-title">
+      <text>报销明细</text>
+      <text class="section-subtitle">（合计 ¥{{order.totalAmount}}）</text>
+    </view>
+    <view class="expense-list">
+      <view class="expense-item" wx:for="{{order.items}}" wx:key="id">
+        <view class="expense-header">
+          <text class="expense-type">{{item.expenseTypeName}}</text>
+          <text class="expense-amount">¥{{item.amount}}</text>
+        </view>
+        <view class="expense-info">
+          <text class="expense-date">{{item.expenseDate}}</text>
+          <text class="expense-desc">{{item.description || '-'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审批流程组件 -->
+  <approval-panel
+    wx:if="{{order.status !== 'DRAFT'}}"
+    showToggle="{{true}}"
+    status="{{order.status}}"
+    bizType="EXPENSE"
+    bizId="{{orderId}}"
+    processInstanceId="{{order.processInstanceId}}"
+    currentTask="{{processInfo.currentTask}}"
+    finished="{{processInfo.finished}}"
+    resultText="{{processInfo.resultText}}"
+    diagramUrl="{{processInfo.diagramUrl}}"
+    processNodes="{{processInfo.processNodes}}"
+    historyNodes="{{processInfo.historyNodes}}"
+  />
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn delete" bindtap="onDelete">
+      <text>删除</text>
+    </view>
+    <view class="action-btn edit" bindtap="onEdit">
+      <text>编辑</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>提交审批</text>
+    </view>
+  </view>
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED' && showWithdraw}}">
+    <view class="action-btn withdraw" bindtap="onWithdraw">
+      <text>收回</text>
+    </view>
+  </view>
+</view>

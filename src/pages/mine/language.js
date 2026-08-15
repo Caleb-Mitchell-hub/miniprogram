@@ -1,0 +1,3 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+Page({ data: { currentLang: 'zh_CN' }, onLoad: function() { const lang = wx.getStorageSync('language') || 'zh_CN'; this.setData({ currentLang: lang }); }, onBack: function() { wx.navigateBack(); }, onSelectLang: function(e) { const lang = e.currentTarget.dataset.lang; this.setData({ currentLang: lang }); wx.setStorageSync('language', lang); wx.showToast({ title: '语言已切换', icon: 'success' }); }, });

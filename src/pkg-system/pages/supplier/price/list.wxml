@@ -1,0 +1,46 @@
+<!-- 供应商价格管理页面 -->
+<view class="page-container supplier-price-list-page">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索供应商/SKU" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="price-list" bindscrolltolower="onLoadMore">
+    <view class="price-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header">
+        <text class="supplier-name">{{item.supplierName || '供应商' + item.supplierId}}</text>
+        <text class="sku-name">{{item.skuName || 'SKU-' + item.skuId}}</text>
+      </view>
+      <view class="card-body">
+        <view class="price-row">
+          <text class="price-label">采购价格</text>
+          <text class="price-value">¥{{item.price}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.minQuantity}}">
+          <text class="info-label">最低起订量</text>
+          <text class="info-value">{{item.minQuantity}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.effectiveDate}}">
+          <text class="info-label">生效日期</text>
+          <text class="info-value">{{item.effectiveDate}}</text>
+        </view>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无价格数据</text>
+    </view>
+  </scroll-view>
+</view>

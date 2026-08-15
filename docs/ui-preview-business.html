@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业务中心 - 小程序商务风格预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; background: #1a1a2e; min-height: 100vh; padding: 40px 20px; }
+
+.preview-title { text-align: center; padding: 30px 0; color: white; }
+.preview-title h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.preview-title p { font-size: 13px; color: #888; }
+
+.phones-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; max-width: 1400px; margin: 0 auto; }
+
+.phone-frame { width: 375px; background: #000; border-radius: 50px; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+.phone-screen { width: 100%; height: 812px; border-radius: 40px; overflow: hidden; position: relative; background: #fff; }
+.phone-screen iframe { width: 100%; height: 100%; border: none; }
+
+.style-label { text-align: center; margin-top: 20px; }
+.style-label .name { font-size: 15px; font-weight: 600; color: white; margin-bottom: 4px; }
+.style-label .desc { font-size: 12px; color: #888; }
+
+/* ========== 风格1: 高端商务 ========== */
+.style1 .screen { background: #fff; height: 100%; overflow-y: auto; }
+.style1 .header { background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); padding: 50px 20px 40px; color: white; position: relative; overflow: hidden; }
+.style1 .header::before { content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+.style1 .title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.style1 .subtitle { font-size: 11px; opacity: 0.7; }
+.style1 .kpi-cards { display: flex; padding: 0 12px; margin-top: -30px; position: relative; z-index: 2; gap: 10px; }
+.style1 .kpi-card { flex: 1; background: white; border-radius: 14px; padding: 16px 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; }
+.style1 .kpi-icon { width: 36px; height: 36px; border-radius: 10px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; }
+.style1 .kpi-num { font-size: 20px; font-weight: 700; color: #1a365d; }
+.style1 .kpi-num.danger { color: #DC2626; }
+.style1 .kpi-num.success { color: #059669; }
+.style1 .kpi-label { font-size: 9px; color: #888; margin-top: 2px; }
+.style1 .content { padding: 20px 12px; }
+.style1 .section { margin-bottom: 16px; }
+.style1 .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.style1 .section-title { font-size: 14px; font-weight: 600; color: #1a365d; }
+.style1 .section-more { font-size: 11px; color: #3B82F6; }
+.style1 .biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.style1 .biz-card { background: #F8FAFC; border-radius: 12px; padding: 16px 10px; text-align: center; border: 1px solid #E5E7EB; cursor: pointer; transition: all 0.2s; }
+.style1 .biz-card:hover { background: #EFF6FF; border-color: #2c5282; }
+.style1 .bc-icon { width: 40px; height: 40px; border-radius: 10px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: white; }
+.style1 .bc-name { font-size: 12px; font-weight: 600; color: #1F2937; margin-bottom: 4px; }
+.style1 .bc-count { font-size: 10px; color: #888; }
+.style1 .trend { font-size: 9px; padding: 2px 5px; border-radius: 3px; margin-left: 4px; }
+.trend-up { background: #D1FAE5; color: #059669; }
+.trend-down { background: #FEE2E2; color: #DC2626; }
+
+/* ========== 风格2: 企业中台 ========== */
+.style2 .screen { background: #F3F4F6; height: 100%; overflow-y: auto; }
+.style2 .top-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 50px 20px 30px; color: white; }
+.style2 .top-title { font-size: 20px; font-weight: 700; }
+.style2 .top-sub { font-size: 11px; opacity: 0.7; margin-top: 4px; }
+.style2 .top-stats { display: flex; gap: 24px; margin-top: 16px; }
+.style2 .ts-item { text-align: center; }
+.style2 .ts-num { font-size: 22px; font-weight: 700; color: #60A5FA; }
+.style2 .ts-num.red { color: #F87171; }
+.style2 .ts-label { font-size: 10px; opacity: 0.6; }
+.style2 .content { padding: 16px 12px 0; }
+.style2 .biz-row { display: flex; gap: 10px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
+.style2 .biz-module { min-width: 90px; background: white; border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); flex-shrink: 0; }
+.style2 .bm-icon { width: 40px; height: 40px; border-radius: 10px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; }
+.style2 .bm-name { font-size: 11px; font-weight: 600; color: #1E293B; margin-bottom: 4px; }
+.style2 .bm-count { font-size: 9px; color: #64748B; }
+.style2 .quick-list { background: white; border-radius: 12px; padding: 14px; margin-top: 12px; }
+.style2 .ql-title { font-size: 11px; color: #888; margin-bottom: 10px; }
+.style2 .ql-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; }
+.style2 .ql-item:last-child { border-bottom: none; }
+.style2 .ql-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 12px; font-weight: 700; color: white; }
+.style2 .ql-text { flex: 1; font-size: 12px; color: #374151; }
+.style2 .ql-arrow { color: #CBD5E1; font-size: 14px; }
+
+/* ========== 风格3: 金融仪表盘 ========== */
+.style3 .screen { background: #F8FAFC; height: 100%; overflow-y: auto; }
+.style3 .dash-header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3b82f6 100%); padding: 50px 20px 40px; color: white; }
+.style3 .dash-title { font-size: 18px; font-weight: 700; }
+.style3 .dash-sub { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+.style3 .kpi-row { display: flex; padding: 0 12px; margin-top: -25px; }
+.style3 .kpi-card { flex: 1; background: white; border-radius: 12px; padding: 14px 10px; margin-right: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+.style3 .kpi-card:last-child { margin-right: 0; }
+.style3 .kpi-icon { width: 32px; height: 32px; border-radius: 8px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; }
+.style3 .kpi-num { font-size: 18px; font-weight: 700; color: #1E293B; }
+.style3 .kpi-num.danger { color: #DC2626; }
+.style3 .kpi-label { font-size: 9px; color: #64748B; margin-top: 2px; }
+.style3 .content { padding: 16px 12px; }
+.style3 .panel { background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 16px; }
+.style3 .panel-head { padding: 12px 14px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.style3 .ph-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+.style3 .ph-more { font-size: 10px; color: #3B82F6; }
+.style3 .mod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+.style3 .mod-item { background: #F8FAFC; border-radius: 10px; padding: 14px 8px; text-align: center; border: 1px solid #E2E8F0; cursor: pointer; transition: all 0.2s; }
+.style3 .mod-item:hover { background: #EFF6FF; border-color: #3B82F6; }
+.style3 .mi-icon { width: 36px; height: 36px; border-radius: 8px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; }
+.style3 .mi-name { font-size: 10px; font-weight: 600; color: #1E293B; margin-bottom: 2px; }
+.style3 .mi-count { font-size: 9px; color: #64748B; }
+.style3 .qa-grid { padding: 0 14px 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.style3 .qa-item { display: flex; align-items: center; background: #F8FAFC; border-radius: 10px; padding: 12px; cursor: pointer; }
+.style3 .qa-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+.style3 .qa-text { font-size: 11px; color: #374151; font-weight: 500; }
+
+/* ========== 风格4: 沉稳商务 ========== */
+.style4 .screen { background: #FAFAFA; height: 100%; overflow-y: auto; }
+.style4 .main-header { background: white; padding: 45px 16px 20px; border-bottom: 1px solid #eee; }
+.style4 .mh-title { font-size: 20px; font-weight: 700; color: #111827; }
+.style4 .mh-sub { font-size: 11px; color: #888; margin-top: 4px; }
+.style4 .summary-bar { display: flex; background: #111827; padding: 16px; }
+.style4 .sum-item { flex: 1; text-align: center; }
+.style4 .sum-num { font-size: 20px; font-weight: 700; color: #60A5FA; }
+.style4 .sum-num.red { color: #F87171; }
+.style4 .sum-label { font-size: 9px; color: #94A3B8; margin-top: 2px; }
+.style4 .content { padding: 16px 12px; }
+.style4 .list-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 16px; }
+.style4 .list-head { padding: 12px 14px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.style4 .lh-title { font-size: 13px; font-weight: 600; color: #111827; }
+.style4 .lh-tabs { display: flex; gap: 6px; }
+.style4 .lh-tab { padding: 4px 10px; font-size: 10px; background: #F3F4F6; border-radius: 4px; color: #6B7280; }
+.style4 .lh-tab.active { background: #111827; color: white; }
+.style4 .mod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #E5E7EB; }
+.style4 .mod-cell { background: white; padding: 16px 8px; text-align: center; cursor: pointer; }
+.style4 .mc-icon { width: 40px; height: 40px; border-radius: 10px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; }
+.style4 .mc-name { font-size: 10px; font-weight: 600; color: #111827; margin-bottom: 2px; }
+.style4 .mc-count { font-size: 9px; color: #6B7280; }
+
+/* ========== 风格5: 科技商务 ========== */
+.style5 .screen { background: #0F172A; height: 100%; overflow-y: auto; }
+.style5 .top-section { background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%); padding: 50px 16px 40px; }
+.style5 .brand { display: flex; align-items: center; margin-bottom: 16px; }
+.style5 .brand-icon { width: 32px; height: 32px; background: #3B82F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 14px; font-weight: 700; color: white; }
+.style5 .brand-text { font-size: 14px; font-weight: 600; color: white; }
+.style5 .page-title { font-size: 20px; font-weight: 700; color: white; }
+.style5 .page-sub { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+.style5 .stat-row { display: flex; gap: 10px; margin-top: 16px; }
+.style5 .stat-c { flex: 1; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.style5 .sc-num { font-size: 18px; font-weight: 700; color: #60A5FA; }
+.style5 .sc-num.red { color: #F87171; }
+.style5 .sc-num.green { color: #34D399; }
+.style5 .sc-label { font-size: 9px; color: #64748B; margin-top: 2px; }
+.style5 .main-card { background: #1E293B; margin: 20px 12px 0; border-radius: 16px; padding: 16px; border: 1px solid rgba(255,255,255,0.1); }
+.style5 .mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.style5 .mc-title { font-size: 13px; font-weight: 600; color: white; }
+.style5 .mc-more { font-size: 10px; color: #60A5FA; }
+.style5 .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.style5 .app-item { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 14px 8px; text-align: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; }
+.style5 .app-item:hover { background: rgba(255,255,255,0.1); }
+.style5 .ai-icon { width: 36px; height: 36px; border-radius: 10px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; }
+.style5 .ai-name { font-size: 10px; color: #E2E8F0; font-weight: 500; margin-bottom: 2px; }
+.style5 .ai-count { font-size: 9px; color: #64748B; }
+.style5 .quick-list { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+.style5 .ql-title { font-size: 10px; color: #64748B; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.style5 .ql-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.style5 .ql-item:last-child { border-bottom: none; }
+.style5 .ql-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 11px; font-weight: 700; color: white; flex-shrink: 0; }
+.style5 .ql-text { flex: 1; font-size: 11px; color: #E2E8F0; }
+.style5 .ql-arrow { color: #475569; font-size: 14px; }
+
+/* 状态栏 */
+.status-bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px; z-index: 100; }
+.status-bar span { font-size: 12px; font-weight: 600; color: white; }
+</style>
+</head>
+<body>
+
+<div class="preview-title">
+  <h1>业务中心 UI 风格预览</h1>
+  <p>小程序商务风格 - 5种设计方案</p>
+</div>
+
+<div class="phones-container">
+
+<!-- 风格1 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style1">
+<div class="screen">
+  <div class="header">
+    <div class="title">业务中心</div>
+    <div class="subtitle">Business Center</div>
+  </div>
+  <div class="kpi-cards">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background: linear-gradient(135deg, #11998E, #38EF7D);">采</div>
+      <div class="kpi-num">86</div>
+      <div class="kpi-label">今日采购</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background: linear-gradient(135deg, #F5576C, #EF4444);">销</div>
+      <div class="kpi-num success">128K</div>
+      <div class="kpi-label">销售额</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background: linear-gradient(135deg, #EF4444, #DC2626);">库</div>
+      <div class="kpi-num danger">3</div>
+      <div class="kpi-label">预警</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">业务模块</div>
+        <div class="section-more">全部 &gt;</div>
+      </div>
+      <div class="biz-grid">
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #11998E, #38EF7D);">采</div>
+          <div class="bc-name">采购订单</div>
+          <div class="bc-count">8笔待审批</div>
+        </div>
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #F5576C, #EF4444);">销</div>
+          <div class="bc-name">销售订单</div>
+          <div class="bc-count">15笔进行中</div>
+        </div>
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #667EEA, #764BA2);">库</div>
+          <div class="bc-name">库存查询</div>
+          <div class="bc-count">实时库存</div>
+        </div>
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">应</div>
+          <div class="bc-name">应付管理</div>
+          <div class="bc-count">5笔待付款</div>
+        </div>
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #10B981, #38EF7D);">应</div>
+          <div class="bc-name">应收管理</div>
+          <div class="bc-count">3笔待收款</div>
+        </div>
+        <div class="biz-card">
+          <div class="bc-icon" style="background: linear-gradient(135deg, #A855F7, #6366F1);">审</div>
+          <div class="bc-name">审批中心</div>
+          <div class="bc-count">12笔待处理</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格1: 高端商务</div>
+  <div class="desc">深蓝渐变 · KPI数据卡片 · 3列网格</div>
+</div>
+</div>
+
+<!-- 风格2 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style2">
+<div class="screen">
+  <div class="top-card">
+    <div class="top-title">业务中心</div>
+    <div class="top-sub">Enterprise Business Management</div>
+    <div class="top-stats">
+      <div class="ts-item">
+        <div class="ts-num">86</div>
+        <div class="ts-label">今日订单</div>
+      </div>
+      <div class="ts-item">
+        <div class="ts-num">128K</div>
+        <div class="ts-label">销售额</div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="biz-row">
+      <div class="biz-module">
+        <div class="bm-icon" style="background: linear-gradient(135deg, #11998E, #38EF7D);">采</div>
+        <div class="bm-name">采购订单</div>
+        <div class="bm-count">8笔待审批</div>
+      </div>
+      <div class="biz-module">
+        <div class="bm-icon" style="background: linear-gradient(135deg, #F5576C, #EF4444);">销</div>
+        <div class="bm-name">销售订单</div>
+        <div class="bm-count">15笔进行中</div>
+      </div>
+      <div class="biz-module">
+        <div class="bm-icon" style="background: linear-gradient(135deg, #667EEA, #764BA2);">库</div>
+        <div class="bm-name">库存查询</div>
+        <div class="bm-count">实时库存</div>
+      </div>
+      <div class="biz-module">
+        <div class="bm-icon" style="background: linear-gradient(135deg, #A855F7, #6366F1);">审</div>
+        <div class="bm-name">审批中心</div>
+        <div class="bm-count">12笔待处理</div>
+      </div>
+    </div>
+    <div class="quick-list">
+      <div class="ql-title">快捷操作</div>
+      <div class="ql-item">
+        <div class="ql-icon" style="background:#11998E;">+</div>
+        <div class="ql-text">新建采购订单</div>
+        <div class="ql-arrow">&gt;</div>
+      </div>
+      <div class="ql-item">
+        <div class="ql-icon" style="background:#F5576C;">+</div>
+        <div class="ql-text">新建销售订单</div>
+        <div class="ql-arrow">&gt;</div>
+      </div>
+      <div class="ql-item">
+        <div class="ql-icon" style="background:#667EEA;">查</div>
+        <div class="ql-text">库存查询</div>
+        <div class="ql-arrow">&gt;</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格2: 企业中台</div>
+  <div class="desc">深色头部 · 横向滚动模块 · 快捷操作</div>
+</div>
+</div>
+
+<!-- 风格3 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style3">
+<div class="screen">
+  <div class="dash-header">
+    <div class="dash-title">业务中心</div>
+    <div class="dash-sub">数据驱动 · 智能决策</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#11998E;">采</div>
+      <div class="kpi-num">86</div>
+      <div class="kpi-label">今日采购</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#F5576C;">销</div>
+      <div class="kpi-num">128K</div>
+      <div class="kpi-label">销售额</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#EF4444;">库</div>
+      <div class="kpi-num danger">3</div>
+      <div class="kpi-label">库存预警</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#3B82F6;">审</div>
+      <div class="kpi-num">12</div>
+      <div class="kpi-label">待审批</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-title">业务模块</div>
+        <div class="ph-more">更多 &gt;</div>
+      </div>
+      <div class="mod-grid">
+        <div class="mod-item">
+          <div class="mi-icon" style="background:#11998E;">采</div>
+          <div class="mi-name">采购订单</div>
+          <div class="mi-count">8笔待审批</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-icon" style="background:#F59E0B;">应</div>
+          <div class="mi-name">应付管理</div>
+          <div class="mi-count">5笔待付款</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-icon" style="background:#F5576C;">销</div>
+          <div class="mi-name">销售订单</div>
+          <div class="mi-count">15笔进行中</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-icon" style="background:#10B981;">应</div>
+          <div class="mi-name">应收管理</div>
+          <div class="mi-count">3笔待收款</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-title">快捷操作</div>
+      </div>
+      <div class="qa-grid">
+        <div class="qa-item">
+          <div class="qa-icon" style="background:#11998E;">+</div>
+          <div class="qa-text">新建采购订单</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-icon" style="background:#F5576C;">+</div>
+          <div class="qa-text">新建销售订单</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格3: 金融仪表盘</div>
+  <div class="desc">数据看板 · 4列网格 · 快捷入口</div>
+</div>
+</div>
+
+<!-- 风格4 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style4">
+<div class="screen">
+  <div class="main-header">
+    <div class="mh-title">业务中心</div>
+    <div class="mh-sub">业务模块管理</div>
+  </div>
+  <div class="summary-bar">
+    <div class="sum-item">
+      <div class="sum-num">86</div>
+      <div class="sum-label">今日订单</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">128K</div>
+      <div class="sum-label">销售额</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num red">3</div>
+      <div class="sum-label">库存预警</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">12</div>
+      <div class="sum-label">待审批</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="list-card">
+      <div class="list-head">
+        <div class="lh-title">业务模块</div>
+        <div class="lh-tabs">
+          <div class="lh-tab active">全部</div>
+          <div class="lh-tab">采购</div>
+          <div class="lh-tab">销售</div>
+        </div>
+      </div>
+      <div class="mod-grid">
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#11998E;">采</div>
+          <div class="mc-name">采购订单</div>
+          <div class="mc-count">8笔</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#F59E0B;">应</div>
+          <div class="mc-name">应付管理</div>
+          <div class="mc-count">5笔</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#F5576C;">销</div>
+          <div class="mc-name">销售订单</div>
+          <div class="mc-count">15笔</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#10B981;">应</div>
+          <div class="mc-name">应收管理</div>
+          <div class="mc-count">3笔</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#667EEA;">库</div>
+          <div class="mc-name">库存查询</div>
+          <div class="mc-count">实时</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#A855F7;">调</div>
+          <div class="mc-name">调拨订单</div>
+          <div class="mc-count">调拨</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#F59E0B;">报</div>
+          <div class="mc-name">报销单</div>
+          <div class="mc-count">报销</div>
+        </div>
+        <div class="mod-cell">
+          <div class="mc-icon" style="background:#3B82F6;">审</div>
+          <div class="mc-name">审批中心</div>
+          <div class="mc-count">12笔</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格4: 沉稳商务</div>
+  <div class="desc">黑色统计栏 · 4列网格 · 标签筛选</div>
+</div>
+</div>
+
+<!-- 风格5 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style5">
+<div class="screen">
+  <div class="top-section">
+    <div class="brand">
+      <div class="brand-icon">W</div>
+      <div class="brand-text">WMS</div>
+    </div>
+    <div class="page-title">业务中心</div>
+    <div class="page-sub">Enterprise Business Management</div>
+    <div class="stat-row">
+      <div class="stat-c">
+        <div class="sc-num">86</div>
+        <div class="sc-label">今日订单</div>
+      </div>
+      <div class="stat-c">
+        <div class="sc-num green">128K</div>
+        <div class="sc-label">销售额</div>
+      </div>
+      <div class="stat-c">
+        <div class="sc-num red">3</div>
+        <div class="sc-label">库存预警</div>
+      </div>
+    </div>
+  </div>
+  <div class="main-card">
+    <div class="mc-head">
+      <div class="mc-title">业务模块</div>
+      <div class="mc-more">全部 &gt;</div>
+    </div>
+    <div class="app-grid">
+      <div class="app-item">
+        <div class="ai-icon" style="background:#11998E;">采</div>
+        <div class="ai-name">采购订单</div>
+        <div class="ai-count">8笔待审批</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#F5576C;">销</div>
+        <div class="ai-name">销售订单</div>
+        <div class="ai-count">15笔进行中</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#667EEA;">库</div>
+        <div class="ai-name">库存查询</div>
+        <div class="ai-count">实时库存</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#3B82F6;">审</div>
+        <div class="ai-name">审批中心</div>
+        <div class="ai-count">12笔待处理</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#F59E0B;">应</div>
+        <div class="ai-name">应付管理</div>
+        <div class="ai-count">5笔待付款</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#10B981;">应</div>
+        <div class="ai-name">应收管理</div>
+        <div class="ai-count">3笔待收款</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#A855F7;">调</div>
+        <div class="ai-name">调拨订单</div>
+        <div class="ai-count">仓库调拨</div>
+      </div>
+      <div class="app-item">
+        <div class="ai-icon" style="background:#EC4899;">报</div>
+        <div class="ai-name">报销单</div>
+        <div class="ai-count">费用报销</div>
+      </div>
+    </div>
+    <div class="quick-list">
+      <div class="ql-title">快捷操作</div>
+      <div class="ql-item">
+        <div class="ql-icon" style="background:#11998E;">+</div>
+        <div class="ql-text">新建采购订单</div>
+        <div class="ql-arrow">&gt;</div>
+      </div>
+      <div class="ql-item">
+        <div class="ql-icon" style="background:#F5576C;">+</div>
+        <div class="ql-text">新建销售订单</div>
+        <div class="ql-arrow">&gt;</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格5: 科技商务</div>
+  <div class="desc">深色主题 · 科技感 · 4列应用网格</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!-- 权限管理页面 -->
+<view class="page-container permission-list-page">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索权限码/名称" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="list-scroll">
+    <view class="list-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header">
+        <view class="card-info">
+          <text class="card-name">{{item.permName || item.permCode || '--'}}</text>
+          <text class="card-desc" wx:if="{{item.permCode}}">{{item.permCode}}</text>
+        </view>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无权限数据</text>
+    </view>
+  </scroll-view>
+</view>

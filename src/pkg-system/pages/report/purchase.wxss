@@ -1,0 +1,77 @@
+.page-container { height: 100vh; background: #F5F6FA; display: flex; flex-direction: column; }
+.content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.summary-card { background: linear-gradient(135deg, #10B981 0%, #34D399 100%); border-radius: 24rpx; padding: 32rpx; display: flex; align-items: center; margin-bottom: 24rpx; }
+.summary-item { flex: 1; text-align: center; }
+.summary-value { font-size: 40rpx; font-weight: 700; color: #FFFFFF; display: block; margin-bottom: 8rpx; }
+.summary-label { font-size: 24rpx; color: rgba(255,255,255,0.85); display: block; margin-bottom: 8rpx; }
+.summary-trend { display: inline-block; font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
+.summary-trend.up { background: rgba(16,185,129,0.3); color: #FFFFFF; }
+.summary-trend.down { background: rgba(244,67,54,0.3); color: #FFFFFF; }
+.filter-bar { margin-bottom: 24rpx; }
+.filter-btn { display: inline-flex; align-items: center; background: #FFFFFF; padding: 16rpx 24rpx; border-radius: 12rpx; }
+.filter-btn text { font-size: 28rpx; color: #1A1A1A; }
+.content-card { background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
+.card-title { font-size: 30rpx; font-weight: 700; color: #1A1A1A; margin-bottom: 20rpx; }
+
+.breakdown-list { display: flex; flex-direction: column; gap: 16rpx; }
+.breakdown-item { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 20rpx; background: #F5F6FA; border-radius: 12rpx; }
+.breakdown-status { font-size: 28rpx; color: #1A1A1A; }
+.breakdown-count { font-size: 28rpx; font-weight: 700; color: #10B981; }
+
+.detail-list { display: flex; flex-direction: column; gap: 16rpx; }
+.detail-item { padding: 20rpx; background: #F5F6FA; border-radius: 12rpx; }
+.detail-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.detail-row:last-child { margin-bottom: 0; }
+.detail-no { font-size: 28rpx; font-weight: 600; color: #1A1A1A; }
+.detail-amount { font-size: 28rpx; font-weight: 700; color: #10B981; }
+.detail-meta { font-size: 24rpx; color: #6B7280; }
+.detail-status { font-size: 24rpx; color: #10B981; }
+
+.empty-tip { padding: 80rpx 0; text-align: center; color: #9CA3AF; font-size: 26rpx; }
+
+/* 采购报表：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; overflow-x: hidden; }
+
+.report-purchase-page {
+  height: 100vh; min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  display: flex; flex-direction: column; box-sizing: border-box;
+}
+
+.report-purchase-page .content-section { flex: 1; padding: 24rpx; box-sizing: border-box; }
+
+/* 汇总卡片 - 保留原有绿色调 */
+.report-purchase-page .summary-card { background: linear-gradient(135deg, #10B981 0%, #34D399 100%); border-radius: 24rpx; padding: 32rpx; display: flex; align-items: center; margin-bottom: 24rpx; }
+.report-purchase-page .summary-item { flex: 1; text-align: center; }
+.report-purchase-page .summary-value { font-size: 40rpx; font-weight: 700; color: #FFFFFF; display: block; margin-bottom: 8rpx; }
+.report-purchase-page .summary-label { font-size: 24rpx; color: rgba(255,255,255,0.85); display: block; }
+
+/* 过滤栏 */
+.report-purchase-page .filter-bar { margin-bottom: 24rpx; }
+.report-purchase-page .filter-btn { display: inline-flex; align-items: center; background: rgba(255,255,255,0.9); backdrop-filter: blur(10rpx); padding: 16rpx 24rpx; border-radius: 12rpx; border: 1rpx solid #E2E8F0; }
+.report-purchase-page .filter-btn text { font-size: 28rpx; color: #0F172A; }
+
+/* 内容卡片 */
+.report-purchase-page .content-card { background: rgba(255,255,255,0.9); backdrop-filter: blur(10rpx); border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; border: 1rpx solid rgba(255,255,255,0.8); }
+.report-purchase-page .card-title { font-size: 30rpx; font-weight: 700; color: #0F172A; margin-bottom: 20rpx; padding-left: 8rpx; position: relative; }
+.report-purchase-page .card-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 6rpx; height: 28rpx; background: linear-gradient(180deg, #10B981, #059669); border-radius: 3rpx; }
+
+/* 状态分布 */
+.report-purchase-page .breakdown-list { display: flex; flex-direction: column; gap: 16rpx; }
+.report-purchase-page .breakdown-item { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 20rpx; background: #F8FAFC; border-radius: 12rpx; }
+.report-purchase-page .breakdown-status { font-size: 28rpx; color: #0F172A; }
+.report-purchase-page .breakdown-count { font-size: 28rpx; font-weight: 700; color: #10B981; }
+
+/* 明细 */
+.report-purchase-page .detail-list { display: flex; flex-direction: column; gap: 16rpx; }
+.report-purchase-page .detail-item { padding: 20rpx; background: #F8FAFC; border-radius: 12rpx; }
+.report-purchase-page .detail-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.report-purchase-page .detail-no { font-size: 28rpx; font-weight: 600; color: #0F172A; }
+.report-purchase-page .detail-amount { font-size: 28rpx; font-weight: 700; color: #F97316; }
+.report-purchase-page .detail-meta { font-size: 24rpx; color: #64748B; }
+.report-purchase-page .detail-status { font-size: 24rpx; color: #10B981; }
+
+/* 空状态 */
+.report-purchase-page .empty-tip { padding: 80rpx 0; text-align: center; color: #94A3B8; font-size: 26rpx; }
+

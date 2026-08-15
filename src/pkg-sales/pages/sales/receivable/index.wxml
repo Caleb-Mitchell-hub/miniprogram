@@ -1,0 +1,105 @@
+<view class="page-container sales-receivable-page">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-row">
+      <view class="search-item">
+        <text class="search-label">制单时间</text>
+        <picker class="search-picker" mode="date" bindchange="onDateChange">
+          <view class="picker-value">
+            <text>{{dateLabel}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="search-item">
+        <text class="search-label">客户</text>
+        <input class="search-input" placeholder="请输入客户名称" bindinput="onCustomerInput" value="{{customerName}}" />
+      </view>
+    </view>
+    <view class="search-row">
+      <view class="search-item">
+        <text class="search-label">销售订单号</text>
+        <input class="search-input" placeholder="请输入销售订单号" bindinput="onSoNoInput" value="{{soNo}}" />
+      </view>
+      <view class="search-item">
+        <text class="search-label">应收单号</text>
+        <input class="search-input" placeholder="请输入应收单号" bindinput="onReceivableNoInput" value="{{receivableNo}}" />
+      </view>
+    </view>
+    <view class="search-row">
+      <view class="search-item full">
+        <text class="search-label">金额范围</text>
+        <view class="amount-range">
+          <input class="search-input small" placeholder="最小金额" bindinput="onAmountMinInput" value="{{amountMin}}" />
+          <text class="range-separator">-</text>
+          <input class="search-input small" placeholder="最大金额" bindinput="onAmountMaxInput" value="{{amountMax}}" />
+        </view>
+      </view>
+    </view>
+    <view class="search-actions">
+      <view class="search-btn reset" bindtap="onReset">
+        <text>重置</text>
+      </view>
+      <view class="search-btn query" bindtap="onSearch">
+        <text>查询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 应收单列表 -->
+  <scroll-view scroll-y class="order-list">
+    <view class="list-content">
+      <view class="order-card {{item.status}}" wx:for="{{receivableList}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}" data-status="{{item.status}}">
+        <view class="card-header">
+          <text class="order-no">{{item.receivableNo}}</text>
+          <view class="status-tag {{item.status}}">
+            <text>{{item.statusName}}</text>
+          </view>
+        </view>
+        <view class="card-body">
+          <view class="info-left">
+            <view class="info-row">
+              <text class="info-label">关联销售单</text>
+              <text class="info-value">{{item.soNo}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">客户</text>
+              <text class="info-value">{{item.customerName}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">制单时间</text>
+              <text class="info-value">{{item.createdAt}}</text>
+            </view>
+            <view class="info-row">
+              <text class="info-label">附件</text>
+              <view class="attachment-badge" wx:if="{{item.hasAttachment}}">
+                <text>已上传</text>
+              </view>
+              <text class="info-value warning" wx:else>未上传</text>
+            </view>
+          </view>
+          <view class="info-right">
+            <view class="amount-box">
+              <text class="amount-label">应收</text>
+              <text class="amount-value">¥{{item.amount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{receivableList.length === 0 && !loading}}">
+        <view class="empty-icon">
+          <text class="icon-char">应</text>
+        </view>
+        <text class="empty-title">暂无应收单</text>
+        <text class="empty-desc">销售订单审批通过后会自动生成应收单</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn" bindtap="onAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>

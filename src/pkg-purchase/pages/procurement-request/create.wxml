@@ -1,0 +1,172 @@
+<view class="page-container procurement-request-create-page">
+  <!-- Hero 卡片 -->
+  <view class="purchase-form-hero">
+    <view class="hero-icon-card"><text class="hero-icon-text">申</text></view>
+    <view class="hero-copy">
+      <text class="hero-title">新增采购申请</text>
+      <text class="hero-subtitle">录入供应商与商品需求</text>
+    </view>
+    <view class="hero-status-pill">草稿</view>
+  </view>
+  <view class="form-step-bar">
+    <view class="step-item active"><text class="step-dot">1</text><text class="step-text">基础信息</text></view>
+    <view class="step-line"></view>
+    <view class="step-item"><text class="step-dot">2</text><text class="step-text">商品明细</text></view>
+    <view class="step-line"></view>
+    <view class="step-item"><text class="step-dot">3</text><text class="step-text">提交</text></view>
+  </view>
+  <!-- 基本信息 -->
+  <view class="section">
+    <view class="section-title">基本信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">申请人</text>
+        <text class="info-value">{{currentUser}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">申请日期</text>
+        <text class="info-value">{{currentDate}}</text>
+      </view>
+      <view class="info-row" bindtap="onTitleFocus">
+        <text class="info-label">请购标题</text>
+        <view class="picker-value">
+          <text class="{{title ? '' : 'placeholder'}}">{{title || '请输入'}}</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+      <view class="info-row" bindtap="onSelectPriority">
+        <text class="info-label">优先级</text>
+        <view class="picker-value">
+          <text class="{{priority ? '' : 'placeholder'}}">{{priority || '请选择'}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </view>
+      <view class="info-row" bindtap="onSelectDate">
+        <text class="info-label">期望到货日期</text>
+        <view class="picker-value">
+          <text class="{{expectedDate ? '' : 'placeholder'}}">{{expectedDate || '请选择'}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </view>
+      <view class="info-row" bindtap="onReasonFocus">
+        <text class="info-label">申请原因</text>
+        <view class="picker-value">
+          <text class="{{reason ? '' : 'placeholder'}}">{{reason || '请输入'}}</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系人信息 -->
+  <view class="section">
+    <view class="section-title">联系人信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">联系人</text>
+        <input class="info-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话</text>
+        <input class="info-input" type="number" placeholder="请输入联系电话" bindinput="onContactPhoneInput" value="{{contactPhone}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="section">
+    <view class="section-title">
+      <text>商品明细</text>
+      <text class="section-subtitle">（共 {{goodsList.length}} 种）</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="id">
+        <view class="goods-header">
+          <text class="goods-name">{{item.skuName}}</text>
+          <text class="goods-remove" bindtap="onRemoveGoods" data-index="{{index}}">×</text>
+        </view>
+        <view class="goods-body">
+          <view class="goods-field">
+            <text class="field-label">数量</text>
+            <input class="field-input" type="number" placeholder="0" bindinput="onQuantityChange" data-index="{{index}}" value="{{item.quantity}}" />
+            <text class="field-unit">{{item.unit}}</text>
+          </view>
+          <view class="goods-field">
+            <text class="field-label">参考单价</text>
+            <input class="field-input" type="digit" placeholder="0.00" bindinput="onPriceChange" data-index="{{index}}" value="{{item.unitPrice}}" />
+            <text class="field-unit">元</text>
+          </view>
+          <view class="goods-field">
+            <text class="field-label">金额</text>
+            <text class="field-value">¥{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 添加商品按钮 -->
+      <view class="add-goods-btn" bindtap="onAddGoods">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加商品</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-goods" wx:if="{{goodsList.length === 0}}">
+        <text class="empty-text">请添加需要采购的商品</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section">
+    <view class="section-title">备注</view>
+    <view class="remark-card">
+      <textarea class="remark-input" placeholder="请输入备注信息（选填）" bindinput="onRemarkInput" value="{{remark}}" maxlength="500" />
+      <text class="remark-count">{{remark.length}}/500</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action-btn save" bindtap="onSave">
+      <text>保存草稿</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>提交审批</text>
+    </view>
+  </view>
+
+  <!-- 商品选择弹窗 -->
+  <van-popup show="{{showGoodsPicker}}" position="bottom" bind:close="onCloseGoodsPicker" z-index="100" overlay="{{true}}">
+    <view class="goods-picker">
+      <view class="picker-header">
+        <text class="picker-title">选择商品</text>
+        <text class="picker-close" catchtap="onCloseGoodsPicker">×</text>
+      </view>
+      <scroll-view scroll-y class="goods-picker-list">
+        <view class="goods-picker-item" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
+          <view class="picker-info">
+            <text class="picker-name">{{item.productName}}</text>
+            <text class="picker-sku">SKU: {{item.skuCode}}</text>
+          </view>
+          <view class="picker-price">¥{{item.price}}</view>
+        </view>
+      </scroll-view>
+    </view>
+  </van-popup>
+
+  <!-- 日期选择弹窗 -->
+  <van-popup show="{{showDatePicker}}" position="bottom" bind:close="onCloseDatePicker" z-index="100" overlay="{{true}}">
+    <view style="background:#fff;padding:24rpx;">
+      <view style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24rpx;">
+        <text style="font-size:32rpx;font-weight:700;">选择日期</text>
+        <text style="font-size:48rpx;color:#999;" catchtap="onCloseDatePicker">×</text>
+      </view>
+      <van-datetime-picker
+        type="date"
+        value="{{currentDateStamp}}"
+        bind:confirm="onDateConfirm"
+        bind:cancel="onCloseDatePicker"
+      />
+    </view>
+  </van-popup>
+</view>

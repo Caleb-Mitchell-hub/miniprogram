@@ -1,0 +1,11 @@
+{
+  "name": "wms-miniprogram",
+  "version": "1.0.0",
+  "description": "知枢管理系统微信小程序",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}

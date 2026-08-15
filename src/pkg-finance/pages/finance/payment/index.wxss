@@ -1,0 +1,413 @@
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #667EEA 0%, #5A67D8 100%);
+  padding-bottom: 120rpx;
+  overflow-y: hidden;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 32rpx 24rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.account-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.account-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 统计卡片 */
+.stats-section {
+  display: flex;
+  padding: 0 24rpx 24rpx;
+  gap: 16rpx;
+}
+
+.stats-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16rpx;
+  padding: 20rpx 16rpx;
+}
+
+.stats-card.total {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stats-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.stats-value.warning {
+  color: #F6E05E;
+}
+
+.stats-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
+}
+
+/* 筛选区域 */
+.filter-section {
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 24rpx 24rpx 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #F7FAFC;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+}
+
+.icon-search {
+  width: 32rpx;
+  height: 32rpx;
+  background: #A0AEC0;
+  border-radius: 50%;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2D3748;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12rpx;
+  padding-bottom: 24rpx;
+}
+
+.filter-btn {
+  padding: 12rpx 24rpx;
+  background: #F7FAFC;
+  border-radius: 24rpx;
+  border: 2rpx solid transparent;
+}
+
+.filter-btn.active {
+  background: #EBF4FF;
+  border-color: #667EEA;
+}
+
+.filter-btn text {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.filter-btn.active text {
+  color: #667EEA;
+  font-weight: 500;
+}
+
+/* 列表区域 */
+.list-section {
+  background: #F0F2F5;
+  min-height: calc(100vh - 500rpx);
+  padding: 24rpx;
+}
+
+.list-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.supplier-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3748;
+}
+
+.status-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+}
+
+.status-tag.pending {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.status-tag.partial {
+  background: #DBEAFE;
+  color: #2563EB;
+}
+
+.status-tag.paid {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.bill-no {
+  font-size: 22rpx;
+  color: #A0AEC0;
+}
+
+.card-body {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F2F5;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.info-row.secondary {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #2D3748;
+}
+
+.info-value.link {
+  color: #667EEA;
+}
+
+.info-value.amount {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #667EEA;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20rpx;
+}
+
+.footer-left, .footer-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-label {
+  font-size: 20rpx;
+  color: #A0AEC0;
+  margin-bottom: 4rpx;
+}
+
+.footer-value {
+  font-size: 24rpx;
+  color: #4A5568;
+}
+
+.footer-value.empty {
+  color: #A0AEC0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: #E2E8F0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.icon-empty {
+  width: 60rpx;
+  height: 60rpx;
+  background: #CBD5E0;
+  border-radius: 8rpx;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #4A5568;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #A0AEC0;
+}
+
+/* 新增按钮 */
+.add-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 120rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+}
+
+.add-icon {
+  font-size: 48rpx;
+  font-weight: 300;
+  color: #FFFFFF;
+}
+
+/* 付款单：Evergreen 企业风统一 */
+page { height: 100vh; overflow: hidden; }
+
+.finance-payment-list-page {
+  height: 100vh; min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+              linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 128rpx;
+  display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+}
+
+.finance-payment-list-page .page-header,
+.finance-payment-list-page .hero-section {
+  flex-shrink: 0;
+  margin: 18rpx 24rpx 0; padding: 24rpx 28rpx 22rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 34rpx;
+  background: radial-gradient(circle at 82% 36%, rgba(16, 185, 129, 0.16), transparent 170rpx),
+              linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.96) 100%);
+  color: #0F172A;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+}
+.finance-payment-list-page .hero-section { display: flex; justify-content: space-between; align-items: flex-start; }
+.finance-payment-list-page .hero-subtitle { display: block; margin-top: 8rpx; font-size: 24rpx; color: #64748B; }
+.finance-payment-list-page .hero-badge { flex-shrink: 0; padding: 8rpx 20rpx; border-radius: 999rpx; background: #ECFDF5; border: 1rpx solid #A7F3D0; color: #047857; font-size: 22rpx; font-weight: 800; }
+
+.finance-payment-list-page .page-title { font-size: 42rpx; font-weight: 800; color: #0F172A; letter-spacing: -0.5rpx; }
+.finance-payment-list-page .header-account { display: flex; align-items: center; gap: 12rpx; margin-top: 12rpx; }
+.finance-payment-list-page .account-label { font-size: 23rpx; color: #64748B; }
+.finance-payment-list-page .account-value { font-size: 30rpx; font-weight: 800; color: #F97316; }
+
+.finance-payment-list-page .stats-section { display: flex; gap: 14rpx; margin: 16rpx 24rpx; flex-shrink: 0; }
+.finance-payment-list-page .stats-card { flex: 1; padding: 18rpx; border-radius: 22rpx; background: #FFFFFF; border: 1rpx solid rgba(15, 23, 42, 0.06); box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.045); text-align: center; }
+.finance-payment-list-page .stats-value { display: block; font-size: 30rpx; font-weight: 900; color: #F97316; }
+.finance-payment-list-page .stats-value.warning { color: #F59E0B; }
+.finance-payment-list-page .stats-label { display: block; margin-top: 6rpx; font-size: 22rpx; color: #64748B; }
+
+.finance-payment-list-page .filter-section,
+.finance-payment-list-page .search-section { flex-shrink: 0; margin: 0 24rpx 14rpx; padding: 22rpx; border-radius: 24rpx; background: #FFFFFF; box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.07); position: relative; }
+.finance-payment-list-page .search-bar { display: flex; align-items: center; height: 78rpx; padding: 0 22rpx; border: 1rpx solid #E2E8F0; border-radius: 20rpx; background: #FFFFFF; margin-bottom: 0; }
+.finance-payment-list-page .search-input { flex: 1; height: 78rpx; font-size: 27rpx; color: #0F172A; background: transparent; }
+.finance-payment-list-page .filter-row { display: flex; gap: 10rpx; margin-top: 14rpx; padding-bottom: 0; flex-wrap: wrap; }
+.finance-payment-list-page .filter-btn { padding: 10rpx 22rpx; border: 1rpx solid #E2E8F0; border-radius: 999rpx; background: #FFFFFF; color: #475569; font-size: 23rpx; font-weight: 700; }
+.finance-payment-list-page .filter-btn text { font-size: 23rpx; color: inherit; }
+.finance-payment-list-page .filter-btn.active { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; border-color: transparent; box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.22); }
+.finance-payment-list-page .filter-btn.active text { color: #FFFFFF; }
+
+.finance-payment-list-page .list-section { flex: 1; min-height: 0; padding: 0 24rpx 110rpx; overflow: hidden; background: transparent; }
+.finance-payment-list-page .list-card { position: relative; margin-bottom: 14rpx; padding: 22rpx 22rpx 18rpx 28rpx; border: 1rpx solid rgba(15, 23, 42, 0.06); border-radius: 22rpx; background: #FFFFFF; box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.045); overflow: hidden; }
+.finance-payment-list-page .list-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8rpx; background: linear-gradient(180deg, #10B981, #059669); }
+.finance-payment-list-page .list-card.PENDING::before,
+.finance-payment-list-page .list-card.pending::before { background: linear-gradient(180deg, #F97316, #FB923C); }
+.finance-payment-list-page .list-card.PARTIAL::before,
+.finance-payment-list-page .list-card.partial::before { background: linear-gradient(180deg, #F59E0B, #FB923C); }
+.finance-payment-list-page .list-card.RECEIVED::before,
+.finance-payment-list-page .list-card.received::before,
+.finance-payment-list-page .list-card.PAID::before,
+.finance-payment-list-page .list-card.paid::before,
+.finance-payment-list-page .list-card.APPROVED::before { background: linear-gradient(180deg, #10B981, #059669); }
+
+.finance-payment-list-page .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; padding-bottom: 14rpx; border-bottom: 1rpx dashed #E2E8F0; }
+.finance-payment-list-page .header-left { display: flex; align-items: center; gap: 14rpx; flex: 1; min-width: 0; }
+.finance-payment-list-page .customer-name,
+.finance-payment-list-page .supplier-name { font-size: 30rpx; font-weight: 800; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finance-payment-list-page .status-tag { flex-shrink: 0; padding: 8rpx 18rpx; border-radius: 999rpx; background: #ECFDF5; color: #047857; font-size: 23rpx; font-weight: 800; }
+.finance-payment-list-page .status-tag text { color: inherit; }
+.finance-payment-list-page .status-tag.pending { background: #FEF3C7; color: #B45309; }
+.finance-payment-list-page .status-tag.partial { background: #FEF3C7; color: #B45309; }
+.finance-payment-list-page .status-tag.received,
+.finance-payment-list-page .status-tag.paid { background: #ECFDF5; color: #047857; }
+.finance-payment-list-page .bill-no { font-size: 24rpx; color: #64748B; }
+.finance-payment-list-page .card-body { padding: 0; border-bottom: none; }
+.finance-payment-list-page .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12rpx 0; margin-bottom: 0; }
+.finance-payment-list-page .info-row.secondary { color: #64748B; }
+.finance-payment-list-page .info-label { font-size: 24rpx; color: #64748B; }
+.finance-payment-list-page .info-value { font-size: 27rpx; color: #1E293B; font-weight: 700; }
+.finance-payment-list-page .info-value.amount { color: #F97316; font-weight: 900; }
+.finance-payment-list-page .info-value.link { color: #10B981; }
+.finance-payment-list-page .card-footer { display: flex; justify-content: space-between; margin-top: 14rpx; padding-top: 14rpx; border-top: 1rpx dashed #E2E8F0; }
+.finance-payment-list-page .footer-label { display: block; font-size: 22rpx; color: #94A3B8; }
+.finance-payment-list-page .footer-value { display: block; margin-top: 4rpx; font-size: 24rpx; color: #1E293B; font-weight: 600; }
+.finance-payment-list-page .footer-value.empty { color: #94A3B8; font-weight: 400; }
+
+.finance-payment-list-page .empty-state { margin: 34rpx 0; padding: 72rpx 36rpx; border: 1rpx dashed #CBD5E1; border-radius: 28rpx; background: rgba(255, 255, 255, 0.84); display: flex; flex-direction: column; align-items: center; }
+.finance-payment-list-page .empty-icon { width: 120rpx; height: 120rpx; border-radius: 30rpx; background: linear-gradient(135deg, #ECFDF5, #FFFFFF); display: flex; align-items: center; justify-content: center; margin-bottom: 24rpx; box-shadow: 0 8rpx 24rpx rgba(16, 185, 129, 0.14); }
+.finance-payment-list-page .empty-title { font-size: 32rpx; font-weight: 700; color: #0F172A; margin-bottom: 8rpx; }
+.finance-payment-list-page .empty-desc { font-size: 26rpx; color: #64748B; }
+
+.finance-payment-list-page .add-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(18rpx + env(safe-area-inset-bottom)); z-index: 20; width: auto; height: 88rpx; display: flex; align-items: center; justify-content: center; gap: 12rpx; border-radius: 999rpx; background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; font-size: 30rpx; font-weight: 800; box-shadow: 0 18rpx 38rpx rgba(16, 185, 129, 0.34); }
+.finance-payment-list-page .add-icon { width: 42rpx; height: 42rpx; border: 2rpx solid rgba(255, 255, 255, 0.82); border-radius: 50%; font-size: 30rpx; font-weight: 400; line-height: 38rpx; text-align: center; color: #FFFFFF; }
+.finance-payment-list-page .add-text { color: #FFFFFF; }

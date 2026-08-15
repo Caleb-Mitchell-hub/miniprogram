@@ -1,0 +1,329 @@
+<view class="page-container purchase-create-page">
+  <view class="purchase-form-hero">
+    <view class="hero-icon-card">
+      <text class="hero-icon-text">购</text>
+    </view>
+    <view class="hero-copy">
+      <text class="hero-title">新增采购订单</text>
+      <text class="hero-subtitle">填写供应商、入库与商品明细</text>
+    </view>
+    <view class="hero-status-pill">草稿</view>
+  </view>
+  <view class="form-step-bar">
+    <view class="step-item active">
+      <text class="step-dot">1</text>
+      <text class="step-text">基础信息</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <text class="step-dot">2</text>
+      <text class="step-text">商品明细</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <text class="step-dot">3</text>
+      <text class="step-text">附件备注</text>
+    </view>
+  </view>
+  <!-- 表单区域 -->
+  <scroll-view scroll-y class="form-scroll">
+    <view class="form-section">
+      <!-- 基本信息 -->
+      <view class="form-group">
+        <view class="form-title">基本信息</view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">单据编号</text>
+            <text class="form-value gray">{{orderNo || '系统自动生成'}}</text>
+          </view>
+          <view class="form-item">
+            <text class="form-label">单据状态</text>
+            <text class="form-value gray">{{isEdit ? statusName : '草稿'}}</text>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">制单人</text>
+            <text class="form-value gray">{{currentUser}}</text>
+          </view>
+          <view class="form-item">
+            <text class="form-label">制单时间</text>
+            <text class="form-value gray">{{currentDate}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 供应商信息 -->
+      <view class="form-group">
+        <view class="form-title">供应商信息</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label required">选择供应商</text>
+            <picker class="form-picker" bindchange="onSupplierChange" value="{{supplierIndex}}" range="{{suppliers}}" range-key="supplierName">
+              <view class="picker-value">
+                <text class="{{selectedSupplier ? '' : 'placeholder'}}">{{selectedSupplier ? selectedSupplier.supplierName : '请选择供应商'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <!-- 入库信息 -->
+      <view class="form-group">
+        <view class="form-title">入库信息</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label required">入库仓库</text>
+            <picker class="form-picker" bindchange="onWarehouseChange" value="{{warehouseIndex}}" range="{{warehouses}}" range-key="warehouseName">
+              <view class="picker-value">
+                <text class="{{selectedWarehouse ? '' : 'placeholder'}}">{{selectedWarehouse ? selectedWarehouse.warehouseName : '请选择仓库'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">订单日期</text>
+            <picker class="form-picker" mode="date" bindchange="onDateChange">
+              <view class="picker-value">
+                <text>{{orderDate || currentDate}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <view class="form-item">
+            <text class="form-label">交货日期</text>
+            <picker class="form-picker" mode="date" bindchange="onDeliveryDateChange">
+              <view class="picker-value">
+                <text>{{deliveryDate || '请选择'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">付款方式</text>
+            <picker class="form-picker" bindchange="onPaymentMethodChange" value="{{paymentMethodIndex}}" range="{{paymentMethods}}">
+              <view class="picker-value">
+                <text class="{{selectedPaymentMethod ? '' : 'placeholder'}}">{{selectedPaymentMethod || '请选择付款方式'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">联系人</text>
+            <input class="form-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">联系电话</text>
+            <input class="form-input" type="number" placeholder="请输入电话" bindinput="onContactPhoneInput" value="{{contactPhone}}" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">收货地址</text>
+            <input class="form-input" placeholder="请输入收货地址" bindinput="onContactAddressInput" value="{{contactAddress}}" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 商品明细（Excel表格形式） -->
+      <view class="form-group">
+        <view class="form-title">商品明细</view>
+
+        <!-- 表头 -->
+        <view class="goods-table">
+          <view class="table-header">
+            <view class="table-cell name-header">商品信息</view>
+            <view class="table-cell specs-header">规格</view>
+            <view class="table-cell qty-header">数量</view>
+            <view class="table-cell price-header">单价</view>
+            <view class="table-cell action-header">操作</view>
+          </view>
+
+          <!-- 表体 -->
+          <view class="table-body">
+            <view class="table-row" wx:for="{{goodsList}}" wx:key="id">
+              <view class="table-cell name-cell" catchtap="onSelectGoods" data-index="{{index}}">
+                <view class="cell-display {{item.productName ? '' : 'placeholder'}}">
+                  <text class="cell-name">{{item.productName || '选择商品'}}</text>
+                  <text class="cell-sub" wx:if="{{item.brand}}">{{item.brand}}</text>
+                </view>
+              </view>
+              <view class="table-cell specs-cell">
+                <text class="cell-specs">{{item.specs || '-'}}</text>
+              </view>
+              <view class="table-cell qty-cell">
+                <input class="table-input" type="number" placeholder="必填" bindinput="onGoodsQtyChange" data-index="{{index}}" value="{{item.quantity}}" />
+              </view>
+              <view class="table-cell price-cell">
+                <input class="table-input price-input" type="digit" placeholder="¥0" bindinput="onGoodsPriceChange" data-index="{{index}}" value="{{item.price}}" />
+              </view>
+              <view class="table-cell action-cell">
+                <view class="row-delete" bindtap="onRemoveGoods" data-index="{{index}}">
+                  <text>×</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 添加一行按钮 -->
+          <view class="table-footer">
+            <view class="add-row-btn" bindtap="onAddGoods">
+              <text class="add-icon">+</text>
+              <text class="add-text">添加一行</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 商品汇总 -->
+        <view class="goods-summary">
+          <view class="summary-info">
+            <text class="summary-label">合计金额</text>
+            <text class="summary-value">¥{{totalAmount}}</text>
+          </view>
+          <view class="summary-count">
+            <text class="count-text">共 {{goodsList.length}} 种商品</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 付款信息 -->
+      <view class="form-group">
+        <view class="form-title">付款信息</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">付款账户</text>
+            <picker class="form-picker" bindchange="onAccountChange" value="{{accountIndex}}" range="{{accounts}}" range-key="accountName">
+              <view class="picker-value">
+                <text class="{{selectedAccount ? '' : 'placeholder'}}">{{selectedAccount ? selectedAccount.accountName : '请选择付款账户'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-group">
+        <view class="form-title">备注</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <textarea class="form-textarea" placeholder="请输入备注信息" bindinput="onRemarkInput" value="{{remark}}" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 附件上传 -->
+      <view class="form-group">
+        <view class="form-title">附件</view>
+        <view class="upload-section">
+          <view class="upload-title">发票附件</view>
+          <view class="upload-list">
+            <view class="upload-item" wx:for="{{attachments}}" wx:key="index">
+              <image class="upload-image" src="{{item}}" mode="aspectFill" />
+              <view class="upload-remove" bindtap="onRemoveAttachment" data-index="{{index}}">
+                <text>X</text>
+              </view>
+            </view>
+            <view class="upload-add" bindtap="onAddAttachment" wx:if="{{attachments.length < 10}}">
+              <text class="add-icon">+</text>
+            </view>
+          </view>
+          <text class="upload-hint">最多上传10张附件照片</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <view class="btn btn-cancel" bindtap="onCancel">
+      <text>取消</text>
+    </view>
+    <view class="btn btn-save" bindtap="onSave">
+      <text>保存</text>
+    </view>
+    <view class="btn btn-submit" bindtap="onSaveAndSubmit">
+      <text>保存提交</text>
+    </view>
+  </view>
+
+  <!-- 供应商选择器 -->
+  <view class="native-picker" wx:if="{{showSupplierPicker}}" catchtap="onCloseSupplierPicker">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onSupplierCancel">取消</text>
+        <text>选择供应商</text>
+        <text catchtap="onSupplierConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{supplierIndex}}" bindchange="onSupplierChange">
+        <picker-view-column>
+          <view wx:for="{{suppliers}}" wx:key="id" class="picker-item">{{item.supplierName}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <!-- 仓库选择器 -->
+  <view class="native-picker" wx:if="{{showWarehousePicker}}" catchtap="onCloseWarehousePicker">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onWarehouseCancel">取消</text>
+        <text>选择仓库</text>
+        <text catchtap="onWarehouseConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{warehouseIndex}}" bindchange="onWarehouseChange">
+        <picker-view-column>
+          <view wx:for="{{warehouses}}" wx:key="id" class="picker-item">{{item.warehouseName}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <!-- 账户选择器 -->
+  <view class="native-picker" wx:if="{{showAccountPicker}}" catchtap="onCloseAccountPicker">
+    <view class="picker-mask"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text catchtap="onAccountCancel">取消</text>
+        <text>选择付款账户</text>
+        <text catchtap="onAccountConfirm">确定</text>
+      </view>
+      <picker-view indicator-style="height: 50px;" value="{{accountIndex}}" bindchange="onAccountChange">
+        <picker-view-column>
+          <view wx:for="{{accounts}}" wx:key="id" class="picker-item">{{item.accountName}} - {{item.accountNo}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <!-- 商品选择器 -->
+  <view class="goods-picker-modal" wx:if="{{showGoodsPicker}}">
+    <view class="picker-mask" catchtap="onCloseGoodsPicker"></view>
+    <view class="picker-body">
+      <view class="picker-header">
+        <text class="cancel-btn" catchtap="onCloseGoodsPicker">取消</text>
+        <text class="title">选择商品</text>
+      </view>
+      <scroll-view scroll-y class="picker-list">
+        <view class="goods-option" wx:for="{{availableGoods}}" wx:key="id" catchtap="onGoodsSelect" data-item="{{item}}">
+          <view class="goods-option-info">
+            <text class="goods-option-name">{{item.productName}}</text>
+            <text class="goods-option-specs" wx:if="{{item.brand}}">品牌：{{item.brand}}</text>
+          </view>
+          <view class="goods-option-price">¥{{item.costPrice || item.price || 0}}</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

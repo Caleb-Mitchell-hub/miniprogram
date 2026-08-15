@@ -1,0 +1,36 @@
+<view class="page-container report-inventory-page">
+  <scroll-view class="content-section" scroll-y enable-flex>
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">{{totalSku}}</text>
+        <text class="summary-label">商品种类</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{totalQuantity}}</text>
+        <text class="summary-label">库存总量</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value warn">{{alertCount}}</text>
+        <text class="summary-label">预警商品</text>
+      </view>
+    </view>
+    <view class="content-card" wx:if="{{details.length > 0}}">
+      <text class="card-title">库存明细</text>
+      <view class="inventory-list">
+        <view class="inventory-item" wx:for="{{details}}" wx:key="skuId">
+          <view class="inv-row">
+            <text class="inv-label">仓库 #{{item.warehouseId}} · SKU #{{item.skuId}}</text>
+            <text class="inv-alert {{item.alertClass}}">{{item.alert}}</text>
+          </view>
+          <view class="inv-row">
+            <text class="inv-meta">库存:{{item.quantity}} | 可用:{{item.available}} | 锁定:{{item.locked}}</text>
+            <text class="inv-time">{{item.updatedAt}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:if="{{details.length === 0 && !loading}}">
+      <text>暂无库存数据</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,48 @@
+<!-- 新增/编辑仓库页面 -->
+<view class="page-container warehouse-create-page">
+  <view class="form-section">
+    <view class="section-title">基本信息</view>
+    <view class="form-card">
+      <view class="form-row">
+        <text class="form-label">仓库名称</text>
+        <input class="form-input" placeholder="请输入仓库名称" bindinput="onNameInput" value="{{warehouseName}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">仓库地址</text>
+        <input class="form-input" placeholder="请输入仓库地址" bindinput="onAddressInput" value="{{address}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">联系人</text>
+        <input class="form-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">联系电话</text>
+        <input class="form-input" type="number" placeholder="请输入联系电话" bindinput="onContactPhoneInput" value="{{contactPhone}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">状态</text>
+        <view class="status-switch">
+          <switch checked="{{status === 1}}" bindchange="onStatusChange" />
+          <text>{{status === 1 ? '启用' : '停用'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <view class="form-card">
+      <textarea class="remark-input" placeholder="请输入备注信息（选填）" bindinput="onRemarkInput" value="{{remark}}" maxlength="500" />
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action-btn cancel" bindtap="onCancel">
+      <text>取消</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>保存</text>
+    </view>
+  </view>
+</view>

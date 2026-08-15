@@ -1,0 +1,692 @@
+/* 业务中心 - 沉稳商务风格 */
+
+.business-container {
+  min-height: 100vh;
+  background: #FAFAFA;
+  padding-bottom: 120rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  background: #FFFFFF;
+  padding: 48rpx 32rpx 24rpx;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.page-header .page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.page-header .page-sub {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+/* 统计栏 */
+.summary-bar {
+  display: flex;
+  background: #FFFFFF;
+  padding: 24rpx 20rpx 28rpx;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.sum-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.sum-item::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 60rpx;
+  background: #E5E7EB;
+}
+
+.sum-item:last-child::after {
+  display: none;
+}
+
+/* 统计图标 */
+.sum-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin: 0 auto 12rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sum-icon.blue {
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+}
+
+.sum-icon.green {
+  background: linear-gradient(135deg, #10B981, #34D399);
+}
+
+.sum-icon.danger {
+  background: linear-gradient(135deg, #DC2626, #F87171);
+}
+
+.sum-icon.orange {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+}
+
+/* 图标内的小图标造型 */
+.sum-icon .icon-line {
+  width: 4rpx;
+  height: 16rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 2rpx;
+  margin-right: 2rpx;
+}
+
+.sum-icon .icon-up {
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-bottom: 10rpx solid rgba(255,255,255,0.9);
+}
+
+.sum-icon .icon-down {
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 10rpx solid rgba(255,255,255,0.9);
+}
+
+.sum-num {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.sum-num.blue {
+  color: #3B82F6;
+}
+
+.sum-num.green {
+  color: #10B981;
+}
+
+.sum-num.orange {
+  color: #F59E0B;
+}
+
+.sum-num.danger {
+  color: #DC2626;
+}
+
+.sum-label {
+  display: block;
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 6rpx;
+}
+
+/* 趋势指示器 */
+.sum-trend {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+}
+
+.sum-trend.up {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.sum-trend.down {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.trend-icon {
+  font-size: 18rpx;
+  margin-right: 2rpx;
+}
+
+.trend-text {
+  font-weight: 600;
+}
+
+/* 内容区 */
+.content-area {
+  padding: 24rpx;
+}
+
+/* 分区卡片 */
+.section-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 20rpx;
+}
+
+/* 分区头部 */
+.section-header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.section-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.section-icon.purchase {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+}
+
+.section-icon.sales {
+  background: linear-gradient(135deg, #F5576C, #EF4444);
+}
+
+.section-icon.inventory {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.section-icon.expense {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.section-icon.report {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+.section-icon.request {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* 模块网格 */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #F3F4F6;
+  padding: 1px;
+}
+
+/* 两列布局 - 两端对齐 */
+.module-grid.cols-2 {
+  display: flex;
+  justify-content: space-between;
+  background: #F3F4F6;
+  padding: 1px;
+}
+
+.module-grid.cols-2 .module-item {
+  flex: 1;
+  max-width: 49%;
+  background: #FFFFFF;
+}
+
+/* 模块项 */
+.module-item {
+  background: #FFFFFF;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.item-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14rpx;
+}
+
+.item-icon.purchase {
+  background: linear-gradient(135deg, #11998E, #38EF7D);
+}
+
+.item-icon.sales {
+  background: linear-gradient(135deg, #F5576C, #EF4444);
+}
+
+.item-icon.sales-return {
+  background: linear-gradient(135deg, #F59E0B, #F5576C);
+}
+
+.item-icon.inventory {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.item-icon.inventory-in {
+  background: linear-gradient(135deg, #10B981, #0D9488);
+}
+
+.item-icon.inventory-out {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.item-icon.payable {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.item-icon.receivable {
+  background: linear-gradient(135deg, #10B981, #38EF7D);
+}
+
+.item-icon.transfer {
+  background: linear-gradient(135deg, #A855F7, #6366F1);
+}
+
+.item-icon.transfer-funds {
+  background: linear-gradient(135deg, #06B6D4, #0891B2);
+}
+
+.item-icon.product {
+  background: linear-gradient(135deg, #EC4899, #DB2777);
+}
+
+.item-icon.expense {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.item-icon.payment {
+  background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+}
+
+.item-icon.receipt {
+  background: linear-gradient(135deg, #14B8A6, #0D9488);
+}
+
+.item-icon.report {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+.item-icon.approval {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+}
+
+.item-icon.request {
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+}
+
+.item-icon.request-create {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.item-icon.request-list {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+}
+
+.icon-char {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.item-name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6rpx;
+}
+
+.item-count {
+  display: block;
+  font-size: 22rpx;
+  color: #6B7280;
+}
+/* ==================== 业务中心视觉优化（2026-07） ==================== */
+.business-container {
+  background: #F6F8F7;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 32rpx 32rpx 22rpx;
+  border-bottom-color: #E2E8F0;
+  box-shadow: 0 4rpx 16rpx rgba(15,23,42,0.035);
+}
+.page-header .page-title { color: #1E293B; }
+.summary-bar { padding: 20rpx 16rpx 24rpx; border-bottom-color: #E2E8F0; }
+.sum-icon { box-shadow: none; }
+.content-area { position: relative; padding: 24rpx; min-height: 420rpx; }
+.section-card { border: 1rpx solid rgba(15,23,42,0.05); box-shadow: 0 6rpx 18rpx rgba(15,23,42,0.04); }
+.module-item:active { background: #F0FDF4; }
+.item-name { color: #1E293B; }
+.item-count { color: #94A3B8; }
+
+.business-state {
+  min-height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+.business-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 6rpx solid #D1FAE5;
+  border-top-color: #10B981;
+  border-radius: 50%;
+  animation: business-spin .8s linear infinite;
+}
+@keyframes business-spin { to { transform: rotate(360deg); } }
+.business-state-icon {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.business-state-icon.lock { background: #ECFDF5; color: #059669; font-size: 28rpx; }
+.business-state-title { margin-top: 22rpx; font-size: 30rpx; font-weight: 700; color: #1E293B; }
+.business-state-desc { margin-top: 10rpx; font-size: 24rpx; color: #94A3B8; }
+.business-retry { margin-top: 26rpx; padding: 16rpx 38rpx; border-radius: 32rpx; background: #10B981; color: #FFFFFF; font-size: 26rpx; }
+.business-state + .section-card,
+.business-state ~ .section-card { display: none; }
+
+/* ==================== A 方案：Evergreen 模块大厅精修 ==================== */
+.business-container {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16,185,129,0.16) 0, transparent 280rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+}
+
+.page-header {
+  margin: 18rpx 24rpx 0;
+  padding: 30rpx 30rpx 28rpx;
+  border: 1rpx solid rgba(16,185,129,0.16);
+  border-radius: 34rpx 34rpx 26rpx 26rpx;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.98), rgba(236,253,245,0.94));
+  box-shadow: 0 18rpx 54rpx rgba(15,23,42,0.08);
+}
+
+.page-kicker {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #059669;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 1.6rpx;
+  text-transform: uppercase;
+}
+
+.page-header .page-title {
+  font-size: 42rpx;
+  color: #0F172A;
+  letter-spacing: -0.8rpx;
+}
+
+.page-header .page-sub {
+  color: #64748B;
+  font-size: 24rpx;
+  max-width: 520rpx;
+}
+
+.header-chip {
+  display: inline-block;
+  margin-top: 18rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  border: 1rpx solid #BBF7D0;
+  color: #047857;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.summary-bar {
+  position: relative;
+  margin: 18rpx 24rpx 0;
+  padding: 22rpx 12rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 28rpx;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 14rpx 40rpx rgba(15,23,42,0.065);
+}
+
+.summary-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(16,185,129,0.08), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(20,184,166,0.12), transparent 180rpx);
+  pointer-events: none;
+}
+
+.sum-item {
+  z-index: 1;
+  padding: 2rpx 0;
+}
+
+.sum-item::after {
+  background: rgba(148,163,184,0.20);
+}
+
+.sum-icon {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 22rpx rgba(15,23,42,0.10);
+}
+
+.sum-icon.blue,
+.sum-icon.green {
+  background: linear-gradient(135deg, #10B981, #047857);
+}
+
+.sum-icon.orange {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.sum-icon.danger {
+  background: linear-gradient(135deg, #F97316, #DC2626);
+}
+
+.sum-num {
+  font-size: 40rpx;
+  line-height: 1.1;
+  letter-spacing: -0.8rpx;
+}
+
+.sum-num.blue,
+.sum-num.green {
+  color: #047857;
+}
+
+.sum-label {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.content-area {
+  padding: 26rpx 24rpx 48rpx;
+}
+
+.section-card {
+  margin-bottom: 22rpx;
+  overflow: hidden;
+  border-radius: 30rpx;
+  border: 1rpx solid rgba(15,23,42,0.055);
+  background: rgba(255,255,255,0.94);
+  box-shadow: 0 14rpx 38rpx rgba(15,23,42,0.06);
+}
+
+.section-header {
+  padding: 24rpx 26rpx 20rpx;
+  border-bottom: 1rpx solid rgba(226,232,240,0.78);
+}
+
+.section-icon {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 20rpx;
+  margin-right: 18rpx;
+  box-shadow: 0 10rpx 22rpx rgba(15,23,42,0.10);
+}
+
+.section-icon.purchase,
+.section-icon.inventory,
+.section-icon.report {
+  background: linear-gradient(135deg, #10B981, #047857);
+}
+
+.section-icon.sales {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+}
+
+.section-icon.expense {
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+}
+
+.section-title {
+  color: #0F172A;
+  font-size: 32rpx;
+  font-weight: 800;
+  letter-spacing: -0.4rpx;
+}
+
+.module-grid,
+.module-grid.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  padding: 16rpx;
+  background: linear-gradient(180deg, rgba(248,250,252,0.78), rgba(255,255,255,0.88));
+}
+
+.module-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: initial;
+}
+
+.module-grid.cols-2 .module-item {
+  max-width: none;
+}
+
+.module-item {
+  min-height: 154rpx;
+  padding: 24rpx 10rpx 22rpx;
+  border: 1rpx solid rgba(15,23,42,0.045);
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 22rpx rgba(15,23,42,0.035);
+}
+
+.module-item:active {
+  transform: scale(.985);
+  background: #F0FDF4;
+}
+
+.item-icon {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 10rpx 22rpx rgba(15,23,42,0.10);
+}
+
+.item-icon.purchase,
+.item-icon.request,
+.item-icon.payable,
+.item-icon.receivable,
+.item-icon.inventory,
+.item-icon.inventory-in,
+.item-icon.product,
+.item-icon.receipt,
+.item-icon.report,
+.item-icon.approval {
+  background: linear-gradient(135deg, #10B981, #047857);
+}
+
+.item-icon.sales,
+.item-icon.sales-return,
+.item-icon.inventory-out,
+.item-icon.expense,
+.item-icon.payment {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+}
+
+.item-icon.transfer,
+.item-icon.transfer-funds {
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+}
+
+.icon-char {
+  font-size: 28rpx;
+}
+
+.item-name {
+  color: #0F172A;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.item-count {
+  margin-top: 2rpx;
+  color: #94A3B8;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.business-state {
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 30rpx;
+  background: rgba(255,255,255,0.86);
+  box-shadow: 0 14rpx 38rpx rgba(15,23,42,0.045);
+}
+
+/* ==================== Evergreen 企业风 - 业务中心（作用域） ==================== */
+.business-page .page-header .page-kicker { color: #059669; }
+.business-page .summary-bar { margin: 18rpx 24rpx 0; }
+.business-page .content-area { padding: 26rpx 24rpx 48rpx; }
+.business-page .section-card { margin-bottom: 22rpx; border-radius: 30rpx; }
+.business-page .module-grid { padding: 16rpx; }
+.business-page .module-item { min-height: 154rpx; border-radius: 24rpx; }
+.business-page .item-icon { width: 76rpx; height: 76rpx; border-radius: 24rpx; }
+.business-page .item-name { color: #0F172A; font-weight: 800; }
+.business-page .item-count { color: #94A3B8; }

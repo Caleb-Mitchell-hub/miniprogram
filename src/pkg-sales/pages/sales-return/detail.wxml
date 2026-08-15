@@ -1,0 +1,123 @@
+<view class="page-container sales-return-detail-page">
+  <!-- 顶部单据摘要卡 -->
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon"><text>退</text></view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.returnNo || order.orderNo || order.billNo}}</text>
+      <text class="detail-hero-customer">{{order.customerName || '-'}}</text>
+      <view class="detail-hero-tags">
+        <text>销售退货</text>
+        <text>{{order.warehouseName || order.createTime}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">退款金额</text>
+      <text class="detail-amount">¥{{order.totalAmount || order.amount || 0}}</text>
+    </view>
+  </view>
+  <!-- 单据信息 -->
+  <view class="section">
+    <view class="section-title">单据信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">退货单号</text>
+        <text class="info-value">{{order.returnNo || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">退货日期</text>
+        <text class="info-value">{{order.returnDate || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">制单人</text>
+        <text class="info-value">{{order.creatorName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">原销售单</text>
+        <text class="info-value">{{order.salesOrderNo || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">客户</text>
+        <text class="info-value">{{order.customerName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">退货仓库</text>
+        <text class="info-value">{{order.warehouseName || '-'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.returnReason}}">
+        <text class="info-label">退货原因</text>
+        <text class="info-value">{{order.returnReason}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.rejectReason}}">
+        <text class="info-label">驳回原因</text>
+        <text class="info-value reject">{{order.rejectReason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="section">
+    <view class="section-title">
+      <text>退货明细</text>
+      <text class="section-subtitle">（共 {{order.goods.length}} 种，合计 ¥{{order.totalAmount}}）</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{order.goods}}" wx:key="id">
+        <view class="goods-info">
+          <text class="goods-name">{{item.skuName || item.productName}}</text>
+          <text class="goods-sku">SKU: {{item.skuCode}}</text>
+        </view>
+        <view class="goods-detail">
+          <view class="goods-row">
+            <text class="goods-label">数量</text>
+            <text class="goods-value">{{item.quantity}} {{item.unit}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">单价</text>
+            <text class="goods-value">¥{{item.unitPrice}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">金额</text>
+            <text class="goods-value amount">¥{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审批流程组件 -->
+  <approval-panel
+    wx:if="{{order.status !== 'DRAFT'}}"
+    showToggle="{{true}}"
+    status="{{order.status}}"
+    bizType="SALES_RETURN"
+    bizId="{{orderId}}"
+    processInstanceId="{{order.processInstanceId}}"
+    currentTask="{{processInfo.currentTask}}"
+    finished="{{processInfo.finished}}"
+    resultText="{{processInfo.resultText}}"
+    diagramUrl="{{processInfo.diagramUrl}}"
+    processNodes="{{processInfo.processNodes}}"
+    historyNodes="{{processInfo.historyNodes}}"
+  />
+
+  <!-- 底部操作栏 -->
+  <!-- 草稿状态：显示编辑、删除、提交 -->
+  <view class="action-bar" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn delete" bindtap="onDelete">
+      <text>删除</text>
+    </view>
+    <view class="action-btn edit" bindtap="onEdit">
+      <text>编辑</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>提交审批</text>
+    </view>
+  </view>
+  <!-- 待审批 / 草稿：显示取消 -->
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED' || order.status === 'DRAFT'}}">
+    <view class="action-btn cancel" bindtap="onCancel">
+      <text>取消退货</text>
+    </view>
+  </view>
+</view>

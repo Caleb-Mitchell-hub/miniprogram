@@ -1,0 +1,357 @@
+/* 主题预览页样式 */
+
+.theme-preview {
+  min-height: 100vh;
+  background: #F5F6FA;
+}
+
+/* 顶部标题 */
+.header {
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+  padding: 48rpx 32rpx 100rpx;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 主题列表 */
+.theme-list {
+  padding: 32rpx;
+  margin-top: -50rpx;
+}
+
+.theme-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.theme-card.active {
+  border-color: #6366F1;
+}
+
+/* 预览框 */
+.theme-preview-box {
+  width: 200rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-right: 24rpx;
+}
+
+/* 商务简约风预览 */
+.business-preview {
+  background: linear-gradient(180deg, #6366F1 0%, #818CF8 50%, #F5F6FA 50%);
+}
+
+.preview-header {
+  height: 50rpx;
+  background: transparent;
+}
+
+.preview-content {
+  height: 110rpx;
+  background: #F5F6FA;
+  padding: 10rpx;
+}
+
+.preview-card {
+  height: 40rpx;
+  background: #FFFFFF;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 深色科技风预览 */
+.dark-preview {
+  background: #0D0D0D;
+}
+
+.preview-header-dark {
+  height: 50rpx;
+  background: linear-gradient(90deg, #00D4AA 0%, #00A888 100%);
+}
+
+.preview-content-dark {
+  height: 110rpx;
+  background: #1A1A1A;
+  padding: 10rpx;
+}
+
+.preview-card-dark {
+  height: 40rpx;
+  background: #2D2D2D;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 活力清新风预览 */
+.fresh-preview {
+  background: linear-gradient(180deg, #3B82F6 0%, #06B6D4 50%, #F0F9FF 50%);
+}
+
+.preview-header-fresh {
+  height: 50rpx;
+  background: transparent;
+}
+
+.preview-content-fresh {
+  height: 110rpx;
+  background: #F0F9FF;
+  padding: 10rpx;
+}
+
+.preview-card-fresh {
+  height: 40rpx;
+  background: #FFFFFF;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 主题信息 */
+.theme-info {
+  flex: 1;
+  position: relative;
+}
+
+.theme-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.theme-desc {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.theme-check {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48rpx;
+  height: 48rpx;
+  background: #6366F1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-check text {
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+/* 预览内容区 */
+.preview-section {
+  padding: 0 32rpx 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 卡片预览 */
+.preview-card-demo {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+.value {
+  font-size: 26rpx;
+  color: #1F2937;
+}
+
+.value.amount {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #6366F1;
+}
+
+/* 按钮预览 */
+.button-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.button-group button {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.btn-primary-business {
+  background: linear-gradient(135deg, #6366F1, #818CF8);
+  color: #FFFFFF;
+}
+
+.btn-success-business {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.btn-danger-business {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+/* 深色主题按钮 */
+.btn-primary-techDark {
+  background: linear-gradient(135deg, #00D4AA, #00A888);
+  color: #0D0D0D;
+}
+
+.btn-success-techDark {
+  background: #00E676;
+  color: #0D0D0D;
+}
+
+.btn-danger-techDark {
+  background: #FF5252;
+  color: #FFFFFF;
+}
+
+/* 清新主题按钮 */
+.btn-primary-fresh {
+  background: linear-gradient(135deg, #3B82F6, #06B6D4);
+  color: #FFFFFF;
+}
+
+.btn-success-fresh {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.btn-danger-fresh {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+/* 状态徽章 */
+.status-badge-business {
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-badge-techDark {
+  background: linear-gradient(135deg, #00D4AA, #00A888);
+  color: #0D0D0D;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-badge-fresh {
+  background: linear-gradient(135deg, #3B82F6, #06B6D4);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* ==================== Evergreen 企业风 - 主题选择页 ==================== */
+.theme-page .theme-preview {
+  background: linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 46%, #F3F6F5 100%);
+}
+.theme-page .header {
+  background: linear-gradient(135deg, #10B981 0%, #047857 60%, #065F46 100%);
+}
+.theme-page .theme-card {
+  border: 2rpx solid rgba(15,23,42,0.06);
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15,23,42,0.06);
+}
+.theme-page .theme-card.active { border-color: #10B981; }
+.theme-page .theme-name { color: #0F172A; font-weight: 700; }
+.theme-page .theme-desc { color: #64748B; }
+.theme-page .theme-check { background: #10B981; }
+.theme-page .preview-card-demo {
+  border: 1rpx solid rgba(15,23,42,0.055);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15,23,42,0.06);
+}
+.theme-page .card-title { color: #0F172A; font-weight: 800; }
+.theme-page .value.amount { color: #F97316; }
+.theme-page .button-group button { border-radius: 999rpx; height: 84rpx; }
+.theme-page .btn-primary-business,
+.theme-page .btn-primary-fresh { background: linear-gradient(135deg, #10B981, #047857); }
+.theme-page .btn-success-business,
+.theme-page .btn-success-fresh { background: #10B981; }
+.theme-page .btn-danger-business,
+.theme-page .btn-danger-fresh { background: #EF4444; }
+.theme-page .btn-primary-techDark { background: linear-gradient(135deg, #10B981, #047857); }
+.theme-page .btn-success-techDark { background: #10B981; }
+.theme-page .btn-danger-techDark { background: #EF4444; }
+.theme-page .status-badge-business,
+.theme-page .status-badge-fresh { background: #10B981; }
+.theme-page .status-badge-techDark { background: #10B981; color: #FFFFFF; }
+.theme-page .business-preview { background: linear-gradient(180deg, #10B981 0%, #047857 50%, #F5F6FA 50%); }
+.theme-page .section-title { color: #0F172A; font-weight: 700; }

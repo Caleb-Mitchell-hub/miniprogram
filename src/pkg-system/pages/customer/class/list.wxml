@@ -1,0 +1,31 @@
+<!-- 客户分类管理页面 -->
+<view class="page-container customer-class-list-page">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索分类名称" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="customer-class-list" bindscrolltolower="onLoadMore">
+    <view class="class-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header" bindtap="onItemTap" data-id="{{item.id}}">
+        <text class="class-name">{{item.className}}</text>
+      </view>
+      <view class="card-actions" wx:if="{{canManage}}">
+        <view class="action-btn edit" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}"><text>没有更多了</text></view>
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无分类数据</text>
+    </view>
+  </scroll-view>
+</view>

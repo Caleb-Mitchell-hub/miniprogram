@@ -1,0 +1,137 @@
+<view class="message-container message-page">
+  <!-- 固定顶部页面头部 -->
+  <view class="page-header">
+    <view class="header-left">
+      <text class="page-kicker">Inbox</text>
+      <text class="page-title">消息中心</text>
+      <text class="page-sub">聚合审批、库存与系统通知</text>
+    </view>
+    <view class="header-right" bindtap="onMarkAllRead" wx:if="{{messageList.length > 0}}">
+      <text class="mark-read-text">全部已读</text>
+    </view>
+  </view>
+
+  <!-- 固定统计栏 -->
+  <view class="summary-bar">
+    <view class="summary-bg"></view>
+    <view class="sum-item" bindtap="onApprovalTap">
+      <view class="sum-icon approval">
+        <text class="icon-char">批</text>
+      </view>
+      <text class="sum-num approval">{{approvalUnread}}</text>
+      <text class="sum-label">待审批</text>
+    </view>
+    <view class="sum-item" bindtap="onInventoryTap">
+      <view class="sum-icon danger">
+        <text class="icon-char">库</text>
+      </view>
+      <text class="sum-num danger">{{inventoryUnread}}</text>
+      <text class="sum-label">库存预警</text>
+    </view>
+    <view class="sum-item" bindtap="onCompleteTap">
+      <view class="sum-icon success">
+        <text class="icon-char">完</text>
+      </view>
+      <text class="sum-num success">{{completeUnread}}</text>
+      <text class="sum-label">已完成</text>
+    </view>
+    <view class="sum-item" bindtap="onSystemTap">
+      <view class="sum-icon info">
+        <text class="icon-char">系</text>
+      </view>
+      <text class="sum-num info">{{systemUnread}}</text>
+      <text class="sum-label">系统通知</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view class="list-title-row">
+      <view>
+        <text class="list-title">待办收件箱</text>
+        <text class="list-subtitle">优先处理未读与待处理消息</text>
+      </view>
+      <text class="list-count">{{messageList.length}} 条</text>
+    </view>
+    <!-- 标签栏（固定） -->
+    <view class="tab-bar">
+      <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}"
+            data-tab="all" bindtap="onTabChange">全部</view>
+      <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}"
+            data-tab="pending" bindtap="onTabChange">待处理</view>
+      <view class="tab-item {{currentTab === 'done' ? 'active' : ''}}"
+            data-tab="done" bindtap="onTabChange">已处理</view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && messageList.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 加载失败 -->
+    <view class="error-state" wx:if="{{loadError && !loading}}">
+      <view class="error-icon">!</view>
+      <text class="empty-title">消息加载失败</text>
+      <text class="empty-desc">请检查网络后重新尝试</text>
+      <view class="error-retry" bindtap="retryLoadMessages">重新加载</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && !loadError && messageList.length === 0}}">
+      <view class="empty-icon">
+        <text class="icon-empty"></text>
+      </view>
+      <text class="empty-title">暂无消息</text>
+      <text class="empty-desc">当前没有可显示的消息</text>
+    </view>
+
+    <!-- 消息卡片 -->
+    <view class="msg-card {{item.read ? 'read' : 'unread'}}"
+          wx:for="{{messageList}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onMessageTap">
+      <view class="msg-icon {{item.iconClass}}">
+        <text class="icon-char">{{item.iconChar}}</text>
+        <view class="unread-dot" wx:if="{{!item.read}}"></view>
+      </view>
+      <view class="msg-content">
+        <view class="msg-header">
+          <text class="msg-title">{{item.title}}</text>
+          <view class="status-tag {{item.statusClass}}">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+        <text class="msg-desc">{{item.desc}}</text>
+        <view class="msg-meta-row">
+          <text class="msg-meta">{{item.meta}}</text>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+      </view>
+      <view class="msg-arrow">&gt;</view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{messageList.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">- 没有更多了 -</text>
+      <text wx:else bindtap="loadMoreMessages">点击加载更多</text>
+    </view>
+  </view>
+
+  <!-- 系统通知详情弹窗 -->
+  <view class="system-modal" wx:if="{{showSystemModal}}" bindtap="onCloseSystemModal">
+    <view class="system-modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">系统通知</text>
+        <text class="modal-close" bindtap="onCloseSystemModal">×</text>
+      </view>
+      <view class="modal-body" wx:if="{{currentSystemMsg}}">
+        <text class="modal-desc">{{currentSystemMsg.desc}}</text>
+        <text class="modal-time">{{currentSystemMsg.time}}</text>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn primary" bindtap="onCloseSystemModal">我知道了</view>
+      </view>
+    </view>
+  </view>
+</view>

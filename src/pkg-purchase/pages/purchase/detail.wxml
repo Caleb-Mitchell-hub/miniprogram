@@ -1,0 +1,187 @@
+<view class="page-container purchase-detail-page">
+  <view class="detail-hero-card">
+    <view class="detail-hero-icon">
+      <text>购</text>
+    </view>
+    <view class="detail-hero-main">
+      <text class="detail-hero-no">{{order.orderNo}}</text>
+      <text class="detail-hero-customer">{{order.supplierName}}</text>
+      <view class="detail-hero-tags">
+        <text>采购订单</text>
+        <text>{{order.warehouseName || '-'}}</text>
+        <text>{{order.creatorName || '-'}}</text>
+      </view>
+    </view>
+    <view class="detail-hero-side">
+      <view class="detail-status {{order.status}}">{{order.statusName || order.status}}</view>
+      <text class="detail-amount-label">订单金额</text>
+      <text class="detail-amount">¥{{order.totalAmount}}</text>
+    </view>
+  </view>
+  <!-- 单据信息 -->
+  <view class="section">
+    <view class="section-title">单据信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">单据编号</text>
+        <text class="info-value">{{order.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">单据日期</text>
+        <text class="info-value">{{order.orderDate}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">制单人</text>
+        <text class="info-value">{{order.creatorName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">供应商</text>
+        <text class="info-value">{{order.supplierName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">交货日期</text>
+        <text class="info-value">{{order.deliveryDate || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">付款方式</text>
+        <text class="info-value">{{order.paymentMethod || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">付款账户</text>
+        <text class="info-value account">{{order.accountName || '-'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{order.remark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="section">
+    <view class="section-title">
+      <text>商品明细</text>
+      <text class="section-subtitle">（共 {{order.goods.length}} 种，合计 ¥{{order.totalAmount}}）</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{order.goods}}" wx:key="id">
+        <view class="goods-info">
+          <text class="goods-name">{{item.productName}}</text>
+          <text class="goods-sku" wx:if="{{item.specs}}">规格：{{item.specs}}</text>
+        </view>
+        <view class="goods-detail">
+          <view class="goods-row">
+            <text class="goods-label">数量</text>
+            <text class="goods-value">{{item.qty}} {{item.unit}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">单价</text>
+            <text class="goods-value">¥{{item.price}}</text>
+          </view>
+          <view class="goods-row">
+            <text class="goods-label">金额</text>
+            <text class="goods-value amount">¥{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附件区域 -->
+  <view class="section">
+    <view class="section-title">
+      附件
+      <view class="add-attachment" bindtap="onAddAttachment" wx:if="{{canOperate}}">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加附件</text>
+      </view>
+    </view>
+    <view class="attachment-list">
+      <view class="attachment-item" wx:for="{{order.attachments}}" wx:key="id" bindtap="onPreviewAttachment" data-url="{{item.url}}">
+        <view class="attachment-icon">
+          <text class="icon-char">📎</text>
+        </view>
+        <view class="attachment-info">
+          <text class="attachment-name">{{item.name}}</text>
+          <text class="attachment-size">{{item.size}}</text>
+        </view>
+        <view class="attachment-delete" wx:if="{{canOperate}}" catchtap="onDeleteAttachment" data-id="{{item.id}}">
+          <text class="delete-icon">×</text>
+        </view>
+      </view>
+      <view class="empty-attachment" wx:if="{{order.attachments.length === 0}}">
+        <text class="empty-text">暂无附件</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审批记录 -->
+  <view class="section" wx:if="{{order.approvalRecords.length > 0}}">
+    <view class="section-title">审批记录</view>
+    <view class="approval-list">
+      <view class="approval-item" wx:for="{{order.approvalRecords}}" wx:key="id">
+        <view class="approval-avatar">
+          <text class="avatar-text">{{item.approverText}}</text>
+        </view>
+        <view class="approval-content">
+          <view class="approval-header">
+            <text class="approver-name">{{item.approverName}}</text>
+            <view class="approval-status {{item.status}}">
+              <text class="status-text">{{item.statusName}}</text>
+            </view>
+          </view>
+          <text class="approval-time">{{item.time}}</text>
+          <text class="approval-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审批流程组件 -->
+  <approval-panel
+    wx:if="{{order.status !== 'DRAFT'}}"
+    showToggle="{{true}}"
+    status="{{order.status}}"
+    bizType="PURCHASE"
+    bizId="{{orderId}}"
+    processInstanceId="{{order.processInstanceId}}"
+    currentTask="{{processInfo.currentTask}}"
+    finished="{{processInfo.finished}}"
+    resultText="{{processInfo.resultText}}"
+    diagramUrl="{{processInfo.diagramUrl}}"
+    processNodes="{{processInfo.processNodes}}"
+    historyNodes="{{processInfo.historyNodes}}"
+  />
+
+  <!-- 底部操作栏 -->
+  <!-- 草稿状态：显示删除、编辑、提交审批 -->
+  <view class="action-bar" wx:if="{{order.status === 'DRAFT'}}">
+    <view class="action-btn delete" bindtap="onDelete">
+      <text>删除</text>
+    </view>
+    <view class="action-btn edit" bindtap="onEdit">
+      <text>编辑</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>提交审批</text>
+    </view>
+  </view>
+  <!-- 已提交待审批状态：显示审批通过、审批拒绝、收回（制单人） -->
+  <view class="action-bar" wx:if="{{order.status === 'CONFIRMED'}}">
+    <view class="action-btn reject" bindtap="onReject">
+      <text>拒绝</text>
+    </view>
+    <view class="action-btn approve" bindtap="onApprove">
+      <text>审批通过</text>
+    </view>
+    <view class="action-btn withdraw" bindtap="onWithdraw" wx:if="{{showWithdraw}}">
+      <text>收回</text>
+    </view>
+  </view>
+  <!-- 已取消/已拒绝状态：显示删除 -->
+  <view class="action-bar" wx:if="{{order.status === 'CANCELLED' || order.status === 'REJECTED'}}">
+    <view class="action-btn delete" bindtap="onDelete">
+      <text>删除</text>
+    </view>
+  </view>
+</view>

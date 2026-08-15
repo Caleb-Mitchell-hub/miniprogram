@@ -1,0 +1,227 @@
+<view class="approval-page approval-list-page">
+  <view class="page-header">
+    <view>
+      <text class="page-title">审批中心</text>
+      <text class="page-subtitle">统一查看待办与已办审批</text>
+    </view>
+    <text class="page-date">{{currentDateLabel}}</text>
+  </view>
+
+  <view class="summary-panel">
+    <view class="summary-card accent">
+      <text class="summary-label">待我审批</text>
+      <text class="summary-value">{{pendingCount}}</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">我已审批</text>
+      <text class="summary-value">{{approvedCount}}</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">今日新增</text>
+      <text class="summary-value">{{todayCount}}</text>
+    </view>
+  </view>
+
+  <view class="segment-wrap">
+    <view class="segment-control">
+      <view class="segment-item {{activeTab === 'pending' ? 'active' : ''}}" data-key="pending" bindtap="onTabChange">
+        <text class="segment-text">待我审批</text>
+        <text class="segment-badge">{{pendingCount}}</text>
+      </view>
+      <view class="segment-item {{activeTab === 'approved' ? 'active' : ''}}" data-key="approved" bindtap="onTabChange">
+        <text class="segment-text">我已审批</text>
+        <text class="segment-badge">{{approvedCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-row">
+      <view class="filter-trigger {{filterBizTypes.length > 0 ? 'active' : ''}}" bindtap="onToggleBizTypeDropdown">
+        <text class="filter-trigger-label">{{filterBizTypeLabel}}</text>
+        <text class="filter-trigger-arrow {{bizTypeDropdownOpen ? 'open' : ''}}">▾</text>
+      </view>
+      <view class="time-filter-row">
+        <view
+          class="filter-chip time {{filterTime === item.value ? 'active' : ''}}"
+          wx:for="{{timeOptions}}"
+          wx:key="value"
+          data-time="{{item.value}}"
+          bindtap="onFilterTime">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 业务类型多选下拉面板 -->
+  <view class="dropdown-mask" wx:if="{{bizTypeDropdownOpen}}" bindtap="onCloseBizTypeDropdown"></view>
+  <view class="dropdown-panel" wx:if="{{bizTypeDropdownOpen}}">
+    <view class="dropdown-header">
+      <text class="dropdown-title">选择业务类型</text>
+      <text class="dropdown-reset" bindtap="onBizTypeSelectAll">全部重置</text>
+    </view>
+    <scroll-view scroll-y class="dropdown-body">
+      <view
+        class="dropdown-item"
+        wx:for="{{bizTypeOptions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onBizTypeCheck">
+        <view class="checkbox-box {{item.checked ? 'checked' : ''}}">
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+        <text class="checkbox-label">{{item.label}}</text>
+      </view>
+    </scroll-view>
+    <view class="dropdown-footer">
+      <view class="dropdown-btn confirm" bindtap="onBizTypeConfirm">
+        <text>确定</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="approval-scroll" enable-flex>
+    <view class="loading-block" wx:if="{{loading && pendingList.length === 0 && approvedList.length === 0}}">
+      <view class="loading-line"></view>
+      <text class="loading-text">正在加载审批数据…</text>
+    </view>
+
+    <view class="record-list" wx:if="{{activeTab === 'pending'}}">
+      <view class="approval-card"
+            wx:for="{{pendingList}}"
+            wx:key="instanceId"
+            data-id="{{item.bizId}}"
+            data-instance-id="{{item.instanceId}}"
+            data-node-instance-id="{{item.currentNodeId}}"
+            data-type="{{item.bizType}}"
+            bindtap="onItemTap">
+        <view class="card-header-row">
+          <view class="card-header-left">
+            <view class="biz-pill biz-{{item.bizType}}">
+              <text>{{item.bizTypeText || item.bizType}}</text>
+            </view>
+            <view class="status-badge pending">
+              <view class="status-dot pending"></view>
+              <text>待审批</text>
+            </view>
+          </view>
+          <text class="card-time">{{formatRelativeTime(item.createdAt)}}</text>
+        </view>
+
+        <view class="card-main-row">
+          <view class="card-main-left">
+            <text class="card-no">{{item.bizNo || '—'}}</text>
+            <text class="card-company">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="card-amount-block">
+            <text class="card-amount-label">金额</text>
+            <text class="card-amount">¥{{formatAmount(item.amount)}}</text>
+          </view>
+        </view>
+
+        <view class="record-meta-grid">
+          <view class="meta-row">
+            <text class="meta-label">制单人</text>
+            <text class="meta-value">{{item.creatorName || '—'}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">所属公司</text>
+            <text class="meta-value">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">提交时间</text>
+            <text class="meta-value">{{formatDateTime(item.createdAt)}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">当前节点</text>
+            <text class="meta-value highlight">{{item.currentNodeName || '—'}}</text>
+          </view>
+        </view>
+
+        <view class="record-actions" wx:if="{{actionId !== item.instanceId}}">
+          <view class="record-action ghost" catchtap="onReject" data-instance-id="{{item.instanceId}}" data-node-instance-id="{{item.currentNodeId}}">
+            <text>拒绝</text>
+          </view>
+          <view class="record-action primary" catchtap="onApprove" data-instance-id="{{item.instanceId}}" data-node-instance-id="{{item.currentNodeId}}">
+            <text>通过</text>
+          </view>
+        </view>
+        <view class="record-actions" wx:if="{{actionId === item.instanceId}}">
+          <view class="record-action disabled">
+            <text>处理中…</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-wrap" wx:if="{{pendingList.length === 0 && !loading}}">
+        <view class="empty-seal">✓</view>
+        <text class="empty-title">暂无待审批单据</text>
+        <text class="empty-desc">当前没有需要你处理的审批任务</text>
+      </view>
+    </view>
+
+    <view class="record-list" wx:if="{{activeTab === 'approved'}}">
+      <view class="approval-card approved"
+            wx:for="{{approvedList}}"
+            wx:key="instanceId"
+            data-id="{{item.bizId}}"
+            data-instance-id="{{item.instanceId}}"
+            data-type="{{item.bizType}}"
+            bindtap="onItemTap">
+        <view class="card-header-row">
+          <view class="card-header-left">
+            <view class="biz-pill biz-{{item.bizType}}">
+              <text>{{item.bizTypeText || item.bizType}}</text>
+            </view>
+            <view class="status-badge {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}">
+              <view class="status-dot {{item.status === 'APPROVED' ? 'approved' : 'rejected'}}"></view>
+              <text>{{item.statusText || (item.status === 'APPROVED' ? '已通过' : '已驳回')}}</text>
+            </view>
+          </view>
+          <text class="card-time">{{formatRelativeTime(item.handledAt || item.updatedAt)}}</text>
+        </view>
+
+        <view class="card-main-row">
+          <view class="card-main-left">
+            <text class="card-no">{{item.bizNo || '—'}}</text>
+            <text class="card-company">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="card-amount-block">
+            <text class="card-amount-label">金额</text>
+            <text class="card-amount">¥{{formatAmount(item.amount)}}</text>
+          </view>
+        </view>
+
+        <view class="record-meta-grid">
+          <view class="meta-row">
+            <text class="meta-label">制单人</text>
+            <text class="meta-value">{{item.creatorName || '—'}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">所属公司</text>
+            <text class="meta-value">{{item.companyName || '—'}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">提交时间</text>
+            <text class="meta-value">{{formatDateTime(item.createdAt)}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">当前节点</text>
+            <text class="meta-value highlight">{{item.currentNodeName || '—'}}</text>
+          </view>
+          <view class="meta-row" wx:if="{{item.comment}}">
+            <text class="meta-label">审批意见</text>
+            <text class="meta-value note">{{item.comment}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-wrap" wx:if="{{approvedList.length === 0 && !loading}}">
+        <view class="empty-seal">∅</view>
+        <text class="empty-title">暂无已办记录</text>
+        <text class="empty-desc">完成审批后的记录会展示在这里</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,48 @@
+<!-- 新增/编辑供应商页面 -->
+<view class="page-container supplier-create-page">
+  <view class="form-section">
+    <view class="section-title">基本信息</view>
+    <view class="form-card">
+      <view class="form-row">
+        <text class="form-label">供应商名称</text>
+        <input class="form-input" placeholder="请输入供应商名称" bindinput="onNameInput" value="{{supplierName}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">供应商编码</text>
+        <input class="form-input" placeholder="请输入供应商编码" bindinput="onCodeInput" value="{{supplierCode}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">联系人</text>
+        <input class="form-input" placeholder="请输入联系人" bindinput="onContactNameInput" value="{{contactName}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">联系电话</text>
+        <input class="form-input" type="number" placeholder="请输入联系电话" bindinput="onContactMobileInput" value="{{contactMobile}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">状态</text>
+        <view class="status-switch">
+          <switch checked="{{status === 1}}" bindchange="onStatusChange" />
+          <text>{{status === 1 ? '合作中' : '已停止'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <view class="form-card">
+      <textarea class="remark-input" placeholder="请输入备注信息（选填）" bindinput="onRemarkInput" value="{{remark}}" maxlength="500" />
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action-btn cancel" bindtap="onCancel">
+      <text>取消</text>
+    </view>
+    <view class="action-btn submit" bindtap="onSubmit">
+      <text>保存</text>
+    </view>
+  </view>
+</view>

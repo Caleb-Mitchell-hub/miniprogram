@@ -1,0 +1,122 @@
+<view class="page-container report-center-page">
+  <scroll-view class="content-section" scroll-y enable-flex>
+    <view class="header-card">
+      <text class="header-title">报表中心</text>
+      <text class="header-sub">数据统计分析</text>
+    </view>
+
+    <view class="report-list">
+      <view class="report-item sales" bindtap="onReportTap" data-type="sales">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-chart"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">销售报表</text>
+            <text class="item-desc">销售额/订单/客户分析</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item purchase" bindtap="onReportTap" data-type="purchase">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-cart"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">采购报表</text>
+            <text class="item-desc">采购额/供应商分析</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item inventory" bindtap="onReportTap" data-type="inventory">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-box"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">库存报表</text>
+            <text class="item-desc">库存量/周转/预警</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <view class="report-item finance" bindtap="onReportTap" data-type="finance">
+        <view class="item-left">
+          <view class="item-icon">
+            <view class="icon-money"></view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">财务报表</text>
+            <text class="item-desc">应收应付/回款统计</text>
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-section">
+      <text class="section-title">本月概况</text>
+      <view class="stats-row">
+        <view class="stat-card income">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">总销售额</text>
+          </view>
+          <text class="stat-value">{{summary.salesAmount}}</text>
+        </view>
+        <view class="stat-card expense">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">总采购额</text>
+          </view>
+          <text class="stat-value">{{summary.purchaseAmount}}</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card receivable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">销售单数</text>
+          </view>
+          <text class="stat-value">{{summary.salesCount}}</text>
+        </view>
+        <view class="stat-card payable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">采购单数</text>
+          </view>
+          <text class="stat-value">{{summary.purchaseCount}}</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card receivable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">库存货值</text>
+          </view>
+          <text class="stat-value warning">{{summary.inventoryValue}}</text>
+        </view>
+        <view class="stat-card payable">
+          <view class="stat-header">
+            <text class="stat-icon">¥</text>
+            <text class="stat-title">毛利润</text>
+          </view>
+          <text class="stat-value warning">{{summary.profit}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

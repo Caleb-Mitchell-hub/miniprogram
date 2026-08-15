@@ -1,0 +1,45 @@
+<!-- 商品分类管理页面 -->
+<view class="page-container product-category-list-page">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索分类名称" bindconfirm="onSearch" />
+    </view>
+    <view class="add-btn" bindtap="onAdd" wx:if="{{canManage}}">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="category-list">
+    <view class="category-tree">
+      <view class="tree-item" wx:for="{{treeData}}" wx:key="id">
+        <view class="tree-node" bindtap="onItemTap" data-id="{{item.id}}">
+          <view class="node-content">
+            <text class="node-name">{{item.categoryName || '--'}}</text>
+            <text class="node-code" wx:if="{{item.categoryCode}}">{{item.categoryCode}}</text>
+          </view>
+          <view class="node-actions" wx:if="{{canManage}}" catchtap="onEdit" data-id="{{item.id}}" data-name="{{item.categoryName}}">
+            <text class="action-edit">编辑</text>
+          </view>
+        </view>
+        <!-- 子分类 -->
+        <view class="tree-children" wx:if="{{item.children && item.children.length > 0}}">
+          <view class="tree-node child" wx:for="{{item.children}}" wx:key="id" wx:for-item="child">
+            <view class="node-content">
+              <text class="node-name">{{child.categoryName || '--'}}</text>
+              <text class="node-code" wx:if="{{child.categoryCode}}">{{child.categoryCode}}</text>
+            </view>
+            <view class="node-actions" wx:if="{{canManage}}" catchtap="onDelete" data-id="{{child.id}}">
+              <text class="action-delete">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{treeData.length === 0 && !loading}}">
+      <image src="/assets/icons/empty.png" mode="aspectFit" />
+      <text>暂无分类数据</text>
+    </view>
+  </scroll-view>
+</view>

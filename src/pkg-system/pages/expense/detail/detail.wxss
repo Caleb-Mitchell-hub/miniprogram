@@ -1,0 +1,388 @@
+.page-container {
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 140rpx;
+}
+
+.status-bar {
+  padding: 32rpx;
+  color: #fff;
+}
+
+.status-bar.status-DRAFT {
+  background: #999;
+}
+
+.status-bar.status-SUBMITTED {
+  background: #1890FF;
+}
+
+.status-bar.status-APPROVED {
+  background: #10B981;
+}
+
+.status-bar.status-REJECTED {
+  background: #FF4D4F;
+}
+
+.status-bar.status-PAID {
+  background: #10B981;
+}
+
+.status-info {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.section {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+.info-card {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.expense-list {
+  margin-top: 16rpx;
+}
+
+.expense-item {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.expense-item:last-child {
+  margin-bottom: 0;
+}
+
+.expense-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.expense-type {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.expense-amount {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF6B00;
+}
+
+.expense-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.expense-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.expense-desc {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.action-btn.delete {
+  background: #FFF2F0;
+  color: #FF4D4F;
+}
+
+.action-btn.edit {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.action-btn.submit {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #fff;
+}
+
+/* 销售订单详情页：Evergreen 企业风统一 */
+.expense-detail-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 138rpx;
+}
+
+.expense-detail-page .detail-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 18rpx 24rpx 8rpx;
+  padding: 28rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 32rpx;
+  background:
+    radial-gradient(circle at 86% 32%, rgba(16, 185, 129, 0.14), transparent 180rpx),
+    #FFFFFF;
+  box-shadow: 0 18rpx 54rpx rgba(15, 23, 42, 0.08);
+}
+
+.expense-detail-page .detail-hero-icon {
+  flex-shrink: 0;
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: 800;
+  box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.24);
+}
+
+.expense-detail-page .detail-hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-detail-page .detail-hero-no {
+  display: block;
+  color: #0F172A;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.expense-detail-page .detail-hero-customer {
+  display: block;
+  margin-top: 8rpx;
+  color: #475569;
+  font-size: 25rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-detail-page .detail-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.expense-detail-page .detail-hero-tags text {
+  padding: 6rpx 14rpx;
+  border: 1rpx solid #A7F3D0;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.expense-detail-page .detail-hero-side {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.expense-detail-page .detail-status {
+  display: inline-block;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.expense-detail-page .detail-status.CONFIRMED,
+.expense-detail-page .detail-status.SUBMITTED,
+.expense-detail-page .detail-status.PENDING {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.expense-detail-page .detail-amount-label {
+  display: block;
+  margin-top: 20rpx;
+  color: #94A3B8;
+  font-size: 21rpx;
+}
+
+.expense-detail-page .detail-amount {
+  display: block;
+  margin-top: 6rpx;
+  color: #F97316;
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
+.expense-detail-page .section {
+  padding: 14rpx 24rpx;
+}
+
+.expense-detail-page .section-title {
+  position: relative;
+  margin-bottom: 16rpx;
+  padding-left: 20rpx;
+  color: #0F172A;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.expense-detail-page .section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: #10B981;
+}
+
+.expense-detail-page .info-card,
+.expense-detail-page .goods-list,
+.expense-detail-page .attachment-list,
+.expense-detail-page .approval-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.expense-detail-page .info-row {
+  border-bottom-color: #E2E8F0;
+}
+
+.expense-detail-page .info-label,
+.expense-detail-page .goods-label,
+.expense-detail-page .section-subtitle {
+  color: #64748B;
+}
+
+.expense-detail-page .info-value,
+.expense-detail-page .goods-name,
+.expense-detail-page .approver-name {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.expense-detail-page .info-value.account,
+.expense-detail-page .goods-value.amount {
+  color: #F97316;
+}
+
+.expense-detail-page .attachment-icon,
+.expense-detail-page .approval-avatar {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.expense-detail-page .add-attachment {
+  border: 1rpx solid #A7F3D0;
+  background: #ECFDF5;
+}
+
+.expense-detail-page .add-attachment .add-icon,
+.expense-detail-page .add-attachment .add-text {
+  color: #047857;
+}
+
+.expense-detail-page .approval-status.APPROVED {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.expense-detail-page .action-bar {
+  border-top: 1rpx solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.expense-detail-page .action-btn {
+  border-radius: 999rpx;
+}
+
+.expense-detail-page .action-btn.submit,
+.expense-detail-page .action-btn.return {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.expense-detail-page .action-btn.edit,
+.expense-detail-page .action-btn.withdraw {

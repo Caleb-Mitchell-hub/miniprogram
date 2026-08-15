@@ -1,0 +1,154 @@
+<!-- 遮罩层 -->
+<view class="ai-mask {{dialogVisible ? 'show' : ''}}" bindtap="onCloseDialog"></view>
+
+<!-- 对话面板 - 底部滑出 -->
+<view class="ai-dialog {{dialogVisible ? 'show' : ''}}">
+  <view class="ai-dialog-handle"></view>
+  <!-- 头部 -->
+  <view class="ai-dialog-header">
+    <view class="ai-title-area">
+      <view class="ai-title-icon">
+        <image class="ai-title-avatar" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+        <view class="ai-online-dot"></view>
+      </view>
+      <view class="ai-dialog-title">
+        <text class="ai-title-text">AI 助手</text>
+        <text class="ai-title-subtitle">你的企业智能顾问</text>
+      </view>
+    </view>
+    <view class="ai-dialog-actions">
+      <view class="ai-action-btn ai-session-btn {{sessionPanelVisible ? 'active' : ''}}" bindtap="onToggleSessionPanel">会话</view>
+      <view class="ai-action-btn ai-new-session-btn" bindtap="onCreateSession">+</view>
+      <view class="ai-action-btn ai-close-btn" bindtap="onCloseDialog">✕</view>
+    </view>
+  </view>
+
+  <view class="ai-session-popover" wx:if="{{sessionPanelVisible}}">
+    <view class="ai-session-popover-head">
+      <text class="ai-session-popover-title">会话记录</text>
+      <text class="ai-session-popover-count">{{sessions.length}} 个会话</text>
+    </view>
+    <view class="ai-session-create-card" bindtap="onCreateSession">
+      <text class="ai-session-create-icon">+</text>
+      <text class="ai-session-create-text">新建会话</text>
+    </view>
+    <scroll-view class="ai-session-list" scroll-y show-scrollbar="{{false}}">
+      <view
+        wx:for="{{sessions}}"
+        wx:key="id"
+        class="ai-session-item {{item.id === currentSessionId ? 'active' : ''}}"
+        bindtap="onSelectSession"
+        data-id="{{item.id}}"
+      >
+        <view class="ai-session-item-icon">☰</view>
+        <view class="ai-session-item-main">
+          <text class="ai-session-item-title">{{item.title}}</text>
+          <text class="ai-session-item-subtitle">{{item.messageCount}} 条消息</text>
+        </view>
+        <text class="ai-session-item-time">{{item.updatedTime}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="ai-message-list" scroll-y scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="{{false}}">
+    <view class="ai-message-empty" wx:if="{{messages.length === 0}}">
+      <view class="ai-empty-icon-wrap">
+        <image class="ai-empty-icon" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
+      <text class="ai-empty-title">你好，我是 AI 助手</text>
+      <text class="ai-empty-text">可以问我业务流程、单据操作和系统使用问题</text>
+    </view>
+    <view wx:for="{{messages}}" wx:key="id" wx:if="{{item.content || item.reasoning}}" id="msg-{{item.id}}" class="ai-message-item {{item.role === 'user' ? 'ai-msg-user' : 'ai-msg-ai'}}">
+      <view wx:if="{{item.role === 'ai'}}" class="ai-message-avatar">
+        <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
+      <view class="ai-bubble">
+        <!-- 用户消息：纯文本 -->
+        <text wx:if="{{item.role === 'user'}}" class="ai-bubble-text" selectable="true">{{item.content}}</text>
+        <!-- AI 消息：Markdown → rich-text 渲染 -->
+        <block wx:else>
+          <view wx:if="{{item.reasoning}}" class="ai-reasoning-panel">
+            <view class="ai-reasoning-toggle" catchtap="onToggleReasoning" data-id="{{item.id}}">
+              <text class="ai-reasoning-title">{{item.reasoningExpanded ? '收起思考过程' : '查看思考过程'}}</text>
+              <text class="ai-reasoning-arrow">{{item.reasoningExpanded ? '⌃' : '⌄'}}</text>
+            </view>
+            <rich-text wx:if="{{item.reasoningExpanded}}" class="ai-reasoning-content" nodes="{{item.reasoningHtml || item.reasoning}}"></rich-text>
+          </view>
+          <rich-text wx:if="{{item.content}}" class="ai-bubble-md" nodes="{{item.html || item.content}}"></rich-text>
+        </block>
+      </view>
+      <view class="ai-bubble-meta">
+        <text class="ai-bubble-time">{{item.time}}</text>
+        <!-- 复制按钮：仅 AI 消息显示（rich-text 不可选中，用按钮兜底） -->
+        <view wx:if="{{item.role === 'ai' && item.content}}" class="ai-copy-btn" catchtap="onCopyMessage" data-content="{{item.content}}">
+          <text class="ai-copy-icon">⧉</text>
+          <text class="ai-copy-text">复制</text>
+        </view>
+      </view>
+    </view>
+    <!-- 加载中 -->
+    <view class="ai-message-item ai-msg-ai" wx:if="{{loading && !hasStreamingContent}}">
+      <view class="ai-message-avatar">
+        <image src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+      </view>
+      <view class="ai-bubble ai-bubble-loading">
+        <view class="ai-loading-dots">
+          <view class="ai-dot"></view>
+          <view class="ai-dot"></view>
+          <view class="ai-dot"></view>
+        </view>
+        <text class="ai-loading-text">正在思考</text>
+      </view>
+    </view>
+    <view id="msg-bottom" style="height: 4rpx;"></view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="ai-upload-card" wx:if="{{uploadedFile || uploadingFile}}">
+    <view class="ai-upload-file-icon">📎</view>
+    <view class="ai-upload-file-info">
+      <text class="ai-upload-file-name">{{uploadingFile ? '文件上传中...' : uploadedFile.fileName}}</text>
+      <text class="ai-upload-file-meta" wx:if="{{uploadedFile && uploadedFile.fileSizeText}}">{{uploadedFile.fileSizeText}}</text>
+    </view>
+    <view class="ai-upload-remove" wx:if="{{uploadedFile && !uploadingFile}}" catchtap="onRemoveUploadedFile">×</view>
+  </view>
+  <view class="ai-input-bar">
+    <view class="ai-upload-btn {{uploadingFile || loading ? 'disabled' : ''}}" bindtap="onChooseFile">
+      <text class="ai-upload-btn-icon">+</text>
+    </view>
+    <input
+      class="ai-input"
+      value="{{inputValue}}"
+      placeholder="输入你想了解的问题"
+      bindinput="onInputChange"
+      bindconfirm="onSendMessage"
+      confirm-type="send"
+      disabled="{{loading}}"
+      maxlength="500"
+    />
+    <view class="ai-send-btn {{inputValue ? 'active' : ''}}" bindtap="onSendMessage">
+      <text class="ai-send-icon">↑</text>
+    </view>
+  </view>
+</view>
+
+<!-- 悬浮机器人按钮 -->
+<view
+  class="ai-robot-btn side-{{side}} {{collapsed ? 'collapsed' : ''}} {{btnDragging ? 'dragging' : ''}} {{dialogVisible ? 'dialog-open' : ''}}"
+  style="left: {{posX}}px; top: {{posY}}px;"
+  catchtouchstart="onTouchStart"
+  catchtouchmove="onTouchMove"
+  catchtouchend="onTouchEnd"
+>
+  <image class="ai-robot-img" src="/components/ai-assistant/robot-icon.png" mode="aspectFill" />
+  <view class="ai-robot-glow"></view>
+  <!-- 拖拽手柄指示（折叠时显示） -->
+  <view class="ai-drag-hint" wx:if="{{collapsed && !btnDragging}}">
+    <view class="ai-hint-dots">
+      <view class="ai-hint-dot"></view>
+      <view class="ai-hint-dot"></view>
+      <view class="ai-hint-dot"></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,3 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+Page({ data: { currentCurrency: 'CNY' }, onLoad: function() { const currency = wx.getStorageSync('currency') || 'CNY'; this.setData({ currentCurrency: currency }); }, onBack: function() { wx.navigateBack(); }, onSelectCurrency: function(e) { const currency = e.currentTarget.dataset.currency; this.setData({ currentCurrency: currency }); wx.setStorageSync('currency', currency); wx.showToast({ title: '本位币已切换', icon: 'success' }); }, });

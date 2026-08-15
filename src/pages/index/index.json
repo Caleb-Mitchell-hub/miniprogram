@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "知枢",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "type-filter": "/components/type-filter/type-filter",
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  }
+}

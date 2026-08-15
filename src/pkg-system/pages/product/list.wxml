@@ -1,0 +1,133 @@
+<!-- 商品列表页 - Material You 风格 -->
+<view class="page-container product-list-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        type="text"
+        value="{{keyword}}"
+        placeholder="搜索商品名称/编码"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">
+        <image src="/assets/icons/close-circle.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 栏：药丸 segmented control -->
+  <view class="tab-bar">
+    <view class="tab-segmented">
+      <view
+        class="tab-item {{currentTab === 'all' ? 'active' : ''}}"
+        data-tab="all"
+        bindtap="onTabChange"
+      >全部</view>
+      <view
+        class="tab-item {{currentTab === 'enabled' ? 'active' : ''}}"
+        data-tab="enabled"
+        bindtap="onTabChange"
+      >启用中</view>
+      <view
+        class="tab-item {{currentTab === 'disabled' ? 'active' : ''}}"
+        data-tab="disabled"
+        bindtap="onTabChange"
+      >已停用</view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view
+    scroll-y
+    class="product-list"
+    bindscrolltolower="onLoadMore"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view
+      class="product-card {{item.status === 1 ? 'enabled' : 'disabled'}}"
+      wx:for="{{list}}"
+      wx:key="id"
+      bindtap="onItemTap"
+      bindlongpress="onItemLongPress"
+      data-id="{{item.id}}"
+      data-name="{{item.productName}}"
+      data-status="{{item.status}}"
+    >
+      <view class="product-stripe"></view>
+      <view class="product-content">
+        <view class="product-header">
+          <text class="product-name">{{item.productName}}</text>
+          <view class="status-chip {{item.status === 1 ? 'enabled' : 'disabled'}}">
+            {{item.status === 1 ? '启用' : '停用'}}
+          </view>
+        </view>
+        <view class="product-code">编码 {{item.productCode}}</view>
+        <view class="product-meta">
+          <text class="meta-item">{{item.categoryName || '未分类'}}</text>
+          <text class="meta-divider" wx:if="{{item.brand}}">·</text>
+          <text class="meta-item" wx:if="{{item.brand}}">{{item.brand}}</text>
+          <text class="meta-divider" wx:if="{{item.unit}}">·</text>
+          <text class="meta-item" wx:if="{{item.unit}}">{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading && list.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{list.length >= total && total > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+      <view class="empty-icon-wrap">
+        <image src="/assets/icons/empty.png" mode="aspectFit" class="empty-icon" />
+      </view>
+      <text class="empty-title">{{currentTab === 'enabled' ? '暂无启用商品' : currentTab === 'disabled' ? '没有已停用的商品' : '暂无商品'}}</text>
+      <text class="empty-desc">{{keyword ? '没有找到相关商品' : '点击下方按钮添加第一个商品'}}</text>
+      <view class="empty-action" bindtap="onAdd" wx:if="{{!keyword && currentTab !== 'disabled'}}">
+        <text>+ 新建商品</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- FAB 按钮：药丸形状 -->
+  <view class="fab" bindtap="onAdd">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">新建商品</text>
+  </view>
+
+  <!-- 长按操作 ActionSheet -->
+  <view class="action-sheet-mask" wx:if="{{actionSheetVisible}}" bindtap="onActionSheetClose">
+    <view class="action-sheet" catchtap="">
+      <view class="action-sheet-header">
+        <text class="action-sheet-title">{{actionSheetName}}</text>
+      </view>
+      <view class="action-sheet-body">
+        <view
+          class="action-item {{item.type}}"
+          wx:for="{{actionSheetItems}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onActionItemTap"
+        >
+          <text class="action-icon">{{item.icon}}</text>
+          <text class="action-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="action-sheet-cancel" bindtap="onActionSheetClose">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+</view>

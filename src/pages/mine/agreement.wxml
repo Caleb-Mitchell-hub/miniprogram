@@ -1,0 +1,32 @@
+<view class="page-container agreement-page">
+  <scroll-view class="content-section" scroll-y>
+    <view class="doc-card">
+      <text class="doc-title">知枢用户服务协议</text>
+      <text class="doc-date">更新日期：2026年1月1日</text>
+      <view class="doc-section">
+        <text class="section-title">1. 服务概述</text>
+        <text class="section-content">知枢进销存系统是一款面向中小企业的进销存管理软件。通过知枢，您可以管理商品、跟踪库存、处理采购和销售订单、管理应收应付款项等。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">2. 账户注册</text>
+        <text class="section-content">您需要注册账户才能使用知枢服务。注册时需要提供真实、准确的个人或企业信息。您有责任妥善保管账户信息，因账户被盗用造成的损失由您自行承担。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">3. 数据安全</text>
+        <text class="section-content">知枢承诺采取合理的安全措施保护您的数据安全。但因不可抗力、黑客攻击等非知枢过错造成的数据泄露，知枢不承担责任。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">4. 服务费用</text>
+        <text class="section-content">知枢基础功能免费使用。高级功能可能需要付费订阅。具体费用标准请参阅相关功能页面。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">5. 知识产权</text>
+        <text class="section-content">知枢的所有功能界面、技术架构、图标设计等知识产权归知枢所有。未经授权，您不得复制、修改或传播相关内容。</text>
+      </view>
+      <view class="doc-section">
+        <text class="section-title">6. 争议解决</text>
+        <text class="section-content">本协议的解释和执行均适用中华人民共和国法律。如发生争议，双方应友好协商解决；协商不成的，提交知枢所在地人民法院管辖。</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

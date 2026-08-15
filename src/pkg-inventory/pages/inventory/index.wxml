@@ -1,0 +1,205 @@
+<view class="page-container inventory-index-page">
+  <!-- 权限加载中 -->
+  <view class="loading-state" wx:if="{{permissionLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在检查权限...</text>
+  </view>
+
+  <!-- 无权限提示 -->
+  <view class="no-permission" wx:if="{{!permissionLoading && !hasPermission}}">
+    <view class="empty-icon">
+      <text class="icon-lock"></text>
+    </view>
+    <text class="empty-title">您没有库存查看权限</text>
+    <text class="empty-desc">请联系管理员开通权限</text>
+  </view>
+
+  <!-- 权限正常的库存页面 -->
+  <view class="filter-header" wx:if="{{hasPermission && !permissionLoading}}">
+    <!-- 搜索框 -->
+    <view class="search-row">
+      <view class="search-box">
+        <text class="icon-search"></text>
+        <input class="search-input" placeholder="搜索商品名称、SKU编码" bindinput="onSearchInput" value="{{keyword}}" />
+        <view class="search-reset" wx:if="{{keyword}}" catchtap="onClearSearch">
+          <text class="icon-close"></text>
+        </view>
+      </view>
+      <view class="reset-btn {{hasActiveAdvancedFilter || lowStockOnly || selectedWarehouseId ? 'visible' : ''}}" bindtap="resetFilters">
+        <text class="reset-icon">↻</text>
+        <text class="reset-text">重置</text>
+      </view>
+    </view>
+
+    <!-- 快捷筛选栏 -->
+    <view class="quick-filters">
+      <!-- 仓库（单选） -->
+      <view class="quick-item {{selectedWarehouseId ? 'active' : ''}}" bindtap="toggleWarehousePicker">
+        <text class="quick-icon">🏠</text>
+        <text class="quick-text">{{selectedWarehouseName}}</text>
+        <text class="quick-arrow">▾</text>
+      </view>
+
+      <!-- 低库存开关 -->
+      <view class="quick-item {{lowStockOnly ? 'active' : ''}}" bindtap="toggleLowStock">
+        <text class="quick-icon">{{lowStockOnly ? '🔔' : '🔕'}}</text>
+        <text class="quick-text">低库存</text>
+      </view>
+
+      <!-- 高级筛选 -->
+      <view class="quick-item {{hasActiveAdvancedFilter ? 'active' : ''}}" bindtap="toggleAdvancedFilter">
+        <text class="quick-icon">🔽</text>
+        <text class="quick-text">筛选{{hasActiveAdvancedFilter ? ' ·' : ''}}</text>
+        <text class="quick-badge" wx:if="{{hasActiveAdvancedFilter}}">●</text>
+      </view>
+    </view>
+
+    <!-- 高级筛选面板（折叠） -->
+    <view class="advanced-panel {{showAdvancedFilter ? 'open' : ''}}">
+      <view class="advanced-row">
+        <input class="adv-input {{filterBrand ? 'filled' : ''}}" placeholder="品牌" bindinput="onBrandInput" value="{{filterBrand}}" />
+        <input class="adv-input {{filterSpec ? 'filled' : ''}}" placeholder="规格" bindinput="onSpecInput" value="{{filterSpec}}" />
+      </view>
+      <view class="advanced-row">
+        <input class="adv-input {{filterModel ? 'filled' : ''}}" placeholder="型号" bindinput="onModelInput" value="{{filterModel}}" />
+        <input class="adv-input {{filterBatch ? 'filled' : ''}}" placeholder="批次号" bindinput="onBatchInput" value="{{filterBatch}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 仓库单选弹窗 -->
+  <van-popup show="{{showWarehousePicker}}" position="bottom" bind:close="closeWarehousePicker">
+    <view class="picker-popup">
+      <view class="picker-header">
+        <text class="picker-cancel" bindtap="closeWarehousePicker">取消</text>
+        <text class="picker-title">选择仓库</text>
+        <text class="picker-placeholder"></text>
+      </view>
+      <view class="warehouse-list">
+        <view class="wh-item {{!selectedWarehouseId ? 'selected' : ''}}" bindtap="onWarehouseSelect" data-id="" data-name="全部仓库">
+          <text class="wh-name">全部仓库</text>
+          <text class="wh-check" wx:if="{{!selectedWarehouseId}}">✓</text>
+        </view>
+        <view
+          class="wh-item {{selectedWarehouseId === item.id ? 'selected' : ''}}"
+          wx:for="{{warehouses}}"
+          wx:key="id"
+          bindtap="onWarehouseSelect"
+          data-id="{{item.id}}"
+          data-name="{{item.warehouseName}}">
+          <view class="wh-info">
+            <text class="wh-name">{{item.warehouseName}}</text>
+            <text class="wh-addr">{{item.address || ''}}</text>
+          </view>
+          <text class="wh-check" wx:if="{{selectedWarehouseId === item.id}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 库存列表 -->
+  <view class="inventory-section" style="padding-top: {{showAdvancedFilter ? '300rpx' : '170rpx'}}" wx:if="{{hasPermission && !permissionLoading}}">
+    <view class="section-header">
+      <text class="section-title">库存明细</text>
+      <text class="section-count">共 {{total}} 件商品</text>
+    </view>
+
+    <view class="inventory-list">
+      <view class="inventory-card {{item.status}}" wx:for="{{inventoryList}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+        <view class="card-main">
+          <view class="card-header">
+            <view class="product-info">
+              <view class="product-name-row">
+                <text class="product-name">{{item.productName}}</text>
+                <view class="status-badge {{item.status}}">
+                  <text>{{item.statusText}}</text>
+                </view>
+              </view>
+              <view class="product-meta">
+                <text class="product-sku">{{item.skuCode}}</text>
+                <text class="product-sep">|</text>
+                <text class="product-warehouse">{{item.warehouseName}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 商品详细信息 -->
+          <view class="product-detail">
+            <view class="detail-item">
+              <text class="detail-label">规格</text>
+              <text class="detail-value">{{item.spec || '-'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">单位</text>
+              <text class="detail-value">{{item.unit || '个'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">分类</text>
+              <text class="detail-value">{{item.categoryName || '-'}}</text>
+            </view>
+          </view>
+
+          <view class="data-grid">
+            <view class="data-item">
+              <view class="data-value {{item.quantity <= 10 ? 'danger' : ''}}">{{item.quantity}}</view>
+              <text class="data-label">库存</text>
+            </view>
+            <view class="data-item">
+              <view class="data-value">{{item.availableQuantity}}</view>
+              <text class="data-label">可用</text>
+            </view>
+            <view class="data-item">
+              <view class="data-value muted">{{item.lockedQuantity || 0}}</view>
+              <text class="data-label">冻结</text>
+            </view>
+            <view class="data-item">
+              <view class="data-value muted">{{item.inTransitQuantity || 0}}</view>
+              <text class="data-label">在途</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-footer">
+          <view class="price-info">
+            <view class="price-item">
+              <text class="price-label">成本单价</text>
+              <text class="price-value">¥{{item.costPrice || '0.00'}}</text>
+            </view>
+            <view class="price-item">
+              <text class="price-label">库存金额</text>
+              <text class="price-value highlight">¥{{item.stockAmount || '0.00'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view class="load-more-row" wx:if="{{hasMore}}">
+        <view class="load-more-btn" bindtap="loadMore">
+          <text wx:if="{{!loadingMore}}">加载更多</text>
+          <view class="loading-dots" wx:else>
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{inventoryList.length === 0 && !loading}}">
+        <view class="empty-icon">
+          <text class="icon-box-empty"></text>
+        </view>
+        <text class="empty-title">暂无库存数据</text>
+        <text class="empty-desc">试试调整筛选条件或切换仓库</text>
+        <view class="empty-reset-btn" bindtap="resetFilters">重置筛选条件</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

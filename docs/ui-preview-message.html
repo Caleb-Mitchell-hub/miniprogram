@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消息中心 - 小程序商务风格预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; background: #1a1a2e; min-height: 100vh; padding: 40px 20px; }
+
+.preview-title { text-align: center; padding: 30px 0; color: white; }
+.preview-title h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.preview-title p { font-size: 13px; color: #888; }
+
+.phones-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; max-width: 1400px; margin: 0 auto; }
+
+/* 手机模拟器 */
+.phone-frame { width: 375px; background: #000; border-radius: 50px; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+.phone-screen { width: 100%; height: 812px; border-radius: 40px; overflow: hidden; position: relative; background: #fff; }
+.phone-screen iframe { width: 100%; height: 100%; border: none; }
+
+/* 风格说明 */
+.style-label { text-align: center; margin-top: 20px; }
+.style-label .name { font-size: 15px; font-weight: 600; color: white; margin-bottom: 4px; }
+.style-label .desc { font-size: 12px; color: #888; }
+
+/* ========== 风格1: 高端商务 ========== */
+.style1 .screen { background: #fff; height: 100%; overflow-y: auto; }
+.style1 .header { background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); padding: 50px 24px 40px; color: white; }
+.style1 .header::before { content: ''; position: absolute; right: -30px; top: -30px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+.style1 .title { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.style1 .subtitle { font-size: 12px; opacity: 0.7; }
+.style1 .stats-card { background: white; margin: -30px 16px 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 20px; position: relative; z-index: 2; }
+.style1 .stats-row { display: flex; }
+.style1 .stat-item { flex: 1; text-align: center; }
+.style1 .stat-num { font-size: 26px; font-weight: 700; color: #1a365d; }
+.style1 .stat-num.red { color: #DC2626; }
+.style1 .stat-num.green { color: #059669; }
+.style1 .stat-label { font-size: 10px; color: #888; margin-top: 2px; }
+.style1 .stat-line { width: 1px; background: #eee; margin: 0 8px; }
+.style1 .content { padding: 20px 16px; }
+.style1 .section { margin-bottom: 20px; }
+.style1 .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.style1 .section-title { font-size: 14px; font-weight: 600; color: #1a365d; }
+.style1 .section-more { font-size: 11px; color: #3B82F6; }
+.style1 .msg-card { display: flex; align-items: center; background: #F8FAFC; border-radius: 12px; padding: 16px; margin-bottom: 10px; border: 1px solid #E5E7EB; }
+.style1 .msg-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+.style1 .msg-body { flex: 1; }
+.style1 .msg-title { font-size: 14px; font-weight: 600; color: #1F2937; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.style1 .msg-desc { font-size: 11px; color: #888; }
+.style1 .msg-time { font-size: 10px; color: #aaa; margin-left: 8px; white-space: nowrap; }
+.style1 .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; background: #DC2626; color: white; font-size: 10px; font-weight: 600; border-radius: 9px; padding: 0 5px; }
+.style1 .tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 500; }
+.tag-pending { background: #FEF3C7; color: #D97706; }
+.tag-done { background: #D1FAE5; color: #059669; }
+.tag-danger { background: #FEE2E2; color: #DC2626; }
+
+/* ========== 风格2: 企业中台 ========== */
+.style2 .screen { background: #F3F4F6; height: 100%; overflow-y: auto; }
+.style2 .top-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 50px 20px 30px; color: white; }
+.style2 .top-title { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+.style2 .top-sub { font-size: 11px; opacity: 0.7; }
+.style2 .top-stats { display: flex; gap: 20px; margin-top: 16px; }
+.style2 .ts-item { text-align: center; }
+.style2 .ts-num { font-size: 22px; font-weight: 700; color: #60A5FA; }
+.style2 .ts-label { font-size: 10px; opacity: 0.6; }
+.style2 .content-card { background: white; margin: 20px 12px 0; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.style2 .card-head { padding: 14px 16px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.style2 .ch-title { font-size: 14px; font-weight: 600; color: #0f172a; }
+.style2 .ch-tabs { display: flex; gap: 6px; }
+.style2 .ch-tab { padding: 4px 10px; font-size: 10px; background: #F1F5F9; border-radius: 4px; color: #64748B; }
+.style2 .ch-tab.active { background: #2563EB; color: white; }
+.style2 .list-item { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #F1F5F9; }
+.style2 .list-item:last-child { border-bottom: none; }
+.style2 .li-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+.style2 .li-body { flex: 1; }
+.style2 .li-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+.style2 .li-desc { font-size: 10px; color: #94A3B8; margin-top: 2px; }
+.style2 .li-right { text-align: right; }
+.style2 .li-amount { font-size: 13px; font-weight: 600; color: #1E293B; }
+.style2 .li-status { font-size: 9px; padding: 2px 6px; border-radius: 3px; margin-top: 4px; display: inline-block; }
+
+/* ========== 风格3: 金融仪表盘 ========== */
+.style3 .screen { background: #F8FAFC; height: 100%; overflow-y: auto; }
+.style3 .dash-header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3b82f6 100%); padding: 50px 20px 40px; color: white; }
+.style3 .dash-title { font-size: 18px; font-weight: 700; }
+.style3 .dash-sub { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+.style3 .kpi-row { display: flex; padding: 0 12px; margin-top: -25px; }
+.style3 .kpi-card { flex: 1; background: white; border-radius: 12px; padding: 14px 10px; margin-right: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+.style3 .kpi-card:last-child { margin-right: 0; }
+.style3 .kpi-icon { width: 32px; height: 32px; border-radius: 8px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; }
+.style3 .kpi-num { font-size: 20px; font-weight: 700; color: #1E293B; }
+.style3 .kpi-num.red { color: #DC2626; }
+.style3 .kpi-label { font-size: 9px; color: #64748B; margin-top: 2px; }
+.style3 .content { padding: 16px 12px; }
+.style3 .panel { background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 16px; }
+.style3 .panel-head { padding: 12px 14px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.style3 .ph-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+.style3 .ph-more { font-size: 10px; color: #3B82F6; }
+.style3 .noti-item { display: flex; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid #F1F5F9; }
+.style3 .noti-item:last-child { border-bottom: none; }
+.style3 .n-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+.style3 .n-body { flex: 1; }
+.style3 .n-title { font-size: 12px; font-weight: 500; color: #1E293B; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+.style3 .n-desc { font-size: 10px; color: #94A3B8; }
+.style3 .n-time { font-size: 9px; color: #CBD5E1; white-space: nowrap; margin-left: 8px; }
+.style3 .priority { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.priority-high { background: #DC2626; }
+.priority-low { background: #10B981; }
+
+/* ========== 风格4: 沉稳商务 ========== */
+.style4 .screen { background: #FAFAFA; height: 100%; overflow-y: auto; }
+.style4 .main-header { background: white; padding: 45px 16px 20px; border-bottom: 1px solid #eee; }
+.style4 .mh-title { font-size: 20px; font-weight: 700; color: #111827; }
+.style4 .mh-sub { font-size: 11px; color: #888; margin-top: 4px; }
+.style4 .summary-bar { display: flex; background: #111827; padding: 16px; }
+.style4 .sum-item { flex: 1; text-align: center; }
+.style4 .sum-num { font-size: 20px; font-weight: 700; color: #60A5FA; }
+.style4 .sum-num.red { color: #F87171; }
+.style4 .sum-label { font-size: 9px; color: #94A3B8; margin-top: 2px; }
+.style4 .content { padding: 16px 12px; }
+.style4 .list-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.style4 .list-head { padding: 12px 14px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.style4 .lh-title { font-size: 13px; font-weight: 600; color: #111827; }
+.style4 .lh-tabs { display: flex; gap: 6px; }
+.style4 .lh-tab { padding: 4px 10px; font-size: 10px; background: #F3F4F6; border-radius: 4px; color: #6B7280; }
+.style4 .lh-tab.active { background: #111827; color: white; }
+.style4 .noti-row { display: flex; align-items: center; padding: 14px; border-bottom: 1px solid #F3F4F6; }
+.style4 .noti-row:last-child { border-bottom: none; }
+.style4 .nr-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; }
+.style4 .nr-body { flex: 1; }
+.style4 .nr-title { font-size: 13px; font-weight: 600; color: #111827; }
+.style4 .nr-meta { font-size: 10px; color: #9CA3AF; margin-top: 2px; }
+.style4 .nr-status { padding: 3px 8px; border-radius: 4px; font-size: 9px; font-weight: 600; }
+
+/* ========== 风格5: 科技商务 ========== */
+.style5 .screen { background: #0F172A; height: 100%; overflow-y: auto; }
+.style5 .top-section { background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%); padding: 50px 16px 40px; }
+.style5 .brand { display: flex; align-items: center; margin-bottom: 16px; }
+.style5 .brand-icon { width: 32px; height: 32px; background: #3B82F6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 14px; font-weight: 700; color: white; }
+.style5 .brand-text { font-size: 14px; font-weight: 600; color: white; }
+.style5 .page-title { font-size: 20px; font-weight: 700; color: white; }
+.style5 .page-sub { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+.style5 .stat-row { display: flex; gap: 10px; margin-top: 16px; }
+.style5 .stat-c { flex: 1; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.style5 .sc-num { font-size: 18px; font-weight: 700; color: #60A5FA; }
+.style5 .sc-num.red { color: #F87171; }
+.style5 .sc-label { font-size: 9px; color: #64748B; margin-top: 2px; }
+.style5 .main-card { background: #1E293B; margin: 20px 12px 0; border-radius: 16px; padding: 16px; border: 1px solid rgba(255,255,255,0.1); }
+.style5 .mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.style5 .mc-title { font-size: 13px; font-weight: 600; color: white; }
+.style5 .mc-more { font-size: 10px; color: #60A5FA; }
+.style5 .msg-item { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.style5 .msg-item:last-child { border-bottom: none; }
+.style5 .mi-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+.style5 .mi-body { flex: 1; }
+.style5 .mi-title { font-size: 12px; font-weight: 500; color: #F1F5F9; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+.style5 .mi-desc { font-size: 10px; color: #64748B; }
+.style5 .mi-time { font-size: 9px; color: #475569; white-space: nowrap; margin-left: 8px; }
+.style5 .dot { width: 6px; height: 6px; border-radius: 50%; background: #60A5FA; }
+
+/* 移动端状态栏 */
+.status-bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px; z-index: 100; }
+.status-bar span { font-size: 12px; font-weight: 600; color: white; }
+</style>
+</head>
+<body>
+
+<div class="preview-title">
+  <h1>消息中心 UI 风格预览</h1>
+  <p>小程序商务风格 - 5种设计方案</p>
+</div>
+
+<div class="phones-container">
+
+<!-- 风格1 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style1">
+<div class="screen">
+  <div class="header">
+    <div class="title">消息中心</div>
+    <div class="subtitle">Business Notification</div>
+  </div>
+  <div class="stats-card">
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">待审批</div>
+      </div>
+      <div class="stat-line"></div>
+      <div class="stat-item">
+        <div class="stat-num red">2</div>
+        <div class="stat-label">库存预警</div>
+      </div>
+      <div class="stat-line"></div>
+      <div class="stat-item">
+        <div class="stat-num green">1</div>
+        <div class="stat-label">已完成</div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">待处理事项</div>
+        <div class="section-more">查看全部 &gt;</div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-icon" style="background: linear-gradient(135deg, #667EEA, #764BA2);">批</div>
+        <div class="msg-body">
+          <div class="msg-title">审批通知 <span class="badge">3</span></div>
+          <div class="msg-desc">您有3笔单据待审批</div>
+        </div>
+        <div class="msg-time">刚刚</div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-icon" style="background: linear-gradient(135deg, #EF4444, #DC2626);">库</div>
+        <div class="msg-body">
+          <div class="msg-title">库存预警 <span class="tag tag-danger">紧急</span></div>
+          <div class="msg-desc">商品A/B库存不足</div>
+        </div>
+        <div class="msg-time">10分钟</div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-icon" style="background: linear-gradient(135deg, #10B981, #059669);">完</div>
+        <div class="msg-body">
+          <div class="msg-title">订单完成 <span class="tag tag-done">已完成</span></div>
+          <div class="msg-desc">销售单SO20260407002</div>
+        </div>
+        <div class="msg-time">1小时</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格1: 高端商务</div>
+  <div class="desc">深蓝渐变 · 数据统计 · 状态标签</div>
+</div>
+</div>
+
+<!-- 风格2 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style2">
+<div class="screen">
+  <div class="top-card">
+    <div class="top-title">消息中心</div>
+    <div class="top-sub">Business Notification</div>
+    <div class="top-stats">
+      <div class="ts-item">
+        <div class="ts-num">3</div>
+        <div class="ts-label">待审批</div>
+      </div>
+      <div class="ts-item">
+        <div class="ts-num" style="color:#F87171;">2</div>
+        <div class="ts-label">库存预警</div>
+      </div>
+    </div>
+  </div>
+  <div class="content-card">
+    <div class="card-head">
+      <div class="ch-title">消息列表</div>
+      <div class="ch-tabs">
+        <div class="ch-tab active">全部</div>
+        <div class="ch-tab">待处理</div>
+      </div>
+    </div>
+    <div class="list-item">
+      <div class="li-icon" style="background:#667EEA;">批</div>
+      <div class="li-body">
+        <div class="li-title">采购单 PO20260407001</div>
+        <div class="li-desc">华润商贸 · 待审批</div>
+      </div>
+      <div class="li-right">
+        <div class="li-amount">28,000</div>
+        <div class="li-status" style="background:#FEF3C7;color:#D97706;">待审批</div>
+      </div>
+    </div>
+    <div class="list-item">
+      <div class="li-icon" style="background:#EF4444;">库</div>
+      <div class="li-body">
+        <div class="li-title">库存预警</div>
+        <div class="li-desc">商品A库存不足</div>
+      </div>
+      <div class="li-right">
+        <div class="li-status" style="background:#FEE2E2;color:#DC2626;">紧急</div>
+      </div>
+    </div>
+    <div class="list-item">
+      <div class="li-icon" style="background:#10B981;">完</div>
+      <div class="li-body">
+        <div class="li-title">销售单 SO20260407002</div>
+        <div class="li-desc">深圳科技公司 · 已完成</div>
+      </div>
+      <div class="li-right">
+        <div class="li-amount">56,800</div>
+        <div class="li-status" style="background:#D1FAE5;color:#059669;">已完成</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格2: 企业中台</div>
+  <div class="desc">深色头部 · 表格列表 · 状态筛选</div>
+</div>
+</div>
+
+<!-- 风格3 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style3">
+<div class="screen">
+  <div class="dash-header">
+    <div class="dash-title">消息中心</div>
+    <div class="dash-sub">实时推送 · 业务动态</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#667EEA;">批</div>
+      <div class="kpi-num">3</div>
+      <div class="kpi-label">待审批</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#EF4444;">库</div>
+      <div class="kpi-num red">2</div>
+      <div class="kpi-label">库存预警</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#10B981;">完</div>
+      <div class="kpi-num">1</div>
+      <div class="kpi-label">已完成</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-title">最新消息</div>
+        <div class="ph-more">更多 &gt;</div>
+      </div>
+      <div class="noti-item">
+        <div class="n-icon" style="background:#667EEA;">批</div>
+        <div class="n-body">
+          <div class="n-title">
+            <span class="priority priority-high"></span>
+            审批通知：3笔待审批
+          </div>
+          <div class="n-desc">采购单PO20260407001等</div>
+        </div>
+        <div class="n-time">刚刚</div>
+      </div>
+      <div class="noti-item">
+        <div class="n-icon" style="background:#EF4444;">库</div>
+        <div class="n-body">
+          <div class="n-title">
+            <span class="priority priority-high"></span>
+            库存预警：2个商品不足
+          </div>
+          <div class="n-desc">商品A仅剩5件</div>
+        </div>
+        <div class="n-time">10分钟</div>
+      </div>
+      <div class="noti-item">
+        <div class="n-icon" style="background:#10B981;">完</div>
+        <div class="n-body">
+          <div class="n-title">
+            <span class="priority priority-low"></span>
+            订单完成：已发货
+          </div>
+          <div class="n-desc">SO20260407002</div>
+        </div>
+        <div class="n-time">1小时</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格3: 金融仪表盘</div>
+  <div class="desc">数据看板 · 优先级指示 · KPI卡片</div>
+</div>
+</div>
+
+<!-- 风格4 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style4">
+<div class="screen">
+  <div class="main-header">
+    <div class="mh-title">消息中心</div>
+    <div class="mh-sub">查看所有业务消息</div>
+  </div>
+  <div class="summary-bar">
+    <div class="sum-item">
+      <div class="sum-num">3</div>
+      <div class="sum-label">待审批</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num red">2</div>
+      <div class="sum-label">库存预警</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">1</div>
+      <div class="sum-label">已完成</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="list-card">
+      <div class="list-head">
+        <div class="lh-title">消息列表</div>
+        <div class="lh-tabs">
+          <div class="lh-tab active">全部</div>
+          <div class="lh-tab">待处理</div>
+        </div>
+      </div>
+      <div class="noti-row">
+        <div class="nr-icon" style="background:#667EEA;">批</div>
+        <div class="nr-body">
+          <div class="nr-title">审批通知 · 3笔待审批</div>
+          <div class="nr-meta">华润商贸 · 刚刚</div>
+        </div>
+        <div class="nr-status" style="background:#FEF3C7;color:#D97706;">待审批</div>
+      </div>
+      <div class="noti-row">
+        <div class="nr-icon" style="background:#EF4444;">库</div>
+        <div class="nr-body">
+          <div class="nr-title">库存预警 · 2个不足</div>
+          <div class="nr-meta">商品A/B · 10分钟前</div>
+        </div>
+        <div class="nr-status" style="background:#FEE2E2;color:#DC2626;">紧急</div>
+      </div>
+      <div class="noti-row">
+        <div class="nr-icon" style="background:#10B981;">完</div>
+        <div class="nr-body">
+          <div class="nr-title">订单完成 · 已发货</div>
+          <div class="nr-meta">SO20260407002 · 1小时前</div>
+        </div>
+        <div class="nr-status" style="background:#D1FAE5;color:#059669;">完成</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格4: 沉稳商务</div>
+  <div class="desc">黑色统计栏 · 简洁列表 · 状态筛选</div>
+</div>
+</div>
+
+<!-- 风格5 -->
+<div>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar"><span>9:41</span></div>
+<div class="style5">
+<div class="screen">
+  <div class="top-section">
+    <div class="brand">
+      <div class="brand-icon">W</div>
+      <div class="brand-text">WMS</div>
+    </div>
+    <div class="page-title">消息中心</div>
+    <div class="page-sub">Business Notification</div>
+    <div class="stat-row">
+      <div class="stat-c">
+        <div class="sc-num">3</div>
+        <div class="sc-label">待审批</div>
+      </div>
+      <div class="stat-c">
+        <div class="sc-num red">2</div>
+        <div class="sc-label">库存预警</div>
+      </div>
+      <div class="stat-c">
+        <div class="sc-num" style="color:#34D399;">1</div>
+        <div class="sc-label">已完成</div>
+      </div>
+    </div>
+  </div>
+  <div class="main-card">
+    <div class="mc-head">
+      <div class="mc-title">最新消息</div>
+      <div class="mc-more">查看全部 &gt;</div>
+    </div>
+    <div class="msg-item">
+      <div class="mi-icon" style="background:#667EEA;">批</div>
+      <div class="mi-body">
+        <div class="mi-title"><span class="dot"></span>审批通知 · 3笔待审批</div>
+        <div class="mi-desc">采购单PO20260407001等</div>
+      </div>
+      <div class="mi-time">刚刚</div>
+    </div>
+    <div class="msg-item">
+      <div class="mi-icon" style="background:#EF4444;">库</div>
+      <div class="mi-body">
+        <div class="mi-title">库存预警 · 2个不足</div>
+        <div class="mi-desc">商品A仅剩5件</div>
+      </div>
+      <div class="mi-time">10分钟</div>
+    </div>
+    <div class="msg-item">
+      <div class="mi-icon" style="background:#10B981;">完</div>
+      <div class="mi-body">
+        <div class="mi-title">订单完成 · 已发货</div>
+        <div class="mi-desc">SO20260407002</div>
+      </div>
+      <div class="mi-time">1小时</div>
+    </div>
+    <div class="msg-item">
+      <div class="mi-icon" style="background:#3B82F6;">系</div>
+      <div class="mi-body">
+        <div class="mi-title">系统维护通知</div>
+        <div class="mi-desc">今晚22:00升级</div>
+      </div>
+      <div class="mi-time">昨天</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="style-label">
+  <div class="name">风格5: 科技商务</div>
+  <div class="desc">深色主题 · 科技感 · 发光效果</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

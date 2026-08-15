@@ -1,0 +1,506 @@
+/* 外部容器 */
+.approval-panel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 胶囊切换按钮 */
+.toggle-btn {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+  padding: 24rpx 16rpx;
+  border-radius: 40rpx 0 0 40rpx;
+  box-shadow: -4rpx 0 16rpx rgba(102, 126, 234, 0.3);
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+}
+
+/* 侧边面板 */
+.side-panel {
+  position: fixed;
+  right: -600rpx;
+  top: 0;
+  width: 600rpx;
+  height: 100vh;
+  background: #FFFFFF;
+  box-shadow: -8rpx 0 32rpx rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.side-panel.open {
+  right: 0;
+}
+
+/* 面板内容 */
+.panel-content {
+  padding: 32rpx;
+  height: 100%;
+  overflow-y: scroll;
+}
+
+.panel-header {
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #E5E7EB;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+/* 当前审批节点 */
+.current-node {
+  background: #F8F9FF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.node-status-box {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.node-status-box.pending {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.node-status-box.approved {
+  background: #F0FDF4;
+  color: #10B981;
+}
+
+.node-status-box.rejected {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.node-status-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.node-info {
+  margin-bottom: 16rpx;
+}
+
+.node-task-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.node-assignee {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 发送提醒按钮 */
+.reminder-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  border-radius: 24rpx;
+  padding: 16rpx 32rpx;
+  margin-top: 16rpx;
+}
+
+.reminder-icon {
+  font-size: 28rpx;
+}
+
+.reminder-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 流程图 */
+.process-diagram {
+  margin-bottom: 24rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #F8F9FF;
+}
+
+.diagram-img {
+  width: 100%;
+  height: 300rpx;
+}
+
+/* 审批流程列表 - 新的垂直列表布局 */
+.process-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.process-item {
+  display: flex;
+  min-height: 120rpx;
+}
+
+.process-item.current {
+  background: #FEF3C720;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin: -16rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 状态指示器（垂直线+圆点） */
+.item-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40rpx;
+  flex-shrink: 0;
+}
+
+.indicator-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #D1D5DB;
+  flex-shrink: 0;
+}
+
+.indicator-dot.SUBMIT {
+  background: #667EEA;
+}
+
+.indicator-dot.APPROVE {
+  background: #10B981;
+}
+
+.indicator-dot.REJECT {
+  background: #EF4444;
+}
+
+.indicator-dot.PENDING {
+  background: #F59E0B;
+}
+
+.indicator-dot.FINISH {
+  background: #667EEA;
+}
+
+.indicator-line {
+  width: 2rpx;
+  flex: 1;
+  background: #E5E7EB;
+  margin-top: 8rpx;
+}
+
+/* 审批项内容 */
+.item-content {
+  flex: 1;
+  padding-left: 20rpx;
+  padding-bottom: 32rpx;
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.item-node-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.item-status-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.item-status-tag.SUBMIT {
+  background: #EEF2FF;
+  color: #667EEA;
+}
+
+.item-status-tag.APPROVE {
+  background: #D1FAE5;
+  color: #10B981;
+}
+
+.item-status-tag.REJECT {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.item-status-tag.PENDING {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.item-status-tag.FINISH {
+  background: #EEF2FF;
+  color: #667EEA;
+}
+
+.item-meta {
+  margin-bottom: 4rpx;
+}
+
+.item-assignee {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.item-time {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 4rpx;
+}
+
+.item-time.pending {
+  color: #F59E0B;
+}
+
+.item-comment {
+  font-size: 26rpx;
+  color: #666666;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 遮罩层 */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 99;
+}
+
+.mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Evergreen 审批流样式统一 */
+.approval-panel-wrapper .toggle-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: -6rpx 0 20rpx rgba(16, 185, 129, 0.24);
+}
+
+.approval-panel-wrapper .side-panel {
+  width: 640rpx;
+  right: -640rpx;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.12) 0, transparent 260rpx),
+    #F6F8F7;
+  box-shadow: -14rpx 0 44rpx rgba(15, 23, 42, 0.16);
+}
+
+.approval-panel-wrapper .panel-content {
+  padding: 28rpx;
+}
+
+.approval-panel-wrapper .panel-header {
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(16, 185, 129, 0.16);
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
+  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.approval-panel-wrapper .panel-title {
+  color: #0F172A;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.approval-panel-wrapper .current-node,
+.approval-panel-wrapper .process-diagram,
+.approval-panel-wrapper .process-list {
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.approval-panel-wrapper .current-node {
+  padding: 24rpx;
+}
+
+.approval-panel-wrapper .node-status-box.approved {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.approval-panel-wrapper .node-status-box.pending {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-panel-wrapper .node-task-name {
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.approval-panel-wrapper .node-assignee,
+.approval-panel-wrapper .item-assignee,
+.approval-panel-wrapper .item-time,
+.approval-panel-wrapper .item-comment {
+  color: #64748B;
+}
+
+.approval-panel-wrapper .reminder-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.22);
+}
+
+.approval-panel-wrapper .process-diagram {
+  padding: 18rpx;
+  background: #FFFFFF;
+}
+
+.approval-panel-wrapper .process-list {
+  padding: 26rpx 20rpx 4rpx;
+}
+
+.approval-panel-wrapper .process-item.current {
+  border: 1rpx solid #FDBA74;
+  background: linear-gradient(135deg, rgba(255, 247, 237, 0.96), rgba(255, 255, 255, 0.96));
+}
+
+.approval-panel-wrapper .indicator-dot.SUBMIT,
+.approval-panel-wrapper .indicator-dot.APPROVE,
+.approval-panel-wrapper .indicator-dot.FINISH {
+  background: #10B981;
+  box-shadow: 0 0 0 6rpx rgba(16, 185, 129, 0.12);
+}
+
+.approval-panel-wrapper .indicator-dot.PENDING {
+  background: #F97316;
+  box-shadow: 0 0 0 6rpx rgba(249, 115, 22, 0.14);
+}
+
+.approval-panel-wrapper .indicator-line {
+  background: #D1FAE5;
+}
+
+.approval-panel-wrapper .item-node-name {
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.approval-panel-wrapper .item-status-tag.SUBMIT,
+.approval-panel-wrapper .item-status-tag.APPROVE,
+.approval-panel-wrapper .item-status-tag.FINISH {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.approval-panel-wrapper .item-status-tag.PENDING {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.approval-panel-wrapper .mask.show {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+/* 审批历史时间轴 - 兼容旧样式 */
+.approval-timeline {
+  display: none;
+}
+
+.timeline-item {
+  display: flex;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marker-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.marker-line {
+  width: 2rpx;
+  height: 100%;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+}
+
+.timeline-node-name {
+  font-size: 28rpx;
+}
+
+.timeline-action-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.timeline-meta {
+  display: flex;
+}
+
+.timeline-assignee,
+.timeline-time {
+  font-size: 24rpx;
+}
+
+.timeline-comment {
+  font-size: 26rpx;
+}

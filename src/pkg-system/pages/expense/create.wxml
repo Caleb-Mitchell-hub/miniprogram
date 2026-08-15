@@ -1,0 +1,182 @@
+<view class="page-container expense-create-page">
+  <!-- Hero 卡片 -->
+  <view class="purchase-form-hero">
+    <view class="hero-icon-card"><text class="hero-icon-text">费</text></view>
+    <view class="hero-copy">
+      <text class="hero-title">新增费用单</text>
+      <text class="hero-subtitle">录入费用项目与金额</text>
+    </view>
+    <view class="hero-status-pill">草稿</view>
+  </view>
+  <view class="form-step-bar">
+    <view class="step-item active"><text class="step-dot">1</text><text class="step-text">基本信息</text></view>
+    <view class="step-line"></view>
+    <view class="step-item"><text class="step-dot">2</text><text class="step-text">费用明细</text></view>
+    <view class="step-line"></view>
+    <view class="step-item"><text class="step-dot">3</text><text class="step-text">附件</text></view>
+  </view>
+  <!-- 表单区域 -->
+  <scroll-view scroll-y class="form-scroll">
+    <view class="form-section">
+      <!-- 基本信息 -->
+      <view class="form-group">
+        <view class="form-title">基本信息</view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">单据编号</text>
+            <text class="form-value gray">{{orderNo || '系统自动生成'}}</text>
+          </view>
+          <view class="form-item">
+            <text class="form-label">单据状态</text>
+            <text class="form-value gray">{{isEdit ? statusName : '已提交'}}</text>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">制单人</text>
+            <text class="form-value gray">{{currentUser}}</text>
+          </view>
+          <view class="form-item">
+            <text class="form-label">制单时间</text>
+            <text class="form-value gray">{{currentDate}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 报销信息 -->
+      <view class="form-group">
+        <view class="form-title">报销信息</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">发生时间</text>
+            <picker class="form-picker" mode="date" bindchange="onOccurDateChange">
+              <view class="picker-value">
+                <text class="{{occurDate ? '' : 'placeholder'}}">{{occurDate || '请选择费用发生时间'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label">事由说明</text>
+            <textarea class="form-textarea" placeholder="请输入报销原因和详细说明" bindinput="onRemarkInput" value="{{remark}}" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 费用明细（Excel表格形式） -->
+      <view class="form-group">
+        <view class="form-title">费用明细</view>
+        
+        <!-- 表头 -->
+        <view class="expense-table">
+          <view class="table-header">
+            <view class="table-cell amount-header">金额</view>
+            <view class="table-cell subject-header">事项</view>
+            <view class="table-cell object-header">对象</view>
+            <view class="table-cell action-header">操作</view>
+          </view>
+          
+          <!-- 表体 -->
+          <view class="table-body">
+            <view class="table-row" wx:for="{{expenseItems}}" wx:key="index">
+              <view class="table-cell amount-cell">
+                <input class="table-input" type="digit" placeholder="¥0" bindinput="onExpenseAmountChange" data-index="{{index}}" value="{{item.amount}}" />
+              </view>
+              <view class="table-cell subject-cell">
+                <input class="table-input" placeholder="费用说明" bindinput="onExpenseSubjectChange" data-index="{{index}}" value="{{item.subject}}" />
+              </view>
+              <view class="table-cell object-cell">
+                <input class="table-input" placeholder="供应商/客户" bindinput="onExpenseObjectChange" data-index="{{index}}" value="{{item.object}}" />
+              </view>
+              <view class="table-cell action-cell">
+                <view class="row-delete" bindtap="onRemoveExpenseItem" data-index="{{index}}" wx:if="{{expenseItems.length > 1}}">
+                  <text>×</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 添加一行按钮 -->
+          <view class="table-footer">
+            <view class="add-row-btn" bindtap="onAddExpenseItem">
+              <text class="add-icon">+</text>
+              <text class="add-text">添加一行</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 费用汇总 -->
+        <view class="expense-summary">
+          <view class="summary-info">
+            <text class="summary-label">报销金额</text>
+            <text class="summary-value">¥{{totalAmount}}</text>
+          </view>
+          <view class="summary-count">
+            <text class="count-text">共 {{expenseItems.length}} 笔</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 支出账户 -->
+      <view class="form-group">
+        <view class="form-title">支出账户</view>
+        <view class="form-row">
+          <view class="form-item full">
+            <text class="form-label required">支出账户</text>
+            <picker class="form-picker" bindchange="onBankAccountChange" value="{{bankAccountIndex}}" range="{{bankAccountList}}">
+              <view class="picker-value">
+                <text class="{{bankAccount ? '' : 'placeholder'}}">{{bankAccountName || '请选择支出账户'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <text class="form-label">开户行</text>
+            <text class="form-value">{{bankName || '—'}}</text>
+          </view>
+          <view class="form-item">
+            <text class="form-label">账号</text>
+            <text class="form-value">{{bankAccountNo || '—'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 附件上传 -->
+      <view class="form-group">
+        <view class="form-title">附件</view>
+        <view class="upload-section">
+          <view class="upload-title">发票附件</view>
+          <view class="upload-list">
+            <view class="upload-item" wx:for="{{attachments}}" wx:key="index">
+              <image class="upload-image" src="{{item}}" mode="aspectFill" />
+              <view class="upload-remove" bindtap="onRemoveAttachment" data-index="{{index}}">
+                <text>X</text>
+              </view>
+            </view>
+            <view class="upload-add" bindtap="onAddAttachment" wx:if="{{attachments.length < 10}}">
+              <text class="add-icon">+</text>
+            </view>
+          </view>
+          <text class="upload-hint">最多上传10张发票照片</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <view class="btn btn-cancel" bindtap="onCancel">
+      <text>取消</text>
+    </view>
+    <view class="btn btn-save" bindtap="onSave">
+      <text>保存</text>
+    </view>
+    <view class="btn btn-submit" bindtap="onSaveAndSubmit">
+      <text>保存提交</text>
+    </view>
+  </view>
+</view>

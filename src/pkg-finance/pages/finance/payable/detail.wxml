@@ -1,0 +1,108 @@
+<view class="page-container finance-payable-detail-page">
+  <view class="page-header">
+    <text class="page-title">应付单详情</text>
+  </view>
+
+  <scroll-view class="content-section" scroll-y>
+    <!-- 顶部单据摘要卡 -->
+    <view class="detail-hero-card">
+      <view class="detail-hero-icon">
+        <text>付</text>
+      </view>
+      <view class="detail-hero-main">
+        <text class="detail-hero-no">{{detail.billNo || '应付账款'}}</text>
+        <text class="detail-hero-customer">{{detail.supplierName}}</text>
+        <view class="detail-hero-tags">
+          <text>应付账款</text>
+          <text wx:if="{{detail.dueDate}}">到期 {{detail.dueDate}}</text>
+          <text wx:if="{{detail.orderNo}}">{{detail.orderNo}}</text>
+        </view>
+      </view>
+      <view class="detail-hero-side">
+        <view class="detail-status {{detail.statusClass}}">{{detail.statusText || detail.status}}</view>
+        <text class="detail-amount-label">应付金额</text>
+        <text class="detail-amount">¥{{detail.totalAmount}}</text>
+      </view>
+    </view>
+
+    <view class="amount-card">
+      <view class="amount-item">
+        <text class="amount-label">应付金额</text>
+        <text class="amount-value primary">¥{{detail.totalAmount}}</text>
+      </view>
+      <view class="amount-item">
+        <text class="amount-label">已付金额</text>
+        <text class="amount-value success">¥{{detail.paidAmount}}</text>
+      </view>
+      <view class="amount-item">
+        <text class="amount-label">待付金额</text>
+        <text class="amount-value warning">¥{{detail.pendingAmount}}</text>
+      </view>
+      <view class="progress-section">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{detail.paidPercent}}%"></view>
+        </view>
+        <text class="progress-text">付款 {{detail.paidPercent}}%</text>
+      </view>
+    </view>
+
+    <view class="record-card" wx:if="{{detail.paymentRecords.length > 0}}">
+      <view class="card-title">付款记录</view>
+      <view class="record-list">
+        <view class="record-item" wx:for="{{detail.paymentRecords}}" wx:key="id">
+          <view class="record-date">{{item.paymentDate}}</view>
+          <view class="record-amount">¥{{item.amount}}</view>
+          <view class="record-method">{{item.paymentMethod}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">账期</text>
+        <text class="info-value">{{detail.creditTerm}}天</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">到期日期</text>
+        <text class="info-value {{detail.overdueDays > 0 ? 'danger' : ''}}">{{detail.dueDate}}{{detail.overdueDays > 0 ? ' (超'+detail.overdueDays+'天)' : ''}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">创建日期</text>
+        <text class="info-value">{{detail.createDate}}</text>
+      </view>
+      <view class="info-row" wx:if="{{detail.orderNo}}">
+        <text class="info-label">关联采购单</text>
+        <text class="info-value link">{{detail.orderNo}}</text>
+      </view>
+      <view class="info-row" wx:if="{{detail.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{detail.remark}}</text>
+      </view>
+    </view>
+
+    <!-- 审批流程组件 -->
+    <approval-panel
+      wx:if="{{detail.status !== 'DRAFT'}}"
+      showToggle="{{true}}"
+      status="{{detail.status}}"
+      bizType="PAYABLE"
+      bizId="{{detail.id}}"
+      processInstanceId="{{detail.processInstanceId}}"
+      currentTask="{{processInfo.currentTask}}"
+      finished="{{processInfo.finished}}"
+      resultText="{{processInfo.resultText}}"
+      diagramUrl="{{processInfo.diagramUrl}}"
+      processNodes="{{processInfo.processNodes}}"
+      historyNodes="{{processInfo.historyNodes}}"
+    />
+  </scroll-view>
+
+  <view class="bottom-actions" wx:if="{{detail.status !== 'paid'}}">
+    <view class="action-btn record" bindtap="onAddRecord">
+      <text>登记付款</text>
+    </view>
+    <view class="action-btn verify" bindtap="onVerify">
+      <text>确认付款</text>
+    </view>
+  </view>
+</view>

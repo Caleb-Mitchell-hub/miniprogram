@@ -1,0 +1,263 @@
+<view class="business-container business-page">
+  <!-- 固定顶部页面头部 -->
+  <view class="page-header">
+    <text class="page-kicker">Business Hub</text>
+    <text class="page-title">业务中心</text>
+    <text class="page-sub">按权限聚合新增、查询与经营管理入口</text>
+    <view class="header-chip">模块权限实时生效</view>
+  </view>
+
+  <!-- 固定统计栏 -->
+  <view class="summary-bar">
+    <view class="summary-bg"></view>
+    <view class="sum-item">
+      <view class="sum-icon blue">
+        <view class="icon-line"></view>
+        <view class="icon-up"></view>
+      </view>
+      <text class="sum-num blue">{{stats.todayOrders}}</text>
+      <text class="sum-label">今日订单</text>
+    </view>
+    <view class="sum-item">
+      <view class="sum-icon green">
+        <view class="icon-line"></view>
+        <view class="icon-up"></view>
+      </view>
+      <text class="sum-num green">{{stats.salesAmount}}</text>
+      <text class="sum-label">销售额</text>
+    </view>
+    <block wx:if="{{moduleVisibility.inventory || moduleVisibility.inventory_in || moduleVisibility.inventory_out || moduleVisibility.transfer_list || moduleVisibility.product}}">
+    <view class="sum-item">
+      <view class="sum-icon danger">
+        <text class="icon-warn">!</text>
+      </view>
+      <text class="sum-num danger">{{stats.lowStock}}</text>
+      <text class="sum-label">库存预警</text>
+    </view>
+    </block>
+    <block wx:if="{{moduleVisibility.approval}}">
+    <view class="sum-item">
+      <view class="sum-icon orange">
+        <view class="icon-line"></view>
+        <view class="icon-up"></view>
+      </view>
+      <text class="sum-num orange">{{stats.pendingApproval}}</text>
+      <text class="sum-label">待审批</text>
+    </view>
+    </block>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content-area">
+    <view class="business-state" wx:if="{{loading}}">
+      <view class="business-spinner"></view>
+      <text class="business-state-title">正在加载业务数据</text>
+    </view>
+    <view class="business-state error" wx:elif="{{loadError}}">
+      <view class="business-state-icon">!</view>
+      <text class="business-state-title">业务数据加载失败</text>
+      <text class="business-state-desc">请检查网络后重新尝试</text>
+      <view class="business-retry" bindtap="retryLoadData">重新加载</view>
+    </view>
+    <view class="business-state empty" wx:elif="{{!hasVisibleModules}}">
+      <view class="business-state-icon lock">权</view>
+      <text class="business-state-title">暂无可用业务模块</text>
+      <text class="business-state-desc">请联系管理员分配相应权限</text>
+    </view>
+
+    <!-- 采购管理 - 有采购相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.procurement_request_list || moduleVisibility.purchase_list || moduleVisibility.purchase_payable}}">
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon purchase">
+          <text class="icon-char">采</text>
+        </view>
+        <text class="section-title">采购管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="procurement_request_list" wx:if="{{moduleVisibility.procurement_request_list}}">
+          <view class="item-icon request">
+            <text class="icon-char">请</text>
+          </view>
+          <text class="item-name">请购单</text>
+          <text class="item-count">{{procurementStats.pendingCount}}笔待审批</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_list" wx:if="{{moduleVisibility.purchase_list}}">
+          <view class="item-icon purchase">
+            <text class="icon-char">订</text>
+          </view>
+          <text class="item-name">采购订单</text>
+          <text class="item-count">{{purchaseStats.pendingCount}}笔待审批</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="purchase_payable" wx:if="{{moduleVisibility.purchase_payable}}">
+          <view class="item-icon payable">
+            <text class="icon-char">应</text>
+          </view>
+          <text class="item-name">应付单</text>
+          <text class="item-count">{{payableStats.pendingCount}}笔待付款</text>
+        </view>
+      </view>
+    </view>
+    </block>
+
+    <!-- 销售管理 - 有销售相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.sales_list || moduleVisibility.sales_receivable || moduleVisibility.sales_return_list}}">
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon sales">
+          <text class="icon-char">销</text>
+        </view>
+        <text class="section-title">销售管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="sales_list" wx:if="{{moduleVisibility.sales_list}}">
+          <view class="item-icon sales">
+            <text class="icon-char">订</text>
+          </view>
+          <text class="item-name">销售订单</text>
+          <text class="item-count">{{salesStats.pendingCount}}笔进行中</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="sales_return_list" wx:if="{{moduleVisibility.sales_return_list}}">
+          <view class="item-icon sales-return">
+            <text class="icon-char">退</text>
+          </view>
+          <text class="item-name">销售退货</text>
+          <text class="item-count">{{salesReturnStats.pendingCount}}笔待审批</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="sales_receivable" wx:if="{{moduleVisibility.sales_receivable}}">
+          <view class="item-icon receivable">
+            <text class="icon-char">应</text>
+          </view>
+          <text class="item-name">应收单</text>
+          <text class="item-count">{{receivableStats.pendingCount}}笔待收款</text>
+        </view>
+      </view>
+    </view>
+    </block>
+
+    <!-- 库存管理 - 有库存相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.inventory || moduleVisibility.inventory_in || moduleVisibility.inventory_out || moduleVisibility.transfer_list || moduleVisibility.product}}">
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon inventory">
+          <text class="icon-char">库</text>
+        </view>
+        <text class="section-title">库存管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="inventory" wx:if="{{moduleVisibility.inventory}}">
+          <view class="item-icon inventory">
+            <text class="icon-char">查</text>
+          </view>
+          <text class="item-name">库存查询</text>
+          <text class="item-count">实时库存</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="inventory_in" wx:if="{{moduleVisibility.inventory_in}}">
+          <view class="item-icon inventory-in">
+            <text class="icon-char">入</text>
+          </view>
+          <text class="item-name">入库单</text>
+          <text class="item-count">采购入库</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="inventory_out" wx:if="{{moduleVisibility.inventory_out}}">
+          <view class="item-icon inventory-out">
+            <text class="icon-char">出</text>
+          </view>
+          <text class="item-name">出库单</text>
+          <text class="item-count">销售出库</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="transfer_list" wx:if="{{moduleVisibility.transfer_list}}">
+          <view class="item-icon transfer">
+            <text class="icon-char">调</text>
+          </view>
+          <text class="item-name">调拨订单</text>
+          <text class="item-count">仓库调拨</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="product" wx:if="{{moduleVisibility.product}}">
+          <view class="item-icon product">
+            <text class="icon-char">商</text>
+          </view>
+          <text class="item-name">商品搜索</text>
+          <text class="item-count">商品档案</text>
+        </view>
+      </view>
+    </view>
+    </block>
+
+    <!-- 费用管理 - 有财务相关权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.expense_list || moduleVisibility.expense_transfer || moduleVisibility.payment_list || moduleVisibility.receipt_list}}">
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon expense">
+          <text class="icon-char">费</text>
+        </view>
+        <text class="section-title">费用管理</text>
+      </view>
+      <view class="module-grid">
+        <view class="module-item" bindtap="onItemTap" data-type="expense_list" wx:if="{{moduleVisibility.expense_list}}">
+          <view class="item-icon expense">
+            <text class="icon-char">报</text>
+          </view>
+          <text class="item-name">报销单</text>
+          <text class="item-count">费用报销</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="expense_transfer" wx:if="{{moduleVisibility.expense_transfer}}">
+          <view class="item-icon transfer-funds">
+            <text class="icon-char">转</text>
+          </view>
+          <text class="item-name">内部转账</text>
+          <text class="item-count">发起转账</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="payment_list" wx:if="{{moduleVisibility.payment_list}}">
+          <view class="item-icon payment">
+            <text class="icon-char">付</text>
+          </view>
+          <text class="item-name">付款单</text>
+          <text class="item-count">应付账款</text>
+        </view>
+        <view class="module-item" bindtap="onItemTap" data-type="receipt_list" wx:if="{{moduleVisibility.receipt_list}}">
+          <view class="item-icon receipt">
+            <text class="icon-char">收</text>
+          </view>
+          <text class="item-name">收款单</text>
+          <text class="item-count">应收账款</text>
+        </view>
+      </view>
+    </view>
+    </block>
+
+    <!-- 数据中心 - 有报表或审批权限才显示整个区块 -->
+    <block wx:if="{{moduleVisibility.report || moduleVisibility.approval}}">
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon report">
+          <text class="icon-char">数</text>
+        </view>
+        <text class="section-title">数据中心</text>
+      </view>
+      <view class="module-grid cols-2">
+        <block wx:if="{{moduleVisibility.report}}">
+        <view class="module-item" bindtap="onItemTap" data-type="report">
+          <view class="item-icon report">
+            <text class="icon-char">报</text>
+          </view>
+          <text class="item-name">数据报表</text>
+          <text class="item-count">经营分析</text>
+        </view>
+        </block>
+        <block wx:if="{{moduleVisibility.approval}}">
+        <view class="module-item" bindtap="onItemTap" data-type="approval">
+          <view class="item-icon approval">
+            <text class="icon-char">审</text>
+          </view>
+          <text class="item-name">审批中心</text>
+          <text class="item-count">{{approvalStats.pendingCount}}笔待处理</text>
+        </view>
+        </block>
+      </view>
+    </view>
+    </block>
+
+  </view>
+</view>
+<ai-assistant />

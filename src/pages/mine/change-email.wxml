@@ -1,0 +1,22 @@
+<view class="page-container change-email-page">
+  <view class="content-section">
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">当前邮箱</text>
+        <input class="form-input" type="email" value="{{oldEmail}}" disabled />
+      </view>
+      <view class="form-item">
+        <text class="form-label">新邮箱</text>
+        <input class="form-input" type="email" placeholder="请输入新邮箱" bindinput="onNewEmailInput" value="{{newEmail}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">验证码</text>
+        <view class="code-row">
+          <input class="form-input code-input" type="number" placeholder="请输入验证码" bindinput="onCodeInput" value="{{code}}" />
+          <view class="code-btn {{codeSent ? 'sent' : ''}}" bindtap="onSendCode">{{codeText}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="submit-btn" bindtap="onSubmit"><text>确认更换</text></view>
+  </view>
+</view>

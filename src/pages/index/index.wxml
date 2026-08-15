@@ -1,0 +1,234 @@
+<view class="page-container home-page">
+  <!-- 固定顶部个人卡片 -->
+  <view class="profile-card" bindtap="openDrawer">
+    <view class="card-bg"></view>
+    <view class="card-lines"></view>
+    <view class="card-glow-left"></view>
+    <view class="card-glow-right"></view>
+    <view class="card-content">
+      <view class="avatar-section">
+        <view class="avatar-ring-outer"></view>
+        <view class="avatar-ring-inner"></view>
+        <view class="avatar-wrapper">
+          <image class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+          <view class="avatar-placeholder" wx:else>
+            <text class="avatar-text">{{userInfo.avatarText}}</text>
+          </view>
+        </view>
+        <view class="online-badge"></view>
+      </view>
+      <view class="info-section">
+        <view class="workbench-tag">企业工作台</view>
+        <view class="name-row">
+          <text class="user-name">{{userInfo.name}}</text>
+          <view class="weather-tag">
+            <text class="weather-text">{{weather}}</text>
+          </view>
+        </view>
+        <text class="greeting">{{greetingText}}</text>
+        <text class="date">{{currentDate}} {{weekday}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <view class="home-state-overlay" wx:if="{{homeLoading}}">
+      <view class="state-spinner"></view>
+      <text class="state-title">正在加载工作台</text>
+      <text class="state-desc">请稍候，正在同步业务数据</text>
+    </view>
+    <view class="home-state-overlay error" wx:elif="{{loadError}}">
+      <view class="state-icon">!</view>
+      <text class="state-title">数据加载失败</text>
+      <text class="state-desc">请检查网络后重新加载</text>
+      <view class="state-retry" bindtap="retryLoadData">重新加载</view>
+    </view>
+    <!-- 功能卡片（固定） -->
+    <view class="stats-section">
+      <view class="stats-heading">
+        <view>
+          <text class="stats-title">经营概览</text>
+          <text class="stats-subtitle">本月核心业务动态</text>
+        </view>
+        <text class="stats-action">实时同步</text>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card sales" bindtap="onCardTap" data-type="sales">
+          <view class="card-accent"></view>
+          <view class="stat-icon">
+            <view class="icon-sales"></view>
+          </view>
+          <view class="stat-info">
+            <view class="stat-row">
+              <text class="stat-count-lg">{{stats[0].value}}</text>
+              <text class="stat-value">{{stats[0].value2Str || '¥0'}}</text>
+            </view>
+            <text class="stat-label">本月销售</text>
+          </view>
+        </view>
+        <view class="stat-card purchase" bindtap="onCardTap" data-type="purchase">
+          <view class="card-accent"></view>
+          <view class="stat-icon">
+            <view class="icon-purchase"></view>
+          </view>
+          <view class="stat-info">
+            <view class="stat-row">
+              <text class="stat-count-lg">{{stats[1].value}}</text>
+              <text class="stat-value">{{stats[1].value2Str || '¥0'}}</text>
+            </view>
+            <text class="stat-label">本月采购</text>
+          </view>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-card inventory {{inventoryData.alert ? 'alert' : ''}}" bindtap="onCardTap" data-type="inventory">
+          <view class="card-accent"></view>
+          <view class="stat-icon">
+            <view class="icon-inventory"></view>
+          </view>
+          <view class="stat-info">
+            <text class="stat-count-lg">{{stats[2].value > 0 ? stats[2].value : '-'}}</text>
+            <text class="stat-label">当前库存</text>
+          </view>
+        </view>
+        <view class="stat-card approval" bindtap="onCardTap" data-type="approval">
+          <view class="card-accent"></view>
+          <view class="stat-icon">
+            <view class="icon-approval"></view>
+          </view>
+          <view class="stat-info">
+            <text class="stat-count-lg">{{stats[3].value > 0 ? stats[3].value : '-'}}</text>
+            <text class="stat-label">待审批</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的订单（固定表头，只滚动列表） -->
+    <view class="orders-section">
+      <view class="section-header">
+        <view>
+          <text class="section-title">我的订单</text>
+          <text class="section-subtitle">最近创建与处理的单据</text>
+        </view>
+        <text class="section-count">{{filteredOrders.length}}<text class="section-count-label">条</text></text>
+      </view>
+      <view class="filter-bar">
+        <view class="filter-dropdown" data-type="type" bindtap="onTypeTap">
+          <text class="dropdown-label">{{typeLabel}}</text>
+          <view class="dropdown-arrow"></view>
+        </view>
+        <view class="filter-dropdown" data-type="status" bindtap="onStatusTap">
+          <text class="dropdown-label">{{statusLabel}}</text>
+          <view class="dropdown-arrow"></view>
+        </view>
+        <view class="filter-dropdown" data-type="time" bindtap="onTimeTap">
+          <text class="dropdown-label">{{timeLabel}}</text>
+          <view class="dropdown-arrow"></view>
+        </view>
+      </view>
+
+      <!-- 类型筛选弹窗 -->
+      <type-filter
+        show="{{showTypeFilter}}"
+        currentType="{{filterType}}"
+        bind:select="onTypeSelect"
+        bind:close="onTypeFilterClose"
+      />
+      <scroll-view scroll-y class="orders-list">
+        <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}" data-type="{{item.bizType}}">
+          <view class="order-header">
+            <view class="order-type {{item.bizType}}">
+              <text class="type-text">{{item.bizTypeName}}</text>
+            </view>
+            <view class="order-status {{item.status}}">
+              <text class="status-text">{{item.statusName}}</text>
+            </view>
+          </view>
+          <view class="order-body">
+            <text class="order-no">{{item.bizNo}}</text>
+            <text class="order-amount">¥{{item.amountStr}}</text>
+          </view>
+          <view class="order-meta">
+            <text class="order-warehouse" wx:if="{{item.warehouseName}}">{{item.warehouseName}}</text>
+            <text class="order-items-count" wx:if="{{item.itemsCount}}">{{item.itemsCount}}个商品</text>
+            <text class="order-creator" wx:if="{{item.creatorName}}">{{item.creatorName}}</text>
+          </view>
+          <view class="order-footer">
+            <text class="order-party">{{item.partyName}}</text>
+            <text class="order-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
+          <view class="empty-icon">
+            <view class="empty-list-icon"></view>
+          </view>
+          <text class="empty-title">暂无订单</text>
+          <text class="empty-desc">您创建的订单将显示在这里</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 左侧抽屉 -->
+  <view class="drawer-overlay {{drawerOpen ? 'show' : ''}}" bindtap="closeDrawer"></view>
+  <view class="drawer-panel {{drawerOpen ? 'open' : ''}}">
+    <view class="drawer-header">
+      <view class="drawer-bg"></view>
+      <view class="drawer-glow"></view>
+      <view class="drawer-avatar-section">
+        <view class="drawer-avatar-ring"></view>
+        <image class="drawer-avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+        <view class="drawer-avatar-placeholder" wx:else>
+          <text class="drawer-avatar-text">{{userInfo.avatarText}}</text>
+        </view>
+      </view>
+      <text class="drawer-name">{{userInfo.name}}</text>
+      <view class="drawer-role-tag">
+        <text class="drawer-role-text">{{userInfo.role}}</text>
+      </view>
+    </view>
+    <view class="drawer-body">
+      <view class="drawer-menu-card">
+        <view class="drawer-menu-item" bindtap="goToBasicData" wx:if="{{isTenantAdmin}}">
+          <view class="menu-icon-wrap setting">
+            <view class="menu-icon-setting"></view>
+          </view>
+          <view class="menu-content">
+            <text class="menu-title">基础数据维护</text>
+            <text class="menu-desc">仓库、账户、商品等</text>
+          </view>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="drawer-menu-item" bindtap="goToSettings">
+          <view class="menu-icon-wrap setting">
+            <view class="menu-icon-setting"></view>
+          </view>
+          <view class="menu-content">
+            <text class="menu-title">设置</text>
+            <text class="menu-desc">账号与偏好设置</text>
+          </view>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="drawer-menu-item" bindtap="goToHelp">
+          <view class="menu-icon-wrap help">
+            <view class="menu-icon-help"></view>
+          </view>
+          <view class="menu-content">
+            <text class="menu-title">帮助中心</text>
+            <text class="menu-desc">使用指南与常见问题</text>
+          </view>
+          <view class="menu-arrow"></view>
+        </view>
+      </view>
+      <view class="drawer-bottom">
+        <view class="logout-btn" bindtap="onLogout">
+          <view class="logout-icon"></view>
+          <text class="logout-text">退出登录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<ai-assistant />

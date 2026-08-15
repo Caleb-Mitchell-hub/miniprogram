@@ -1,0 +1,705 @@
+/* 采购订单列表页样式 */
+
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #F0F2F5;
+  padding-bottom: 120rpx;
+  box-sizing: border-box;
+}
+
+/* 搜索区域 */
+.search-section {
+  background: #FFFFFF;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.search-row:last-of-type {
+  margin-bottom: 16rpx;
+}
+
+.search-item {
+  flex: 1;
+}
+
+.search-item.full {
+  flex: 1;
+}
+
+.search-label {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.search-picker {
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.picker-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.picker-value .arrow {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.search-input {
+  background: #F8F9FF;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.search-input.small {
+  flex: 1;
+  padding: 16rpx;
+}
+
+.amount-range {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.range-separator {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.search-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.search-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.search-btn.reset {
+  background: #F3F4F6;
+  color: #666666;
+}
+
+.search-btn.query {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  color: #FFFFFF;
+}
+
+/* 订单列表 */
+.order-list {
+  padding: 0 24rpx;
+  height: calc(100vh - 450rpx);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.list-content {
+  padding-bottom: 24rpx;
+  width: 100%;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.order-no {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.status-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.status-tag.SUBMITTED {
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  color: #667EEA;
+}
+
+.status-tag.PENDING {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.status-tag.APPROVED {
+  background: #F0FDF4;
+  color: #11998E;
+}
+
+.status-tag.REJECTED {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.info-left {
+  flex: 1;
+  overflow: hidden;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  width: 100%;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999999;
+  min-width: 120rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #666666;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.amount-box {
+  background: linear-gradient(135deg, #667EEA10, #764BA210);
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  text-align: center;
+}
+
+.amount-label {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.amount-value {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #F5576C;
+}
+
+.card-footer {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F5F5F5;
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.action-btn.edit {
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  color: #667EEA;
+}
+
+.action-btn.delete {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #667EEA20, #764BA220);
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.empty-icon .icon-char {
+  font-size: 48rpx;
+  color: #667EEA;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 加载状态 */
+.loading-state {
+  text-align: center;
+  padding: 32rpx 0;
+  color: #999999;
+  font-size: 26rpx;
+}
+
+/* 新增按钮 */
+.add-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 200rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.4);
+}
+
+.add-icon {
+  font-size: 56rpx;
+  font-weight: 300;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* 采购应付列表：Evergreen 企业风统一 */
+.purchase-payable-list-page {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14) 0, transparent 260rpx),
+    linear-gradient(180deg, #F4FBF7 0%, #F7FAF8 48%, #F3F6F5 100%);
+  padding-bottom: 156rpx;
+  overflow: hidden;
+}
+
+.purchase-payable-list-page .order-card {
+  position: relative;
+  margin-bottom: 18rpx;
+  padding: 24rpx 24rpx 22rpx 30rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.purchase-payable-list-page .order-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  background: linear-gradient(180deg, #10B981, #059669);
+}
+
+.purchase-payable-list-page .order-card.SUBMITTED::before,
+.purchase-payable-list-page .order-card.PENDING::before {
+  background: linear-gradient(180deg, #F97316, #FB923C);
+}
+
+.purchase-payable-list-page .order-card.APPROVED::before {
+  background: linear-gradient(180deg, #10B981, #059669);
+}
+
+.purchase-payable-list-page .order-card.REJECTED::before {
+  background: linear-gradient(180deg, #EF4444, #DC2626);
+}
+
+.purchase-payable-list-page .card-header {
+  margin-bottom: 16rpx;
+  padding-bottom: 14rpx;
+  border-bottom: 1rpx dashed #E2E8F0;
+}
+
+.purchase-payable-list-page .order-no {
+  position: relative;
+  padding-left: 112rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: 0.5rpx;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.purchase-payable-list-page .order-no::before {
+  content: '采购应付';
+  position: absolute;
+  left: 0;
+  top: -4rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 10rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.purchase-payable-list-page .status-tag {
+  flex-shrink: 0;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.purchase-payable-list-page .status-tag.SUBMITTED,
+.purchase-payable-list-page .status-tag.PENDING {
+  background: #FFF7ED;
+  color: #F97316;
+}
+
+.purchase-payable-list-page .status-tag.APPROVED {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.purchase-payable-list-page .status-tag.REJECTED {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.purchase-payable-list-page .card-body {
+  align-items: stretch;
+  gap: 20rpx;
+}
+
+.purchase-payable-list-page .info-left {
+  flex: 1;
+  padding-right: 12rpx;
+  overflow: hidden;
+}
+
+.purchase-payable-list-page .info-row {
+  margin-bottom: 14rpx;
+}
+
+.purchase-payable-list-page .info-label {
+  min-width: 132rpx;
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.purchase-payable-list-page .info-value {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #334155;
+}
+
+.purchase-payable-list-page .info-right {
+  margin-left: 0;
+}
+
+.purchase-payable-list-page .amount-box {
+  min-width: 190rpx;
+  padding: 18rpx 16rpx;
+  border: 1rpx solid #FED7AA;
+  border-radius: 20rpx;
+  background: linear-gradient(145deg, #FFF7ED, #FFFFFF);
+}
+
+.purchase-payable-list-page .amount-label {
+  font-size: 20rpx;
+  color: #94A3B8;
+}
+
+.purchase-payable-list-page .amount-value {
+  margin-top: 8rpx;
+  font-size: 34rpx;
+  line-height: 1.08;
+  font-weight: 900;
+  color: #F97316;
+}
+
+.purchase-payable-list-page .search-section {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 3;
+  width: auto;
+  margin: 18rpx 24rpx 16rpx;
+  padding: 22rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.045);
+}
+
+.purchase-payable-list-page .search-row {
+  gap: 14rpx;
+  margin-bottom: 14rpx;
+}
+
+.purchase-payable-list-page .search-label {
+  margin-bottom: 8rpx;
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.purchase-payable-list-page .search-picker,
+.purchase-payable-list-page .search-input {
+  min-height: 78rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 18rpx;
+  background: #F8FAFC;
+  box-sizing: border-box;
+}
+
+.purchase-payable-list-page .search-input {
+  height: 78rpx;
+  font-size: 26rpx;
+  color: #0F172A;
+}
+
+.purchase-payable-list-page .picker-value {
+  height: 78rpx;
+  font-size: 26rpx;
+  color: #1E293B;
+}
+
+.purchase-payable-list-page .picker-value text:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.purchase-payable-list-page .search-actions {
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.purchase-payable-list-page .search-btn {
+  height: 76rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+}
+
+.purchase-payable-list-page .search-btn.reset {
+  border: 1rpx solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.purchase-payable-list-page .search-btn.query {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(16, 185, 129, 0.24);
+}
+
+.purchase-payable-list-page .amount-range {
+  gap: 12rpx;
+}
+
+.purchase-payable-list-page .range-separator {
+  color: #94A3B8;
+  font-size: 26rpx;
+}
+
+.purchase-payable-list-page .order-list {
+  width: 100%;
+  padding: 0 24rpx;
+  padding-top: 16rpx;
+  height: calc(100vh - 360rpx);
+  box-sizing: border-box;
+}
+
+.purchase-payable-list-page .list-content {
+  padding-bottom: 130rpx;
+  width: 100%;
+}
+
+.purchase-payable-list-page .empty-state {
+  margin: 34rpx 0;
+  padding: 72rpx 36rpx;
+  border: 1rpx dashed #CBD5E1;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.purchase-payable-list-page .empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.12));
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.purchase-payable-list-page .empty-icon .icon-char {
+  font-size: 48rpx;
+  color: #059669;
+  font-weight: 600;
+}
+
+.purchase-payable-list-page .empty-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8rpx;
+}
+
+.purchase-payable-list-page .empty-desc {
+  font-size: 26rpx;
+  color: #94A3B8;
+}
+
+.purchase-payable-list-page .add-btn {
+  left: 28rpx;
+  right: 28rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: auto;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #10B981, #059669);
+  font-size: 30rpx;
+  font-weight: 800;
+  box-shadow: 0 18rpx 38rpx rgba(16, 185, 129, 0.32);
+}
+
+.purchase-payable-list-page .add-icon {
+  width: 42rpx;
+  height: 42rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  font-size: 30rpx;
+  line-height: 38rpx;
+  text-align: center;
+  font-weight: 400;
+}
+
+.purchase-payable-list-page .add-text {
+  display: inline;
+  color: #FFFFFF;
+}
+
+.purchase-payable-list-page .attachment-badge {
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.purchase-payable-list-page .info-value.warning {
+  color: #F97316;
+  font-size: 22rpx;
+}
+
+/* 滚动锁定 */
+page {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.purchase-payable-list-page {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.purchase-payable-list-page .search-section {
+  flex-shrink: 0;
+}
+
+.purchase-payable-list-page .order-list {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}

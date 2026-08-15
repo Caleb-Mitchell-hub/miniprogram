@@ -1,0 +1,152 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/message/index",
+    "pages/business/index",
+    "pages/mine/index",
+    "pages/mine/settings",
+    "pages/mine/edit-profile",
+    "pages/mine/change-password",
+    "pages/mine/change-phone",
+    "pages/mine/change-email",
+    "pages/mine/theme",
+    "pages/mine/language",
+    "pages/mine/currency",
+    "pages/mine/agreement",
+    "pages/mine/privacy"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg-inventory",
+      "pages": [
+        "pages/inventory/index",
+        "pages/inventory/scan-in/index",
+        "pages/inventory/scan-out/index",
+        "pages/inventory/stock-in/list",
+        "pages/inventory/stock-in/detail/detail",
+        "pages/inventory/stock-in/create/create",
+        "pages/inventory/stock-out/list",
+        "pages/inventory/stock-out/detail/detail",
+        "pages/inventory/stock-out/create/create"
+      ]
+    },
+    {
+      "root": "pkg-sales",
+      "pages": [
+        "pages/sales/list",
+        "pages/sales/detail",
+        "pages/sales/create",
+        "pages/sales/receivable/index",
+        "pages/sales-return/list",
+        "pages/sales-return/detail",
+        "pages/sales-return/create"
+      ]
+    },
+    {
+      "root": "pkg-purchase",
+      "pages": [
+        "pages/purchase/list",
+        "pages/purchase/detail",
+        "pages/purchase/create",
+        "pages/purchase/payable/index",
+        "pages/procurement-request/list",
+        "pages/procurement-request/detail",
+        "pages/procurement-request/create"
+      ]
+    },
+    {
+      "root": "pkg-finance",
+      "pages": [
+        "pages/finance/transfer/index",
+        "pages/finance/transfer/create",
+        "pages/finance/transfer/detail/detail",
+        "pages/finance/receivable/index",
+        "pages/finance/receivable/detail",
+        "pages/finance/payable/index",
+        "pages/finance/payable/detail",
+        "pages/finance/payment/index",
+        "pages/finance/payment/detail",
+        "pages/finance/payment-order/detail/detail",
+        "pages/finance/receipt/index",
+        "pages/finance/receipt/detail",
+        "pages/finance/receipt-order/detail/detail",
+        "pages/approval/list"
+      ]
+    },
+    {
+      "root": "pkg-system",
+      "pages": [
+        "pages/warehouse/list",
+        "pages/warehouse/create/create",
+        "pages/account/list",
+        "pages/account/create/create",
+        "pages/customer/list",
+        "pages/customer/class/list",
+        "pages/customer/price/list",
+        "pages/customer/create/create",
+        "pages/supplier/list",
+        "pages/supplier/price/list",
+        "pages/supplier/create/create",
+        "pages/product/list",
+        "pages/product/detail",
+        "pages/product/category/list",
+        "pages/product/search",
+        "pages/company/list",
+        "pages/basic-data/index",
+        "pages/system/dict/list",
+        "pages/system/region/list",
+        "pages/system/role/list",
+        "pages/system/user/list",
+        "pages/system/permission/list",
+        "pages/transfer/list",
+        "pages/transfer/detail/detail",
+        "pages/transfer/create",
+        "pages/expense/list",
+        "pages/expense/detail/detail",
+        "pages/expense/create",
+        "pages/report/center",
+        "pages/report/sales",
+        "pages/report/purchase",
+        "pages/report/inventory",
+        "pages/report/finance",
+        "pages/document-config/index",
+        "pages/salary/config/list"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "知枢",
+    "navigationBarBackgroundColor": "#10B981",
+    "backgroundColor": "#F0F2F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#10B981",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/message/index",
+        "text": "消息",
+        "iconPath": "assets/icons/bell.png",
+        "selectedIconPath": "assets/icons/bell-active.png"
+      },
+      {
+        "pagePath": "pages/business/index",
+        "text": "业务",
+        "iconPath": "assets/icons/business.png",
+        "selectedIconPath": "assets/icons/business-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
